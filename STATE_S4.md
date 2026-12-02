@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 342(2026-12-02)**:排程觸發,bridge 第三輪未到 → rig_v5:**第二支動畫 Tail_Swish**(尾巴 3.6× Idle)驗證泛化。抓到:rest_tails_r 擺幅 > Idle 即腿間開縫(只能 Idle 幅);尾巴骨鏈「垂直條帶 + 分散 pivot」大擺幅翻面 → **徑向環帶 + 中心/pivot 下移 (215,800)**(fold 26→0、shear 1.48,Idle 也改善 1.41→1.06)。新評估器 **AC8**(mesh 剪切/翻面,`s4_rig_mesh_distort.py`)、**AC3s_c**(攜帶天然縫 + 非關節分離排除,`s4_rig_seam_carry.py`;r1 真縫仍判 ❌)、**AC9**(隱藏內洞,`s4_hidden_gap_fill.py`);離線 LBS 掃描 `s4_chain_sweep.py`(與渲染 fold 吻合)。採 **r8**:Idle 全過、Swish AC1/2/3s_c/4/7/8/9 ✅。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴(併入前跑 `s4_fragment_reassign.py --dry`、`s4_hidden_black_fix.py`、`s4_hidden_gap_fill.py`);
+> (2) 否則:**AC5**(Swish 左上尾尖擺出時髮下底墊 TELEA 橫向拉絲 → patch-based/Poisson 紋理補,先寫可量的紋理閘);**AC6 徑向版**(cloth_metric 沿環帶 s 分根/末梢;Swish sash lag 讀 0.0 待查);一鍵 `EVAL_ARGS="--tails-range 29.3,73 --face-range 0.5,4" bash tools/mesh_gen/s4_data/chunk60/rig_v5/run.sh <tag> <spine-webgl.js> <work> Tail_Swish 24`(Idle:省略 EVAL_ARGS、`Idle 12`);
+> (3) 等使用者本機(同 337):`python tools/mesh_gen/s4_bridge_sync.py push "C:\Users\user\Desktop\切圖補圖研究\bridge"` → 跑完 `pull ... --round 3` → push。見 `log/s4-2026-12-02-342.md`、`knowledge/s4-rig-v5-swish.md`。
+
 > **chunk 341(2026-12-02)**:排程觸發,bridge 第三輪未到 → rig_v4:**2× 布料擺幅無縫**。上輪「尾巴未補區」診斷錯(深墊 +0px);真因 = SAM **游離碎片**(hair_main 83px 在尾巴凹口跟髮骨走)→ `s4_fragment_reassign.py`,2× AC3s 101/49→**9/3**。AC4 改 **per-slot**(可見像素,門檻換算 [2.2,14.75])。新 **AC7 隱藏底墊黑斑**:rig_v1 `s4_underfill` 把透明黑 RGB 當 inpaint 來源 → 6965px 黑斑(袖口/手緣擺開即現)→ `s4_hidden_black_fix.py` 0。採 **r16b(2×)**,全部客觀閘 ✅(AC5 tails 仍 ❌)。
 > **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴(併入前先跑 `s4_fragment_reassign.py --dry` 與 `s4_hidden_black_fix.py` 量 AC7);
 > (2) 否則:**AC5 收斂**(tails 隱藏區階梯 p90 51.8→≤38.3;2.5× 袖緣 TELEA 拉絲 → 改 patch-based/Poisson 紋理補)、再把 2.5× 推過;或第二支動畫(呼吸以外,如甩尾 Tail_Swish)驗證 rig 泛化;一鍵 `bash tools/mesh_gen/s4_data/chunk60/rig_v4/run.sh <tag> <spine-webgl.js> <workdir>`;

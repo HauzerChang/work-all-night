@@ -73,7 +73,23 @@ def add_chain(sk, ch, atlas_dir):
             tris += [A, C, B, B, C, D]
     P = np.array(verts, float); Pimg = P + [ox, oy]
     # 權重:s = 離錨線距離 / s_scale
-    s = seg_dist(Pimg, ch['line'][0], ch['line'][1]) / ch['s_scale']
+    if ch.get('center') is not None:
+        # chunk342:扇形件(九尾)改「徑向環帶」權重 —— s = 離尾根中心距離;骨鏈 pivot 也放近中心,
+        # 段間相位 lag 變成繞同一點的旋渦(環帶沿自身滑動),而非垂直條帶繞不同 pivot 轉 → 剪切撕開凹口。
+        s = np.linalg.norm(Pimg - np.asarray(ch['center'], float), axis=1) / ch['s_scale']
+    else:
+        s = seg_dist(Pimg, ch['line'][0], ch['line'][1]) / ch['s_scale']
+    if ch.get('swing_side') is not None:
+        # chunk342:有號側別 —— 只有錨線「擺動側」(含 swing_side 參考點那側)的頂點跟骨鏈;
+        # 另一側(例:尾巴夾在雙腿間那條)s 乘 far_damp(0 = 釘在 anchor)。無號距離會讓兩側都甩出去開縫。
+        L0, L1 = np.asarray(ch['line'][0], float), np.asarray(ch['line'][1], float)
+        cr = lambda q: (L1[0] - L0[0]) * (q[..., 1] - L0[1]) - (L1[1] - L0[1]) * (q[..., 0] - L0[0])
+        ref = np.sign(cr(np.asarray(ch['swing_side'], float)))
+        sd = ref * cr(Pimg) / np.linalg.norm(L1 - L0)          # 有號垂距(擺動側 > 0)
+        # 平滑 ramp(side_ramp px):硬切在徑向模式下 s 於線上不連續 → 三角翻面(chunk342 r3 Idle fold 8)
+        R = ch.get('side_ramp', 0.0); fd = ch.get('far_damp', 0.0)
+        f = (sd > 0).astype(float) if R <= 0 else smoothstep(-R, R, sd)
+        s = s * (fd + (1 - fd) * f)
     chain = [b[0] for b in ch['bones']]
     lv = ch.get('levels', [0.15, 0.5, 0.95])          # anchor→chain0 交接 / chain0→chain1 / ...
     # 依序權重:anchor, chain[0], chain[1], ... 用連續分段 smoothstep
@@ -120,9 +136,38 @@ def split_rest_v2(rest):
     torso = (a > 0) & (yy <= 520) & ~((xx > 338 + OV) & (yy > 225 + OV))
     return {'rest_torso': torso, 'rest_sleeve_r': sleeve_r, 'rest_tails_r': tails_r}
 
-def smooth_all(sk):
-    dur = sk['_dur']
-    for bn, tls in sk['animations']['Idle']['bones'].items():
+def params_tl(P, dur):
+    tl = {}
+    for bn, pr in P.items():
+        if bn == 'dur' or not isinstance(pr, dict): continue
+        t = {}
+        if 'rotate' in pr: t['rotate'] = wave(pr['rotate'], pr['phase'], dur)
+        if 'ty' in pr: t['translate'] = [{'time': k['time'], 'x': 0, 'y': k['angle']} for k in wave(pr['ty'], pr['phase'], dur)]
+        if 'sy' in pr: t['scale'] = [{'time': k['time'], 'x': 1, 'y': round(1 + k['angle'], 4)} for k in wave(pr['sy'], pr['phase'], dur)]
+        if 'twitch' in pr:
+            a, A = pr['at'] * dur, pr['twitch']
+            t['rotate'] = [v1.key(0, angle=0), v1.key(a, angle=0), v1.key(a + 0.08, angle=A), v1.key(a + 0.2, angle=-A * 0.4),
+                           v1.key(a + 0.34, angle=0), v1.key(dur, angle=0)]
+        if t: tl[bn] = t
+    return tl
+
+def add_extra_anim(sk, ea, P_idle, chains):
+    dur = ea['dur']; P = copy.deepcopy(P_idle) if ea.get('base', 'Idle') else {}
+    for k, v in ea.get('params', {}).items():
+        if v is None: P.pop(k, None)
+        else: P[k] = v
+    tl = params_tl(P, dur)
+    for ch in chains:
+        o = ea.get('chain_rot', {}).get(ch['slot'], {})
+        rot, ph = o.get('rot', ch['rot']), o.get('phase', ch['phase'])
+        for nm, amp, p in zip([b[0] for b in ch['bones']], rot, ph): tl[nm] = {'rotate': wave(amp, p, dur)}
+        if ch.get('drop_slot_bone_anim'): tl.pop(ch['drop_slot_bone_anim'], None)
+    sk['animations'][ea['name']] = {'bones': tl}
+    return dur
+
+def smooth_all(sk, anim='Idle', dur=None):
+    dur = dur or sk['_dur']
+    for bn, tls in sk['animations'][anim]['bones'].items():
         for prop, fr in tls.items():
             if prop == 'rotate' and bn == 'ears': continue  # 抽動保留 ease
             if prop == 'rotate': ct.catmull_smooth(fr, 'angle', 0.0, dur)
@@ -153,6 +198,10 @@ def main():
         ch['_img'] = reg[ch['slot']]; info[ch['slot']] = add_chain(sk, ch, a.out)
     if cfg.get('smooth') and ct: smooth_all(sk)
     if ct: ct.strip_last_frame_curves(sk['animations']['Idle'])
+    for ea in cfg.get('extra_anims', []):
+        d = add_extra_anim(sk, ea, P, cfg.get('chains', []))
+        if cfg.get('smooth') and ct: smooth_all(sk, ea['name'], d)
+        if ct: ct.strip_last_frame_curves(sk['animations'][ea['name']])
     sk.pop('_dur'); sk['skeleton']['hash'] = 'jiuwei_rig_v2'
     json.dump(sk, open(a.out + '/jiuwei.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     print(json.dumps({'bones': len(sk['bones']), 'chains': info}))

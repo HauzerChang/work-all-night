@@ -1,0 +1,42 @@
+{
+ "tails_mass": {
+  "tris": 1092,
+  "fold_max": 32,
+  "bad_frac_max": 0.174,
+  "shear_p99_max": 31.961,
+  "r_min": -2.793,
+  "r_max": 4.503,
+  "worst_frame": 22,
+  "AC8": false
+ },
+ "sash_train": {
+  "tris": 425,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.062,
+  "r_min": 0.951,
+  "r_max": 1.049,
+  "worst_frame": 13,
+  "AC8": true
+ },
+ "sleeve_left": {
+  "tris": 390,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.268,
+  "r_min": 0.785,
+  "r_max": 1.226,
+  "worst_frame": 1,
+  "AC8": true
+ },
+ "hair_main": {
+  "tris": 448,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.06,
+  "r_min": 0.941,
+  "r_max": 1.058,
+  "worst_frame": 12,
+  "AC8": true
+ }
+}

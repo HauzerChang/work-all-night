@@ -12,7 +12,11 @@ AC4 有在動:臉部光流中位數峰值 ∈ [0.8,4] px、尾巴區 p95 ∈ [1.
 """
 import sys,glob,json,cv2,numpy as np,argparse
 from PIL import Image
-ap=argparse.ArgumentParser();ap.add_argument('d');a=ap.parse_args();d=a.d.rstrip('/')
+ap=argparse.ArgumentParser();ap.add_argument('d')
+# chunk342:第二支動畫(Tail_Swish 等)用不同的「有在動」意圖區間;預設 = Idle 原門檻
+ap.add_argument('--tails-range',default=None,help='lo,hi(per-slot px);預設 Idle [2.2,14.75]')
+ap.add_argument('--face-range',default='0.8,4')
+a=ap.parse_args();d=a.d.rstrip('/')
 src=cv2.imread('assets/jiuwei_yanlian_char_crop.png')
 fr=[cv2.imread(f,-1) for f in sorted(glob.glob(d+'/f*.png'))]
 su=cv2.imread(d+'/setup.png',-1)
@@ -93,13 +97,16 @@ if _t is not None:
     # 門檻換算:同一尾巴動作(r6base–r12 tails 動畫相同)下 per-slot(setup 可見像素)恆 14.65、整圖框 9.93–11.5(被前方布料/底墊污染)
     # → 係數 k=14.65/9.93=1.475;原意圖 [1.5,10] 等價 [2.2,14.75]。位移校準:平移 2/4/8/16px → p95 2.0/4.0/8.0/16.0
     amp['tails']=_t;amp['tails_src']=0.0;TLO,THI=2.2,14.75
+if a.tails_range: TLO,THI=map(float,a.tails_range.split(','))
+FLO,FHI=map(float,a.face_range.split(','))
 ac={'AC1_setup':bool(cd<=6 and iou>=0.97),'AC2_loop':loop<=2,
     'AC3_holes':all(h<=150 and b<40 for h,b in holes),
     'AC3b_net_gap':max(net)<=150,
     'AC3s_seams':(all(h<=60 and b<25 for h,b in seams) if seams else None),
-    'AC4_motion':bool(0.8<=amp['face_med']<=4 and (TLO<=amp['tails']<=THI))}
+    'AC4_motion':bool(FLO<=amp['face_med']<=FHI and (TLO<=amp['tails']<=THI))}
 rep={'color_diff':round(cd,2),'iou':round(float(iou),4),'loop_maxdiff':loop,'holes_per_frame':holes,'setup_gap_px':g_setup,'net_gap_per_frame':net,'seams_per_frame':seams,'seam_comps_per_frame':seam_comps,'amp_p95':{k:round(v,2) for k,v in amp.items()},'AC':ac}
 json.dump(rep,open(d+'/report.json','w'),indent=1)
+if seam_masks: np.savez_compressed(d+'/seam_masks.npz',m=np.array(seam_masks))  # chunk342:給 s4_rig_seam_carry.py
 # sheet
 th=[]
 bgc=np.array([40,30,36],np.float32)
@@ -107,7 +114,7 @@ def comp(f,hm=None):
     al=f[:,:,3:]/255.;o=(f[:,:,:3]*al+bgc*(1-al)).astype(np.uint8)
     if hm is not None: o[hm]=(255,0,255)
     return o
-idx=[0,3,6,9]
+n_=len(fr)-1;idx=[0,n_//4,n_//2,3*n_//4]
 row=[comp(su)]+[comp(fr[i],(seam_masks or hole_masks)[i]) for i in idx]
 sheet=np.hstack([cv2.resize(r,(230,449)) for r in row])
 cv2.imwrite(d+'/sheet.png',sheet)
