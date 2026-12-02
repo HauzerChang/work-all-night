@@ -1,0 +1,62 @@
+"""S4 chunk343:哪些「隱藏補圖」像素在動畫中真的被看見(exposure map)。
+python tools/mesh_gen/s4_exposed_hidden.py <layers_dir> <spine_dir> <verts_all.json> <fr_dir> --slot tails_mass --out exp.npz [--png exp.png]
+方法:slot 貼圖像素(setup 位置 = 圖層原位,1:1)經其 mesh 三角形 affine 前向映射到每幀畫面位置;
+      若該畫面位置「沒有被其他 slot 不透明(α≥128)蓋住」→ 該貼圖像素在此幀可見。
+      hidden = 貼圖 α≥128 且 setup 時被前件(manifest z 較小)蓋住;exposed_hidden = hidden ∩ 任一幀可見。
+輸出 npz:hidden, exposed(全畫布 H×W bool)、count(被看見的幀數);印 {hidden, exposed, frames}。
+這是 AC5t(紋理閘)與 patch 補圖的作用範圍:只需讓「真的會被看到」的隱藏區有正確紋理。"""
+import json, sys, os, glob, argparse, cv2, numpy as np
+ap = argparse.ArgumentParser(); ap.add_argument('layers'); ap.add_argument('spine'); ap.add_argument('verts'); ap.add_argument('fr')
+ap.add_argument('--slot', default='tails_mass'); ap.add_argument('--out', required=True); ap.add_argument('--png')
+a = ap.parse_args(); W0, H0 = 460, 898
+m = json.load(open(os.path.join(a.layers, 'manifest.json'))); full = {}
+for p in m['parts']:
+    im = cv2.imread(os.path.join(a.layers, p['file']), -1); x, y = p['offset']; h, w = im.shape[:2]
+    c = np.zeros((H0, W0), np.uint8); c[y:y + h, x:x + w] = im[:, :, 3]; full[p['id']] = c >= 128
+P0 = next(p for p in m['parts'] if p['id'] == a.slot)
+front = np.zeros((H0, W0), bool)
+for q in m['parts']:
+    if q['z'] < P0['z']: front |= full[q['id']]
+al = full[a.slot]; hidden = al & front
+sk = json.load(open(os.path.join(a.spine, 'jiuwei.json'))); V = json.load(open(a.verts))['slots'][a.slot]
+att = sk['skins'][0]['attachments'][a.slot][a.slot]; assert V['type'] == 'mesh'
+T = np.array(att['triangles']).reshape(-1, 3); names = [b['name'] for b in sk['bones']]; wb = {}
+for b in sk['bones']:
+    px, py = wb.get(b.get('parent'), (0, 0)); wb[b['name']] = (px + b.get('x', 0), py + b.get('y', 0))
+sb = next(s['bone'] for s in sk['slots'] if s['name'] == a.slot); vv = att['vertices']
+if len(vv) == len(att['uvs']): S = np.array(vv, float).reshape(-1, 2) + wb[sb]
+else:
+    S = []; i = 0
+    while i < len(vv):
+        n = vv[i]; i += 1; acc = np.zeros(2)
+        for k in range(n):
+            bi, bx, by, wt = vv[i:i + 4]; i += 4; acc += wt * (np.array(wb[names[int(bi)]]) + [bx, by])
+        S.append(acc)
+    S = np.array(S)
+S = np.c_[S[:, 0] + W0 / 2, H0 - S[:, 1]]
+# setup 空間三角形 id 圖
+tid = np.full((H0, W0), -1, np.int32)
+for k, t in enumerate(T): cv2.fillPoly(tid, [np.round(S[t] * 16).astype(np.int32)], int(k), lineType=cv2.LINE_8, shift=4)
+ys, xs = np.nonzero(al & (tid >= 0)); tk = tid[ys, xs]; pts = np.c_[xs + 0.5, ys + 0.5, np.ones(len(xs))]
+# 每三角 setup→frame affine
+Sa = np.concatenate([S[T], np.ones((len(T), 3, 1))], 2)  # (n,3,3) rows [x,y,1]
+count = np.zeros((H0, W0), np.int32); nf = len(V['frames'])
+for f in range(nf):
+    fr = V['frames'][f]
+    if fr is None: continue
+    P = np.array(fr, float).reshape(-1, 2); P = np.c_[P[:, 0] + W0 / 2, H0 - P[:, 1]]
+    A = np.linalg.solve(Sa, P[T])  # (n,3,2): [x,y,1]@A = P
+    q = np.einsum('ij,ijk->ik', pts, A[tk]); qi = np.floor(q).astype(int)
+    ok = (qi[:, 0] >= 0) & (qi[:, 0] < W0) & (qi[:, 1] >= 0) & (qi[:, 1] < H0)
+    cover = np.zeros((H0, W0), bool)
+    for g in glob.glob(os.path.join(a.fr, 'slots', f'f{f:02d}_*.png')):
+        nm = os.path.basename(g)[4:-4]
+        if nm != a.slot: cover |= cv2.imread(g, -1)[:, :, 3] >= 128
+    vis = np.zeros(len(xs), bool); vis[ok] = ~cover[qi[ok, 1], qi[ok, 0]]
+    count[ys[vis], xs[vis]] += 1
+exposed = hidden & (count > 0)
+np.savez_compressed(a.out, hidden=hidden, exposed=exposed, count=count)
+if a.png:
+    v = np.zeros((H0, W0, 3), np.uint8); v[al] = 60; v[hidden] = (0, 0, 140); v[exposed] = (0, 255, 255); cv2.imwrite(a.png, v)
+print(json.dumps({'slot': a.slot, 'hidden': int(hidden.sum()), 'exposed': int(exposed.sum()), 'frames': nf,
+                  'visible_any': int((al & (count > 0)).sum()), 'alpha': int(al.sum())}))

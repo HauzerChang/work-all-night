@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 343(2026-12-02)**:排程觸發,bridge 第三輪未到 → rig_v6:**AC5 隱藏區紋理**。新 **曝光圖** `s4_exposed_hidden.py`(Swish 隱藏 65k px 中 34k 會被看見)、**AC5t 紋理閘** `s4_texture_gate.py`(校準 neg 0.027 / TELEA 0.595 / 裂線 0.892)、**exemplar+EM 補圖** `s4_patch_fill.py`(foreign 色、殘留細暗線、**α 半透明裂縫**)、AC5c `s4_render_crack.py`。採 **r5**:AC5t 0.195→0.094 ✅、渲染裂線 86.7→27.9、Idle AC3s_c 8→1,其餘閘與 rig_v5 相同;**AC5b 36.4 > 34.4 邊際未過**。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴(併入前跑 `s4_fragment_reassign.py --dry`、`s4_hidden_black_fix.py`、`s4_hidden_gap_fill.py`,之後重跑 `rig_v6/fill.sh` 流程:曝光圖→gate→patch_fill);
+> (2) 否則:**AC5b 收斂**(目標區邊界羽化/EM 投票擴 2px 混合)、**white-hat 殘線**(手部亮輪廓)、更深 α 洞孤點;**其他件曝光圖**(sash_train/sleeve_left/hair_main 跑 `s4_exposed_hidden.py --slot` + gate);AC6 徑向版;尾尖頂端水平直切(shape completion)。一鍵:`EVAL_ARGS="--tails-range 29.3,73 --face-range 0.5,4" bash tools/mesh_gen/s4_data/chunk60/rig_v6/run.sh <tag> <spine-webgl.js> <work> Tail_Swish 24`(Idle:省略 EVAL_ARGS、`Idle 12`);
+> (3) 等使用者本機(同 337):`python tools/mesh_gen/s4_bridge_sync.py push "C:\Users\user\Desktop\切圖補圖研究\bridge"` → 跑完 `pull ... --round 3` → push。見 `log/s4-2026-12-02-343.md`、`knowledge/s4-rig-v6-texture.md`。
+
 > **chunk 342(2026-12-02)**:排程觸發,bridge 第三輪未到 → rig_v5:**第二支動畫 Tail_Swish**(尾巴 3.6× Idle)驗證泛化。抓到:rest_tails_r 擺幅 > Idle 即腿間開縫(只能 Idle 幅);尾巴骨鏈「垂直條帶 + 分散 pivot」大擺幅翻面 → **徑向環帶 + 中心/pivot 下移 (215,800)**(fold 26→0、shear 1.48,Idle 也改善 1.41→1.06)。新評估器 **AC8**(mesh 剪切/翻面,`s4_rig_mesh_distort.py`)、**AC3s_c**(攜帶天然縫 + 非關節分離排除,`s4_rig_seam_carry.py`;r1 真縫仍判 ❌)、**AC9**(隱藏內洞,`s4_hidden_gap_fill.py`);離線 LBS 掃描 `s4_chain_sweep.py`(與渲染 fold 吻合)。採 **r8**:Idle 全過、Swish AC1/2/3s_c/4/7/8/9 ✅。
 > **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴(併入前跑 `s4_fragment_reassign.py --dry`、`s4_hidden_black_fix.py`、`s4_hidden_gap_fill.py`);
 > (2) 否則:**AC5**(Swish 左上尾尖擺出時髮下底墊 TELEA 橫向拉絲 → patch-based/Poisson 紋理補,先寫可量的紋理閘);**AC6 徑向版**(cloth_metric 沿環帶 s 分根/末梢;Swish sash lag 讀 0.0 待查);一鍵 `EVAL_ARGS="--tails-range 29.3,73 --face-range 0.5,4" bash tools/mesh_gen/s4_data/chunk60/rig_v5/run.sh <tag> <spine-webgl.js> <work> Tail_Swish 24`(Idle:省略 EVAL_ARGS、`Idle 12`);
