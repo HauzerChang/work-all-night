@@ -13,7 +13,7 @@ head
   index: -1
 fox_ears
   rotate: false
-  xy: 835, 639
+  xy: 843, 639
   size: 129, 127
   orig: 129, 127
   offset: 0, 0
@@ -105,8 +105,8 @@ sash_train
 leg_left
   rotate: false
   xy: 745, 639
-  size: 88, 132
-  orig: 88, 132
+  size: 96, 132
+  orig: 96, 132
   offset: 0, 0
   index: -1
 leg_right

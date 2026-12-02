@@ -615,3 +615,4 @@
 - `s4-bridge-round1-results.md` — bridge 第一輪 5/6 成功、目視覆核決策、外推任務閘的局限、PSD v5 (chunk 309)
 - `s4-rig-v1-idle.md` — 19 切件+rest 層 → Spine Idle 實證 5 輪;bleed-under 墊層;殘縫在整塊尾巴 → 單條尾巴生成 (chunk 337)
 - `s4-rig-v2-chain.md` — 骨鏈 weighted mesh(尾/髮)、接縫評估器 AC3s(per-slot 扣自身天然縫,已正負對照校準)、隱藏補圖區自寫 Poisson 銜接;v1→v2 接縫 46/45→12/3 (chunk 338)
+- `s4-crossed-legs.md` — 交疊雙腿:腳錨地 weighted mesh、前靴鏡像逐列補完後靴、大腿切件歸屬修正;±2.5° 接縫 475→12 (chunk 339)

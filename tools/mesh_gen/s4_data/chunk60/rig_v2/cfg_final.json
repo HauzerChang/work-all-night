@@ -47,7 +47,9 @@
   "hair_fr": {
    "rotate": 2.2,
    "phase": 0.32
-  }
+  },
+  "leg_l": null,
+  "leg_r": null
  },
  "chains": [
   {
@@ -152,6 +154,76 @@
     0.33
    ],
    "grid": 16
+  },
+  {
+   "slot": "boot_left",
+   "anchor_bone": "root",
+   "bones": [
+    [
+     "leg_l",
+     "hip",
+     [
+      228,
+      455
+     ]
+    ]
+   ],
+   "line": [
+    [
+     100,
+     898
+    ],
+    [
+     400,
+     898
+    ]
+   ],
+   "s_scale": 330,
+   "levels": [
+    1.0
+   ],
+   "rot": [
+    2.5
+   ],
+   "phase": [
+    0.1
+   ],
+   "grid": 12
+  },
+  {
+   "slot": "boot_right",
+   "anchor_bone": "root",
+   "bones": [
+    [
+     "leg_r",
+     "hip",
+     [
+      290,
+      490
+     ]
+    ]
+   ],
+   "line": [
+    [
+     100,
+     898
+    ],
+    [
+     400,
+     898
+    ]
+   ],
+   "s_scale": 330,
+   "levels": [
+    1.0
+   ],
+   "rot": [
+    -2.5
+   ],
+   "phase": [
+    0.1
+   ],
+   "grid": 12
   }
  ],
  "rest_split_v2": true,

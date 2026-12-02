@@ -518,13 +518,13 @@
     439
    ],
    "size": [
-    88,
+    96,
     132
    ],
    "file": "14_leg_left.png",
    "id": "leg_left",
    "confidence": "medium",
-   "notes": " [s4_apply_fills: gate_visual (1b 不適用;目視:靴口上方膚色延伸合理)]",
+   "notes": " [s4_apply_fills: gate_visual (1b 不適用;目視:靴口上方膚色延伸合理)] [s4_thigh_reassign: 收回被 leg_right 切走的前大腿右半]",
    "sam_info": {
     "method": "mobile_sam",
     "scores": [
@@ -638,7 +638,7 @@
    "file": "17_boot_right.png",
    "id": "boot_right",
    "confidence": "medium",
-   "notes": "chunk306 重切:後方靴(右上→左下交叉)。負點落前方靴。 [s4_boot_split: SAM 聯集 ∩/− 前靴多邊形]",
+   "notes": "chunk306 重切:後方靴(右上→左下交叉)。負點落前方靴。 [s4_boot_split: SAM 聯集 ∩/− 前靴多邊形] [s4_boot_complete: 前靴鏡像補完被擋中段 + Poisson]",
    "sam_info": {
     "method": "mobile_sam",
     "scores": [

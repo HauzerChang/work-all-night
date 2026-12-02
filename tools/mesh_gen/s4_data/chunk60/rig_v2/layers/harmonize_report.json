@@ -3,5 +3,15 @@
   "hidden_px": 65188,
   "remnant_px": 1846,
   "visible_changed_px": 0
+ },
+ "leg_right": {
+  "hidden_px": 1931,
+  "remnant_px": 64,
+  "visible_changed_px": 0
+ },
+ "leg_left": {
+  "hidden_px": 3021,
+  "remnant_px": 33,
+  "visible_changed_px": 0
  }
 }

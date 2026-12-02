@@ -7,6 +7,9 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 339(2026-12-02)**:使用者指示「交疊雙腿也要處理」。診斷:雙腿一擺(±1.5°)接縫 475px(腳滑 + 後靴中段缺 + 大腿切件歸屬錯)。修:靴子 weighted mesh **錨地**、`s4_boot_complete.py` 前靴鏡像逐列**補完後靴**、`s4_thigh_reassign.py` **收回被後大腿切走的前大腿**。r6(雙腿 ±2.5° 反向擺)AC3s **12/3 ✅**、目視裂線消失;±3° 補靴 12 vs 原靴 120;±4° 仍 37(大腿/靴口鋸齒)。
+> **下一步**:同 338 (1)(2)(3);另加 (4) 大腿被擋部分補完(CPU 或併入 bridge 08_leg_right)以支援 ±4° 以上/走路。見 `knowledge/s4-crossed-legs.md`、`log/s4-2026-12-02-339.md`。
+
 > **chunk 338(2026-12-02)**:排程觸發,bridge 第三輪結果未到 → 推進 rig_v2 5 輪:尾巴/長髮改**骨鏈 weighted mesh**(錨 hip/head)、catmull 平滑(stall 0.083→0.032)、**新接縫閘 AC3s**(per-slot 扣自身天然縫;對照 0/284/590 校準)v1 46/45 → **12/3 ✅**;`s4_seam_harmonize.py` 自寫 Poisson 消除 sash 擺動露出的尾巴補圖白線(AC5 階梯 p90 106→51,門檻 38 未達)。
 > **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴替換 tails_mass 段、各自 chain;
 > (2) 否則:AC5 收斂(hidden 區低頻色調匹配、擴到其他件)、sash_train/sleeve_left 轉 chain mesh、每輪用 `PER_SLOT=1` render + `s4_rig_eval.py`(AC3s)驗;
