@@ -1,0 +1,65 @@
+[
+ {
+  "no": "08",
+  "part": "leg_right",
+  "kind": "fill",
+  "hole_px": 938,
+  "brief": "08_leg_right_r3.md",
+  "out": "out/leg_right_r3_filled.png"
+ },
+ {
+  "no": "09",
+  "part": "hair_main",
+  "kind": "fill",
+  "hole_px": 3563,
+  "brief": "09_hair_main_r3.md",
+  "out": "out/hair_main_r3_filled.png"
+ },
+ {
+  "no": "10",
+  "part": "tails_mass",
+  "kind": "fill",
+  "hole_px": 1736,
+  "brief": "10_tails_mass_r3.md",
+  "out": "out/tails_mass_r3_filled.png"
+ },
+ {
+  "no": "11",
+  "part": "tail_single_A",
+  "kind": "generate",
+  "rect": [
+   10,
+   280,
+   235,
+   405
+  ],
+  "brief": "11_tail_single_A.md",
+  "out": "out/tail_single_A_filled.png"
+ },
+ {
+  "no": "12",
+  "part": "tail_single_B",
+  "kind": "generate",
+  "rect": [
+   0,
+   395,
+   215,
+   535
+  ],
+  "brief": "12_tail_single_B.md",
+  "out": "out/tail_single_B_filled.png"
+ },
+ {
+  "no": "13",
+  "part": "tail_single_C",
+  "kind": "generate",
+  "rect": [
+   0,
+   520,
+   205,
+   720
+  ],
+  "brief": "13_tail_single_C.md",
+  "out": "out/tail_single_C_filled.png"
+ }
+]

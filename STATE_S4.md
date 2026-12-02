@@ -7,6 +7,12 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 337(2026-12-02)**:**使用者新指示**(見 `prompts/run_s4.md`「使用者指示」):S4 自主決策、開放 bridge 生圖、做 Spine 實證、每次 ≥3 輪循環、目標每 4 小時一次。
+> 本輪:rig_v1 Idle 完成 5 輪迭代(AC1/2/4 ✅,AC3 縫 2797→384px,殘留在尾巴層內 → 需逐條尾巴);bridge 第三輪 6 張任務包就緒(leg_right 窄遮罩、hair_main 小遮罩、tails 手後補毛、單條狐尾 A/B/C 生成)。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–10,單條尾巴用「可見部分與 tails_mass 重疊一致」驗收 → 併入 layers → rig_v2 逐條尾巴上骨;
+> (2) 沒有新結果也要推進 ≥3 輪:尾巴改 2–3 段骨鏈(根→中→尖 lag)降低整塊旋轉的縫、髮/披帛加 mesh+deform 讓擺動更柔、用 spine-ai-editor `validator_v1.py --metric` 量 stiffness;
+> (3) 等使用者本機:`python tools/mesh_gen/s4_bridge_sync.py push "C:\Users\user\Desktop\切圖補圖研究\bridge"` → 跑完 `pull ... --round 3` → push。見 `log/s4-2026-12-02-337.md`。
+
 > **chunk 336(2026-12-02)**:排程觸發。檢查皆無變化(仍待 leg_right/hair_main 決策),**無新工作塊**,不重複通知。見 `log/s4-2026-12-02-336.md`。
 
 > **chunk 335(2026-12-01)**:排程觸發。檢查皆無變化(仍待 leg_right/hair_main 決策),**無新工作塊**,不重複通知。見 `log/s4-2026-12-01-335.md`。

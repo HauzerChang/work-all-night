@@ -1,0 +1,160 @@
+
+jiuwei.png
+size: 1024,2048
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+head
+  rotate: false
+  xy: 59, 1006
+  size: 103, 116
+  orig: 103, 116
+  offset: 0, 0
+  index: -1
+fox_ears
+  rotate: false
+  xy: 835, 639
+  size: 129, 127
+  orig: 129, 127
+  offset: 0, 0
+  index: -1
+hair_front_left
+  rotate: false
+  xy: 641, 639
+  size: 47, 134
+  orig: 47, 134
+  offset: 0, 0
+  index: -1
+hair_front_right
+  rotate: false
+  xy: 690, 639
+  size: 53, 132
+  orig: 53, 132
+  offset: 0, 0
+  index: -1
+hair_main
+  rotate: false
+  xy: 408, 0
+  size: 254, 436
+  orig: 254, 436
+  offset: 0, 0
+  index: -1
+earrings
+  rotate: false
+  xy: 440, 1006
+  size: 37, 68
+  orig: 37, 68
+  offset: 0, 0
+  index: -1
+choker
+  rotate: false
+  xy: 340, 1006
+  size: 98, 74
+  orig: 98, 74
+  offset: 0, 0
+  index: -1
+sleeve_left
+  rotate: false
+  xy: 507, 639
+  size: 132, 171
+  orig: 132, 171
+  offset: 0, 0
+  index: -1
+hand_left
+  rotate: false
+  xy: 0, 1006
+  size: 57, 124
+  orig: 57, 124
+  offset: 0, 0
+  index: -1
+hand_right
+  rotate: false
+  xy: 164, 1006
+  size: 30, 102
+  orig: 30, 102
+  offset: 0, 0
+  index: -1
+belt
+  rotate: false
+  xy: 479, 1006
+  size: 70, 40
+  orig: 70, 40
+  offset: 0, 0
+  index: -1
+skirt
+  rotate: false
+  xy: 369, 639
+  size: 136, 209
+  orig: 136, 209
+  offset: 0, 0
+  index: -1
+tag_pendant
+  rotate: false
+  xy: 196, 1006
+  size: 47, 101
+  orig: 47, 101
+  offset: 0, 0
+  index: -1
+sash_train
+  rotate: false
+  xy: 897, 0
+  size: 117, 369
+  orig: 117, 369
+  offset: 0, 0
+  index: -1
+leg_left
+  rotate: false
+  xy: 745, 639
+  size: 88, 132
+  orig: 88, 132
+  offset: 0, 0
+  index: -1
+leg_right
+  rotate: false
+  xy: 245, 1006
+  size: 93, 98
+  orig: 93, 98
+  offset: 0, 0
+  index: -1
+boot_left
+  rotate: false
+  xy: 0, 639
+  size: 120, 365
+  orig: 120, 365
+  offset: 0, 0
+  index: -1
+boot_right
+  rotate: false
+  xy: 122, 639
+  size: 123, 335
+  orig: 123, 335
+  offset: 0, 0
+  index: -1
+tails_mass
+  rotate: false
+  xy: 0, 0
+  size: 259, 637
+  orig: 259, 637
+  offset: 0, 0
+  index: -1
+rest_torso
+  rotate: false
+  xy: 261, 0
+  size: 145, 457
+  orig: 145, 457
+  offset: 0, 0
+  index: -1
+rest_sleeve_r
+  rotate: false
+  xy: 247, 639
+  size: 120, 295
+  orig: 120, 295
+  offset: 0, 0
+  index: -1
+rest_tails_r
+  rotate: false
+  xy: 664, 0
+  size: 231, 385
+  orig: 231, 385
+  offset: 0, 0
+  index: -1

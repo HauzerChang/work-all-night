@@ -1,0 +1,72 @@
+"""S4 rig_v1 評估器(Idle 動畫自我驗收)。
+python tools/mesh_gen/s4_rig_eval.py <frames_dir> [--tag r1]
+AC1 setup 保真:setup.png 與原圖在角色前景的平均色差 ≤ 6(0-255)、alpha IoU ≥ 0.97
+AC2 loop 閉合:f00 與最後一幀最大像素差 ≤ 2
+AC3 不穿幫:每幀「setup 內部且被閉運算(9px)包住、卻透明」的縫隙像素 ≤ 150,且無 ≥40px 的連通洞
+AC3b 淨增縫:每幀被包住的透明縫總量 − setup 自身縫總量 ≤ 150(排除尾毛間天然縫隨擺動移位的誤判)
+AC4 有在動:臉部光流中位數峰值 ∈ [0.8,4] px、尾巴區 p95 ∈ [1.5,10] px(待機幅度;光流以已知平移 1/2/4px 校準過)
+輸出:<frames_dir>/sheet.png(洞=洋紅)、idle.gif、report.json
+"""
+import sys,glob,json,cv2,numpy as np,argparse
+from PIL import Image
+ap=argparse.ArgumentParser();ap.add_argument('d');a=ap.parse_args();d=a.d.rstrip('/')
+src=cv2.imread('assets/jiuwei_yanlian_char_crop.png')
+fr=[cv2.imread(f,-1) for f in sorted(glob.glob(d+'/f*.png'))]
+su=cv2.imread(d+'/setup.png',-1)
+sa=su[:,:,3]>=128
+# 參考前景 = 切件聯集 ∪ rest
+ref=cv2.imread('tools/mesh_gen/s4_data/chunk60/rig_v1/rest_fg.png',-1)[:,:,3]>=128
+import json as J
+D='tools/mesh_gen/s4_data/chunk60/cut_sam_v5_filled/';m=J.load(open(D+'manifest.json'))
+for p in m['parts']:
+    im=cv2.imread(D+p['file'],-1);x,y=p['offset'];h,w=im.shape[:2];ref[y:y+h,x:x+w]|=im[:,:,3]>=128
+iou=(sa&ref).sum()/max(1,(sa|ref).sum())
+both=sa&ref
+cd=float(np.abs(su[:,:,:3].astype(int)-src.astype(int))[both].mean())
+loop=int(np.abs(fr[0].astype(int)-fr[-1].astype(int)).max())
+inner=cv2.erode(sa.astype(np.uint8),np.ones((7,7),np.uint8))>0
+inner[888:,:]=False  # 原圖底邊裁切線,不算穿幫
+def gaps(img):
+    fa=(img[:,:,3]>=128).astype(np.uint8)
+    g=(cv2.morphologyEx(fa,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))>0)&(fa==0);g[888:]=False
+    return int(g.sum())
+g_setup=gaps(su);net=[]
+holes=[];hole_masks=[]
+for f in fr:
+    fa=(f[:,:,3]>=128).astype(np.uint8)
+    closed=cv2.morphologyEx(fa,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))>0
+    hm=inner&closed&(fa==0)  # 被部件包住的縫/洞(外輪廓擺動不算)
+    n,lab,st,_=cv2.connectedComponentsWithStats(hm.astype(np.uint8))
+    big=int(st[1:,4].max()) if n>1 else 0
+    holes.append((int(hm.sum()),big));hole_masks.append(hm);net.append(gaps(f)-g_setup)
+g0=cv2.cvtColor(su[:,:,:3],cv2.COLOR_BGR2GRAY)
+REG={'head':(230,60,345,230),'tails':(10,300,250,880),'hair':(20,120,260,470)}
+amp={k:0.0 for k in REG};amp['face_med']=0.0
+for f in fr:
+    g=cv2.cvtColor(f[:,:,:3],cv2.COLOR_BGR2GRAY)
+    fl=cv2.calcOpticalFlowFarneback(g0,g,None,0.5,3,15,3,5,1.2,0)
+    mag=np.linalg.norm(fl,axis=2)
+    amp['face_med']=max(amp['face_med'],float(np.median(mag[110:200,250:320])))
+    for k,(x0,y0,x1,y1) in REG.items():
+        msk=sa[y0:y1,x0:x1]
+        if msk.any(): amp[k]=max(amp[k],float(np.percentile(mag[y0:y1,x0:x1][msk],95)))
+ac={'AC1_setup':bool(cd<=6 and iou>=0.97),'AC2_loop':loop<=2,
+    'AC3_holes':all(h<=150 and b<40 for h,b in holes),
+    'AC3b_net_gap':max(net)<=150,
+    'AC4_motion':bool(0.8<=amp['face_med']<=4 and 1.5<=amp['tails']<=10)}
+rep={'color_diff':round(cd,2),'iou':round(float(iou),4),'loop_maxdiff':loop,'holes_per_frame':holes,'setup_gap_px':g_setup,'net_gap_per_frame':net,'amp_p95':{k:round(v,2) for k,v in amp.items()},'AC':ac}
+json.dump(rep,open(d+'/report.json','w'),indent=1)
+# sheet
+th=[]
+bgc=np.array([40,30,36],np.float32)
+def comp(f,hm=None):
+    al=f[:,:,3:]/255.;o=(f[:,:,:3]*al+bgc*(1-al)).astype(np.uint8)
+    if hm is not None: o[hm]=(255,0,255)
+    return o
+idx=[0,3,6,9]
+row=[comp(su)]+[comp(fr[i],hole_masks[i]) for i in idx]
+sheet=np.hstack([cv2.resize(r,(230,449)) for r in row])
+cv2.imwrite(d+'/sheet.png',sheet)
+ims=[Image.fromarray(cv2.cvtColor(cv2.resize(comp(f),(230,449)),cv2.COLOR_BGR2RGB)) for f in fr[:-1]]
+ims[0].save(d+'/idle.gif',save_all=True,append_images=ims[1:],duration=int(3000/len(ims)),loop=0)
+print(json.dumps(rep,ensure_ascii=False))

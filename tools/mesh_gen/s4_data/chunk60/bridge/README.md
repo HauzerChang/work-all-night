@@ -17,3 +17,12 @@ todo 只剩 3 張:01_tails_mass(長髮遮擋增量,以第一輪合成為基底)�
     # bridge 跑完後:
     python tools/mesh_gen/s4_bridge_sync.py pull "C:\Users\user\Desktop\切圖補圖研究\bridge" --round 2
     git add tools/mesh_gen/s4_data/chunk60/filled_round2 && git commit -m "S4: bridge round 2" && git push
+
+## 第三輪(chunk 336,自主決策)
+todo 6 張:08 leg_right(窄遮罩:只貼靴口)、09 hair_main(小遮罩:髮尾邊 8px)、10 tails_mass(左手/左袖/披帛後方補毛)、
+11–13 tail_single_A/B/C(生成單條完整狐尾去背圖,供逐條上骨)。第二輪任務單歸檔於 briefs/round2_done/。
+
+    python tools/mesh_gen/s4_bridge_sync.py push "C:\Users\user\Desktop\切圖補圖研究\bridge"
+    # bridge 跑完後:
+    python tools/mesh_gen/s4_bridge_sync.py pull "C:\Users\user\Desktop\切圖補圖研究\bridge" --round 3
+    git add tools/mesh_gen/s4_data/chunk60/filled_round3 && git commit -m "S4: bridge round 3" && git push
