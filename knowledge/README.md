@@ -616,3 +616,4 @@
 - `s4-rig-v1-idle.md` — 19 切件+rest 層 → Spine Idle 實證 5 輪;bleed-under 墊層;殘縫在整塊尾巴 → 單條尾巴生成 (chunk 337)
 - `s4-rig-v2-chain.md` — 骨鏈 weighted mesh(尾/髮)、接縫評估器 AC3s(per-slot 扣自身天然縫,已正負對照校準)、隱藏補圖區自寫 Poisson 銜接;v1→v2 接縫 46/45→12/3 (chunk 338)
 - `s4-crossed-legs.md` — 交疊雙腿:腳錨地 weighted mesh、前靴鏡像逐列補完後靴、大腿切件歸屬修正;±2.5° 接縫 475→12 (chunk 339)
+- `s4-rig-v3-cloth.md` — 披帛/寬袖骨鏈 mesh、布料評估器 AC6(精確頂點 bend + 末梢 lag,光流版誤校準已棄)、擺幅上限由後方尾巴補圖範圍決定 (chunk 340)

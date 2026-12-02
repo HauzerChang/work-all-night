@@ -1,0 +1,10 @@
+{
+ "slot": "sash_train",
+ "type": "mesh",
+ "bend_p95_max": 3.83,
+ "root_range": 4.38,
+ "tip_range": 25.17,
+ "tip_root_ratio": 5.74,
+ "lag_cycle": 0.083,
+ "AC6_cloth": true
+}

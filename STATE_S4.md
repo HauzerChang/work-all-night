@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 340(2026-12-02)**:排程觸發,bridge 第三輪未到 → rig_v3:**披帛 sash_train(3 骨鏈錨 skirt)、寬袖 sleeve_left(2 骨鏈錨 arm_l)轉 weighted mesh**;新 **AC6 布料閘**(`s4_rig_vertex_dump.js` 精確頂點 + `s4_rig_cloth_metric.py`:bend/末梢比/lag;光流版誤校準已棄)。r9 採用:AC3s 11/3、AC4 9.93、AC6 兩件 ✅;壓力測試 1.5× 無縫、2× 在袖/披帛左緣露出尾巴未補區(101/49)。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴;
+> (2) 否則:AC4 改 per-slot(tails 只量 tails_mass slot,解除 1.5× 誤擋)→ 補 tails_mass 在袖/披帛後方未補區(r10 洞位 (69,398)(86,417)(107,744))→ 布料 2× 再測;AC5 收斂;一鍵 `bash tools/mesh_gen/s4_data/chunk60/rig_v3/run.sh <tag> <spine-webgl.js> <workdir>`(runtime 從 raw.githubusercontent.com spine-runtimes/3.8 下載);
+> (3) 等使用者本機(同 337):`python tools/mesh_gen/s4_bridge_sync.py push "C:\Users\user\Desktop\切圖補圖研究\bridge"` → 跑完 `pull ... --round 3` → push。見 `log/s4-2026-12-02-340.md`、`knowledge/s4-rig-v3-cloth.md`。
+
 > **chunk 339(2026-12-02)**:使用者指示「交疊雙腿也要處理」。診斷:雙腿一擺(±1.5°)接縫 475px(腳滑 + 後靴中段缺 + 大腿切件歸屬錯)。修:靴子 weighted mesh **錨地**、`s4_boot_complete.py` 前靴鏡像逐列**補完後靴**、`s4_thigh_reassign.py` **收回被後大腿切走的前大腿**。r6(雙腿 ±2.5° 反向擺)AC3s **12/3 ✅**、目視裂線消失;±3° 補靴 12 vs 原靴 120;±4° 仍 37(大腿/靴口鋸齒)。
 > **下一步**:同 338 (1)(2)(3);另加 (4) 大腿被擋部分補完(CPU 或併入 bridge 08_leg_right)以支援 ±4° 以上/走路。見 `knowledge/s4-crossed-legs.md`、`log/s4-2026-12-02-339.md`。
 

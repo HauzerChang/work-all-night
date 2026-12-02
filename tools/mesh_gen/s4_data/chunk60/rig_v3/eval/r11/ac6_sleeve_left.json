@@ -1,0 +1,10 @@
+{
+ "slot": "sleeve_left",
+ "type": "mesh",
+ "bend_p95_max": 5.33,
+ "root_range": 4.06,
+ "tip_range": 11.02,
+ "tip_root_ratio": 2.72,
+ "lag_cycle": 0.042,
+ "AC6_cloth": true
+}
