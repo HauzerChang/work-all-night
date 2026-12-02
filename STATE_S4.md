@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 338(2026-12-02)**:排程觸發,bridge 第三輪結果未到 → 推進 rig_v2 5 輪:尾巴/長髮改**骨鏈 weighted mesh**(錨 hip/head)、catmull 平滑(stall 0.083→0.032)、**新接縫閘 AC3s**(per-slot 扣自身天然縫;對照 0/284/590 校準)v1 46/45 → **12/3 ✅**;`s4_seam_harmonize.py` 自寫 Poisson 消除 sash 擺動露出的尾巴補圖白線(AC5 階梯 p90 106→51,門檻 38 未達)。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴替換 tails_mass 段、各自 chain;
+> (2) 否則:AC5 收斂(hidden 區低頻色調匹配、擴到其他件)、sash_train/sleeve_left 轉 chain mesh、每輪用 `PER_SLOT=1` render + `s4_rig_eval.py`(AC3s)驗;
+> (3) 等使用者本機(同 337):`python tools/mesh_gen/s4_bridge_sync.py push "C:\Users\user\Desktop\切圖補圖研究\bridge"` → 跑完 `pull ... --round 3` → push。見 `log/s4-2026-12-02-338.md`、`knowledge/s4-rig-v2-chain.md`。
+
 > **chunk 337(2026-12-02)**:**使用者新指示**(見 `prompts/run_s4.md`「使用者指示」):S4 自主決策、開放 bridge 生圖、做 Spine 實證、每次 ≥3 輪循環、目標每 4 小時一次。
 > 本輪:rig_v1 Idle 完成 5 輪迭代(AC1/2/4 ✅,AC3 縫 2797→384px,殘留在尾巴層內 → 需逐條尾巴);bridge 第三輪 6 張任務包就緒(leg_right 窄遮罩、hair_main 小遮罩、tails 手後補毛、單條狐尾 A/B/C 生成)。
 > **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–10,單條尾巴用「可見部分與 tails_mass 重疊一致」驗收 → 併入 layers → rig_v2 逐條尾巴上骨;

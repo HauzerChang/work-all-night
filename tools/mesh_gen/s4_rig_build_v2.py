@@ -1,0 +1,160 @@
+"""S4 rig_v2:在 rig_v1(s4_rig_build.py)產物上做後處理。
+python tools/mesh_gen/s4_rig_build_v2.py --cfg cfg.json --out DIR
+cfg 鍵:
+  smooth: true            → 所有 bone timeline 用 catmull_smooth(穿透式切線,只在極值減速;spine-ai-editor curve_tools)
+  params: {...}           → 覆寫 v1 PARAMS(同 s4_rig_build --params)
+  chains: [ {slot, bones:[[name,pivot_img],...], anchor_bone, line:[[x,y],[x,y]], s_scale, rot:[amp..], phase:[..], grid} ]
+          → 把該 slot 的 region 轉成 weighted mesh:頂點依「離身體錨線距離 s」分配權重
+            s 小 → anchor_bone(貼身不動),s 大 → 沿骨鏈逐段(根→中→尖)擺動並相位 lag。
+"""
+import json, sys, os, math, argparse, copy
+import numpy as np, cv2
+sys.path.insert(0, os.path.dirname(__file__))
+import s4_rig_build as v1
+CT = '/root/.claude/skills/synced/29c8c397-035c-4924-b4ca-4c81a97d2921_6a1eed6d-66b8-4354-aaca-d9ca05219832/spine-ai-editor/assets'
+if os.path.isdir(CT): sys.path.insert(0, CT)
+try:
+    import curve_tools as ct
+except ImportError:
+    ct = None
+
+def smoothstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+
+def seg_dist(p, a, b):
+    p, a, b = map(np.asarray, (p, a, b)); ab = b - a
+    t = np.clip(((p - a) @ ab) / (ab @ ab), 0, 1)
+    return np.linalg.norm(p - (a + np.outer(t, ab)) if p.ndim > 1 else p - (a + t * ab), axis=-1)
+
+def world_of(sk):
+    w = {}
+    for b in sk['bones']:
+        if 'parent' in b: px, py = w[b['parent']]; w[b['name']] = (px + b.get('x', 0), py + b.get('y', 0))
+        else: w[b['name']] = (b.get('x', 0), b.get('y', 0))
+    return w
+
+def add_chain(sk, ch, atlas_dir):
+    slot = ch['slot']
+    # 新骨
+    names = [b['name'] for b in sk['bones']]
+    w = world_of(sk)
+    for nm, par, pv in ch['bones']:
+        if nm in names: continue
+        wx, wy = v1.sp(*pv); px, py = w[par]
+        sk['bones'].append({'name': nm, 'parent': par, 'x': round(wx - px, 2), 'y': round(wy - py, 2)})
+        w[nm] = (wx, wy); names.append(nm)
+    bidx = {n: i for i, n in enumerate(names)}
+    # 圖層像素
+    skin = sk['skins'][0]['attachments'][slot]; att = skin[slot]
+    W, H = att['width'], att['height']
+    sb = next(s['bone'] for s in sk['slots'] if s['name'] == slot)
+    cxw, cyw = w[sb][0] + att['x'], w[sb][1] + att['y']           # region 中心 world
+    ox, oy = cxw - W / 2 + v1.W0 / 2, v1.H0 - (cyw + H / 2)          # region 左上 img
+    img = ch['_img']; a = (img[:, :, 3] > 0).astype(np.uint8)
+    g = ch.get('grid', 16)
+    xs = np.unique(np.r_[np.arange(0, W, g), W]); ys = np.unique(np.r_[np.arange(0, H, g), H])
+    nx, ny = len(xs), len(ys)
+    ad = cv2.dilate(a, np.ones((3, 3), np.uint8))
+    keep_cell = np.zeros((ny - 1, nx - 1), bool)
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            keep_cell[j, i] = ad[ys[j]:ys[j + 1] + 1, xs[i]:xs[i + 1] + 1].any()
+    vid = -np.ones((ny, nx), int); verts = []
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            if not keep_cell[j, i]: continue
+            for jj, ii in ((j, i), (j, i + 1), (j + 1, i), (j + 1, i + 1)):
+                if vid[jj, ii] < 0: vid[jj, ii] = len(verts); verts.append((xs[ii], ys[jj]))
+    tris = []
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            if not keep_cell[j, i]: continue
+            A, B, C, D = vid[j, i], vid[j, i + 1], vid[j + 1, i], vid[j + 1, i + 1]
+            tris += [A, C, B, B, C, D]
+    P = np.array(verts, float); Pimg = P + [ox, oy]
+    # 權重:s = 離錨線距離 / s_scale
+    s = seg_dist(Pimg, ch['line'][0], ch['line'][1]) / ch['s_scale']
+    chain = [b[0] for b in ch['bones']]
+    lv = ch.get('levels', [0.15, 0.5, 0.95])          # anchor→chain0 交接 / chain0→chain1 / ...
+    # 依序權重:anchor, chain[0], chain[1], ... 用連續分段 smoothstep
+    seq = [ch['anchor_bone']] + chain
+    Wt = np.zeros((len(P), len(seq)))
+    # 將 s 映射到 [0, len(seq)-1] 連續索引
+    knots = [0.0] + lv[:len(seq) - 1]
+    for k in range(len(P)):
+        sv = s[k]
+        pos = 0.0
+        for q in range(len(knots) - 1):
+            if sv >= knots[q]: pos = q + min(1.0, (sv - knots[q]) / (knots[q + 1] - knots[q]))
+        pos = min(pos, len(seq) - 1)
+        lo = int(math.floor(pos)); fr = pos - lo; fr = fr * fr * (3 - 2 * fr)
+        Wt[k, lo] += 1 - fr
+        if lo + 1 < len(seq): Wt[k, lo + 1] += fr
+    vout = []
+    for k in range(len(P)):
+        wx, wy = v1.sp(*Pimg[k]); infl = [(seq[q], Wt[k, q]) for q in range(len(seq)) if Wt[k, q] > 1e-4]
+        vout.append(len(infl))
+        for bn, wt in infl:
+            vout += [bidx[bn], round(wx - w[bn][0], 2), round(wy - w[bn][1], 2), round(float(wt), 4)]
+    uvs = []
+    for (x, y) in P: uvs += [round(x / W, 5), round(y / H, 5)]
+    skin[slot] = {'type': 'mesh', 'uvs': uvs, 'triangles': [int(t) for t in tris], 'vertices': vout,
+                  'hull': 0, 'width': W, 'height': H}
+    # 動畫
+    tl = sk['animations']['Idle']['bones']
+    for nm, amp, ph in zip(chain, ch['rot'], ch['phase']):
+        tl[nm] = {'rotate': wave(amp, ph, sk['_dur'])}
+    if ch.get('drop_slot_bone_anim'): tl.pop(ch['drop_slot_bone_anim'], None)
+    return {'verts': len(P), 'tris': len(tris) // 3, 'weights_hist': [float((Wt[:, q] > 0.5).sum()) for q in range(len(seq))]}
+
+def wave(amp, phase, dur):
+    times = sorted(set([0.0, 1.0] + [((phase + i * 0.25) % 1.0) for i in range(4)]))
+    return [{'time': round(t * dur, 4), 'angle': round(amp * math.sin(2 * math.pi * (t - phase)), 3)} for t in times]
+
+def split_rest_v2(rest):
+    # v1 的 sleeve_r 只在 x 方向重疊,上緣 y=225 是硬切線 → 肩膀轉動時裂縫(chunk338 AC3s 抓到 (370,224))。
+    # v2:上緣也往上重疊 OV,torso 保留原範圍(兩者在切線帶互相覆蓋)。
+    a = rest[:, :, 3]; yy, xx = np.mgrid[:v1.H0, :v1.W0]; OV = 8
+    tails_r = (yy > 520 - OV) & (a > 0)
+    sleeve_r = (yy <= 520) & (xx > 338 - OV) & (yy > 225 - OV) & (a > 0)
+    torso = (a > 0) & (yy <= 520) & ~((xx > 338 + OV) & (yy > 225 + OV))
+    return {'rest_torso': torso, 'rest_sleeve_r': sleeve_r, 'rest_tails_r': tails_r}
+
+def smooth_all(sk):
+    dur = sk['_dur']
+    for bn, tls in sk['animations']['Idle']['bones'].items():
+        for prop, fr in tls.items():
+            if prop == 'rotate' and bn == 'ears': continue  # 抽動保留 ease
+            if prop == 'rotate': ct.catmull_smooth(fr, 'angle', 0.0, dur)
+            elif prop == 'translate': ct.catmull_smooth(fr, 'y', 0.0, dur)
+            elif prop == 'scale': ct.catmull_smooth(fr, 'y', 1.0, dur)
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--cfg', required=True); ap.add_argument('--out', required=True)
+    a = ap.parse_args(); cfg = json.load(open(a.cfg))
+    P = copy.deepcopy(v1.PARAMS)
+    for k, v in cfg.get('params', {}).items():
+        if v is None: P.pop(k, None)
+        else: P[k] = v
+    if cfg.get('layers'):
+        v1.D = cfg['layers'].rstrip('/') + '/'   # 例:rig_v2/layers(s4_seam_harmonize 產物)
+    if cfg.get('rest_split_v2'):
+        v1.split_rest = split_rest_v2
+    sk = v1.build(P, a.out); sk['_dur'] = P['dur']
+    # 讀回 atlas 的 region 像素(chains 需要 alpha)
+    page = cv2.imread(a.out + '/jiuwei.png', -1); lines = open(a.out + '/jiuwei.atlas').read().split('\n')
+    reg = {}
+    for i, L in enumerate(lines):
+        if L and not L.startswith(' ') and i + 2 < len(lines) and lines[i + 2].strip().startswith('xy'):
+            x, y = map(int, lines[i + 2].split(':')[1].split(',')); w, h = map(int, lines[i + 3].split(':')[1].split(','))
+            reg[L] = page[y:y + h, x:x + w]
+    info = {}
+    for ch in cfg.get('chains', []):
+        ch['_img'] = reg[ch['slot']]; info[ch['slot']] = add_chain(sk, ch, a.out)
+    if cfg.get('smooth') and ct: smooth_all(sk)
+    if ct: ct.strip_last_frame_curves(sk['animations']['Idle'])
+    sk.pop('_dur'); sk['skeleton']['hash'] = 'jiuwei_rig_v2'
+    json.dump(sk, open(a.out + '/jiuwei.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(json.dumps({'bones': len(sk['bones']), 'chains': info}))
+
+if __name__ == '__main__': main()

@@ -4,6 +4,8 @@ AC1 setup 保真:setup.png 與原圖在角色前景的平均色差 ≤ 6(0-255)�
 AC2 loop 閉合:f00 與最後一幀最大像素差 ≤ 2
 AC3 不穿幫:每幀「setup 內部且被閉運算(9px)包住、卻透明」的縫隙像素 ≤ 150,且無 ≥40px 的連通洞
 AC3b 淨增縫:每幀被包住的透明縫總量 − setup 自身縫總量 ≤ 150(排除尾毛間天然縫隨擺動移位的誤判)
+AC3s 接縫(主閘,chunk338):有 slots/(PER_SLOT=1 渲染)時,洞像素扣掉「任一 slot 自身內部天然縫(該 slot 本幀 alpha 9px 閉運算−自身)」
+    = 部件之間真正裂開的縫;再剔除離本幀外輪廓 ≤5px 的元件(凹角輪廓變化,非透光裂縫);每幀 ≤ 60 px 且最大連通 < 25。校準見 knowledge/s4-rig-v2-chain.md
 AC4 有在動:臉部光流中位數峰值 ∈ [0.8,4] px、尾巴區 p95 ∈ [1.5,10] px(待機幅度;光流以已知平移 1/2/4px 校準過)
 輸出:<frames_dir>/sheet.png(洞=洋紅)、idle.gif、report.json
 """
@@ -31,7 +33,7 @@ def gaps(img):
     g=(cv2.morphologyEx(fa,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))>0)&(fa==0);g[888:]=False
     return int(g.sum())
 g_setup=gaps(su);net=[]
-holes=[];hole_masks=[]
+holes=[];hole_masks=[];seams=[];seam_masks=[];DEPTH=5.0
 for f in fr:
     fa=(f[:,:,3]>=128).astype(np.uint8)
     closed=cv2.morphologyEx(fa,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))>0
@@ -39,6 +41,20 @@ for f in fr:
     n,lab,st,_=cv2.connectedComponentsWithStats(hm.astype(np.uint8))
     big=int(st[1:,4].max()) if n>1 else 0
     holes.append((int(hm.sum()),big));hole_masks.append(hm);net.append(gaps(f)-g_setup)
+    sl=sorted(glob.glob(f'{d}/slots/f{len(hole_masks)-1:02d}_*.png'))
+    if sl:
+        nat=np.zeros_like(hm)
+        for q in sl:
+            qa=(cv2.imread(q,-1)[:,:,3]>=128).astype(np.uint8)
+            nat|=(cv2.morphologyEx(qa,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))>0)&(qa==0)
+        sm=hm&~nat
+        # 深度濾:縫元件到「本幀閉包外」的最大距離 ≤ DEPTH 者 = 凹角輪廓變化(閉運算橋接的外輪廓缺口),非內部裂縫
+        dep=cv2.distanceTransform(closed.astype(np.uint8),cv2.DIST_L2,3)
+        n2,lab2,st2,_=cv2.connectedComponentsWithStats(sm.astype(np.uint8))
+        for k in range(1,n2):
+            if dep[lab2==k].max()<=DEPTH: sm[lab2==k]=False
+        n2,_,st2,_=cv2.connectedComponentsWithStats(sm.astype(np.uint8))
+        seams.append((int(sm.sum()),int(st2[1:,4].max()) if n2>1 else 0));seam_masks.append(sm)
 g0=cv2.cvtColor(su[:,:,:3],cv2.COLOR_BGR2GRAY)
 REG={'head':(230,60,345,230),'tails':(10,300,250,880),'hair':(20,120,260,470)}
 amp={k:0.0 for k in REG};amp['face_med']=0.0
@@ -53,8 +69,9 @@ for f in fr:
 ac={'AC1_setup':bool(cd<=6 and iou>=0.97),'AC2_loop':loop<=2,
     'AC3_holes':all(h<=150 and b<40 for h,b in holes),
     'AC3b_net_gap':max(net)<=150,
+    'AC3s_seams':(all(h<=60 and b<25 for h,b in seams) if seams else None),
     'AC4_motion':bool(0.8<=amp['face_med']<=4 and 1.5<=amp['tails']<=10)}
-rep={'color_diff':round(cd,2),'iou':round(float(iou),4),'loop_maxdiff':loop,'holes_per_frame':holes,'setup_gap_px':g_setup,'net_gap_per_frame':net,'amp_p95':{k:round(v,2) for k,v in amp.items()},'AC':ac}
+rep={'color_diff':round(cd,2),'iou':round(float(iou),4),'loop_maxdiff':loop,'holes_per_frame':holes,'setup_gap_px':g_setup,'net_gap_per_frame':net,'seams_per_frame':seams,'amp_p95':{k:round(v,2) for k,v in amp.items()},'AC':ac}
 json.dump(rep,open(d+'/report.json','w'),indent=1)
 # sheet
 th=[]
@@ -64,7 +81,7 @@ def comp(f,hm=None):
     if hm is not None: o[hm]=(255,0,255)
     return o
 idx=[0,3,6,9]
-row=[comp(su)]+[comp(fr[i],hole_masks[i]) for i in idx]
+row=[comp(su)]+[comp(fr[i],(seam_masks or hole_masks)[i]) for i in idx]
 sheet=np.hstack([cv2.resize(r,(230,449)) for r in row])
 cv2.imwrite(d+'/sheet.png',sheet)
 ims=[Image.fromarray(cv2.cvtColor(cv2.resize(comp(f),(230,449)),cv2.COLOR_BGR2RGB)) for f in fr[:-1]]

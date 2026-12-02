@@ -1,0 +1,114 @@
+{
+ "smooth": true,
+ "params": {
+  "chest": {
+   "rotate": 0.5,
+   "sy": 0.008,
+   "phase": 0.05
+  },
+  "neck": {
+   "rotate": 0.5,
+   "phase": 0.1
+  },
+  "head": {
+   "rotate": 0.8,
+   "phase": 0.15
+  },
+  "hair_main": {
+   "rotate": 1.1,
+   "phase": 0.25
+  },
+  "ears": {
+   "twitch": 4.0,
+   "at": 0.55
+  },
+  "arm_l": {
+   "rotate": 0.8,
+   "phase": 0.15
+  },
+  "hand_l": {
+   "rotate": 1.0,
+   "phase": 0.25
+  },
+  "arm_r": {
+   "rotate": -0.8,
+   "phase": 0.15
+  },
+  "hand_r": {
+   "rotate": -1.0,
+   "phase": 0.25
+  },
+  "tails": null,
+  "tails_r": {
+   "rotate": -1.5,
+   "phase": 0.45
+  },
+  "hair_fl": {
+   "rotate": 2.2,
+   "phase": 0.3
+  },
+  "hair_fr": {
+   "rotate": 2.2,
+   "phase": 0.32
+  }
+ },
+ "chains": [
+  {
+   "slot": "tails_mass",
+   "anchor_bone": "hip",
+   "bones": [
+    [
+     "tl_root",
+     "hip",
+     [
+      200,
+      520
+     ]
+    ],
+    [
+     "tl_mid",
+     "tl_root",
+     [
+      120,
+      600
+     ]
+    ],
+    [
+     "tl_tip",
+     "tl_mid",
+     [
+      55,
+      700
+     ]
+    ]
+   ],
+   "line": [
+    [
+     215,
+     440
+    ],
+    [
+     235,
+     898
+    ]
+   ],
+   "s_scale": 190,
+   "levels": [
+    0.18,
+    0.5,
+    0.8
+   ],
+   "rot": [
+    0.8,
+    1.0,
+    1.4
+   ],
+   "phase": [
+    0.2,
+    0.28,
+    0.36
+   ],
+   "grid": 16
+  }
+ ]
+}
