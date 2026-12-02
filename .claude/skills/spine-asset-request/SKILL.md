@@ -3,7 +3,7 @@ name: spine-asset-request
 description: 根據使用者描述的 spine 動畫需求(想做什麼動作/轉向/表情),判斷現有素材夠不夠用,不夠就自動驅動切圖(PSD-first)與補圖(CPU baseline / gpt-image-2)pipeline,產出可直接用的 spine 資產。使用時機:使用者說「我想讓角色做XX動作」「這個轉向現在的素材不夠」「幫我補這塊缺口」「這個動畫需要新的部件」等,牽涉到 spine 資產本身要不要新增/修改切圖或補圖時觸發。
 ---
 
-# Spine 資產需求驅動切圖/補圖(初步版,2026-09-04 建立)
+# Spine 資產需求驅動切圖/補圖(2026-09-04 建立;2026-12-02 v2 加入「Spine 動態實證」)
 
 > 這是 S4(切圖+補圖研究排程,分支 `claude/spine-s4-inpainting`)成果的**應用層封裝**——把
 > 已驗證的個別工具串成一套「使用者說需求 → 自動判斷缺口 → 驅動對應工具 → 自我驗證」的流程。
@@ -102,6 +102,60 @@ python3 tools/mesh_gen/atlas_patch.py ...                                 # 貼�
 (單頁 atlas)跑動畫時間軸截圖,肉眼(或 `s4_award_screenshot_compare.py` 全場景像素比對)
 確認新素材在真實動畫尺度下沒有露餡/接縫/色差。
 
+### 第 4b 步:Spine 動態實證迴圈(v2,chunk 337–339 驗證)
+
+**素材「靜態拼得回原圖」不代表「動起來不穿幫」。**切圖/補圖完成後,一定要真的上骨架、播動畫、量化。
+每次至少 3 輪 build → render → eval → fix,在紀錄裡用表格列每輪指標。
+
+```bash
+# 1) 建 spine(v1 底 + v2 後處理:平滑曲線 / 骨鏈 weighted mesh / 換圖層來源)
+python3 tools/mesh_gen/s4_rig_build_v2.py --cfg <cfg.json> --out <spine_dir>
+# 2) headless 渲染(PER_SLOT=1 另輸出每 slot 單獨渲染,接縫閘需要)
+#    runtime:raw.githubusercontent.com/EsotericSoftware/spine-runtimes/3.8/spine-ts/build/spine-webgl.js
+PER_SLOT=1 node tools/mesh_gen/s4_rig_render.js <spine_dir> <frames_dir> <spine-webgl.js> 12
+# 3) 評估 + 定位
+python3 tools/mesh_gen/s4_rig_eval.py <frames_dir>            # report.json / sheet.png(洋紅=縫)/ idle.gif
+python3 tools/mesh_gen/s4_rig_hole_probe.py <frames_dir> <spine_dir> 3 4   # 縫屬於哪一層
+python3 tools/mesh_gen/s4_rig_motion_metric.py <spine_dir>/jiuwei.json    # 曲線品質
+```
+
+**驗收閘(都已用正/負對照校準過)**
+| 閘 | 門檻 | 意義 |
+|---|---|---|
+| AC1 setup 保真 | 色差 ≤6、IoU ≥0.97 | 靜止姿勢 = 原圖 |
+| AC2 loop 閉合 | 首尾幀差 ≤2 | 循環無跳 |
+| **AC3s 接縫(主閘)** | 每幀 ≤60px、最大連通 <25 | 部件之間真正裂開的縫(已扣掉部件自身天然縫、外輪廓凹角)。對照:不動=0、錯位 25px=284 |
+| AC4 有在動 | 臉 0.8–4px、尾巴 p95 1.5–10px | 光流,已用已知平移校準 |
+| stall_frac | 越低越好(純正弦 0.067) | 「每個 key 都煞車」的走走停停;validator_v1 的 stiffness 量不到這個 |
+| AC5 隱藏區階梯 | p90 ≤1.5×天然紋理基線 | `s4_hidden_step_metric.py`;小件取樣不足時改目視 |
+
+⚠️ 舊 AC3(只看透明洞)會把「尾毛/髮絲之間本來就有的空隙隨擺動移位」誤判為穿幫,只當報表,不要拿來決策。
+⚠️ **不透光的裂線**(兩層顏色接不上、補墊硬邊)AC3s 量不到 → 每輪都要看 `sheet.png` 和關鍵部位放大。
+
+**症狀 → 修法對照(實戰驗證過)**
+| 症狀 | 根因 | 修法 |
+|---|---|---|
+| 動作走走停停 | 每個 key 都 ease 煞車 | cfg `smooth:true`(curve_tools.catmull_smooth,穿透式切線) |
+| 大塊件(整片尾巴、長髮)擺動時裂縫 | 整塊剛體旋轉,遠端位移過大 | cfg `chains`:轉 weighted mesh,**錨在貼身骨**(hip/head),沿骨鏈 根→中→尖 加相位 lag |
+| 兩個切件交界在轉動時裂開 | 切線只有單向重疊 | 切線兩側都要互相重疊 ≥8px(例:`rest_split_v2`) |
+| 前件擺動露出後件的亮/暗硬邊 | 被遮區補墊顏色與可見區接不上 | `s4_seam_harmonize.py --parts <ids>`(自寫 Poisson;**cv2.seamlessClone 此用法無效**) |
+| 站姿腿一擺,腳在地上滑 | 腿從髖整條旋轉 | 靴/腳轉 weighted mesh,**錨 root(地面線)**,往上漸變到腿骨 |
+| 交叉雙腿,後腿被擋段缺失 | 切圖只切到可見兩段 | `s4_boot_complete.py`:對稱物件用另一側**鏡像逐列重採樣**補完(全域剛體擬合對細長物件不穩) |
+| 同一部位中間出現裂線 | **切件歸屬錯**(一個部位被分到兩層) | 找原圖暗摺線重新歸屬,例 `s4_thigh_reassign.py`;不是補圖問題 |
+
+**經驗法則**
+- 先量後修:先給要動的骨加測試幅度,看 AC3s 炸在哪裡,再決定是骨架結構、切件歸屬,還是補圖的問題。
+- 改善要用**對照組**歸因(例:同設定換回原素材),避免把功勞算錯。九尾狐案例中,±1.5° 時改善主要來自「腳錨地」,補靴要到 ±3° 才看得出效果(120 vs 12)。
+- 找出能擺多大:逐步加幅度到失敗,把上限寫進紀錄(九尾狐雙腿:±3° 以內安全,±4° 要再補大腿)。
+
+### 第 4c 步:生成式補圖走 bridge(本機 Codex/GPT,無 API key 時)
+
+雲端沒 key 時,用任務包 + 本機搬運:`s4_bridge_round3.py` 這類產生器出 `bridge/briefs/todo/*.md` + 遮罩 →
+使用者本機 `python tools/mesh_gen/s4_bridge_sync.py push <bridge資料夾>` → 跑完 `pull ... --round N` → push →
+排程偵測 `chunk60/filled_round{N}/` 後用 `s4_bridge_verify.py` 驗收(三態判定)再併入。
+任務不限挖洞補圖,也可以「生成新素材」(例:單條狐尾去背圖,讓逐條上骨)。
+遮罩要**貼著輪廓往外擴一條窄帶**;遮罩形狀不當(長條、大矩形)是過去被拒收的主因,不是模型能力不夠。
+
 ### 第 5 步:記錄
 
 若在 S4 排程分支(`claude/spine-s4-inpainting`)下執行,依 `RULES.md`/`prompts/run_s4.md`
@@ -134,5 +188,9 @@ python3 tools/mesh_gen/atlas_patch.py ...                                 # 貼�
 - 寫回/驗證:`psd_inplace_patch.py`、`atlas_patch.py`、`s4_spine_render_harness.html`、
   `spine_inspector.html`、`s4_award_screenshot_compare.py`
 - 分類法/驗收標準:`knowledge/s4-inpaint-taxonomy.md`
+- **Spine 動態實證(v2)**:`s4_rig_build_v2.py`、`s4_rig_render.js`、`s4_rig_eval.py`、`s4_rig_hole_probe.py`、
+  `s4_rig_motion_metric.py`、`s4_seam_harmonize.py`、`s4_hidden_step_metric.py`、`s4_boot_complete.py`、
+  `s4_thigh_reassign.py`;知識 `knowledge/s4-rig-v1-idle.md`、`s4-rig-v2-chain.md`、`s4-crossed-legs.md`
+- bridge:`s4_bridge_sync.py`、`s4_bridge_verify.py`、`knowledge/s4-bridge-protocol.md`
 - 外部知識參考(未驗證候選,授權限制不可抄程式碼):`knowledge/s4-genielabs-spine-ai-knowledge.md`
   (生成式重繪拆件版面、SIFT+RANSAC自動擺位)
