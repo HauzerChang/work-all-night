@@ -1,6 +1,7 @@
 // S4 rig_v1 headless 渲染:用 s4_spine_render_harness.html 逐幀輸出透明底 PNG。
 // node tools/mesh_gen/s4_rig_render.js <spineDir> <outDir> <spine-webgl.js 路徑> [frames=12] [anim=Idle]
 // 環境變數 PER_SLOT=1:另輸出每幀每 slot 單獨渲染的 alpha 到 <outDir>/slots/fNN_<slot>.png(s4_rig_eval AC3s 接縫判定用)
+//   以及 setup pose 的 slots/setup_<slot>.png(AC4 per-slot 尾巴量測用,chunk341)
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 (async()=>{
  const [dir,out,rt,nf='12',anim='Idle']=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
@@ -35,4 +36,8 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
  // setup pose
  const su=await p.evaluate(()=>{curAnim=null;poseAtCurrentTime();applyCamera();gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);renderer.begin();renderer.drawSkeleton(skeleton,false);renderer.end();return canvas.toDataURL('image/png');});
  fs.writeFileSync(path.join(out,'setup.png'),Buffer.from(su.split(',')[1],'base64'));
+ if(process.env.PER_SLOT){const per=await p.evaluate(()=>{const res={};for(const nm of skeleton.slots.map(s=>s.data.name)){curAnim=null;poseAtCurrentTime();
+     for(const s of skeleton.slots) if(s.data.name!==nm) s.setAttachment(null);applyCamera();gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+     renderer.begin();renderer.drawSkeleton(skeleton,false);renderer.end();res[nm]=canvas.toDataURL('image/png');}return res;});
+   for(const [nm,u] of Object.entries(per)) fs.writeFileSync(path.join(out,'slots',`setup_${nm}.png`),Buffer.from(u.split(',')[1],'base64'));}
  console.log(JSON.stringify({info,dur,frames:N+1}));await b.close();})();

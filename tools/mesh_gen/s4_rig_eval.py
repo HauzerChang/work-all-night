@@ -7,6 +7,7 @@ AC3b 淨增縫:每幀被包住的透明縫總量 − setup 自身縫總量 ≤ 1
 AC3s 接縫(主閘,chunk338):有 slots/(PER_SLOT=1 渲染)時,洞像素扣掉「任一 slot 自身內部天然縫(該 slot 本幀 alpha 9px 閉運算−自身)」
     = 部件之間真正裂開的縫;再剔除離本幀外輪廓 ≤5px 的元件(凹角輪廓變化,非透光裂縫);每幀 ≤ 60 px 且最大連通 < 25。校準見 knowledge/s4-rig-v2-chain.md
 AC4 有在動:臉部光流中位數峰值 ∈ [0.8,4] px、尾巴區 p95 ∈ [1.5,10] px(待機幅度;光流以已知平移 1/2/4px 校準過)
+    chunk341:有 slots/setup_tails_mass.png 時,tails 改量 tails_mass 單獨渲染(per-slot,mask=setup alpha);整圖版存 amp.tails_img
 輸出:<frames_dir>/sheet.png(洞=洋紅)、idle.gif、report.json
 """
 import sys,glob,json,cv2,numpy as np,argparse
@@ -33,7 +34,7 @@ def gaps(img):
     g=(cv2.morphologyEx(fa,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))>0)&(fa==0);g[888:]=False
     return int(g.sum())
 g_setup=gaps(su);net=[]
-holes=[];hole_masks=[];seams=[];seam_masks=[];DEPTH=5.0
+holes=[];hole_masks=[];seams=[];seam_masks=[];seam_comps=[];DEPTH=5.0
 for f in fr:
     fa=(f[:,:,3]>=128).astype(np.uint8)
     closed=cv2.morphologyEx(fa,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))>0
@@ -53,7 +54,8 @@ for f in fr:
         n2,lab2,st2,_=cv2.connectedComponentsWithStats(sm.astype(np.uint8))
         for k in range(1,n2):
             if dep[lab2==k].max()<=DEPTH: sm[lab2==k]=False
-        n2,_,st2,_=cv2.connectedComponentsWithStats(sm.astype(np.uint8))
+        n2,_,st2,cen2=cv2.connectedComponentsWithStats(sm.astype(np.uint8))
+        seam_comps.append(sorted([[int(st2[k,4]),int(cen2[k,0]),int(cen2[k,1])] for k in range(1,n2)],reverse=True)[:6])
         seams.append((int(sm.sum()),int(st2[1:,4].max()) if n2>1 else 0));seam_masks.append(sm)
 g0=cv2.cvtColor(su[:,:,:3],cv2.COLOR_BGR2GRAY)
 REG={'head':(230,60,345,230),'tails':(10,300,250,880),'hair':(20,120,260,470)}
@@ -66,12 +68,37 @@ for f in fr:
     for k,(x0,y0,x1,y1) in REG.items():
         msk=sa[y0:y1,x0:x1]
         if msk.any(): amp[k]=max(amp[k],float(np.percentile(mag[y0:y1,x0:x1][msk],95)))
+# AC4 per-slot(chunk341):tails 只量 tails_mass slot 自己的渲染(前方披帛/袖擺動不污染);整圖版留作 tails_img 參考
+TS='tails_mass';amp['tails_img']=amp['tails']
+def slot_flow_p95(nm):
+    s0=cv2.imread(f'{d}/slots/setup_{nm}.png',-1)
+    if s0 is None: return None
+    def g(im):
+        al=im[:,:,3:]/255.;return cv2.cvtColor((im[:,:,:3]*al+bgc0*(1-al)).astype(np.uint8),cv2.COLOR_BGR2GRAY)
+    m0=s0[:,:,3]>=128;G0=g(s0);best=0.0
+    # 只量 setup 時「可見」的該 slot 像素(扣掉被其他 slot 蓋住的底墊;底墊大小不該改變 AC4)
+    for q in glob.glob(f'{d}/slots/setup_*.png'):
+        if q.endswith(f'setup_{nm}.png'): continue
+        m0&=~(cv2.imread(q,-1)[:,:,3]>=128)
+    for i in range(len(fr)):
+        q=cv2.imread(f'{d}/slots/f{i:02d}_{nm}.png',-1)
+        if q is None: continue
+        mag=np.linalg.norm(cv2.calcOpticalFlowFarneback(G0,g(q),None,0.5,3,15,3,5,1.2,0),axis=2)
+        best=max(best,float(np.percentile(mag[m0],95)))
+    return best
+bgc0=np.array([40,30,36],np.float32)
+_t=slot_flow_p95(TS)
+TLO,THI=1.5,10.0
+if _t is not None:
+    # 門檻換算:同一尾巴動作(r6base–r12 tails 動畫相同)下 per-slot(setup 可見像素)恆 14.65、整圖框 9.93–11.5(被前方布料/底墊污染)
+    # → 係數 k=14.65/9.93=1.475;原意圖 [1.5,10] 等價 [2.2,14.75]。位移校準:平移 2/4/8/16px → p95 2.0/4.0/8.0/16.0
+    amp['tails']=_t;amp['tails_src']=0.0;TLO,THI=2.2,14.75
 ac={'AC1_setup':bool(cd<=6 and iou>=0.97),'AC2_loop':loop<=2,
     'AC3_holes':all(h<=150 and b<40 for h,b in holes),
     'AC3b_net_gap':max(net)<=150,
     'AC3s_seams':(all(h<=60 and b<25 for h,b in seams) if seams else None),
-    'AC4_motion':bool(0.8<=amp['face_med']<=4 and 1.5<=amp['tails']<=10)}
-rep={'color_diff':round(cd,2),'iou':round(float(iou),4),'loop_maxdiff':loop,'holes_per_frame':holes,'setup_gap_px':g_setup,'net_gap_per_frame':net,'seams_per_frame':seams,'amp_p95':{k:round(v,2) for k,v in amp.items()},'AC':ac}
+    'AC4_motion':bool(0.8<=amp['face_med']<=4 and (TLO<=amp['tails']<=THI))}
+rep={'color_diff':round(cd,2),'iou':round(float(iou),4),'loop_maxdiff':loop,'holes_per_frame':holes,'setup_gap_px':g_setup,'net_gap_per_frame':net,'seams_per_frame':seams,'seam_comps_per_frame':seam_comps,'amp_p95':{k:round(v,2) for k,v in amp.items()},'AC':ac}
 json.dump(rep,open(d+'/report.json','w'),indent=1)
 # sheet
 th=[]

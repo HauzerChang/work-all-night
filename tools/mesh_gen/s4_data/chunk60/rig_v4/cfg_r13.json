@@ -1,0 +1,335 @@
+{
+ "smooth": true,
+ "params": {
+  "chest": {
+   "rotate": 0.5,
+   "sy": 0.008,
+   "phase": 0.05
+  },
+  "neck": {
+   "rotate": 0.5,
+   "phase": 0.1
+  },
+  "head": {
+   "rotate": 0.8,
+   "phase": 0.15
+  },
+  "hair_main": null,
+  "ears": {
+   "twitch": 4.0,
+   "at": 0.55
+  },
+  "arm_l": {
+   "rotate": 0.8,
+   "phase": 0.15
+  },
+  "hand_l": {
+   "rotate": 1.0,
+   "phase": 0.25
+  },
+  "arm_r": {
+   "rotate": -0.8,
+   "phase": 0.15
+  },
+  "hand_r": {
+   "rotate": -1.0,
+   "phase": 0.25
+  },
+  "tails": null,
+  "tails_r": {
+   "rotate": -1.5,
+   "phase": 0.45
+  },
+  "hair_fl": {
+   "rotate": 2.2,
+   "phase": 0.3
+  },
+  "hair_fr": {
+   "rotate": 2.2,
+   "phase": 0.32
+  },
+  "leg_l": null,
+  "leg_r": null,
+  "sash": null
+ },
+ "chains": [
+  {
+   "slot": "tails_mass",
+   "anchor_bone": "hip",
+   "bones": [
+    [
+     "tl_root",
+     "hip",
+     [
+      200,
+      520
+     ]
+    ],
+    [
+     "tl_mid",
+     "tl_root",
+     [
+      120,
+      600
+     ]
+    ],
+    [
+     "tl_tip",
+     "tl_mid",
+     [
+      55,
+      700
+     ]
+    ]
+   ],
+   "line": [
+    [
+     215,
+     440
+    ],
+    [
+     235,
+     898
+    ]
+   ],
+   "s_scale": 190,
+   "levels": [
+    0.18,
+    0.5,
+    0.8
+   ],
+   "rot": [
+    0.8,
+    1.3,
+    1.8
+   ],
+   "phase": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "grid": 16
+  },
+  {
+   "slot": "hair_main",
+   "anchor_bone": "head",
+   "bones": [
+    [
+     "hr_mid",
+     "head",
+     [
+      190,
+      210
+     ]
+    ],
+    [
+     "hr_tip",
+     "hr_mid",
+     [
+      110,
+      330
+     ]
+    ]
+   ],
+   "line": [
+    [
+     235,
+     90
+    ],
+    [
+     270,
+     210
+    ]
+   ],
+   "s_scale": 260,
+   "levels": [
+    0.25,
+    0.65
+   ],
+   "rot": [
+    0.6,
+    0.84
+   ],
+   "phase": [
+    0.25,
+    0.33
+   ],
+   "grid": 16
+  },
+  {
+   "slot": "boot_left",
+   "anchor_bone": "root",
+   "bones": [
+    [
+     "leg_l",
+     "hip",
+     [
+      228,
+      455
+     ]
+    ]
+   ],
+   "line": [
+    [
+     100,
+     898
+    ],
+    [
+     400,
+     898
+    ]
+   ],
+   "s_scale": 330,
+   "levels": [
+    1.0
+   ],
+   "rot": [
+    2.5
+   ],
+   "phase": [
+    0.1
+   ],
+   "grid": 12
+  },
+  {
+   "slot": "boot_right",
+   "anchor_bone": "root",
+   "bones": [
+    [
+     "leg_r",
+     "hip",
+     [
+      290,
+      490
+     ]
+    ]
+   ],
+   "line": [
+    [
+     100,
+     898
+    ],
+    [
+     400,
+     898
+    ]
+   ],
+   "s_scale": 330,
+   "levels": [
+    1.0
+   ],
+   "rot": [
+    -2.5
+   ],
+   "phase": [
+    0.1
+   ],
+   "grid": 12
+  },
+  {
+   "slot": "sash_train",
+   "anchor_bone": "skirt",
+   "bones": [
+    [
+     "sh_root",
+     "skirt",
+     [
+      200,
+      520
+     ]
+    ],
+    [
+     "sh_mid",
+     "sh_root",
+     [
+      185,
+      640
+     ]
+    ],
+    [
+     "sh_tip",
+     "sh_mid",
+     [
+      180,
+      760
+     ]
+    ]
+   ],
+   "line": [
+    [
+     170,
+     500
+    ],
+    [
+     215,
+     500
+    ]
+   ],
+   "s_scale": 360,
+   "levels": [
+    0.1,
+    0.4,
+    0.7
+   ],
+   "rot": [
+    0.8,
+    1.6,
+    2.2
+   ],
+   "phase": [
+    0.3,
+    0.38,
+    0.46
+   ],
+   "grid": 12
+  },
+  {
+   "slot": "sleeve_left",
+   "anchor_bone": "arm_l",
+   "bones": [
+    [
+     "sl_mid",
+     "arm_l",
+     [
+      150,
+      400
+     ]
+    ],
+    [
+     "sl_tip",
+     "sl_mid",
+     [
+      100,
+      410
+     ]
+    ]
+   ],
+   "line": [
+    [
+     195,
+     335
+    ],
+    [
+     165,
+     505
+    ]
+   ],
+   "s_scale": 120,
+   "levels": [
+    0.3,
+    0.7
+   ],
+   "rot": [
+    3.0,
+    4.4
+   ],
+   "phase": [
+    0.3,
+    0.42
+   ],
+   "grid": 10
+  }
+ ],
+ "rest_split_v2": true,
+ "layers": "tools/mesh_gen/s4_data/chunk60/rig_v2/layers"
+}

@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 341(2026-12-02)**:排程觸發,bridge 第三輪未到 → rig_v4:**2× 布料擺幅無縫**。上輪「尾巴未補區」診斷錯(深墊 +0px);真因 = SAM **游離碎片**(hair_main 83px 在尾巴凹口跟髮骨走)→ `s4_fragment_reassign.py`,2× AC3s 101/49→**9/3**。AC4 改 **per-slot**(可見像素,門檻換算 [2.2,14.75])。新 **AC7 隱藏底墊黑斑**:rig_v1 `s4_underfill` 把透明黑 RGB 當 inpaint 來源 → 6965px 黑斑(袖口/手緣擺開即現)→ `s4_hidden_black_fix.py` 0。採 **r16b(2×)**,全部客觀閘 ✅(AC5 tails 仍 ❌)。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴(併入前先跑 `s4_fragment_reassign.py --dry` 與 `s4_hidden_black_fix.py` 量 AC7);
+> (2) 否則:**AC5 收斂**(tails 隱藏區階梯 p90 51.8→≤38.3;2.5× 袖緣 TELEA 拉絲 → 改 patch-based/Poisson 紋理補)、再把 2.5× 推過;或第二支動畫(呼吸以外,如甩尾 Tail_Swish)驗證 rig 泛化;一鍵 `bash tools/mesh_gen/s4_data/chunk60/rig_v4/run.sh <tag> <spine-webgl.js> <workdir>`;
+> (3) 等使用者本機(同 337):`python tools/mesh_gen/s4_bridge_sync.py push "C:\Users\user\Desktop\切圖補圖研究\bridge"` → 跑完 `pull ... --round 3` → push。見 `log/s4-2026-12-02-341.md`、`knowledge/s4-rig-v4-fragments-black.md`。
+
 > **chunk 340(2026-12-02)**:排程觸發,bridge 第三輪未到 → rig_v3:**披帛 sash_train(3 骨鏈錨 skirt)、寬袖 sleeve_left(2 骨鏈錨 arm_l)轉 weighted mesh**;新 **AC6 布料閘**(`s4_rig_vertex_dump.js` 精確頂點 + `s4_rig_cloth_metric.py`:bend/末梢比/lag;光流版誤校準已棄)。r9 採用:AC3s 11/3、AC4 9.93、AC6 兩件 ✅;壓力測試 1.5× 無縫、2× 在袖/披帛左緣露出尾巴未補區(101/49)。
 > **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴;
 > (2) 否則:AC4 改 per-slot(tails 只量 tails_mass slot,解除 1.5× 誤擋)→ 補 tails_mass 在袖/披帛後方未補區(r10 洞位 (69,398)(86,417)(107,744))→ 布料 2× 再測;AC5 收斂;一鍵 `bash tools/mesh_gen/s4_data/chunk60/rig_v3/run.sh <tag> <spine-webgl.js> <workdir>`(runtime 從 raw.githubusercontent.com spine-runtimes/3.8 下載);

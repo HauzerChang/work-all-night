@@ -617,3 +617,4 @@
 - `s4-rig-v2-chain.md` — 骨鏈 weighted mesh(尾/髮)、接縫評估器 AC3s(per-slot 扣自身天然縫,已正負對照校準)、隱藏補圖區自寫 Poisson 銜接;v1→v2 接縫 46/45→12/3 (chunk 338)
 - `s4-crossed-legs.md` — 交疊雙腿:腳錨地 weighted mesh、前靴鏡像逐列補完後靴、大腿切件歸屬修正;±2.5° 接縫 475→12 (chunk 339)
 - `s4-rig-v3-cloth.md` — 披帛/寬袖骨鏈 mesh、布料評估器 AC6(精確頂點 bend + 末梢 lag,光流版誤校準已棄)、擺幅上限由後方尾巴補圖範圍決定 (chunk 340)
+- `s4-rig-v4-fragments-black.md` — 2× 布料無縫:真因是 SAM 游離碎片(hair_main 83px 在尾巴凹口)→ `s4_fragment_reassign.py`;AC4 改 per-slot(可見像素,k=1.475 換算);AC7 隱藏底墊黑斑(underfill inpaint 把透明黑 RGB 當來源)6965→0 (chunk 341)
