@@ -1,0 +1,20 @@
+#!/bin/bash
+# 用法: bash tools/mesh_gen/s4_data/chunk60/rig_v9/run.sh <tag> <spine-webgl.js> [work_dir] [anim=Idle] [frames=12]
+# build → PER_SLOT render(指定動畫)→ AC1–AC4/AC3s eval → vertex dump → AC3s_c(攜帶天然縫/非關節分離)→ AC6 cloth → AC8 mesh 剪切
+# 環境變數:RIGD(cfg 目錄)、EVAL_ARGS(傳給 s4_rig_eval.py,例:--tails-range 29.3,73 --face-range 0.5,4)
+set -e; T=$1; RT=$2; A=${4:-Idle}; N=${5:-12}; D=${RIGD:-tools/mesh_gen/s4_data/chunk60/rig_v9}; W=${3:-/tmp/s4_rig_v9}/$T/$A
+python tools/mesh_gen/s4_rig_build_v2.py --cfg $D/cfg_$T.json --out $W/spine >/dev/null
+PER_SLOT=1 node tools/mesh_gen/s4_rig_render.js $W/spine $W/fr $RT $N $A >/dev/null
+python tools/mesh_gen/s4_rig_eval.py $W/fr $EVAL_ARGS ${GAPREF:---setup-gap-ref 3634} | python -c "import json,sys;r=json.load(sys.stdin);print('AC',r['AC'],'seams_max',max(s[0] for s in r['seams_per_frame']),max(s[1] for s in r['seams_per_frame']),'amp',r['amp_p95'],'loop',r['loop_maxdiff'])"
+node tools/mesh_gen/s4_rig_vertex_dump.js $W/spine $W/verts.json $RT sash_train,sleeve_left,hair_main,tails_mass 24 $A >/dev/null
+ALL=$(python -c "import json;print(','.join(s['name'] for s in json.load(open('$W/spine/jiuwei.json'))['slots']))")
+node tools/mesh_gen/s4_rig_vertex_dump.js $W/spine $W/verts_all.json $RT $ALL $N $A >/dev/null
+python tools/mesh_gen/s4_rig_seam_carry.py $W/fr $W/spine $W/verts_all.json
+for s in "sash_train y" "sleeve_left x-" "tails_mass radial" "hair_main y"; do set -- $s; python tools/mesh_gen/s4_rig_cloth_metric_v2.py $W/verts.json --slot $1 --axis $2 --json $W/fr/ac6v2_$1.json; done  # chunk345 AC6v2(角度相位、徑向)
+python tools/mesh_gen/s4_rig_mesh_distort.py $W/spine/jiuwei.json $W/verts.json --slot tails_mass --slot sash_train --slot sleeve_left --slot hair_main --json $W/fr/distort.json
+python tools/mesh_gen/s4_rig_motion_metric.py $W/spine/jiuwei.json --anim $A 2>/dev/null | tail -1 || true
+mkdir -p $D/eval/$T/$A; cp $W/fr/sheet.png $W/fr/idle.gif $W/fr/report.json $W/fr/distort.json $W/fr/seam_carry.json $W/fr/ac6v2_*.json $D/eval/$T/$A/ 2>/dev/null || true
+# chunk344 追加:AC9r 渲染封閉孔 + AC5c 渲染裂線
+python tools/mesh_gen/s4_render_holes.py $W/fr --json $W/fr/holes.json
+python tools/mesh_gen/s4_render_crack.py $W/fr | tail -1
+cp $W/fr/holes.json $D/eval/$T/$A/ 2>/dev/null || true
