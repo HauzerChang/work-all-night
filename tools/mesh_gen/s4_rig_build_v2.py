@@ -198,6 +198,39 @@ def main():
         v1.split_rest = split_with_head
         v1.PART_BONE['rest_head'] = rh.get('bone', 'head')
         if 'rest_head' not in v1.BACK: v1.BACK.insert(v1.BACK.index('rest_torso') + 1, 'rest_head')
+    if cfg.get('rest_sleeve_cut'):
+        # chunk347:y=520 直切穿過右袖半透明袖襬中段 → 手臂動時袖襬被切成兩半(上半跟 arm_r、下半跟 tails_r)。
+        # 改沿袖襬下緣逐列切:x ≥ x_min 每列從 y_lo 往下找第一個連 2 列灰度 < dark 的位置 = 袖襬底(其下為暗影帶/毛),中值平滑;
+        # rest_sleeve_r 延伸到 y ≤ cut+1,rest_tails_r 從 y > cut−ov 起(重疊墊底)。袖襬整片跟手臂,邊界落在袖襬/毛的天然邊。
+        rc = cfg['rest_sleeve_cut']; base_split3 = v1.split_rest
+        def split_cut(rest, _b=base_split3):
+            parts = _b(rest); yy, xx = np.mgrid[:v1.H0, :v1.W0]; a_ = rest[:, :, 3] > 0
+            g = cv2.cvtColor(np.ascontiguousarray(rest[:, :, :3]), cv2.COLOR_BGR2GRAY).astype(np.float32)
+            g = cv2.blur(g, (3, 3)); xm, ylo, yhi = rc['x_min'], rc['y_lo'], rc['y_hi']; cut = np.full(v1.W0, 520.0)
+            for x in range(xm, v1.W0):
+                dk = g[ylo:yhi + 1, x] < rc['dark']; dd = np.nonzero(dk[:-1] & dk[1:])[0]   # 袖襬(灰度 ~65–80)下方是暗影帶(<52)再到毛
+                cut[x] = ylo + dd[0] if len(dd) else 520
+            k = rc.get('smooth', 9); cs = cut.copy()
+            for x in range(xm, v1.W0): cs[x] = np.median(cut[max(xm, x - k // 2):x + k // 2 + 1])
+            cs = np.maximum(cs, 520); CUT = np.where(xx >= xm, cs[None, :], 520.0); ov = rc.get('ov', 6)
+            parts['rest_sleeve_r'] = parts['rest_sleeve_r'] | (a_ & (xx >= xm) & (yy <= CUT + 1) & (yy > 225))
+            parts['rest_tails_r'] = (parts['rest_tails_r'] & ~((xx >= xm) & (yy <= CUT - ov))) & a_
+            RC_INFO['cut'] = [round(float(v), 1) for v in cs[xm:]]
+            return parts
+        RC_INFO = {}; v1.split_rest = split_cut
+    if cfg.get('rest_feather'):
+        # chunk347:rest_sleeve_r(arm_r)與 rest_tails_r(tails_r)在 y≈520 硬切 → 手臂一動出現水平直切線(Arm_Sway 手腕下方)。
+        # 上層件下緣 alpha 在 [y0,y1] 線性 1→0(只在 x ≥ x_min),下層 rest_tails_r 往上延伸到 y0−2 墊底 → 軟接縫。
+        rf = cfg['rest_feather']; base_split2 = v1.split_rest
+        def split_feather(rest, _b=base_split2):
+            parts = _b(rest); yy, xx = np.mgrid[:v1.H0, :v1.W0]; a_ = rest[:, :, 3] > 0
+            y0, y1, xm = rf['y0'], rf['y1'], rf.get('x_min', 0)
+            parts['rest_tails_r'] = parts['rest_tails_r'] | (a_ & (yy > y0 - 2) & (xx >= xm))
+            for pn in rf.get('parts', ['rest_sleeve_r']):
+                ramp = np.clip((y1 - yy) / float(y1 - y0), 0, 1); ramp[xx < xm] = 1.0
+                parts[pn] = parts[pn].astype(np.float32) * ramp
+            return parts
+        v1.split_rest = split_feather
     sk = v1.build(P, a.out); sk['_dur'] = P['dur']
     # 讀回 atlas 的 region 像素(chains 需要 alpha)
     page = cv2.imread(a.out + '/jiuwei.png', -1); lines = open(a.out + '/jiuwei.atlas').read().split('\n')

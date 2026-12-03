@@ -1,0 +1,528 @@
+{
+ "smooth": true,
+ "params": {
+  "chest": {
+   "rotate": 0.5,
+   "sy": 0.008,
+   "phase": 0.05
+  },
+  "neck": {
+   "rotate": 0.5,
+   "phase": 0.1
+  },
+  "head": {
+   "rotate": 0.8,
+   "phase": 0.15
+  },
+  "hair_main": null,
+  "ears": {
+   "twitch": 4.0,
+   "at": 0.55
+  },
+  "arm_l": {
+   "rotate": 0.8,
+   "phase": 0.15
+  },
+  "hand_l": {
+   "rotate": 1.0,
+   "phase": 0.25
+  },
+  "arm_r": {
+   "rotate": -0.8,
+   "phase": 0.15
+  },
+  "hand_r": {
+   "rotate": -1.0,
+   "phase": 0.25
+  },
+  "tails": null,
+  "tails_r": {
+   "rotate": -1.5,
+   "phase": 0.45
+  },
+  "hair_fl": {
+   "rotate": 2.2,
+   "phase": 0.3
+  },
+  "hair_fr": {
+   "rotate": 2.2,
+   "phase": 0.32
+  },
+  "leg_l": null,
+  "leg_r": null,
+  "sash": null
+ },
+ "chains": [
+  {
+   "slot": "tails_mass",
+   "anchor_bone": "hip",
+   "bones": [
+    [
+     "tl_root",
+     "hip",
+     [
+      212,
+      802
+     ]
+    ],
+    [
+     "tl_mid",
+     "tl_root",
+     [
+      208,
+      804
+     ]
+    ],
+    [
+     "tl_tip",
+     "tl_mid",
+     [
+      204,
+      806
+     ]
+    ]
+   ],
+   "line": [
+    [
+     215,
+     440
+    ],
+    [
+     235,
+     898
+    ]
+   ],
+   "s_scale": 500,
+   "levels": [
+    0.25,
+    0.6,
+    0.95
+   ],
+   "rot": [
+    0.4,
+    0.65,
+    0.9
+   ],
+   "phase": [
+    0.2,
+    0.3,
+    0.4
+   ],
+   "grid": 16,
+   "center": [
+    215,
+    800
+   ]
+  },
+  {
+   "slot": "hair_main",
+   "anchor_bone": "head",
+   "bones": [
+    [
+     "hr_mid",
+     "head",
+     [
+      190,
+      210
+     ]
+    ],
+    [
+     "hr_tip",
+     "hr_mid",
+     [
+      110,
+      330
+     ]
+    ]
+   ],
+   "line": [
+    [
+     235,
+     90
+    ],
+    [
+     270,
+     210
+    ]
+   ],
+   "s_scale": 260,
+   "levels": [
+    0.25,
+    0.65
+   ],
+   "rot": [
+    1.0,
+    1.4
+   ],
+   "phase": [
+    0.25,
+    0.33
+   ],
+   "grid": 16
+  },
+  {
+   "slot": "boot_left",
+   "anchor_bone": "root",
+   "bones": [
+    [
+     "leg_l",
+     "hip",
+     [
+      228,
+      455
+     ]
+    ]
+   ],
+   "line": [
+    [
+     100,
+     898
+    ],
+    [
+     400,
+     898
+    ]
+   ],
+   "s_scale": 330,
+   "levels": [
+    1.0
+   ],
+   "rot": [
+    2.5
+   ],
+   "phase": [
+    0.1
+   ],
+   "grid": 12
+  },
+  {
+   "slot": "boot_right",
+   "anchor_bone": "root",
+   "bones": [
+    [
+     "leg_r",
+     "hip",
+     [
+      290,
+      490
+     ]
+    ]
+   ],
+   "line": [
+    [
+     100,
+     898
+    ],
+    [
+     400,
+     898
+    ]
+   ],
+   "s_scale": 330,
+   "levels": [
+    1.0
+   ],
+   "rot": [
+    -2.5
+   ],
+   "phase": [
+    0.1
+   ],
+   "grid": 12
+  },
+  {
+   "slot": "sash_train",
+   "anchor_bone": "skirt",
+   "bones": [
+    [
+     "sh_root",
+     "skirt",
+     [
+      200,
+      520
+     ]
+    ],
+    [
+     "sh_mid",
+     "sh_root",
+     [
+      185,
+      640
+     ]
+    ],
+    [
+     "sh_tip",
+     "sh_mid",
+     [
+      180,
+      760
+     ]
+    ]
+   ],
+   "line": [
+    [
+     170,
+     500
+    ],
+    [
+     215,
+     500
+    ]
+   ],
+   "s_scale": 360,
+   "levels": [
+    0.1,
+    0.4,
+    0.7
+   ],
+   "rot": [
+    0.8,
+    1.6,
+    2.2
+   ],
+   "phase": [
+    0.3,
+    0.38,
+    0.46
+   ],
+   "grid": 12
+  },
+  {
+   "slot": "sleeve_left",
+   "anchor_bone": "arm_l",
+   "bones": [
+    [
+     "sl_mid",
+     "arm_l",
+     [
+      150,
+      400
+     ]
+    ],
+    [
+     "sl_tip",
+     "sl_mid",
+     [
+      100,
+      410
+     ]
+    ]
+   ],
+   "line": [
+    [
+     195,
+     335
+    ],
+    [
+     165,
+     505
+    ]
+   ],
+   "s_scale": 120,
+   "levels": [
+    0.3,
+    0.7
+   ],
+   "rot": [
+    3.0,
+    4.4
+   ],
+   "phase": [
+    0.3,
+    0.42
+   ],
+   "grid": 10
+  },
+  {
+   "slot": "rest_sleeve_r",
+   "anchor_bone": "tails_r",
+   "bones": [
+    [
+     "arm_r",
+     "chest",
+     [
+      345,
+      236
+     ]
+    ]
+   ],
+   "line": [
+    [
+     300,
+     520
+    ],
+    [
+     470,
+     520
+    ]
+   ],
+   "s_scale": 80,
+   "levels": [
+    1.0
+   ],
+   "rot": [
+    -0.8
+   ],
+   "phase": [
+    0.15
+   ],
+   "grid": 12,
+   "_note": "chunk347:袖區下緣 y=520 與 rest_tails_r 硬切 → 下緣權重漸變到 tails_r(s=距 y520 線/s_scale),rot/phase 照 arm_r 原參數"
+  }
+ ],
+ "rest_split_v2": true,
+ "layers": "tools/mesh_gen/s4_data/chunk60/rig_v8/layers",
+ "extra_anims": [
+  {
+   "name": "Tail_Swish",
+   "dur": 2.0,
+   "base": "Idle",
+   "params": {
+    "tails_r": {
+     "rotate": -1.5,
+     "phase": 0.45
+    },
+    "chest": {
+     "rotate": 0.5,
+     "sy": 0.008,
+     "phase": 0.0
+    },
+    "ears": {
+     "twitch": 5.0,
+     "at": 0.3
+    },
+    "head": {
+     "rotate": 0.6,
+     "phase": 0.15
+    },
+    "neck": {
+     "rotate": 0.4,
+     "phase": 0.08
+    }
+   },
+   "chain_rot": {
+    "tails_mass": {
+     "rot": [
+      2.5,
+      4.5,
+      6.5
+     ],
+     "phase": [
+      0,
+      0.06,
+      0.12
+     ]
+    },
+    "sash_train": {
+     "rot": [
+      1.0,
+      2.0,
+      2.8
+     ],
+     "phase": [
+      0.12,
+      0.2,
+      0.28
+     ]
+    }
+   }
+  },
+  {
+   "name": "Head_Tilt",
+   "dur": 2.4,
+   "base": "Idle",
+   "params": {
+    "neck": {
+     "rotate": 2.5,
+     "phase": 0.0
+    },
+    "head": {
+     "rotate": 5.0,
+     "phase": 0.05
+    },
+    "hair_fl": {
+     "rotate": 4.5,
+     "phase": 0.15
+    },
+    "hair_fr": {
+     "rotate": 4.5,
+     "phase": 0.17
+    },
+    "earrings": {
+     "rotate": 8.0,
+     "phase": 0.2
+    },
+    "ears": {
+     "twitch": 6.0,
+     "at": 0.45
+    }
+   },
+   "chain_rot": {
+    "hair_main": {
+     "rot": [
+      2.5,
+      3.5
+     ],
+     "phase": [
+      0.12,
+      0.2
+     ]
+    }
+   }
+  },
+  {
+   "name": "Arm_Sway",
+   "dur": 2.4,
+   "base": "Idle",
+   "params": {
+    "arm_l": {
+     "rotate": 6.0,
+     "phase": 0.0
+    },
+    "hand_l": {
+     "rotate": 8.0,
+     "phase": 0.1
+    },
+    "arm_r": {
+     "rotate": -1.5,
+     "phase": 0.15
+    },
+    "hand_r": {
+     "rotate": -2.0,
+     "phase": 0.25
+    },
+    "chest": {
+     "rotate": 0.8,
+     "sy": 0.008,
+     "phase": 0.05
+    }
+   },
+   "chain_rot": {
+    "sleeve_left": {
+     "rot": [
+      4.0,
+      5.5
+     ],
+     "phase": [
+      0.12,
+      0.22
+     ]
+    },
+    "rest_sleeve_r": {
+     "rot": [
+      -1.5
+     ],
+     "phase": [
+      0.15
+     ]
+    }
+   }
+  }
+ ],
+ "rest_head": {
+  "y": 180,
+  "ov": 8,
+  "bone": "head"
+ },
+ "rest_fg": "tools/mesh_gen/s4_data/chunk60/rig_v10/rest_fg_fd2.png"
+}

@@ -73,7 +73,8 @@ def split_rest(rest):
 
 def crop(full,mask=None):
     im=full.copy()
-    if mask is not None: im[:,:,3]=np.where(mask,im[:,:,3],0)
+    if mask is not None and mask.dtype!=bool: im[:,:,3]=np.round(im[:,:,3]*np.clip(mask,0,1)).astype(np.uint8)  # chunk347:float = 羽化
+    elif mask is not None: im[:,:,3]=np.where(mask,im[:,:,3],0)
     ys,xs=np.where(im[:,:,3]>0)
     x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1
     return im[y0:y1,x0:x1],(int(x0),int(y0))

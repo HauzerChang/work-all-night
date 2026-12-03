@@ -1,0 +1,25 @@
+{
+ "front": [
+  "tag_pendant",
+  "hand_right"
+ ],
+ "band": {
+  "tag_pendant": 0,
+  "hand_right": 0
+ },
+ "target_px": 4042,
+ "copy_frac_before": 0.405,
+ "per_front": {
+  "tag_pendant": 2006,
+  "hand_right": 2036
+ },
+ "patch_fill": {
+  "filled_px": 4042,
+  "steps": 173,
+  "bstep_before": 74.98,
+  "bstep_after": 14.85,
+  "bstep_base": 29.63,
+  "AC5b": true
+ },
+ "copy_frac_after": 0.004
+}
