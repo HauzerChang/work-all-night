@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動態規劃看板</title>
+<style>
+  :root{--bg:#101318;--panel:#181c23;--panel2:#20262f;--line:#2d3542;--txt:#e6ebf2;--dim:#8d99ab;--accent:#4fd1c5;--ok:#68d391;--warn:#f6ad55;--bad:#fc8181}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px/1.5 "Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow:hidden}
+  button,select,input,textarea{font:inherit;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:6px}
+  button{padding:4px 10px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.on{background:#1e3a38;border-color:var(--accent);color:var(--accent)}
+  button.ok{border-color:var(--ok);color:var(--ok)} button.ok.on{background:#1d3a28}
+  button.bad{border-color:var(--bad);color:var(--bad)} button.bad.on{background:#3a1d1d}
+  #app{display:grid;grid-template-rows:auto auto 1fr;height:100vh}
+  header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
+  header h1{font-size:15px;margin:0;font-weight:600}
+  .chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+  .chip.pending{border-color:var(--warn);color:var(--warn)} .chip.approved{border-color:var(--ok);color:var(--ok)} .chip.changes{border-color:var(--bad);color:var(--bad)}
+  .sp{flex:1}
+  #msg{padding:8px 12px;background:#14201f;border-bottom:1px solid var(--line);white-space:pre-wrap;color:#cfe;display:none;max-height:28vh;overflow:auto}
+  #msg.show{display:block}
+  #tabs{display:none;gap:4px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+  #main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(320px,.95fr);min-height:0}
+  .pane{min-height:0;border-right:1px solid var(--line);display:flex;flex-direction:column}
+  .pane:last-child{border-right:none}
+  .ptitle,#tl,#spCtl,#pins{flex-shrink:0}
+  .ptitle{padding:6px 10px;font-size:11px;letter-spacing:.8px;color:var(--dim);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  #imgFrame{flex:1;border:0;width:100%;background:#0a0c10}
+  /* spine */
+  #spWrap{position:relative;flex:1;min-height:200px;background:#0b0d11}
+  #spCv,#pinCv{position:absolute;inset:0;width:100%;height:100%}
+  #pinCv{pointer-events:none}
+  #spWrap.pinmode{cursor:crosshair}
+  #spCtl{padding:6px 10px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  #tl{position:relative;height:42px;margin:0 10px 4px;border-top:1px solid var(--line)}
+  #tl .bar{position:absolute;left:0;right:0;top:14px;height:4px;background:var(--panel2);border-radius:2px}
+  #tl .head{position:absolute;top:6px;width:2px;height:20px;background:var(--accent)}
+  #tl .mk{position:absolute;top:22px;transform:translateX(-50%);font-size:10px;color:var(--dim);white-space:nowrap;cursor:pointer}
+  #tl .mk::before{content:'';position:absolute;left:50%;top:-8px;width:1px;height:8px;background:var(--dim)}
+  #tl .mk.ev{color:var(--warn)} #tl .mk.ev::before{background:var(--warn)}
+  #tl .pin{position:absolute;top:0;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--bad);color:#000;font-size:9px;text-align:center;line-height:14px;cursor:pointer;font-weight:700}
+  #tl input{position:absolute;left:0;right:0;top:4px;width:100%;opacity:0;height:24px;cursor:pointer}
+  #pins{max-height:120px;overflow:auto;padding:0 10px 8px}
+  #pins div{display:flex;gap:6px;align-items:center;padding:2px 0}
+  #pins b{color:var(--bad)}
+  #pinInput{position:absolute;display:none;z-index:4;width:220px;padding:5px 7px;border:2px solid var(--bad)}
+  /* plan */
+  #plan{flex:1;overflow:auto;padding:10px}
+  .gate{border:1px solid var(--line);border-radius:8px;margin-bottom:12px;background:var(--panel)}
+  .gate>.gh{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer}
+  .gate>.gh h2{font-size:14px;margin:0;flex:1}
+  .gate.collapsed>.gb{display:none}
+  .gb{padding:8px 10px}
+  .gfoot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 10px;border-top:1px solid var(--line)}
+  .item{border:1px solid var(--line);border-radius:7px;padding:8px;margin-bottom:8px;background:#151a21}
+  .item.approved{border-color:#2f5a3c} .item.changes{border-color:#6a3030}
+  .item h3{font-size:13px;margin:0 0 4px;display:flex;gap:6px;align-items:center}
+  .item h3 span.t{flex:1}
+  .item .d{color:#c6cfdb;white-space:pre-wrap;margin-bottom:6px}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+  .opt{display:flex;gap:6px;align-items:flex-start;padding:6px;border:1px solid var(--line);border-radius:6px;margin:4px 0;cursor:pointer}
+  .opt.sel{border-color:var(--accent);background:#17302e}
+  .opt .ol{flex:1} .opt .ol small{color:var(--dim);display:block;white-space:pre-wrap}
+  .rec{font-size:10px;color:#06201d;background:var(--accent);border-radius:8px;padding:0 6px;margin-left:4px}
+  textarea{width:100%;min-height:44px;padding:5px;resize:vertical}
+  .saved{color:var(--ok);font-size:11px}
+  #toast{position:fixed;right:14px;bottom:14px;background:#1e3a38;border:1px solid var(--accent);padding:9px 13px;border-radius:8px;display:none;z-index:9;max-width:340px}
+  .dim{color:var(--dim)}
+  @media (max-width:1100px){
+    #tabs{display:flex}
+    #main{grid-template-columns:1fr}
+    .pane{display:none;border-right:none}
+    .pane.act{display:flex}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1 id="title">動態規劃看板</h1>
+    <select id="boardSel" title="切換看板"></select>
+    <span id="prog" class="chip"></span>
+    <span class="sp"></span>
+    <span id="upd" class="dim"></span>
+    <button id="btnMsg">Claude 說明</button>
+  </header>
+  <div id="msg"></div>
+  <div id="tabs"><button data-p="pImg">① 圖片／結構</button><button data-p="pSp">② 動態預覽</button><button data-p="pPlan" class="on">③ 計畫與批准</button></div>
+  <div id="main">
+    <section class="pane" id="pImg">
+      <div class="ptitle">圖片／結構 <span class="dim" id="imgHint">（可直接畫線、送給 Claude）</span><span class="sp"></span><button id="bClearExtra" title="清掉看板疊上去的範圍">清除標示</button></div>
+      <iframe id="imgFrame"></iframe>
+    </section>
+    <section class="pane" id="pSp">
+      <div class="ptitle">動態預覽 <select id="verSel"></select><span class="sp"></span><span id="verNote" class="dim"></span></div>
+      <div id="spWrap"><canvas id="spCv"></canvas><canvas id="pinCv"></canvas><input id="pinInput" placeholder="這一幀哪裡要改？Enter 送出"></div>
+      <div id="tl"><div class="bar"></div><div class="head" id="tlHead"></div><input id="scrub" type="range" min="0" max="1000" value="0"></div>
+      <div id="spCtl">
+        <button id="bPlay">⏸</button><button id="bPrev">◀</button><button id="bNext">▶</button>
+        <span id="tTxt" class="dim">0.00s</span>
+        <select id="speed" title="速度"><option value="1">1x</option><option value="0.5">0.5x</option><option value="0.25">0.25x</option></select>
+        <select id="zoom" title="畫面大小"><option value="1">整格</option><option value="0.6">放大</option><option value="0.38">特寫</option></select>
+        <label class="dim"><input type="checkbox" id="hold" checked> 前後停頓</label>
+        <label class="dim"><input type="checkbox" id="pma"> 預乘 Alpha</label>
+        <label class="dim"><input type="checkbox" id="cell" checked> 格子</label>
+        <button id="bPin" title="在畫面上點一下，留下這個時間點的意見">📌 釘留言</button>
+      </div>
+      <div id="pins"></div>
+    </section>
+    <section class="pane act" id="pPlan">
+      <div class="ptitle">計畫與批准 <span class="sp"></span><span class="dim">回覆會自動儲存</span></div>
+      <div id="plan"></div>
+    </section>
+  </div>
+</div>
+<div id="toast"></div>
+<script src="/vendor/spine-webgl.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const Q = new URLSearchParams(location.search);
+let NAME = Q.get('name') || '';
+let PLAN = {}, RESP = { items: {}, gates: {}, pins: [] }, planSig = '';
+const STATUS = { pending: '待回覆', approved: '已批准', changes: '要改', info: '說明', done: '完成' };
+
+/* ---------- 版面:窄螢幕用分頁 ---------- */
+function showPane(id) {
+  if (narrow()) $('msg').classList.remove('show');
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('act', p.id === id));
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.p === id));
+  setTimeout(() => { sp.resize(); }, 30);
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => showPane(b.dataset.p));
+const narrow = () => window.matchMedia('(max-width:1100px)').matches;
+
+/* ---------- 資料 ---------- */
+async function loadBoards() {
+  const list = await (await fetch('/api/boards')).json();
+  const sel = $('boardSel'); sel.innerHTML = '';
+  list.forEach(b => { const o = document.createElement('option'); o.value = b.name; o.textContent = b.title; sel.append(o); });
+  if (!NAME && list.length) NAME = list[0].name;
+  sel.value = NAME; sel.style.display = list.length > 1 ? '' : 'none';
+  sel.onchange = () => { location.search = '?name=' + encodeURIComponent(sel.value); };
+}
+async function fetchBoard() {
+  const j = await (await fetch('/api/board?name=' + encodeURIComponent(NAME))).json();
+  return j;
+}
+async function poll(first) {
+  try {
+    const j = await fetchBoard();
+    const sig = (j.plan && j.plan.updated) || '';
+    if (first || sig !== planSig) {
+      const changed = !first && planSig !== '';
+      planSig = sig; PLAN = j.plan || {}; RESP = j.responses || RESP;
+      applyPlan(first);
+      if (changed) toast('Claude 更新了看板');
+    }
+  } catch (e) {}
+}
+async function post(act, body) {
+  const r = await (await fetch('/api/board/' + act, { method: 'POST', body: JSON.stringify({ name: NAME, ...body }) })).json();
+  if (r.ok) { RESP = r.responses; renderPlan(); renderPins(); updProg(); }
+  return r;
+}
+
+/* ---------- 標題、說明、進度 ---------- */
+function applyPlan(first) {
+  $('title').textContent = PLAN.title || NAME;
+  document.title = PLAN.title || NAME;
+  $('upd').textContent = PLAN.updated ? 'Claude 更新於 ' + PLAN.updated : '';
+  $('msg').textContent = PLAN.message || ''; if (first && PLAN.message) $('msg').classList.add('show');
+  if (first) {
+    $('imgFrame').src = '/?embed=1&img=' + encodeURIComponent(PLAN.image || '');
+    $('pma').checked = !!(PLAN.spine && PLAN.spine.pma);
+  }
+  buildVersions(first);
+  renderPlan(); renderPins(); updProg();
+}
+$('btnMsg').onclick = () => $('msg').classList.toggle('show');
+$('bClearExtra').onclick = () => { const w = $('imgFrame').contentWindow; if (w.annotApi) w.annotApi.clearExtra(); };
+function itemStatus(it) { const r = RESP.items[it.id]; return (r && r.status) || it.status || (it.type === 'info' ? 'info' : 'pending'); }
+function allItems() { return (PLAN.gates || []).flatMap(g => g.items || []); }
+function updProg() {
+  const its = allItems().filter(i => i.type !== 'info');
+  const pend = its.filter(i => itemStatus(i) === 'pending').length, ch = its.filter(i => itemStatus(i) === 'changes').length;
+  $('prog').textContent = pend ? `待回覆 ${pend} 項` + (ch ? `，要改 ${ch} 項` : '') : (ch ? `要改 ${ch} 項` : '全部已回覆');
+  $('prog').className = 'chip ' + (pend ? 'pending' : ch ? 'changes' : 'approved');
+}
+
+/* ---------- 計畫清單 ---------- */
+function esc(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function renderPlan() {
+  const box = $('plan'); const open = {};
+  box.querySelectorAll('.gate').forEach(g => open[g.dataset.id] = !g.classList.contains('collapsed'));
+  box.innerHTML = '';
+  (PLAN.gates || []).forEach((g, gi) => {
+    const items = g.items || [];
+    const gr = RESP.gates[g.id] || {}; const gst = gr.status || g.status || 'pending';
+    const need = items.filter(i => i.type !== 'info'); const ok = need.filter(i => itemStatus(i) === 'approved').length;
+    const el = document.createElement('div'); el.className = 'gate'; el.dataset.id = g.id;
+    const collapsed = (g.id in open) ? !open[g.id] : (gst === 'approved' && !(PLAN.focus === g.id));
+    if (collapsed) el.classList.add('collapsed');
+    el.innerHTML = `<div class="gh"><h2>${esc(g.title)}</h2><span class="chip">${ok}/${need.length}</span><span class="chip ${gst}">${STATUS[gst] || gst}</span></div>
+      <div class="gb">${g.detail ? `<div class="d dim">${esc(g.detail)}</div>` : ''}</div>
+      <div class="gfoot gb"><button class="ok ${gst === 'approved' ? 'on' : ''}" data-g="approved">批准此關卡</button><button class="bad ${gst === 'changes' ? 'on' : ''}" data-g="changes">退回</button>
+      <input class="gc" placeholder="關卡備註（可空白）" value="${esc(gr.comment || '')}" style="flex:1;min-width:120px;padding:3px 6px"></div>`;
+    el.querySelector('.gh').onclick = () => el.classList.toggle('collapsed');
+    el.querySelectorAll('[data-g]').forEach(b => b.onclick = async () => {
+      if (b.dataset.g === 'approved') {
+        const left = need.filter(i => itemStatus(i) !== 'approved');
+        if (left.length && !confirm(`這一關還有 ${left.length} 項沒批准，確定整關批准？`)) return;
+      }
+      await post('gate', { gate: g.id, status: b.dataset.g, comment: el.querySelector('.gc').value }); toast('已儲存');
+    });
+    const gb = el.querySelector('.gb');
+    items.forEach(it => gb.append(renderItem(it)));
+    box.append(el);
+  });
+}
+function renderItem(it) {
+  const r = RESP.items[it.id] || {}; const s = itemStatus(it);
+  const d = document.createElement('div'); d.className = 'item ' + s;
+  let h = `<h3><span class="t">${esc(it.title)}</span>${it.type !== 'info' ? `<span class="chip ${s}">${STATUS[s] || s}</span>` : ''}</h3>`;
+  if (it.detail) h += `<div class="d">${esc(it.detail)}</div>`;
+  const views = [];
+  if (it.sketch || it.image) views.push(`<button data-v="img">在圖上看</button>`);
+  if (it.version || it.t != null) views.push(`<button data-v="sp">看動態${it.t != null ? ' @' + Number(it.t).toFixed(2) + 's' : ''}</button>`);
+  if (views.length) h += `<div class="row">${views.join('')}</div>`;
+  if (it.type === 'question') {
+    (it.options || []).forEach(o => {
+      const sel = r.choice === o.id;
+      h += `<div class="opt ${sel ? 'sel' : ''}" data-o="${esc(o.id)}"><input type="radio" ${sel ? 'checked' : ''}><div class="ol">${esc(o.label)}${it.recommend === o.id ? '<span class="rec">建議</span>' : ''}<small>${esc(o.detail || '')}</small>
+        <span class="row">${o.sketch ? `<button data-ov="img">在圖上看</button>` : ''}${o.version ? `<button data-ov="sp">看動態</button>` : ''}</span></div></div>`;
+    });
+  }
+  if (it.type !== 'info') {
+    h += `<textarea placeholder="${it.type === 'question' ? '補充（可空白）' : '要改的話寫在這裡（也可以在圖上畫、或在動態上釘留言）'}">${esc(r.comment || '')}</textarea>`;
+    if (it.type === 'check') h += `<div class="row"><button class="ok ${s === 'approved' ? 'on' : ''}" data-s="approved">批准</button><button class="bad ${s === 'changes' ? 'on' : ''}" data-s="changes">要改</button><span class="saved"></span></div>`;
+    else h += `<div class="row"><button data-s="save">送出這題</button><span class="saved"></span></div>`;
+  }
+  d.innerHTML = h;
+  const ta = d.querySelector('textarea'), sv = d.querySelector('.saved');
+  const done = () => { if (sv) { sv.textContent = '已儲存 ' + new Date().toLocaleTimeString(); } };
+  d.querySelectorAll('[data-v]').forEach(b => b.onclick = () => b.dataset.v === 'img' ? showOnImage(it.image, it.sketch, it.title) : showOnSpine(it.version, it.t));
+  d.querySelectorAll('.opt').forEach(op => {
+    const o = (it.options || []).find(x => x.id === op.dataset.o);
+    op.onclick = async e => {
+      if (e.target.dataset.ov === 'img') { e.stopPropagation(); return showOnImage(o.image || it.image, o.sketch, o.label); }
+      if (e.target.dataset.ov === 'sp') { e.stopPropagation(); return showOnSpine(o.version, o.t ?? it.t); }
+      await post('respond', { item: it.id, choice: o.id, status: 'approved', comment: ta.value }); done();
+      if (o.version) showOnSpine(o.version, o.t ?? it.t, true);
+    };
+  });
+  d.querySelectorAll('[data-s]').forEach(b => b.onclick = async () => {
+    if (b.dataset.s === 'save') { await post('respond', { item: it.id, comment: ta.value, status: r.choice ? 'approved' : 'pending' }); return done(); }
+    if (b.dataset.s === 'changes' && !ta.value.trim() && !RESP.pins.length) { ta.focus(); toast('請寫一下要怎麼改（或在圖上畫、在動態上釘留言）'); }
+    await post('respond', { item: it.id, status: b.dataset.s, comment: ta.value }); done();
+  });
+  if (ta) ta.onchange = () => post('respond', { item: it.id, comment: ta.value });
+  return d;
+}
+
+/* ---------- 跟左邊標記工具連動 ---------- */
+async function showOnImage(path, strokes, label) {
+  if (narrow()) showPane('pImg');
+  const w = $('imgFrame').contentWindow;
+  for (let i = 0; i < 40 && !(w.annotApi); i++) await new Promise(r => setTimeout(r, 100));
+  if (!w.annotApi) return;
+  if (path) await w.annotApi.open(path);
+  w.annotApi.setExtra(strokes || [], label || '');
+}
+
+/* ---------- spine 預覽 ---------- */
+const sp = { gl: null, renderer: null, skel: null, anim: null, dur: 0, t: 0, playing: true, last: performance.now(), ver: null, half: 70, cam: null, pinMode: false, events: [] };
+const cv = $('spCv'), pcv = $('pinCv');
+function versions() { return (PLAN.spine && PLAN.spine.versions) || []; }
+function buildVersions(first) {
+  const sel = $('verSel'); const cur = sel.value; sel.innerHTML = '';
+  versions().forEach(v => { const o = document.createElement('option'); o.value = v.id; o.textContent = v.label; sel.append(o); });
+  const want = (versions().some(v => v.id === cur) && cur) || (PLAN.spine && PLAN.spine.default) || (versions()[0] || {}).id;
+  if (want) { sel.value = want; if (first || want !== (sp.ver && sp.ver.id)) loadVersion(want); }
+}
+$('verSel').onchange = () => loadVersion($('verSel').value);
+async function loadVersion(id, keepT) {
+  const v = versions().find(x => x.id === id); if (!v) return;
+  if (!sp.gl) { sp.gl = cv.getContext('webgl', { alpha: false, premultipliedAlpha: false, antialias: true }); sp.renderer = new spine.webgl.SceneRenderer(cv, sp.gl); requestAnimationFrame(loop); }
+  const gl = sp.gl;
+  const [jt, at] = await Promise.all([fetch('/file?path=' + encodeURIComponent(v.json)).then(r => r.text()), fetch('/file?path=' + encodeURIComponent(v.atlas)).then(r => r.text())]);
+  const dir = v.atlas.replace(/[^/]*$/, '');
+  const pages = {};
+  for (const line of at.split(/\r?\n/)) { const l = line.trim(); if (/\.(png|jpg|webp)$/i.test(l) && !l.includes(':')) pages[l] = null; }
+  for (const p of Object.keys(pages)) {
+    const img = new Image(); img.src = '/file?path=' + encodeURIComponent(dir + p); await img.decode();
+    pages[p] = new spine.webgl.GLTexture(gl, img);
+  }
+  const atlas = new spine.TextureAtlas(at, p => pages[p]);
+  const data = new spine.SkeletonJson(new spine.AtlasAttachmentLoader(atlas)).readSkeletonData(JSON.parse(jt));
+  sp.skel = new spine.Skeleton(data); sp.anim = data.findAnimation(v.anim || PLAN.spine.anim || data.animations[0].name); sp.dur = sp.anim.duration;
+  sp.events = [];
+  sp.anim.timelines.forEach(tl => { if (tl.events) tl.events.forEach(e => sp.events.push({ t: e.time, label: e.data.name })); });
+  sp.half = v.half || PLAN.spine.half || 0;
+  if (!sp.half) { sp.skel.setToSetupPose(); sp.skel.updateWorldTransform(); const o = new spine.Vector2(), s = new spine.Vector2(); sp.skel.getBounds(o, s, []); sp.cam = { x: o.x + s.x / 2, y: o.y + s.y / 2, h: Math.max(s.x, s.y) * 0.65 }; }
+  else sp.cam = { x: 0, y: 0, h: sp.half * 1.08 };
+  sp.ver = v; $('verSel').value = id; $('verNote').textContent = v.note || '';
+  if (!keepT) { sp.t = 0; }
+  buildTimeline(); sp.resize();
+}
+sp.resize = () => {
+  const r = $('spWrap').getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  for (const c of [cv, pcv]) { c.width = Math.max(1, Math.round(r.width * d)); c.height = Math.max(1, Math.round(r.height * d)); }
+};
+new ResizeObserver(() => sp.resize()).observe($('spWrap'));
+const HOLD = 0.5;
+function cycle() { return sp.dur + ($('hold').checked ? 2 * HOLD : 0); }
+function animT() { const h = $('hold').checked ? HOLD : 0; return Math.min(sp.dur, Math.max(0, sp.t - h)); }
+function setAnimT(a) { sp.t = a + ($('hold').checked ? HOLD : 0); }
+function camRect() {
+  const asp = cv.width / cv.height, h = sp.cam.h * 2 * +$('zoom').value, w = h * asp;
+  return { x: sp.cam.x - w / 2, y: sp.cam.y - h / 2, w, h };
+}
+function loop(now) {
+  const dt = Math.min(0.1, (now - sp.last) / 1000); sp.last = now;
+  if (sp.skel) {
+    if (sp.playing) { sp.t += dt * +$('speed').value; if (sp.t >= cycle()) sp.t = 0; }
+    const at = animT();
+    sp.skel.setToSetupPose(); sp.anim.apply(sp.skel, 0, at, false, [], 1, spine.MixBlend.setup, spine.MixDirection.mixIn); sp.skel.updateWorldTransform();
+    const gl = sp.gl, R = sp.renderer, c = R.camera, rc = camRect();
+    c.position.x = sp.cam.x; c.position.y = sp.cam.y; c.viewportWidth = rc.w; c.viewportHeight = rc.h;
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0.043, 0.051, 0.067, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    R.begin();
+    if ($('cell').checked && sp.half) { R.rect(true, -sp.half, -sp.half, 2 * sp.half, 2 * sp.half, new spine.Color(0.376, 0.471, 0.478, 1)); }
+    R.drawSkeleton(sp.skel, $('pma').checked);
+    if ($('cell').checked && sp.half) R.rect(false, -sp.half, -sp.half, 2 * sp.half, 2 * sp.half, new spine.Color(1, 0.8, 0.2, 0.6));
+    R.end();
+    $('tTxt').textContent = at.toFixed(2) + 's / ' + sp.dur.toFixed(2) + 's';
+    $('tlHead').style.left = (at / sp.dur * 100) + '%';
+    if (!scrubbing) $('scrub').value = Math.round(at / sp.dur * 1000);
+    drawPins(at);
+  }
+  requestAnimationFrame(loop);
+}
+let scrubbing = false;
+$('scrub').oninput = e => { scrubbing = true; pause(); setAnimT(+e.target.value / 1000 * sp.dur); };
+$('scrub').onchange = () => { scrubbing = false; };
+function pause() { sp.playing = false; $('bPlay').textContent = '▶'; }
+$('bPlay').onclick = () => { sp.playing = !sp.playing; $('bPlay').textContent = sp.playing ? '⏸' : '▶'; };
+$('bPrev').onclick = () => { pause(); setAnimT(Math.max(0, animT() - 1 / 30)); };
+$('bNext').onclick = () => { pause(); setAnimT(Math.min(sp.dur, animT() + 1 / 30)); };
+function showOnSpine(ver, t, keepPlaying) {
+  if (narrow()) showPane('pSp');
+  const go = () => { if (t != null) { setAnimT(+t); if (!keepPlaying) pause(); } };
+  if (ver && (!sp.ver || sp.ver.id !== ver)) loadVersion(ver).then(go); else go();
+}
+
+/* 時間軸:拍點、事件、留言 */
+function buildTimeline() {
+  const tl = $('tl'); tl.querySelectorAll('.mk,.pin').forEach(e => e.remove());
+  const add = (t, label, cls) => { const m = document.createElement('div'); m.className = 'mk ' + cls; m.style.left = (t / sp.dur * 100) + '%'; m.textContent = label; m.onclick = () => { pause(); setAnimT(t); }; tl.append(m); };
+  (PLAN.spine.beats || []).forEach(b => add(b.t, b.label, ''));
+  sp.events.forEach(e => add(e.t, '♪' + e.label, 'ev'));
+  myPins().forEach((p, i) => { const m = document.createElement('div'); m.className = 'pin'; m.style.left = (p.t / sp.dur * 100) + '%'; m.textContent = i + 1; m.title = p.text; m.onclick = () => { pause(); setAnimT(p.t); }; tl.append(m); });
+}
+function myPins() { return (RESP.pins || []).filter(p => !sp.ver || p.version === sp.ver.id); }
+function renderPins() {
+  const box = $('pins'); box.innerHTML = '';
+  const ps = myPins();
+  if (!ps.length) { box.innerHTML = '<span class="dim">（這個版本還沒有留言。按「📌 釘留言」再點畫面）</span>'; }
+  ps.forEach((p, i) => {
+    const d = document.createElement('div');
+    d.innerHTML = `<b>#${i + 1}</b><span class="dim">${Number(p.t).toFixed(2)}s</span><span style="flex:1">${esc(p.text)}</span><button>跳到</button><button>刪除</button>`;
+    const [bj, bd] = d.querySelectorAll('button');
+    bj.onclick = () => { pause(); setAnimT(p.t); };
+    bd.onclick = () => post('unpin', { id: p.id });
+    box.append(d);
+  });
+  if (sp.dur) buildTimeline();
+}
+function w2s(x, y) { const rc = camRect(); return [(x - rc.x) / rc.w * pcv.width, (1 - (y - rc.y) / rc.h) * pcv.height]; }
+function drawPins(at) {
+  const c = pcv.getContext('2d'); c.clearRect(0, 0, pcv.width, pcv.height);
+  const d = window.devicePixelRatio || 1;
+  myPins().forEach((p, i) => {
+    const near = Math.abs(p.t - at) < 0.05;
+    const [sx, sy] = w2s(p.x, p.y);
+    c.globalAlpha = near ? 1 : 0.25;
+    c.fillStyle = '#fc8181'; c.strokeStyle = '#000'; c.lineWidth = 2 * d;
+    c.beginPath(); c.arc(sx, sy, 10 * d, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#000'; c.font = `bold ${11 * d}px sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(i + 1, sx, sy);
+    if (near) { c.textAlign = 'left'; c.font = `bold ${12 * d}px "Microsoft JhengHei",sans-serif`; c.lineWidth = 4 * d; c.strokeStyle = 'rgba(0,0,0,.85)'; c.strokeText(p.text, sx + 14 * d, sy); c.fillStyle = '#ffd5d5'; c.fillText(p.text, sx + 14 * d, sy); }
+  });
+  c.globalAlpha = 1;
+}
+$('bPin').onclick = () => { sp.pinMode = !sp.pinMode; $('bPin').classList.toggle('on', sp.pinMode); $('spWrap').classList.toggle('pinmode', sp.pinMode); if (sp.pinMode) { pause(); toast('暫停在要留言的那一幀，點畫面上的位置'); } };
+let pendingPin = null;
+cv.addEventListener('click', e => {
+  if (!sp.pinMode || !sp.skel) return;
+  const r = cv.getBoundingClientRect(), rc = camRect();
+  const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+  pendingPin = { t: +animT().toFixed(3), x: +(rc.x + fx * rc.w).toFixed(2), y: +(rc.y + (1 - fy) * rc.h).toFixed(2) };
+  const pi = $('pinInput'); pi.style.left = Math.min(r.width - 230, e.clientX - r.left + 8) + 'px'; pi.style.top = (e.clientY - r.top + 8) + 'px'; pi.style.display = 'block'; pi.value = ''; pi.focus();
+});
+$('pinInput').addEventListener('keydown', async e => {
+  if (e.key === 'Enter' && e.target.value.trim() && pendingPin) {
+    await post('pin', { version: sp.ver.id, anim: sp.anim.name, ...pendingPin, text: e.target.value.trim() });
+    e.target.style.display = 'none'; pendingPin = null; toast('已釘留言'); sp.pinMode = false; $('bPin').classList.remove('on'); $('spWrap').classList.remove('pinmode');
+  }
+  if (e.key === 'Escape') { e.target.style.display = 'none'; pendingPin = null; }
+});
+
+let toastT = 0;
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => el.style.display = 'none', 3500); }
+
+(async () => { await loadBoards(); if (!NAME) { $('plan').innerHTML = '<div class="dim">還沒有看板。請 Claude 用 board.py 建一個。</div>'; return; } await poll(true); setInterval(poll, 3000); })();
+</script>
+</body>
+</html>
