@@ -624,3 +624,4 @@
 - `s4-rig-v8-headtilt-ac6v2.md` — chunk345:AC6v2 角度相位 lag(徑向,校準誤差 ≤0.004;v1 lag 0.0 是量法錯)、第三支動畫 Head_Tilt 抓到頭頂髮綁 chest → rest_head + 接縫底墊帶(AC3s_c 102→1)、gap_delta --opaque-only
 - `s4-rig-v9-armsway-ghost.md` — chunk346:第四支動畫 Arm_Sway(右袖未切 → 右臂限 Idle 幅)、AC10 幽靈複本閘(marker 渲染追像素來源,setup 負對照 0;band 2/foreign 25 校準)、rest 去重(setup 不變,三舊動畫幽靈 −30%)
 - `s4-rig-v10-force-dedup-hcut.md` — chunk347:rig_v9 吊牌/右手重影實際未解(色差判定漏一半)→ 結構判定強制去重 `s4_force_dedup.py`(band 0)+ **AC10t**(正對照 483→0,四動畫全 0)、**AC11h** 水平直切線閘 + rest_sleeve_r 下緣權重漸變(9.13→−0.66);羽化/逐列切兩法失敗原因
+- `s4-rig-v11-vcut.md` — chunk348:x=330 垂直切線 AC11v(幾何精確滑移閘,影像配準 1.67px 雜訊而棄)+ chain `anchor2` 第二錨(rest_sleeve_r 左緣綁 chest,s_scale 60):Arm_Sway 5.54→0.045px,四動畫無退步

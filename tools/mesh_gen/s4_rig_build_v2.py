@@ -106,6 +106,14 @@ def add_chain(sk, ch, atlas_dir):
         lo = int(math.floor(pos)); fr = pos - lo; fr = fr * fr * (3 - 2 * fr)
         Wt[k, lo] += 1 - fr
         if lo + 1 < len(seq): Wt[k, lo + 1] += fr
+    for an2 in ch.get('anchor2', []):
+        # chunk348:第二錨(例:rest_sleeve_r 左緣 x=330 與 rest_torso 硬切 → 左緣綁 chest)。
+        # f2 = 1 − smoothstep(0, 1, d2/s_scale2):線上 100% anchor2,s_scale2 px 外 0;其他權重按 (1−f2) 縮放。
+        d2 = seg_dist(Pimg, an2['line'][0], an2['line'][1]) / an2['s_scale']
+        f2 = 1.0 - np.clip(d2, 0, 1) ** 2 * (3 - 2 * np.clip(d2, 0, 1))
+        f2 = f2 * an2.get('strength', 1.0)
+        if an2['bone'] not in seq: seq = seq + [an2['bone']]; Wt = np.hstack([Wt, np.zeros((len(P), 1))])
+        j2 = seq.index(an2['bone']); Wt = Wt * (1 - f2)[:, None]; Wt[:, j2] += f2
     vout = []
     for k in range(len(P)):
         wx, wy = v1.sp(*Pimg[k]); infl = [(seq[q], Wt[k, q]) for q in range(len(seq)) if Wt[k, q] > 1e-4]
