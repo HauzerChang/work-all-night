@@ -1,8 +1,30 @@
 """曲線品質(S4 s4_rig_motion_metric 同口徑,改為一次性動畫):
 stall_frac = 每條 bone timeline(>=3 key)在「首尾 key 之間」|速度| < 峰值 10% 的時間比例平均;純正弦 ≈ 0.064-0.067。
 每個 key 都 ease 煞車(走走停停)會偏高。python scripts/motion_metric.py <skeleton.json> [anim]"""
-import sys, json
-sys.path.insert(0, r'C:/Users/user/.claude/skills/synced/29c8c397-035c-4924-b4ca-4c81a97d2921_6a1eed6d-66b8-4354-aaca-d9ca05219832/spine-ai-editor/assets')
+import sys, json, os
+try:
+    sys.stderr.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+
+
+def _curve_tools_dir():
+    """curve_tools.py 在 spine-ai-editor skill 的 assets/；環境變數 SPINE_AI_EDITOR_ASSETS 優先，否則在 ~/.claude 底下找。"""
+    env = os.environ.get('SPINE_AI_EDITOR_ASSETS')
+    if env:
+        if os.path.exists(os.path.join(env, 'curve_tools.py')):
+            return env
+        print(f'SPINE_AI_EDITOR_ASSETS={env} 底下沒有 curve_tools.py，改在 ~/.claude 底下找', file=sys.stderr)
+    home = os.path.join(os.path.expanduser('~'), '.claude')
+    for root in (os.path.join(home, 'skills'), os.path.join(home, 'plugins')):
+        for dp, dns, fns in os.walk(root):
+            dns[:] = [d for d in dns if d not in ('node_modules', '.git', '__pycache__', '.venv')]
+            if 'curve_tools.py' in fns and dp.replace('\\', '/').endswith('spine-ai-editor/assets'):
+                return dp
+    sys.exit('找不到 curve_tools.py：需要 spine-ai-editor skill，或設 SPINE_AI_EDITOR_ASSETS=<那個 skill 的 assets 資料夾>')
+
+
+sys.path.insert(0, _curve_tools_dir())
 import curve_tools as ct
 sk = json.load(open(sys.argv[1])); A = sk['animations'][sys.argv[2] if len(sys.argv) > 2 else 'win']
 dur = ct.anim_duration(A); fps = 240; res = {}

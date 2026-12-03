@@ -1,13 +1,14 @@
 ---
 name: spine-asset-request
-description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做切圖（有美術分層 PSD 直接綁骨；沒有就平圖拆件）與補圖（CPU 底版 → bridge／gpt 生圖），上骨、驗收並交付 spine 三檔＋分層 PSD。內含「結構標記工具」（人和 AI 在 PNG 上用彩色線互相標記部件、支點、動作）與「動態規劃看板」（圖片、spine 預覽、計畫清單在同一頁，負責人員批准、選版本、在動態上釘留言）。使用時機：「我想讓角色做XX動作」「素材不夠」「幫我補這塊缺口」「拆圖」「切圖補圖」「做 symbol 的 spine」「美術 PSD 綁骨」「標記結構」「結構標記工具」「用圖確認結構」「規劃看板」「動態規劃」「給負責人員確認」「拿美術的 PSD 驗證」時觸發。
+description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做切圖（有美術分層 PSD 直接綁骨；沒有就平圖拆件）與補圖（CPU 底版 → bridge／gpt 生圖），上骨、驗收並交付 spine 三檔＋分層 PSD。內附 Codex bridge（用本機已登入的 Codex 生圖，新使用者照說明自己架）。內含「結構標記工具」（人和 AI 在 PNG 上用彩色線互相標記部件、支點、動作）與「動態規劃看板」（圖片、spine 預覽、計畫清單在同一頁，負責人員批准、選版本、在動態上釘留言）。使用時機：「我想讓角色做XX動作」「素材不夠」「幫我補這塊缺口」「拆圖」「切圖補圖」「做 symbol 的 spine」「美術 PSD 綁骨」「標記結構」「結構標記工具」「用圖確認結構」「規劃看板」「動態規劃」「給負責人員確認」「拿美術的 PSD 驗證」「架 bridge」「bridge 有沒有在跑」「用 GPT／Codex 補圖」時觸發。
 ---
 
-# Spine 資產需求驅動切圖／補圖（v3.1，2026-12-03）
+# Spine 資產需求驅動切圖／補圖（v3.2，2026-12-03）
 
 > v1/v2：S4 研究排程（GitHub `HauzerChang/work-all-night` 分支 `claude/spine-s4-inpainting`，工具 `tools/mesh_gen/`，知識 `knowledge/s4-*.md`）。
 > v3：1070s **Symbol_M4（機關蛛）** 全程實戰——平圖拆件 26 輪 → 美術 PSD 交叉驗證 → 照美術 PSD 重建 6 輪交付；
 > 結構標記工具、動態規劃看板（5 個關卡，負責人員共回覆 2 次就批准交付）。v3.1 把以上整理成一條決策流程＋地雷總表。
+> v3.2：bridge 內附在 `assets/bridge/`（含 `bridge_ctl.py` 安裝／檢查／等結果），交給別人也能用自己的 Codex 帳號架起來；拿掉寫死的本機路徑。
 
 ## 先讀哪份
 
@@ -18,6 +19,7 @@ description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做
 | 要負責人員審結構／動作／交付、選版本 | `references/planning-board.md` |
 | **有美術分層 PSD**（首選路線） | `references/artist-psd-rebuild.md`＋`assets/m4_reference/`（`art_layers.py`、`build_rig_art.py`） |
 | 只有平圖，要自己拆 | `references/flat-decompose-playbook.md`＋`assets/m4_reference/` |
+| 要生圖：第一次架 bridge、確認有沒有在跑、交任務、取圖 | `references/bridge-setup.md`＋`assets/bridge/`（`bridge_ctl.py`） |
 | 決定部件怎麼拆、補圖補多少（兩條路線都要） | `references/artist-xval-lessons.md`（美術 house style 與 8 條規則） |
 | 預覽、渲染驗收、線上檢視器 | `references/preview-and-viewer.md` |
 | 換一個圖示要改哪些常數 | `assets/m4_reference/README.md` |
@@ -34,7 +36,7 @@ description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做
 
 ### 第 0 步：需求與偏好（一次問完）
 動畫名稱與長度、節奏拍點、能不能出格、盤面縮放（M4：原圖 ×0.0891＝盤面 1x px）、預覽勾不勾預乘 Alpha（1070s：**不勾**）、
-補圖用 CPU 還是生圖、交付格式（spine 三檔／分層 PSD／GIF／壓縮檔）、回覆語言。有沒有美術分層 PSD？**這題決定路線，最先問。**
+補圖用 CPU 還是生圖（要生圖就先 `bridge_ctl.py status` 看 bridge 架好沒、Codex 登入了沒）、交付格式（spine 三檔／分層 PSD／GIF／壓縮檔）、回覆語言。有沒有美術分層 PSD？**這題決定路線，最先問。**
 
 ### 第 1 步：結構確認（關卡 1，結構沒確認前不切、不生圖）
 1. 列部件草稿：照 `artist-xval-lessons.md` 的 house style（身體核心暗層、眼睛獨立、腳分大腿／小腿／爪、轉動件有安裝臂、外框暗線歸前件）。
@@ -52,7 +54,7 @@ description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做
 
 ### 第 3 步：做（依路線）
 - **路線 A**（`artist-psd-rebuild.md`）：`art_layers.py` 匯出＋關節 → `make_fx.py` → `build_rig_art.py` → 驗收 → `psd_spec_art.py`。
-- **路線 B**（`flat-decompose-playbook.md`）：`segment.py`（種子＋`force`）→ `audit_seg.py`／`audit_all.py` → `make_layers.py` → `fill_reveal.py` → bridge → `build_rig.py`。
+- **路線 B**（`flat-decompose-playbook.md`）：`segment.py`（種子＋`force`）→ `audit_seg.py`／`audit_all.py` → `make_layers.py` → `fill_reveal.py` → `bridge_prep.py` → 任務單進 bridge → `bridge_ctl.py wait` → `bridge_apply.py` → `build_rig.py`。
 - 動作參數（`build_rig.py` 的 `PARAMS`）兩條路線共用；路線 A 只覆寫差異（M4：倒牙 18°、`fang_up`）。
 
 ### 第 4 步：驗收（每輪自己跑完才給人看）
@@ -73,6 +75,7 @@ description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做
 - 結構、形狀、支點、方向說不清時**先畫圖再問**，問題一次放進同一張確認單。
 - 外部站台登入（drop.synthra.net 的 Cloudflare／Google）由使用者本人做，不代填。
 - 生圖素材上傳、分享頁面、推到 GitHub S4 分支之前先問。
+- bridge：資料夾不寫死（`bridge_ctl.py find` 找，找不到就問使用者放哪）；Codex 安裝與登入由使用者本人做；啟動 bridge、送出一批生圖之前先問（算在使用者的帳號）；同一個資料夾只跑一個 bridge。
 - Python 環境建在專案內（例 `m4/.venv`），不要放暫存區（會被清）；中文檔名用 `cv2.imencode(...).tofile()`，或改用 ASCII。
 
 ## 地雷總表（踩過的，依階段）
@@ -86,6 +89,7 @@ description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做
 | 補墊 | 張開時露出直邊暗板 | 嘴腔用凸包 → 只貼實際像素、往外漸淡 | playbook §2 |
 | 生圖 | 亮綠斑、紫邊 | Poisson 吃到洋紅 → Neumann 跳過＋去洋紅溢色 | playbook §3 |
 | 生圖 | 隱藏區多出花樣 | GPT 自己加結構 → 任務單寫「平滑延續、低細節、不新增結構」 | xval |
+| 生圖 | 任務一直不動、或進 `failed\` | bridge 沒開／有 STOP 檔／沒存到指定路徑／`00_style.md` 是別的專案 → `bridge_ctl.py status`、`wait` 印出的 log | bridge-setup |
 | 上骨 | 殼緣被腿拉開 | IK 轉整條大腿 → 貼殼緣的腳改 FK | playbook §4 |
 | 上骨（A） | 眼睛縮一半 | 眼睛和眼光共用縮放骨 → 眼睛另開不縮放骨 | rebuild |
 | 上骨（A） | 轉動時刃側露暗塊 | 安裝臂沒跟著轉 → 臂掛刃骨，整體位移用父層 mount 骨 | rebuild |

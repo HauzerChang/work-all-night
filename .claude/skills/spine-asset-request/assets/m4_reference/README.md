@@ -1,6 +1,6 @@
 # Symbol_M4 參考實作（2026-12-03 美術版交付）
 
-1070s Symbol_M4（機關蛛）實際跑過的腳本。原專案 `C:\Users\user\Desktop\1070s\spine-asset-request\m4\`（含 seg/、layers*/、bridge/、eval/ 等中間檔，`M4_交付報告.md` 有完整過程）。
+1070s Symbol_M4（機關蛛）實際跑過的腳本。原專案（作者電腦，別人那裡沒有）`C:\Users\user\Desktop\1070s\spine-asset-request\m4\`（含 seg/、layers*/、bridge/、eval/ 等中間檔，`M4_交付報告.md` 有完整過程）。
 Python 依賴：opencv-python-headless、numpy、scipy、pillow、psd-tools（環境建在專案內，例 `m4/.venv`）；Node：Playwright（渲染）、`psd/` 的 ag-psd（`npm ci`）。
 
 ## 腳本分類
@@ -8,7 +8,7 @@ Python 依賴：opencv-python-headless、numpy、scipy、pillow、psd-tools（�
 | 用途 | 路線 A（美術分層 PSD） | 路線 B（平圖拆件） |
 |---|---|---|
 | 圖層 | `art_layers.py`（匯出＋`art_geo.json` 關節） | `segment.py`＋`seeds.json` → `audit_seg.py`／`audit_all.py` → `make_layers.py` |
-| 補圖 | （`build_rig_art.py` 內建 root_backing 墊底） | `fill_reveal.py` → `bridge_prep.py` → bridge → `bridge_apply.py`；任務單範例 `bridge_briefs/` |
+| 補圖 | （`build_rig_art.py` 內建 root_backing 墊底） | `fill_reveal.py` → `bridge_prep.py` → bridge（`assets/bridge/`，見 `references/bridge-setup.md`）→ `bridge_apply.py`；任務單範例 `bridge_briefs/` |
 | 特效 | `make_fx.py`（眼光、玉紋光、掃光） | 同左 |
 | 綁骨 | `build_rig_art.py`（import `build_rig.py` 的 PARAMS 與工具函式） | `build_rig.py` |
 | 分層 PSD | `psd_spec_art.py` → `psd/export_psd.js` | `psd_spec.py` → `psd/export_psd.js` |
@@ -25,8 +25,8 @@ Python 依賴：opencv-python-headless、numpy、scipy、pillow、psd-tools（�
 **共用**
 - `geo.py`：格中心 `OX, OY`、`PIVOT`（各部件支點；轉動件支點用標記工具確認）、`FANG_TIP`；平圖路線還有 `LEGS`（根／膝／側）。
 - `build_rig.py`：`NAME`、`PARAMS`（動畫節奏）、`LEG_ORDER`、`FK_LEGS`、`TRIPOD`。
-- `render.js`：`NAME`、第一行 Playwright 路徑（本機路徑）；`harness.html` 要同資料夾的 `spine-webgl-3.8.js`（skill 內有：`assets/annotate/vendor/spine-webgl-3.8.js`，複製過去改名即可）。
-- `eval_rig.py`：`GAME`（盤面縮放 0.0891）、`HALF`（渲染畫布半寬 786）、`LIM`（出格範圍 730）、第 22–24 行寫死的原圖尺寸 1108×1111 與格中心 554／488、門檻；`motion_metric.py` 第 4 行 import 的 `curve_tools` 路徑（spine-ai-editor skill）。
+- `render.js`：`NAME`；Playwright 會自動找（專案 node_modules → ~/.claude 底下其他 skill 附帶的），都沒有就在專案 `npm i -D playwright && npx playwright install chromium` 或設 `PLAYWRIGHT_PATH`；`harness.html` 要同資料夾的 `spine-webgl-3.8.js`（skill 內有：`assets/annotate/vendor/spine-webgl-3.8.js`，複製過去改名即可）。
+- `eval_rig.py`：`GAME`（盤面縮放 0.0891）、`HALF`（渲染畫布半寬 786）、`LIM`（出格範圍 730）、第 22–24 行寫死的原圖尺寸 1108×1111 與格中心 554／488、門檻；`motion_metric.py` 要 spine-ai-editor skill 的 `curve_tools.py`（自動在 ~/.claude 底下找，或設 `SPINE_AI_EDITOR_ASSETS`）。
 - `--unit`（盤面縮放）、`--atlas-scale`。
 
 **路線 A**

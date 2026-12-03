@@ -20,7 +20,8 @@ Python：opencv-python-headless、numpy、scipy、pillow、psd-tools（**環境�
 - 用 `fill_reveal.py` 把補墊塗色跑完整動畫，**量出實際會露出的補圖區**，只把露出多的交給生圖。
 
 ## 3. 生圖補圖（bridge，`bridge_prep.py` / `bridge_apply.py`）
-- bridge 資料夾 `C:\Users\user\Desktop\bridge`；`briefs/00_style.md` 是別的專案，任務單要寫不適用；本系列規範見 `assets/m4_reference/bridge_briefs/m4_parts_style.md`。
+- bridge 資料夾用 `assets/bridge/bridge_ctl.py find` 找（M4 用的是作者電腦的 `Desktop\bridge`）；第一次架、交任務、等結果見 `bridge-setup.md`。
+- `briefs/00_style.md` 若是別的專案（共用 bridge 時常見，M4 當時是忍者 demo），任務單要寫不適用；系列規範從 `assets/bridge/parts_style_template.md` 起，實例 `assets/m4_reference/bridge_briefs/m4_parts_style.md`。
 - 輸入＝零件放純洋紅底、等比放大到 1536×1024；遮罩白＝只能畫這裡；附原圖參照。M4 四次任務 GPT 遮罩外 **0 像素變動**，不需對位。
 - 貼回：只取遮罩內；跳過 GPT 留空的洋紅（Poisson 時當 Neumann，否則解出亮綠斑）；縮圖時被洋紅染到的像素不採用；**去洋紅溢色**（R、B 都高於 G 25 以上 → 壓回 G+12）。
 - 任務單要講清楚結構（「倒牙尖底下沒有關節/軸座」），並要求隱藏區**平滑延續、低細節**（GPT 會自己加花樣）。

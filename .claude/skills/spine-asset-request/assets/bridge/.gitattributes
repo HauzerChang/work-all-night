@@ -1,0 +1,2 @@
+# .cmd 檔保留 CRLF（LF 結尾的批次檔 goto 會失常）
+*.cmd -text

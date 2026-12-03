@@ -1,8 +1,25 @@
 // M4 headless 渲染(沿用 S4 s4_rig_render.js 作法):逐幀輸出透明底 PNG + 每幀骨骼量測
 // node scripts/render.js <spineDir> <outDir> [frames=24] [anim=win] [renderScale=0.5]
 // 環境變數 PER_SLOT=1 另輸出每 slot 單獨渲染(接縫閘 AC3s 用)
-const PW = 'C:/Users/user/.claude/plugins/synced/29c8c397-035c-4924-b4ca-4c81a97d2921_6a1eed6d-66b8-4354-aaca-d9ca05219832/lula/skills/asset-usage-audit/scripts/node_modules/playwright';
-const { chromium } = require(PW); const fs = require('fs'), path = require('path');
+const fs = require('fs'), path = require('path');
+// Playwright 來源順序：環境變數 PLAYWRIGHT_PATH → 專案（目前目錄）或腳本旁的 node_modules → ~/.claude 底下其他 skill／外掛附帶的
+function loadPlaywright() {
+  for (const t of [process.env.PLAYWRIGHT_PATH, 'playwright', 'playwright-core'].filter(Boolean)) {
+    try { return require(require.resolve(t, { paths: [process.cwd(), __dirname] })); } catch (e) {}
+  }
+  const home = path.join(require('os').homedir(), '.claude'), stack = [path.join(home, 'plugins'), path.join(home, 'skills')];
+  while (stack.length) {
+    const d = stack.pop(); let ents; try { ents = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { continue; }
+    for (const e of ents) {
+      if (!e.isDirectory() || e.name === '.git') continue;
+      const p = path.join(d, e.name);
+      if (e.name === 'node_modules') { const pw = path.join(p, 'playwright'); if (fs.existsSync(path.join(pw, 'package.json'))) { try { return require(pw); } catch (err) {} } continue; }
+      stack.push(p);
+    }
+  }
+  console.error('找不到 Playwright：在專案裡 `npm i -D playwright && npx playwright install chromium`，或設 PLAYWRIGHT_PATH=<.../node_modules/playwright>'); process.exit(1);
+}
+const { chromium } = loadPlaywright();
 (async () => {
   const [dir, out, nf = '24', anim = 'win', rsArg = '0.5'] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
   const rs = +rsArg, NAME = 'symbol_m4';
