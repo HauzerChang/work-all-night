@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 344(2026-12-03)**:排程觸發,bridge 第三輪未到 → rig_v7:**尾巴暗點真因 = 無主像素**(原圖有毛、但所有圖層 α<128;setup 就可見,不是隱藏區補圖問題)。新 `s4_orphan_claim.py`(環 ≥99% 目標件且 ≥25% setup 可見才認領,排除腿/靴口關節縫)、**AC9r** `s4_render_holes.py`、**AC3b_ref** `s4_gap_delta.py` + eval `--setup-gap-ref 3634`(補洞後 setup 基準假性 fail 的修正,逐幀 0 新增)。採 **r5**:渲染孔 Swish 455→107(−76%)、Idle 578→144,AC3s_c 17/1、AC5t 0.082,其餘閘同 v6。直切閘校準失敗而棄。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴(併入前跑 `s4_fragment_reassign.py --dry`、`s4_hidden_black_fix.py`、`s4_hidden_gap_fill.py`、`s4_orphan_claim.py`,之後曝光圖→gate→patch_fill);
+> (2) 否則:**尾巴上緣灰紫帶/水平直切**(髮下形狀:可試以 bridge 單條尾巴輪廓或 shape prior 決定 α,需可校準的閘 —— 直線段長法已證無效,可改「輪廓曲率 vs 可見毛邊分佈」或「髮色相似度」);**AC5b 收斂**(36.4>34.4);**AC6 Swish lag 0.0 查因**;第三支動畫(例:頭部/耳朵動作)驗泛化。一鍵:`EVAL_ARGS="--tails-range 29.3,73 --face-range 0.5,4" bash tools/mesh_gen/s4_data/chunk60/rig_v7/run.sh <tag> <spine-webgl.js> <work> Tail_Swish 24`(Idle:省略 EVAL_ARGS、`Idle 12`;run.sh 已預設 `--setup-gap-ref 3634` 並跑 AC9r/AC5c);改版後務必 `s4_gap_delta.py <ref fr> <new fr>`;
+> (3) 等使用者本機(同 337):`python tools/mesh_gen/s4_bridge_sync.py push "C:\Users\user\Desktop\切圖補圖研究\bridge"` → 跑完 `pull ... --round 3` → push。見 `log/s4-2026-12-03-344.md`、`knowledge/s4-rig-v7-orphans.md`。
+
 > **chunk 343(2026-12-02)**:排程觸發,bridge 第三輪未到 → rig_v6:**AC5 隱藏區紋理**。新 **曝光圖** `s4_exposed_hidden.py`(Swish 隱藏 65k px 中 34k 會被看見)、**AC5t 紋理閘** `s4_texture_gate.py`(校準 neg 0.027 / TELEA 0.595 / 裂線 0.892)、**exemplar+EM 補圖** `s4_patch_fill.py`(foreign 色、殘留細暗線、**α 半透明裂縫**)、AC5c `s4_render_crack.py`。採 **r5**:AC5t 0.195→0.094 ✅、渲染裂線 86.7→27.9、Idle AC3s_c 8→1,其餘閘與 rig_v5 相同;**AC5b 36.4 > 34.4 邊際未過**。
 > **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → `s4_bridge_verify.py` 驗 08–13 → 單條尾巴(併入前跑 `s4_fragment_reassign.py --dry`、`s4_hidden_black_fix.py`、`s4_hidden_gap_fill.py`,之後重跑 `rig_v6/fill.sh` 流程:曝光圖→gate→patch_fill);
 > (2) 否則:**AC5b 收斂**(目標區邊界羽化/EM 投票擴 2px 混合)、**white-hat 殘線**(手部亮輪廓)、更深 α 洞孤點;**其他件曝光圖**(sash_train/sleeve_left/hair_main 跑 `s4_exposed_hidden.py --slot` + gate);AC6 徑向版;尾尖頂端水平直切(shape completion)。一鍵:`EVAL_ARGS="--tails-range 29.3,73 --face-range 0.5,4" bash tools/mesh_gen/s4_data/chunk60/rig_v6/run.sh <tag> <spine-webgl.js> <work> Tail_Swish 24`(Idle:省略 EVAL_ARGS、`Idle 12`);

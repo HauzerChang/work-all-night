@@ -16,6 +16,7 @@ ap=argparse.ArgumentParser();ap.add_argument('d')
 # chunk342:第二支動畫(Tail_Swish 等)用不同的「有在動」意圖區間;預設 = Idle 原門檻
 ap.add_argument('--tails-range',default=None,help='lo,hi(per-slot px);預設 Idle [2.2,14.75]')
 ap.add_argument('--face-range',default='0.8,4')
+ap.add_argument('--setup-gap-ref',type=int,default=None,help='chunk344:AC3b 基準改用此 setup 縫量(orphan claim 補回原圖洞後 setup 縫變小,用補前 rig 的 setup_gap_px 當基準;另以 s4_gap_delta.py 逐幀驗 0 新增)')
 a=ap.parse_args();d=a.d.rstrip('/')
 src=cv2.imread('assets/jiuwei_yanlian_char_crop.png')
 fr=[cv2.imread(f,-1) for f in sorted(glob.glob(d+'/f*.png'))]
@@ -37,7 +38,9 @@ def gaps(img):
     fa=(img[:,:,3]>=128).astype(np.uint8)
     g=(cv2.morphologyEx(fa,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8))>0)&(fa==0);g[888:]=False
     return int(g.sum())
-g_setup=gaps(su);net=[]
+g_setup=gaps(su)
+if a.setup_gap_ref is not None: g_setup=max(g_setup,a.setup_gap_ref)
+net=[]
 holes=[];hole_masks=[];seams=[];seam_masks=[];seam_comps=[];DEPTH=5.0
 for f in fr:
     fa=(f[:,:,3]>=128).astype(np.uint8)
