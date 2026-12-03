@@ -1,196 +1,117 @@
 ---
 name: spine-asset-request
-description: 根據使用者描述的 spine 動畫需求(想做什麼動作/轉向/表情),判斷現有素材夠不夠用,不夠就自動驅動切圖(PSD-first)與補圖(CPU baseline / gpt-image-2)pipeline,產出可直接用的 spine 資產。使用時機:使用者說「我想讓角色做XX動作」「這個轉向現在的素材不夠」「幫我補這塊缺口」「這個動畫需要新的部件」等,牽涉到 spine 資產本身要不要新增/修改切圖或補圖時觸發。
+description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做切圖（有美術分層 PSD 直接綁骨；沒有就平圖拆件）與補圖（CPU 底版 → bridge／gpt 生圖），上骨、驗收並交付 spine 三檔＋分層 PSD。內含「結構標記工具」（人和 AI 在 PNG 上用彩色線互相標記部件、支點、動作）與「動態規劃看板」（圖片、spine 預覽、計畫清單在同一頁，負責人員批准、選版本、在動態上釘留言）。使用時機：「我想讓角色做XX動作」「素材不夠」「幫我補這塊缺口」「拆圖」「切圖補圖」「做 symbol 的 spine」「美術 PSD 綁骨」「標記結構」「結構標記工具」「用圖確認結構」「規劃看板」「動態規劃」「給負責人員確認」「拿美術的 PSD 驗證」時觸發。
 ---
 
-# Spine 資產需求驅動切圖/補圖(2026-09-04 建立;2026-12-02 v2 加入「Spine 動態實證」)
+# Spine 資產需求驅動切圖／補圖（v3.1，2026-12-03）
 
-> 這是 S4(切圖+補圖研究排程,分支 `claude/spine-s4-inpainting`)成果的**應用層封裝**——把
-> 已驗證的個別工具串成一套「使用者說需求 → 自動判斷缺口 → 驅動對應工具 → 自我驗證」的流程。
-> 不是重新發明能力,是把 `tools/mesh_gen/` 底下已經量化驗證過的工具接起來用。
-> **初步版**:目前流程需要 Claude 逐步人工判斷「缺口屬於哪一類」,還沒有全自動的「影片→
-> 規格」反推器(那是路線圖上的 S1,尚未建成,見 `Spine能力鍛鍊計畫.md`)。
+> v1/v2：S4 研究排程（GitHub `HauzerChang/work-all-night` 分支 `claude/spine-s4-inpainting`，工具 `tools/mesh_gen/`，知識 `knowledge/s4-*.md`）。
+> v3：1070s **Symbol_M4（機關蛛）** 全程實戰——平圖拆件 26 輪 → 美術 PSD 交叉驗證 → 照美術 PSD 重建 6 輪交付；
+> 結構標記工具、動態規劃看板（5 個關卡，負責人員共回覆 2 次就批准交付）。v3.1 把以上整理成一條決策流程＋地雷總表。
 
-## 何時用這個 skill
+## 先讀哪份
 
-使用者描述一個**想要的 spine 動畫效果**(不是直接給程式指令),例如:
-- 「我想讓這個角色轉身,露出側面」
-- 「這個開獎動畫我想加一個角色眨眼的表情」
-- 「這隻手現在動不了,我想讓它單獨甩動」
-- 「這個部位露出來的時候好像缺一塊」
+| 情況 | 讀 |
+|---|---|
+| 開工、要跟負責人員確認結構／偏好／審核方式 | `references/collaboration.md`（關卡設計、人力預算、M4 實際來回） |
+| 要畫圖給人看、或讀人畫的標記 | `references/annotate-tool.md` |
+| 要負責人員審結構／動作／交付、選版本 | `references/planning-board.md` |
+| **有美術分層 PSD**（首選路線） | `references/artist-psd-rebuild.md`＋`assets/m4_reference/`（`art_layers.py`、`build_rig_art.py`） |
+| 只有平圖，要自己拆 | `references/flat-decompose-playbook.md`＋`assets/m4_reference/` |
+| 決定部件怎麼拆、補圖補多少（兩條路線都要） | `references/artist-xval-lessons.md`（美術 house style 與 8 條規則） |
+| 預覽、渲染驗收、線上檢視器 | `references/preview-and-viewer.md` |
+| 換一個圖示要改哪些常數 | `assets/m4_reference/README.md` |
+| S4 研究工具（`tools/mesh_gen/`）、S4 排程紀錄規則 | `references/s4-v2-workflow.md`（v2 原文）＋文末摘要 |
 
-## 核心流程
+## 決策流程
 
-### 第 0 步:讀懂需求,定位牽涉的 slot/attachment
-
-1. 用 `spine_inspector.html` 的 `window.spineTool` API(`getState()`/`listAnimations()`/
-   `getMeshData()`等,見 `CLAUDE.md`「Phase-2 API」章節)或直接讀 spine JSON,列出現有骨架
-   /slots/attachments,找出需求牽涉哪個(或哪些)slot。
-2. 若專案有對應的來源 PSD(見 `knowledge/s4-psd-contract.md`),同時打開確認圖層結構
-   ↔ slot 的既有對應關係(`knowledge/s4-psd-inplace-edit.md` 有既有案例參考)。
-
-### 第 1 步:分類缺口(決定走哪條路)
-
-依 `knowledge/s4-inpaint-taxonomy.md` 的既有分類法判斷:
-
-| 缺口類型 | 判斷方式 | 對應動作 |
-|---|---|---|
-| **A. 部件已存在,只是沒被單獨拆成 slot** | PSD 有分層,但該部位跟別的部位黏在同一張圖層 | 走「切圖」(第2步) |
-| **B. 部件已拆出但露出時有缺口/破綻,且動態下不能露餡(1b)** | 該 slot 已存在,遮擋物拿掉/轉向後某塊區域會透明或不完整,但只要求「不穿幫」 | 走「補圖-CPU優先」(第3步) |
-| **C. 缺口需要精確重現特定內容(1a 需表演)** | 例如需要眨眼、特定表情、特定紋理必須正確,不能只是「看起來合理」 | 走「補圖-生成式」(第3步,但驗收標準不同,見下方⚠️) |
-| **D. 需要原圖不存在的視角(情境2,視角外推)** | 例如水平轉向要露出圖裡完全沒畫過的側面/背面 | **目前無解**,見下方「無法自動處理的情況」 |
-
-### 第 2 步:切圖(缺口類型 A)
-
-```bash
-python3 tools/mesh_gen/psd_slice.py <psd> -o <out_dir>          # 切出各圖層 PNG + manifest
-python3 tools/mesh_gen/atlas_crop.py <out_dir>/<layer>.png ...  # 併入 atlas(注意 derotate 方向)
 ```
-- 驗收:`psd_slice.py` 內建的重組無損閘(合成 + 貼回原 composite 比對)必須 PASS。
-- 若 PSD 沒有分層(平圖):**既有結論是無法自動拆件**(見 `CLAUDE.md`「誠實界定」段落)。
-  **⚠️ 有一個尚未驗證的新候選路徑**(chunk 38,見 `knowledge/s4-genielabs-spine-ai-knowledge.md`):
-  用生成式模型(候選17已打通的 gpt-image-2)把角色**重繪**成「部件已分離、留白間距、白底」
-  的新版面(這是生成式模型擅長的任務,不是要求它「分割」原圖),再用簡單的 OpenCV
-  connected-components 切開重繪後的乾淨版面——比直接對糾纏原圖做語意分割容易得多。此思路
-  來自外部開源專案知識萃取(**⚠️ 該專案授權 PolyForm Noncommercial 禁止商業使用,只能借
-  思路重新實作,絕不可複製其程式碼**,本專案〔lula slot game〕屬商業用途)。**在對本專案
-  素材做過合成真值驗證(比照既有補圖閘的校準紀律)之前,不要假設這招可行**,回報使用者前
-  先誠實標註「未驗證候選」。若使用者不想先驗證,直接回報:需要美術提供分層檔,或走 S5
-  (骨架半自動)路線(比 S4 範圍大,不在本 skill 內)。
-
-### 第 3 步:補圖
-
-**優先序:CPU baseline → 1b 驗收 → 不夠才上生成式。**理由:CPU 免費、秒級;1b(防穿幫)
-標準下,既有研究(`knowledge/s4-inpaint-1b-lenient-gate.md`)證實機械紋理等「看起來補不動」
-的材質其實 1b 都能過。
-
-1. **先跑 CPU baseline + 1b 閘**:
-   ```python
-   from inpaint_eval import score_candidates, select_best
-   scored = score_candidates(holed_rgba, mask, mode="interior")  # 或 "edge"
-   best = select_best(scored)  # 1b 分數盲選
-   ```
-   `best["pass"]` 為 True → 直接用 `psd_inplace_patch.patch_layer_auto()` 寫回 PSD,完成。
-
-2. **1b fail,或缺口屬於類型 C(需要精確表演)** → 才考慮候選17(gpt-image-2):
-   - **⚠️ 先讀 `knowledge/s4-inpaint-candidate17-gptimage2.md`**:目前已知逐像素 1a 分數
-     (ssim/premult_mae)對生成式輸出可能不公平(生成內容風格對但幾何形狀不同,肉眼看不出
-     破綻但分數判 fail)。**驗收請優先用 1b 自我參照分數或 vision-proxy 判定**,不要單靠
-     1a ssim 就判定「gpt-image-2 補不好」。
-   - 兩種呼叫方式:
-     - **無人自動(排程/批次)**:`tools/mesh_gen/s4_openai_client.py` 的 `edit_image()`,
-       key 從環境變數 `OPENAI_API_KEY` 讀(需先確認此環境的網路政策已放行
-       `api.openai.com`,見 `log/s4-2026-09-04-034.md`/`035.md` 的阻塞排除紀錄)。
-     - **有人互動(即時調整 prompt/mask)**:`tools/mesh_gen/s4_ai_viewer.html`,瀏覽器打開
-       即可用,key 由使用者自己貼(存本機 localStorage,不經過任何伺服器)。
-   - 每次呼叫都會自動記錄用量到 `tools/mesh_gen/s4_data/openai_usage.jsonl`,用
-     `tools/mesh_gen/s4_usage_dashboard.html` 檢視。**每次呼叫都是真實花費**,batch 跑多個
-     案例前,先讓使用者知道大概要打幾次。
-   - 生成結果**可能有像素漂移/縮放**(`knowledge/s4-gptfill-plugin-knowledge.md` §3),
-     目前 `s4_openai_client.py`/`s4_ai_viewer.html` **都還沒做像素對位**——結果貼回前,
-     用視覺比對(`psd_preview.html` 差異熱圖,或直接肉眼比對)確認接縫沒有明顯漂移,
-     漂移明顯就不能直接套用,需要先做對位(尚未實作,是候選17後續工作項)。
-
-### 第 4 步:寫回 + 真實場景驗證
-
-```bash
-python3 tools/mesh_gen/psd_inplace_patch.py <psd> --layer <name> --auto   # 寫回 PSD(統一座標系)
-python3 tools/mesh_gen/atlas_crop.py ...                                  # 重新出 atlas
-python3 tools/mesh_gen/atlas_patch.py ...                                 # 貼回真實 spine atlas
-```
-用 `tools/mesh_gen/s4_spine_render_harness.html`(多頁 atlas 支援)或 `spine_inspector.html`
-(單頁 atlas)跑動畫時間軸截圖,肉眼(或 `s4_award_screenshot_compare.py` 全場景像素比對)
-確認新素材在真實動畫尺度下沒有露餡/接縫/色差。
-
-### 第 4b 步:Spine 動態實證迴圈(v2,chunk 337–339 驗證)
-
-**素材「靜態拼得回原圖」不代表「動起來不穿幫」。**切圖/補圖完成後,一定要真的上骨架、播動畫、量化。
-每次至少 3 輪 build → render → eval → fix,在紀錄裡用表格列每輪指標。
-
-```bash
-# 1) 建 spine(v1 底 + v2 後處理:平滑曲線 / 骨鏈 weighted mesh / 換圖層來源)
-python3 tools/mesh_gen/s4_rig_build_v2.py --cfg <cfg.json> --out <spine_dir>
-# 2) headless 渲染(PER_SLOT=1 另輸出每 slot 單獨渲染,接縫閘需要)
-#    runtime:raw.githubusercontent.com/EsotericSoftware/spine-runtimes/3.8/spine-ts/build/spine-webgl.js
-PER_SLOT=1 node tools/mesh_gen/s4_rig_render.js <spine_dir> <frames_dir> <spine-webgl.js> 12
-# 3) 評估 + 定位
-python3 tools/mesh_gen/s4_rig_eval.py <frames_dir>            # report.json / sheet.png(洋紅=縫)/ idle.gif
-python3 tools/mesh_gen/s4_rig_hole_probe.py <frames_dir> <spine_dir> 3 4   # 縫屬於哪一層
-python3 tools/mesh_gen/s4_rig_motion_metric.py <spine_dir>/jiuwei.json    # 曲線品質
+需求＋偏好(第一天收齊) → 關卡1 結構確認 → 選路線 ─┬─ A 美術分層 PSD → 匯出圖層、算關節、綁骨、AI 只墊美術沒畫的縫
+                                                  ├─ B 只有平圖 → 切件 → CPU 補墊 → 量露出 → bridge 生圖 → 上骨
+                                                  └─ C 平圖但結構複雜 → 先問「能不能請美術拆」（M4：B 走 26 輪、A 只要 6 輪）
+            → 自動驗收（不讓人當檢查器）→ 關卡2 動態審核（候選做成版本對照）→ 關卡3 交付驗收 → 批准才換 output、舊版封存
 ```
 
-**驗收閘(都已用正/負對照校準過)**
-| 閘 | 門檻 | 意義 |
+### 第 0 步：需求與偏好（一次問完）
+動畫名稱與長度、節奏拍點、能不能出格、盤面縮放（M4：原圖 ×0.0891＝盤面 1x px）、預覽勾不勾預乘 Alpha（1070s：**不勾**）、
+補圖用 CPU 還是生圖、交付格式（spine 三檔／分層 PSD／GIF／壓縮檔）、回覆語言。有沒有美術分層 PSD？**這題決定路線，最先問。**
+
+### 第 1 步：結構確認（關卡 1，結構沒確認前不切、不生圖）
+1. 列部件草稿：照 `artist-xval-lessons.md` 的 house style（身體核心暗層、眼睛獨立、腳分大腿／小腿／爪、轉動件有安裝臂、外框暗線歸前件）。
+2. 在**動態規劃看板**開關卡 1，左欄嵌**結構標記工具**：部件區塊、支點圈、動作箭頭、z 順序、問題卡（附建議答案與草圖）。
+3. 讀 `annotate_data/<圖>/latest_user.json`，把理解畫回去一次；對方點頭才開工。
+   M4 教訓：倒牙結構用文字＋A/B 選項來回 5 次還改錯；改用標記工具後一次標對（黃線＝倒牙尖、綠圈＝支點）。
+
+### 第 2 步：缺口分類
+| 類型 | 判斷 | 做法 |
 |---|---|---|
-| AC1 setup 保真 | 色差 ≤6、IoU ≥0.97 | 靜止姿勢 = 原圖 |
-| AC2 loop 閉合 | 首尾幀差 ≤2 | 循環無跳 |
-| **AC3s 接縫(主閘)** | 每幀 ≤60px、最大連通 <25 | 部件之間真正裂開的縫(已扣掉部件自身天然縫、外輪廓凹角)。對照:不動=0、錯位 25px=284 |
-| AC4 有在動 | 臉 0.8–4px、尾巴 p95 1.5–10px | 光流,已用已知平移校準 |
-| stall_frac | 越低越好(純正弦 0.067) | 「每個 key 都煞車」的走走停停;validator_v1 的 stiffness 量不到這個 |
-| AC5 隱藏區階梯 | p90 ≤1.5×天然紋理基線 | `s4_hidden_step_metric.py`;小件取樣不足時改目視 |
+| A. 部件存在但沒拆開 | 有分層 PSD → 用圖層；平圖 → 拆件 | 路線 A／B |
+| B. 被遮住處要補，只求動態不穿幫（1b） | 動畫會露出但不需表演 | CPU 底版；美術版只墊暗色 |
+| C. 露出後要精確內容（1a） | 眨眼、看得見的結構 | 生圖（bridge） |
+| D. 原圖沒有的視角 | 轉身、背面 | 回報需要美術或規避，不硬做 |
 
-⚠️ 舊 AC3(只看透明洞)會把「尾毛/髮絲之間本來就有的空隙隨擺動移位」誤判為穿幫,只當報表,不要拿來決策。
-⚠️ **不透光的裂線**(兩層顏色接不上、補墊硬邊)AC3s 量不到 → 每輪都要看 `sheet.png` 和關鍵部位放大。
+### 第 3 步：做（依路線）
+- **路線 A**（`artist-psd-rebuild.md`）：`art_layers.py` 匯出＋關節 → `make_fx.py` → `build_rig_art.py` → 驗收 → `psd_spec_art.py`。
+- **路線 B**（`flat-decompose-playbook.md`）：`segment.py`（種子＋`force`）→ `audit_seg.py`／`audit_all.py` → `make_layers.py` → `fill_reveal.py` → bridge → `build_rig.py`。
+- 動作參數（`build_rig.py` 的 `PARAMS`）兩條路線共用；路線 A 只覆寫差異（M4：倒牙 18°、`fang_up`）。
 
-**症狀 → 修法對照(實戰驗證過)**
-| 症狀 | 根因 | 修法 |
-|---|---|---|
-| 動作走走停停 | 每個 key 都 ease 煞車 | cfg `smooth:true`(curve_tools.catmull_smooth,穿透式切線) |
-| 大塊件(整片尾巴、長髮)擺動時裂縫 | 整塊剛體旋轉,遠端位移過大 | cfg `chains`:轉 weighted mesh,**錨在貼身骨**(hip/head),沿骨鏈 根→中→尖 加相位 lag |
-| 兩個切件交界在轉動時裂開 | 切線只有單向重疊 | 切線兩側都要互相重疊 ≥8px(例:`rest_split_v2`) |
-| 前件擺動露出後件的亮/暗硬邊 | 被遮區補墊顏色與可見區接不上 | `s4_seam_harmonize.py --parts <ids>`(自寫 Poisson;**cv2.seamlessClone 此用法無效**) |
-| 站姿腿一擺,腳在地上滑 | 腿從髖整條旋轉 | 靴/腳轉 weighted mesh,**錨 root(地面線)**,往上漸變到腿骨 |
-| 交叉雙腿,後腿被擋段缺失 | 切圖只切到可見兩段 | `s4_boot_complete.py`:對稱物件用另一側**鏡像逐列重採樣**補完(全域剛體擬合對細長物件不穩) |
-| 同一部位中間出現裂線 | **切件歸屬錯**(一個部位被分到兩層) | 找原圖暗摺線重新歸屬,例 `s4_thigh_reassign.py`;不是補圖問題 |
+### 第 4 步：驗收（每輪自己跑完才給人看）
+`render.js`（PER_SLOT=1）→ `eval_rig.py`：AC1 首尾＝靜態圖（色差 ≤6、IoU ≥0.97）、AC3s 接縫（≤60px／連通 <25）、AC4 盤面看得見、
+不出格、高潮時間、轉動件尖端不交叉、曲線不煞車。再逐幀目視接縫（盲點：腳根被拉開時墊底是暗色，AC3s 量不到）。細節見 `preview-and-viewer.md`。
 
-**經驗法則**
-- 先量後修:先給要動的骨加測試幅度,看 AC3s 炸在哪裡,再決定是骨架結構、切件歸屬,還是補圖的問題。
-- 改善要用**對照組**歸因(例:同設定換回原素材),避免把功勞算錯。九尾狐案例中,±1.5° 時改善主要來自「腳錨地」,補靴要到 ±3° 才看得出效果(120 vs 12)。
-- 找出能擺多大:逐步加幅度到失敗,把上限寫進紀錄(九尾狐雙腿:±3° 以內安全,±4° 要再補大腿)。
+### 第 5 步：審核與交付（關卡 2、3）
+- 候選做成不同 spine 版本放進看板 `versions`，問題卡的選項連到版本（M4：倒牙 14°/18°、上移 22/40px）。
+- 交付：spine 三檔（json／atlas／png）＋單檔預覽頁＋分層 PSD（psd-tools 重開核對）＋壓縮檔＋報告（開頭放目前交付摘要與重跑指令）。
+- **看板關卡批准後才換 `output/`**；舊版搬到 `_archive/deliver_<版>/`。
 
-### 第 4c 步:生成式補圖走 bridge(本機 Codex/GPT,無 API key 時)
+### 第 6 步：有美術正確答案時
+`xval.py` 比對歸屬與補圖範圍／內容，新發現補進 `artist-xval-lessons.md`；接著評估直接改走路線 A。
 
-雲端沒 key 時,用任務包 + 本機搬運:`s4_bridge_round3.py` 這類產生器出 `bridge/briefs/todo/*.md` + 遮罩 →
-使用者本機 `python tools/mesh_gen/s4_bridge_sync.py push <bridge資料夾>` → 跑完 `pull ... --round N` → push →
-排程偵測 `chunk60/filled_round{N}/` 後用 `s4_bridge_verify.py` 驗收(三態判定)再併入。
-任務不限挖洞補圖,也可以「生成新素材」(例:單條狐尾去背圖,讓逐條上骨)。
-遮罩要**貼著輪廓往外擴一條窄帶**;遮罩形狀不當(長條、大矩形)是過去被拒收的主因,不是模型能力不夠。
+## 守則（一定要遵守）
+- 預覽一律**不勾預乘 Alpha**（1070s `premultipliedAlpha=false`）；atlas 仍要做預乘縮圖、透明區只留 2px 自身色。
+- **不可替負責人員在看板上作答或批准**（含測試）；測功能另建測試看板，測完刪除。
+- 結構、形狀、支點、方向說不清時**先畫圖再問**，問題一次放進同一張確認單。
+- 外部站台登入（drop.synthra.net 的 Cloudflare／Google）由使用者本人做，不代填。
+- 生圖素材上傳、分享頁面、推到 GitHub S4 分支之前先問。
+- Python 環境建在專案內（例 `m4/.venv`），不要放暫存區（會被清）；中文檔名用 `cv2.imencode(...).tofile()`，或改用 ASCII。
 
-### 第 5 步:記錄
+## 地雷總表（踩過的，依階段）
 
-若在 S4 排程分支(`claude/spine-s4-inpainting`)下執行,依 `RULES.md`/`prompts/run_s4.md`
-更新 `STATE_S4.md` + 寫 `log/s4-*.md`;新發現的可轉移知識寫 `knowledge/s4-*.md` 並在
-`knowledge/README.md` 尾端 append。若在主排程或一般互動 session 下執行,依當下情境記錄
-即可,不用套用 S4 專屬檔案隔離契約。
+| 階段 | 症狀 | 根因 → 解法 | 詳見 |
+|---|---|---|---|
+| 結構 | 倒牙改錯方向，來回 5 次 | 用文字猜結構 → 標記工具標尖端與支點 | collaboration |
+| 切件 | 同一圓柱被切成兩層、殼緣跟著頭走 | watershed 沿高光切 → `seeds.json` 的 `force` 多邊形 | playbook §1 |
+| 切件 | 暗色嘴腔、腳根陰影分給盔甲件 | 沒有核心暗層 → 開工就列 `Inner_Body` | xval |
+| 補墊 | 鬼腳、浮空碎片、橫條紋 | 補墊範圍太大 → 沿骨架線圓柱、只留相連部分 | playbook §2 |
+| 補墊 | 張開時露出直邊暗板 | 嘴腔用凸包 → 只貼實際像素、往外漸淡 | playbook §2 |
+| 生圖 | 亮綠斑、紫邊 | Poisson 吃到洋紅 → Neumann 跳過＋去洋紅溢色 | playbook §3 |
+| 生圖 | 隱藏區多出花樣 | GPT 自己加結構 → 任務單寫「平滑延續、低細節、不新增結構」 | xval |
+| 上骨 | 殼緣被腿拉開 | IK 轉整條大腿 → 貼殼緣的腳改 FK | playbook §4 |
+| 上骨（A） | 眼睛縮一半 | 眼睛和眼光共用縮放骨 → 眼睛另開不縮放骨 | rebuild |
+| 上骨（A） | 轉動時刃側露暗塊 | 安裝臂沒跟著轉 → 臂掛刃骨，整體位移用父層 mount 骨 | rebuild |
+| 上骨（A） | 大腿張開時根部露背景 | 美術沒畫 → 腳根墊核心暗色，限原剪影內 | rebuild |
+| 上骨（A） | 上移後留暗色殘影 | 墊底蓋到移動件舊位置 → 墊底只放支點以上 | rebuild |
+| 驗收 | 整隻撐起就滿畫面「縫」 | 基準剪影沒跟 body 變換 → 先套 body 變換再比 | preview |
+| 預覽 | 邊緣亮邊方塊 | 勾了預乘或 atlas 透明區殘色 → 不勾＋`prep_region` | preview |
+| 動作 | 支點移到中段後尖端位移不夠 | 擺動半徑減半 → 角度加大（14°→18°）或加整體位移 | rebuild |
 
-## 無法自動處理的情況(誠實回報,不要硬做)
+## 無法自動處理（誠實回報）
+- 原圖不存在的視角；平圖裡同色重疊、AI 和 CPU 都分不開的部件（請負責人員在標記工具上畫邊界，或請美術拆）。
+- 生圖有漂移：M4 四次任務遮罩外 0 像素變動，但不保證；`bridge_apply.py` 會量 ECC 漂移，異常就停下回報。
 
-- **情境2(視角外推)**:原圖不存在的視角/內容,不是補圖演算法問題。回報使用者:需要美術
-  提供額外參考圖、走生成式 AI 從頭生成、或動畫設計端規避真轉向(見
-  `knowledge/s4-inpaint-taxonomy.md`)。
-- **平圖(未分層)自動拆件**:CPU 直接語意分割做不到。有一個未驗證候選(生成式重繪拆件版面
-  +簡單分割,見第2步/`knowledge/s4-genielabs-spine-ai-knowledge.md`)可以先跟使用者確認要不要
-  花時間驗證;不驗證或驗證後不可行,回報使用者需要分層 PSD 或人工拆件。
-- **需要幫既有部件在參考圖上自動擺位/算 z-order**(骨架半自動,S5 範疇,不在本 skill 核心
-  範圍):有一個未驗證的外部技術參考(SIFT+RANSAC特徵匹配+遮擋投票,見
-  `knowledge/s4-genielabs-spine-ai-knowledge.md` 第2節),需要獨立重新實作+驗證才能用
-  (授權限制,不可抄程式碼),目前本 skill 不處理這塊,回報使用者這屬於獨立工作項。
-- **候選17生成結果有明顯像素漂移**:目前沒有自動對位管線,不要硬套,回報使用者需要人工
-  微調或等對位管線做出來。
+---
 
-## 相關工具/文件速查
+## v2 流程（S4，研究工具）摘要
 
-- 切圖:`psd_slice.py`、`atlas_crop.py`、`knowledge/s4-psd-contract.md`
-- 補圖(CPU):`inpaint_eval.py`、`knowledge/s4-inpaint-evaluator.md`、
-  `knowledge/s4-inpaint-1b-lenient-gate.md`
-- 補圖(生成式):`s4_openai_client.py`、`s4_ai_viewer.html`、`s4_usage_dashboard.html`、
-  `knowledge/s4-inpaint-candidate17-gptimage2.md`、`knowledge/s4-gptfill-plugin-knowledge.md`
-- 寫回/驗證:`psd_inplace_patch.py`、`atlas_patch.py`、`s4_spine_render_harness.html`、
-  `spine_inspector.html`、`s4_award_screenshot_compare.py`
-- 分類法/驗收標準:`knowledge/s4-inpaint-taxonomy.md`
-- **Spine 動態實證(v2)**:`s4_rig_build_v2.py`、`s4_rig_render.js`、`s4_rig_eval.py`、`s4_rig_hole_probe.py`、
-  `s4_rig_motion_metric.py`、`s4_seam_harmonize.py`、`s4_hidden_step_metric.py`、`s4_boot_complete.py`、
-  `s4_thigh_reassign.py`;知識 `knowledge/s4-rig-v1-idle.md`、`s4-rig-v2-chain.md`、`s4-crossed-legs.md`
-- bridge:`s4_bridge_sync.py`、`s4_bridge_verify.py`、`knowledge/s4-bridge-protocol.md`
-- 外部知識參考(未驗證候選,授權限制不可抄程式碼):`knowledge/s4-genielabs-spine-ai-knowledge.md`
-  (生成式重繪拆件版面、SIFT+RANSAC自動擺位)
+完整原文（第 0～5 步、生成式補圖費用與授權警告、bridge 同步、紀錄規則）在 `references/s4-v2-workflow.md`；
+chunk 340 之後的 rig_v3–v8 新閘門見 S4 分支 `knowledge/s4-rig-v3-cloth.md`～`s4-rig-v8-headtilt-ac6v2.md`。
+工具在 S4 repo `tools/mesh_gen/`：
+- 切圖：`psd_slice.py`（重組無損閘必須 PASS）、`atlas_crop.py`（注意 derotate）
+- 補圖 CPU：`inpaint_eval.py` 的 `score_candidates`／`select_best`（1b 閘）、`psd_inplace_patch.py`
+- 補圖生成式：`s4_openai_client.py`（需 `OPENAI_API_KEY`）、`s4_ai_viewer.html`；1a 逐像素分數對生成結果不公平，優先用 1b 或目視
+- 動態實證：`s4_rig_build_v2.py`、`s4_rig_render.js`、`s4_rig_eval.py`（AC1 setup 保真、AC2 loop 閉合、AC3s 接縫、AC4 有在動、stall_frac、AC5 隱藏區階梯）、`s4_seam_harmonize.py`（自寫 Poisson；cv2.seamlessClone 此用法無效）
+- 症狀對照：走走停停 → catmull 平滑；大塊件擺動裂縫 → 骨鏈 weighted mesh 錨貼身骨；交界裂開 → 切線兩側互疊 ≥8px；腳滑 → 靴轉 mesh 錨地；同部位中間裂線 → 切件歸屬錯
+- bridge：`s4_bridge_sync.py`、`s4_bridge_verify.py`（三態判定）；遮罩要貼輪廓外擴一窄條
+- S4 的 stall_frac 為循環待機設計，不適用有刻意停頓的 win（M4 改量「同方向中間 key 不煞車」，`motion_metric.py`）
+- ⚠️ `s4_openai_client.py` 每次呼叫都是真實花費，批次前先告訴使用者大概要打幾次；外部知識 `knowledge/s4-genielabs-spine-ai-knowledge.md` 的來源授權禁止商用，只借思路、不抄程式碼
+- 紀錄：S4 分支下更新 `STATE_S4.md`、`log/s4-*.md`、`knowledge/s4-*.md`（並在 `knowledge/README.md` 尾端 append）

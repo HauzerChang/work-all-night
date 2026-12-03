@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>結構標記工具</title>
+<style>
+  :root{--bg:#101318;--panel:#181c23;--panel2:#20262f;--line:#2d3542;--txt:#e6ebf2;--dim:#8d99ab;--accent:#4fd1c5;--warn:#f6ad55}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px/1.45 "Segoe UI","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow:hidden}
+  #app{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;height:100vh}
+  header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+  #toolbar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+  #toolbar .tools{display:flex;flex-wrap:wrap;gap:3px}
+  #toolbar .tools button{padding:3px 7px;font-size:12px}
+  #toolbar .tools kbd{color:var(--dim);font-size:10px;margin-left:3px}
+  #toolbar .swatches{display:flex;gap:3px;margin-left:4px}
+  #toolbar .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+  #toolbar .wbox{display:flex;align-items:center;gap:4px;color:var(--dim)}
+  #toolbar .wbox input{width:80px}
+  #side{width:290px;background:var(--panel);overflow-y:auto;border-left:1px solid var(--line);padding:10px}
+  #side.hide{display:none}
+  @media (max-width:900px){#side{position:absolute;right:0;top:0;bottom:0;z-index:7;box-shadow:-8px 0 24px rgba(0,0,0,.5)}}
+  header h1{font-size:14px;margin:0 6px 0 0;font-weight:600}
+  header .sp{flex:1}
+  select,button,input[type=text],textarea{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:6px;font:inherit}
+  select,button{padding:4px 8px;cursor:pointer}
+  button:hover{border-color:var(--accent);color:var(--accent)}
+  button.on{background:#1e3a38;border-color:var(--accent);color:var(--accent)}
+  button.primary{background:var(--accent);color:#06201d;border-color:var(--accent);font-weight:600}
+  button.primary:hover{filter:brightness(1.1);color:#06201d}
+  aside{background:var(--panel);overflow-y:auto;border-right:1px solid var(--line);padding:10px}
+  aside.right{border-right:none;border-left:1px solid var(--line)}
+  h2{font-size:11px;letter-spacing:.8px;color:var(--dim);margin:14px 0 6px;font-weight:600}
+  h2:first-child{margin-top:0}
+  .tools{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .tools button{text-align:left;font-size:12px}
+  .tools kbd{float:right;color:var(--dim);font-size:10px;margin-top:2px}
+  .colors{display:grid;grid-template-columns:22px 1fr;gap:4px 6px;align-items:center}
+  .sw{width:22px;height:22px;border-radius:5px;border:2px solid transparent;cursor:pointer}
+  .sw.on{border-color:#fff;box-shadow:0 0 0 1px #000}
+  .colors input{width:100%;padding:3px 6px;font-size:12px}
+  .row{display:flex;align-items:center;gap:6px;margin:4px 0}
+  .row label{color:var(--dim);min-width:46px}
+  input[type=range]{flex:1;accent-color:var(--accent)}
+  textarea{width:100%;min-height:70px;padding:6px;resize:vertical}
+  #stageWrap{position:relative;overflow:hidden;background:#0a0c10}
+  #stageWrap.checker{background-image:linear-gradient(45deg,#1b1f26 25%,transparent 25%),linear-gradient(-45deg,#1b1f26 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b1f26 75%),linear-gradient(-45deg,transparent 75%,#1b1f26 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
+  #stageWrap.white{background:#fff}
+  #stageWrap.gray{background:#7a7870}
+  canvas{position:absolute;inset:0;display:block}
+  #hud{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:5px;font-size:12px;color:#cfd6df;pointer-events:none;font-variant-numeric:tabular-nums}
+  #hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(0,0,0,.7);padding:5px 12px;border-radius:6px;font-size:12px;pointer-events:none;display:none}
+  #textInput{position:absolute;display:none;z-index:5;padding:4px 6px;min-width:160px;border:2px solid var(--accent)}
+  #toast{position:fixed;right:16px;bottom:16px;background:#1e3a38;border:1px solid var(--accent);color:var(--txt);padding:10px 14px;border-radius:8px;display:none;z-index:9;max-width:360px}
+  #claudeMsg{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:40px;color:#d8e0ea}
+  #claudeMsg.new{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
+  .hist div{padding:4px 6px;border-radius:5px;cursor:pointer;border:1px solid transparent}
+  .hist div:hover{border-color:var(--line);background:var(--panel2)}
+  .dim{color:var(--dim);font-size:11px}
+  #drop{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(16,19,24,.85);border:2px dashed var(--accent);font-size:15px;z-index:6}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>結構標記工具</h1>
+    <select id="imgSel" title="選圖片"></select>
+    <button id="btnFit" title="F">符合視窗</button>
+    <span id="zoomTxt" class="dim">100%</span>
+    <select id="bgSel" title="底色"><option value="checker">棋盤底</option><option value="gray">灰底</option><option value="white">白底</option><option value="">黑底</option></select>
+    <span class="sp"></span>
+    <button id="btnUndo" title="Ctrl+Z">↶ 復原</button>
+    <button id="btnRedo" title="Ctrl+Y">↷ 重做</button>
+    <button id="btnClear">清空</button>
+    <button id="btnSide" title="顏色意義、說明、Claude 草圖、送出紀錄">☰ 面板</button>
+    <button id="btnSend" class="primary">送給 Claude</button>
+  </header>
+
+  <div id="toolbar">
+    <div class="tools" id="tools">
+      <button data-t="pen" title="自由線 (B)">✎ 自由線<kbd>B</kbd></button>
+      <button data-t="line" title="折線 (L)">╱ 折線<kbd>L</kbd></button>
+      <button data-t="arrow" title="箭頭 (A)">➜ 箭頭<kbd>A</kbd></button>
+      <button data-t="poly" title="圈出區塊 (P)">⬠ 區塊<kbd>P</kbd></button>
+      <button data-t="rect" title="框 (R)">▭ 框<kbd>R</kbd></button>
+      <button data-t="ellipse" title="圈 (O)">◯ 圈<kbd>O</kbd></button>
+      <button data-t="text" title="文字 (T)">T 文字<kbd>T</kbd></button>
+      <button data-t="erase" title="擦除 (E)">⌫ 擦除<kbd>E</kbd></button>
+      <button data-t="pan" title="移動畫面 (H)">✋<kbd>H</kbd></button>
+    </div>
+    <span class="sep"></span>
+    <div class="swatches" id="swatches"></div>
+    <span class="sep"></span>
+    <span class="wbox">粗細<input id="width" type="range" min="2" max="30" value="8"><span id="widthTxt">8</span></span>
+    <span class="wbox">填色<input id="fillA" type="range" min="0" max="60" value="25"><span id="fillTxt">25%</span></span>
+  </div>
+
+  <div id="stageWrap" class="checker">
+    <canvas id="cv"></canvas>
+    <input id="textInput" type="text" placeholder="輸入文字後按 Enter">
+    <div id="hud">—</div>
+    <div id="hint"></div>
+    <div id="drop">放開即可載入這張圖</div>
+  </div>
+
+  <aside id="side">
+    <div style="display:flex;justify-content:flex-end;margin:-4px 0 4px"><button id="btnSideClose" title="收合面板 (Esc)">✕ 收合</button></div>
+    <h2>顏色代表什麼 <span class="dim">（數字鍵 1–8 切換顏色）</span></h2>
+    <div class="colors" id="colors"></div>
+
+    <h2>整體說明</h2>
+    <textarea id="note" placeholder="想告訴 Claude 的話，例如：紅色是倒牙的實際形狀、黃色是它接在頭上的位置……"></textarea>
+
+    <h2>Claude 的草圖 <span class="dim">（虛線）</span></h2>
+    <div class="row"><label>顯示</label><input id="clShow" type="checkbox" checked><label style="min-width:auto">透明度</label><input id="clAlpha" type="range" min="10" max="100" value="90"></div>
+    <div id="claudeMsg" class="dim">（還沒有草圖）</div>
+    <div class="row" style="margin-top:6px"><button id="btnAdopt" title="把 Claude 的線條複製到你的圖層，可以直接在上面改">複製到我的圖層</button><span id="clTime" class="dim"></span></div>
+
+    <h2>我的圖層</h2>
+    <div class="row"><label>顯示</label><input id="myShow" type="checkbox" checked><span id="myCount" class="dim"></span></div>
+
+    <h2>送出紀錄</h2>
+    <div class="hist" id="hist"><span class="dim">（無）</span></div>
+
+    <h2>圖片</h2>
+    <div class="row"><label>透明度</label><input id="imgAlpha" type="range" min="10" max="100" value="100"></div>
+    <div class="dim" id="imgInfo"></div>
+    <div class="dim" style="margin-top:6px">也可以把任何 PNG 直接拖進畫面。</div>
+
+    <h2>操作</h2>
+    <div class="dim">
+      滾輪＝縮放　右鍵或空白鍵＋拖曳＝移動畫面　F＝符合視窗<br>
+      折線／區塊：逐點點擊，雙擊或 Enter 完成，Esc 取消<br>
+      擦除：點一下線條就刪掉　Delete／Ctrl+Z＝刪除最後一筆
+    </div>
+  </aside>
+</div>
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const PALETTE = [
+  ['#ff3b3b', '紅'], ['#ff9a1f', '橘'], ['#ffe14d', '黃'], ['#3ddc5c', '綠'],
+  ['#28d7ff', '青'], ['#3b6bff', '藍'], ['#c04bff', '紫'], ['#ffffff', '白'],
+];
+const st = {
+  img: null, imgPath: '', key: '', W: 0, H: 0,
+  view: { s: 1, x: 0, y: 0 },
+  tool: 'pen', color: 0,
+  legend: PALETTE.map(() => ''),
+  strokes: [], redo: [], claude: { strokes: [], message: '', time: '' }, claudeSig: '',
+  draft: null, panning: null, space: false,
+};
+const cv = $('cv'), ctx = cv.getContext('2d'), wrap = $('stageWrap');
+
+/* ---------- 版面 ---------- */
+function resize() {
+  const r = wrap.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+  cv.style.width = r.width + 'px'; cv.style.height = r.height + 'px';
+  if (st.autoFit) fit(true); else draw();
+}
+window.addEventListener('resize', resize);
+function fit(keepAuto) {
+  if (!st.img) return;
+  st.autoFit = true;
+  const r = wrap.getBoundingClientRect(), m = 20;
+  const s = Math.min((r.width - 2 * m) / st.W, (r.height - 2 * m) / st.H);
+  st.view = { s, x: (r.width - st.W * s) / 2, y: (r.height - st.H * s) / 2 };
+  draw();
+}
+const toImg = (cx, cy) => [(cx - st.view.x) / st.view.s, (cy - st.view.y) / st.view.s];
+function evPos(e) { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
+/* ---------- 繪製 ---------- */
+function hexA(hex, a) {
+  const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+}
+function arrowHead(c, x0, y0, x1, y1, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), L = Math.max(14, w * 3.2);
+  c.beginPath(); c.moveTo(x1, y1);
+  c.lineTo(x1 - L * Math.cos(a - 0.45), y1 - L * Math.sin(a - 0.45));
+  c.lineTo(x1 - L * Math.cos(a + 0.45), y1 - L * Math.sin(a + 0.45));
+  c.closePath(); c.fill();
+}
+function drawStroke(c, s, k, alpha = 1, dashed = false) {
+  // k = 影像 px → 畫布 px 的比例;座標已在呼叫端轉換
+  const col = s.color, w = s.width * k;
+  c.save(); c.globalAlpha = alpha;
+  c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round';
+  if (dashed) c.setLineDash([w * 2.2, w * 1.6]);
+  const P = s.points.map(([x, y]) => [x * k, y * k]);
+  const outline = () => { c.save(); c.setLineDash([]); c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = w + 2.5 * Math.max(1, k); c.stroke(); c.restore(); c.stroke(); };
+  if (s.type === 'pen' || s.type === 'line') {
+    c.beginPath(); P.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); outline();
+  } else if (s.type === 'arrow') {
+    const [a, b] = [P[0], P[P.length - 1]];
+    c.beginPath(); P.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); outline();
+    const pr = P.length > 2 ? P[P.length - 2] : a; c.setLineDash([]); arrowHead(c, pr[0], pr[1], b[0], b[1], w);
+  } else if (s.type === 'poly') {
+    c.beginPath(); P.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); if (!s._open) c.closePath();
+    if (!s._open) { c.save(); c.fillStyle = hexA(col, (s.fillA ?? 0.25)); c.fill(); c.restore(); }
+    outline();
+  } else if (s.type === 'rect' || s.type === 'ellipse') {
+    const [a, b] = P; const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), ww = Math.abs(b[0] - a[0]), hh = Math.abs(b[1] - a[1]);
+    c.beginPath();
+    if (s.type === 'rect') c.rect(x, y, ww, hh); else c.ellipse(x + ww / 2, y + hh / 2, ww / 2, hh / 2, 0, 0, Math.PI * 2);
+    if (s.fillA) { c.save(); c.fillStyle = hexA(col, s.fillA); c.fill(); c.restore(); }
+    outline();
+  } else if (s.type === 'text') {
+    const fs = (16 + s.width * 2.2) * k; c.font = `bold ${fs}px "Microsoft JhengHei","Noto Sans TC",sans-serif`;
+    c.textBaseline = 'top'; c.lineWidth = Math.max(3, fs / 5); c.strokeStyle = 'rgba(0,0,0,.8)'; c.setLineDash([]);
+    String(s.text).split('\n').forEach((ln, i) => { c.strokeText(ln, P[0][0], P[0][1] + i * fs * 1.2); c.fillText(ln, P[0][0], P[0][1] + i * fs * 1.2); });
+  }
+  if (s.label && s.type !== 'text' && P.length) {
+    const fs = 14 * Math.max(k, .8); c.font = `bold ${fs}px "Microsoft JhengHei",sans-serif`; c.textBaseline = 'bottom'; c.setLineDash([]);
+    c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,.85)'; c.strokeText(s.label, P[0][0] + 6, P[0][1] - 6); c.fillText(s.label, P[0][0] + 6, P[0][1] - 6);
+  }
+  c.restore();
+}
+function draw() {
+  const d = window.devicePixelRatio || 1;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+  if (!st.img) return;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.save(); ctx.translate(st.view.x, st.view.y);
+  ctx.imageSmoothingEnabled = st.view.s < 2;
+  ctx.globalAlpha = +$('imgAlpha').value / 100;
+  ctx.drawImage(st.img, 0, 0, st.W * st.view.s, st.H * st.view.s);
+  ctx.globalAlpha = 1;
+  const k = st.view.s;
+  if ($('clShow').checked) st.claude.strokes.forEach(s => drawStroke(ctx, s, k, +$('clAlpha').value / 100, true));
+  if (st.extra && st.extra.strokes) st.extra.strokes.forEach(s => drawStroke(ctx, s, k, 0.95, false));   // 看板指定顯示的草圖(問題卡選項等)
+  if ($('myShow').checked) st.strokes.forEach(s => drawStroke(ctx, s, k));
+  if (st.draft) drawStroke(ctx, st.draft, k);
+  ctx.restore();
+  $('zoomTxt').textContent = Math.round(st.view.s * 100) + '%';
+  $('myCount').textContent = `${st.strokes.length} 筆`;
+}
+
+/* ---------- 顏色面板 ---------- */
+function buildColors() {
+  const sb = $('swatches'); sb.innerHTML = '';
+  PALETTE.forEach(([hex, nm], i) => {
+    const sw = document.createElement('div'); sw.className = 'sw' + (i === st.color ? ' on' : ''); sw.style.background = hex;
+    sw.title = `${i + 1} ${nm}${st.legend[i] ? '＝' + st.legend[i] : ''}`;
+    sw.onclick = () => { st.color = i; buildColors(); };
+    sb.append(sw);
+  });
+  const box = $('colors'); box.innerHTML = '';
+  PALETTE.forEach(([hex, nm], i) => {
+    const sw = document.createElement('div'); sw.className = 'sw' + (i === st.color ? ' on' : ''); sw.style.background = hex; sw.title = `${i + 1} ${nm}`;
+    sw.onclick = () => { st.color = i; buildColors(); };
+    const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = `${nm}色代表…`; inp.value = st.legend[i];
+    inp.oninput = () => { st.legend[i] = inp.value; saveLocal(); $('swatches').children[i].title = `${i + 1} ${nm}${inp.value ? '＝' + inp.value : ''}`; };
+    box.append(sw, inp);
+  });
+}
+function setTool(t) {
+  st.tool = t; st.draft = null;
+  document.querySelectorAll('#tools button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  cv.style.cursor = t === 'pan' ? 'grab' : t === 'erase' ? 'not-allowed' : t === 'text' ? 'text' : 'crosshair';
+  const hints = { line: '逐點點擊畫折線，雙擊或 Enter 完成', poly: '逐點點擊圈出區塊，雙擊或 Enter 封閉', text: '點一下要放文字的位置' };
+  $('hint').textContent = hints[t] || ''; $('hint').style.display = hints[t] ? 'block' : 'none';
+  draw();
+}
+document.querySelectorAll('#tools button').forEach(b => b.onclick = () => setTool(b.dataset.t));
+
+/* ---------- 繪圖互動 ---------- */
+const newStroke = (type, p) => ({ type, color: PALETTE[st.color][0], width: +$('width').value, points: [p], fillA: type === 'poly' || type === 'rect' || type === 'ellipse' ? +$('fillA').value / 100 : 0 });
+function commit(s) {
+  if (!s) return;
+  delete s._open;
+  if (s.type !== 'text' && s.points.length < 2) return;
+  s.points = s.points.map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+  st.strokes.push(s); st.redo = []; st.draft = null; saveLocal(); draw();
+}
+cv.addEventListener('contextmenu', e => e.preventDefault());
+cv.addEventListener('pointerdown', e => {
+  if (!st.img) return;
+  const [cx, cy] = evPos(e), p = toImg(cx, cy);
+  if (e.button === 2 || e.button === 1 || st.tool === 'pan' || st.space) { st.panning = [cx, cy, st.view.x, st.view.y]; cv.setPointerCapture(e.pointerId); return; }
+  if (e.button !== 0) return;
+  const t = st.tool;
+  if (t === 'erase') { eraseAt(p); return; }
+  if (t === 'text') { openText(cx, cy, p); return; }
+  if (t === 'line' || t === 'poly') {
+    if (!st.draft) { st.draft = newStroke(t, p); st.draft._open = true; st.draft.points.push(p); }
+    else { st.draft.points.push(p); }
+    draw(); return;
+  }
+  st.draft = newStroke(t, p); st.draft.points.push(p); cv.setPointerCapture(e.pointerId); draw();
+});
+cv.addEventListener('pointermove', e => {
+  if (!st.img) return;
+  const [cx, cy] = evPos(e), p = toImg(cx, cy);
+  $('hud').textContent = `x ${Math.round(p[0])}, y ${Math.round(p[1])}　|　${st.W}×${st.H}`;
+  if (st.panning) { const [sx, sy, vx, vy] = st.panning; st.view.x = vx + cx - sx; st.view.y = vy + cy - sy; st.autoFit = false; draw(); return; }
+  if (!st.draft) return;
+  const t = st.draft.type;
+  if (t === 'pen') { const q = st.draft.points[st.draft.points.length - 1]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) * st.view.s > 1.5) st.draft.points.push(p); }
+  else if (t === 'line' || t === 'poly') st.draft.points[st.draft.points.length - 1] = p;
+  else st.draft.points[1] = p;
+  draw();
+});
+cv.addEventListener('pointerup', e => {
+  if (st.panning) { st.panning = null; return; }
+  if (!st.draft) return;
+  const t = st.draft.type;
+  if (t === 'pen' || t === 'arrow' || t === 'rect' || t === 'ellipse') commit(st.draft);
+});
+cv.addEventListener('dblclick', () => finishPoly());
+function finishPoly() {
+  if (!st.draft || !(st.draft.type === 'line' || st.draft.type === 'poly')) return;
+  const P = st.draft.points;
+  // 雙擊會多塞兩個重複點,去掉
+  while (P.length > 2 && Math.hypot(P[P.length - 1][0] - P[P.length - 2][0], P[P.length - 1][1] - P[P.length - 2][1]) < 2 / st.view.s) P.pop();
+  if (st.draft.type === 'poly' && P.length < 3) { st.draft = null; draw(); return; }
+  commit(st.draft);
+}
+cv.addEventListener('wheel', e => {
+  if (!st.img) return; e.preventDefault();
+  const [cx, cy] = evPos(e), f = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+  const ns = Math.min(40, Math.max(0.05, st.view.s * f));
+  st.view.x = cx - (cx - st.view.x) * ns / st.view.s; st.view.y = cy - (cy - st.view.y) * ns / st.view.s; st.view.s = ns; st.autoFit = false; draw();
+}, { passive: false });
+
+function distSeg(p, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy;
+  let t = L ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L : 0; t = Math.max(0, Math.min(1, t));
+  return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+}
+function strokeDist(s, p) {
+  let P = s.points;
+  if (s.type === 'rect' || s.type === 'ellipse') { const [a, b] = P; P = [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]], [a[0], a[1]]]; }
+  if (s.type === 'poly') P = [...P, P[0]];
+  if (s.type === 'text') return Math.hypot(p[0] - P[0][0], p[1] - P[0][1]) - 20;
+  let d = 1e9; for (let i = 1; i < P.length; i++) d = Math.min(d, distSeg(p, P[i - 1], P[i]));
+  return P.length === 1 ? Math.hypot(p[0] - P[0][0], p[1] - P[0][1]) : d;
+}
+function eraseAt(p) {
+  let best = -1, bd = 1e9;
+  st.strokes.forEach((s, i) => { const d = strokeDist(s, p) - s.width / 2; if (d < bd) { bd = d; best = i; } });
+  if (best >= 0 && bd < 10 / st.view.s) { st.redo.push(st.strokes.splice(best, 1)[0]); saveLocal(); draw(); }
+}
+
+/* ---------- 文字 ---------- */
+let textAt = null;
+function openText(cx, cy, p) {
+  const ti = $('textInput'); textAt = p;
+  ti.style.left = cx + 'px'; ti.style.top = cy + 'px'; ti.style.display = 'block'; ti.style.color = PALETTE[st.color][0]; ti.value = ''; ti.focus();
+}
+$('textInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { const v = e.target.value.trim(); e.target.style.display = 'none'; if (v) { const s = newStroke('text', textAt); s.text = v; commit(s); } }
+  if (e.key === 'Escape') e.target.style.display = 'none';
+  e.stopPropagation();
+});
+$('textInput').addEventListener('blur', e => { e.target.style.display = 'none'; });
+
+/* ---------- 鍵盤 ---------- */
+window.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+  const k = e.key.toLowerCase();
+  if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); undo(); return; }
+  if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); redo(); return; }
+  if (e.key === ' ') { st.space = true; cv.style.cursor = 'grab'; e.preventDefault(); return; }
+  if (e.key === 'Enter') { finishPoly(); return; }
+  if (e.key === 'Escape') { if (st.draft) { st.draft = null; draw(); } else if (!$('side').classList.contains('hide')) toggleSide(); return; }
+  if (e.key === 'Delete' || e.key === 'Backspace') { undo(); return; }
+  if (/^[1-8]$/.test(e.key)) { st.color = +e.key - 1; buildColors(); return; }
+  const map = { b: 'pen', l: 'line', a: 'arrow', p: 'poly', r: 'rect', o: 'ellipse', t: 'text', e: 'erase', h: 'pan' };
+  if (map[k]) setTool(map[k]);
+  if (k === 'f') fit();
+});
+window.addEventListener('keyup', e => { if (e.key === ' ') { st.space = false; setTool(st.tool); } });
+function undo() { if (st.draft) { st.draft = null; draw(); return; } const s = st.strokes.pop(); if (s) { st.redo.push(s); saveLocal(); draw(); } }
+function redo() { const s = st.redo.pop(); if (s) { st.strokes.push(s); saveLocal(); draw(); } }
+$('btnUndo').onclick = undo; $('btnRedo').onclick = redo; $('btnFit').onclick = fit;
+$('btnClear').onclick = () => { if (!st.strokes.length) return; st.redo.push(...st.strokes.reverse()); st.strokes = []; saveLocal(); draw(); };
+['clShow', 'clAlpha', 'myShow', 'imgAlpha'].forEach(id => $(id).oninput = draw);
+$('width').oninput = () => { $('widthTxt').textContent = $('width').value; };
+$('fillA').oninput = () => { $('fillTxt').textContent = $('fillA').value + '%'; };
+$('bgSel').onchange = () => { wrap.className = $('bgSel').value; };
+
+/* ---------- 本機暫存(換圖不會丟) ---------- */
+function saveLocal() {
+  try { localStorage.setItem('annot:' + st.key, JSON.stringify({ strokes: st.strokes, legend: st.legend, note: $('note').value })); } catch (e) {}
+}
+function loadLocal() {
+  try {
+    const j = JSON.parse(localStorage.getItem('annot:' + st.key) || 'null');
+    if (j) { st.strokes = j.strokes || []; st.legend = j.legend || PALETTE.map(() => ''); $('note').value = j.note || ''; }
+    else { st.strokes = []; $('note').value = ''; }
+  } catch (e) { st.strokes = []; }
+}
+$('note').oninput = saveLocal;
+
+/* ---------- 圖片 ---------- */
+async function loadImages(selectPath) {
+  const list = await (await fetch('/api/images')).json();
+  const sel = $('imgSel'); sel.innerHTML = '';
+  list.forEach(it => { const o = document.createElement('option'); o.value = it.path; o.textContent = it.path; o.dataset.key = it.key; sel.append(o); });
+  const want = selectPath || new URLSearchParams(location.search).get('img') || localStorage.getItem('annot:lastImage') || 'Symbol_M4.png';
+  if ([...sel.options].some(o => o.value === want)) sel.value = want;
+  await openImage(sel.value, sel.selectedOptions[0]?.dataset.key);
+}
+async function openImage(path, key) {
+  if (!path) return;
+  const img = new Image(); img.src = '/img?path=' + encodeURIComponent(path); await img.decode();
+  st.img = img; st.W = img.naturalWidth; st.H = img.naturalHeight; st.imgPath = path; st.key = key; st.redo = []; st.draft = null;
+  st.claude = { strokes: [], message: '', time: '' }; st.claudeSig = '';
+  try { localStorage.setItem('annot:lastImage', path); } catch (e) {}
+  loadLocal(); buildColors(); $('imgInfo').textContent = `${path}\n${st.W}×${st.H}`;
+  fit(); pollClaude(); loadHist();
+}
+$('imgSel').onchange = () => openImage($('imgSel').value, $('imgSel').selectedOptions[0].dataset.key);
+
+// 拖曳外部圖片
+['dragenter', 'dragover'].forEach(t => wrap.addEventListener(t, e => { e.preventDefault(); $('drop').style.display = 'flex'; }));
+['dragleave', 'drop'].forEach(t => wrap.addEventListener(t, e => { e.preventDefault(); if (t === 'dragleave' && wrap.contains(e.relatedTarget)) return; $('drop').style.display = 'none'; }));
+wrap.addEventListener('drop', async e => {
+  const f = [...e.dataTransfer.files].find(f => /image\//.test(f.type)); if (!f) return;
+  const url = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+  // 統一轉成 PNG 存到專案,Claude 才讀得到
+  const im = new Image(); im.src = url; await im.decode();
+  const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+  const r = await (await fetch('/api/upload', { method: 'POST', body: JSON.stringify({ name: f.name, dataUrl: c.toDataURL('image/png') }) })).json();
+  await loadImages(r.path); toast(`已載入 ${f.name}`);
+});
+
+/* ---------- 送出 ---------- */
+function renderAt(strokes, withImage) {
+  const c = document.createElement('canvas'); c.width = st.W; c.height = st.H; const x = c.getContext('2d');
+  if (withImage) { x.fillStyle = '#7a7870'; x.fillRect(0, 0, st.W, st.H); x.drawImage(st.img, 0, 0); }
+  strokes.forEach(s => drawStroke(x, s, 1));
+  return c.toDataURL('image/png');
+}
+$('btnSend').onclick = async () => {
+  if (!st.img) return;
+  const body = {
+    key: st.key, image: st.imgPath, width: st.W, height: st.H,
+    legend: Object.fromEntries(PALETTE.map(([hex, nm], i) => [hex, { name: nm, meaning: st.legend[i] }]).filter(([, v]) => v.meaning || st.strokes.some(s => s.color === PALETTE.find(p => p[1] === v.name)[0]))),
+    note: $('note').value, strokes: st.strokes,
+    overlay: renderAt(st.strokes, false), composite: renderAt(st.strokes, true),
+  };
+  const r = await (await fetch('/api/save', { method: 'POST', body: JSON.stringify(body) })).json();
+  if (r.ok) { toast(`已送出（${st.strokes.length} 筆）。回到對話告訴 Claude「標好了」即可。`); loadHist(); }
+  else toast('送出失敗：' + (r.error || ''));
+};
+async function loadHist() {
+  const items = await (await fetch('/api/list?key=' + encodeURIComponent(st.key))).json();
+  const box = $('hist'); box.innerHTML = items.length ? '' : '<span class="dim">（無）</span>';
+  items.forEach(it => {
+    const d = document.createElement('div'); d.innerHTML = `${it.time}　<span class="dim">${it.n} 筆 ${it.note ? '· ' + it.note : ''}</span>`;
+    d.title = '載回這次的標記（會取代目前我的圖層，可復原）';
+    d.onclick = async () => {
+      const j = await (await fetch(`/api/load?key=${encodeURIComponent(st.key)}&id=${it.id}`)).json();
+      st.redo.push(...st.strokes.reverse()); st.strokes = j.strokes || []; $('note').value = j.note || '';
+      (Object.values(j.legend || {})).forEach(v => { const i = PALETTE.findIndex(p => p[1] === v.name); if (i >= 0) st.legend[i] = v.meaning; });
+      buildColors(); saveLocal(); draw();
+    };
+    box.append(d);
+  });
+}
+
+/* ---------- Claude 草圖(每 3 秒檢查) ---------- */
+async function pollClaude() {
+  if (!st.key) return;
+  try {
+    const j = await (await fetch('/api/claude?key=' + encodeURIComponent(st.key))).json();
+    const sig = j.time || '';
+    if (sig !== st.claudeSig) {
+      const first = st.claudeSig === '';
+      st.claudeSig = sig; st.claude = { strokes: j.strokes || [], message: j.message || '', time: j.time || '' };
+      $('claudeMsg').textContent = st.claude.message || (st.claude.strokes.length ? '' : '（還沒有草圖）');
+      $('claudeMsg').classList.toggle('new', !!sig && !first);
+      $('clTime').textContent = j.time ? '更新於 ' + j.time : '';
+      if (sig && !first) toast('Claude 更新了草圖');
+      draw();
+    }
+  } catch (e) {}
+}
+setInterval(pollClaude, 3000);
+$('claudeMsg').onclick = () => $('claudeMsg').classList.remove('new');
+$('btnAdopt').onclick = () => {
+  if (!st.claude.strokes.length) return;
+  st.strokes.push(...st.claude.strokes.map(s => ({ ...JSON.parse(JSON.stringify(s)), from: 'claude' }))); st.redo = []; saveLocal(); draw();
+  toast('已複製到你的圖層，可以直接修改或擦除');
+};
+
+let toastT = 0;
+function toast(t) { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => el.style.display = 'none', 4200); }
+
+function toggleSide() { $('side').classList.toggle('hide'); try { localStorage.setItem('annot:side', $('side').classList.contains('hide') ? '0' : '1'); } catch (e) {} setTimeout(resize, 0); }
+$('btnSide').onclick = toggleSide; $('btnSideClose').onclick = toggleSide;
+try { if (localStorage.getItem('annot:side') === '0' || (localStorage.getItem('annot:side') === null && window.innerWidth < 900)) $('side').classList.add('hide'); } catch (e) {}
+new ResizeObserver(() => resize()).observe(wrap);
+/* ---------- 給動態規劃看板控制(同源 iframe) ---------- */
+window.annotApi = {
+  async open(path) {
+    if (path === st.imgPath) return;
+    const o = [...$('imgSel').options].find(o => o.value === path);
+    if (o) { $('imgSel').value = path; await openImage(path, o.dataset.key); }
+  },
+  setExtra(strokes, label) { if (st.extraPrevCl === undefined) st.extraPrevCl = $('clShow').checked; $('clShow').checked = false; st.extra = { strokes: strokes || [], label: label || '' }; $('hint').textContent = label ? '看板：' + label : ''; $('hint').style.display = label ? 'block' : 'none'; draw(); },
+  clearExtra() { if (st.extraPrevCl !== undefined) { $('clShow').checked = st.extraPrevCl; st.extraPrevCl = undefined; } st.extra = null; $('hint').style.display = 'none'; draw(); },
+  imagePath: () => st.imgPath,
+};
+if (new URLSearchParams(location.search).get('embed')) {
+  $('side').classList.add('hide');
+  document.querySelector('header h1').style.display = 'none';
+}
+resize(); setTool('pen'); buildColors(); loadImages();
+</script>
+</body>
+</html>
