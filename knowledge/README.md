@@ -621,3 +621,4 @@
 - `s4-rig-v5-swish.md` — 第二支動畫 Tail_Swish 泛化:rest_tails_r 只能 Idle 幅;尾巴扇形改徑向環帶 + 低中心 pivot(fold 26→0);新 AC8 mesh 剪切閘、AC3s_c(攜帶天然縫/非關節分離)、AC9 隱藏內洞;離線 LBS 掃描 `s4_chain_sweep.py` (chunk 342)
 - `s4-rig-v6-texture.md` — chunk343:曝光圖(哪些隱藏像素會被看見)、AC5t 紋理閘(校準)、exemplar+EM 補圖、α 半透明裂縫(反推定位)
 - `s4-rig-v7-orphans.md` — chunk344:無主像素認領(原圖有內容但無圖層)解尾巴暗點(渲染孔 −76%)、AC9r 渲染封閉孔、AC3b 補洞後基準修正(--setup-gap-ref + s4_gap_delta 0 新增)、直切閘校準失敗而棄
+- `s4-rig-v8-headtilt-ac6v2.md` — chunk345:AC6v2 角度相位 lag(徑向,校準誤差 ≤0.004;v1 lag 0.0 是量法錯)、第三支動畫 Head_Tilt 抓到頭頂髮綁 chest → rest_head + 接縫底墊帶(AC3s_c 102→1)、gap_delta --opaque-only

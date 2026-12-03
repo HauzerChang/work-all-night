@@ -185,6 +185,19 @@ def main():
         v1.D = cfg['layers'].rstrip('/') + '/'   # 例:rig_v2/layers(s4_seam_harmonize 產物)
     if cfg.get('rest_split_v2'):
         v1.split_rest = split_rest_v2
+    if cfg.get('rest_fg'): v1.REST = cfg['rest_fg']   # chunk345:s4_seam_underlay 產的 rest
+    if cfg.get('rest_head'):
+        # chunk345:rest_torso 上端含頭頂髮(y 65–135)與右側臉後髮,綁 chest → 頭部轉 >~2° 即開縫(Head_Tilt AC3s_c 102)。
+        # 把 y ≤ Yc 的 rest 切成 rest_head 綁頭骨;torso 只留 y > Yc−OV(重疊帶在臉/髮後方)。
+        rh = cfg['rest_head']; Yc, OVh = rh['y'], rh.get('ov', 8); base_split = v1.split_rest
+        def split_with_head(rest, _b=base_split):
+            parts = _b(rest); yy = np.mgrid[:v1.H0, :v1.W0][0]; a = rest[:, :, 3] > 0
+            parts['rest_torso'] = parts['rest_torso'] & (yy > Yc - OVh)
+            parts['rest_head'] = a & (yy <= Yc + OVh) & (yy <= 520) & ~parts.get('rest_sleeve_r', np.zeros_like(a)) if rh.get('excl_sleeve', True) else a & (yy <= Yc + OVh)
+            return parts
+        v1.split_rest = split_with_head
+        v1.PART_BONE['rest_head'] = rh.get('bone', 'head')
+        if 'rest_head' not in v1.BACK: v1.BACK.insert(v1.BACK.index('rest_torso') + 1, 'rest_head')
     sk = v1.build(P, a.out); sk['_dur'] = P['dur']
     # 讀回 atlas 的 region 像素(chains 需要 alpha)
     page = cv2.imread(a.out + '/jiuwei.png', -1); lines = open(a.out + '/jiuwei.atlas').read().split('\n')

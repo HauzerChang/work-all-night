@@ -61,6 +61,8 @@ PARAMS={
  'ears':{'twitch':6.0,'at':0.55},
 }
 
+REST=None
+
 def split_rest(rest):
     a=rest[:,:,3]; yy,xx=np.mgrid[:H0,:W0]
     OV=8  # 切線兩側互相重疊,轉動時直線接縫不裂
@@ -85,7 +87,7 @@ def build(params,out):
     parts={}
     for p in m['parts']:
         parts[p['id']]=(cv2.imread(D+p['file'],-1),tuple(p['offset']),p['z'])
-    rest=cv2.imread(R+'rig_v1/rest_fg.png',-1)
+    rest=cv2.imread(REST or R+'rig_v1/rest_fg.png',-1)  # chunk345:REST 可由 build_v2 cfg 'rest_fg' 覆寫
     for k,msk in split_rest(rest).items():
         im,off=crop(rest,msk); parts[k]=(im,off,99)
     # atlas shelf pack
