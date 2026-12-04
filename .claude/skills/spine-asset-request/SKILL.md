@@ -1,19 +1,26 @@
 ---
 name: spine-asset-request
-description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做切圖（有美術分層 PSD 直接綁骨；沒有就平圖拆件）與補圖（CPU 底版 → bridge／gpt 生圖），上骨、驗收並交付 spine 三檔＋分層 PSD。內附 Codex bridge（用本機已登入的 Codex 生圖，新使用者照說明自己架）。內含「結構標記工具」（人和 AI 在 PNG 上用彩色線互相標記部件、支點、動作）與「動態規劃看板」（圖片、spine 預覽、計畫清單在同一頁，負責人員批准、選版本、在動態上釘留言）。使用時機：「我想讓角色做XX動作」「素材不夠」「幫我補這塊缺口」「拆圖」「切圖補圖」「做 symbol 的 spine」「美術 PSD 綁骨」「標記結構」「結構標記工具」「用圖確認結構」「規劃看板」「動態規劃」「給負責人員確認」「拿美術的 PSD 驗證」「架 bridge」「bridge 有沒有在跑」「用 GPT／Codex 補圖」時觸發。
+description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做切圖（有美術分層 PSD 直接綁骨；沒有就平圖拆件）與補圖（CPU 底版 → bridge／gpt 生圖），上骨、驗收並交付 spine 三檔＋分層 PSD。內附 Codex bridge（用本機已登入的 Codex 生圖，新使用者照說明自己架）。內含「結構標記工具」（人和 AI 在 PNG 上用彩色線互相標記部件、支點、動作）與「動態規劃看板」（圖片、spine 預覽、計畫清單在同一頁，負責人員批准、選版本、在動態上釘留言）。使用時機：「我想讓角色做XX動作」「素材不夠」「幫我補這塊缺口」「拆圖」「切圖補圖」「做 symbol 的 spine」「美術 PSD 綁骨」「標記結構」「結構標記工具」「用圖確認結構」「規劃看板」「動態規劃」「給負責人員確認」「拿美術的 PSD 驗證」「架 bridge」「bridge 有沒有在跑」「用 GPT／Codex 補圖」「這個 skill 怎麼開始用」「教同事用」「環境檢查」時觸發。
 ---
 
-# Spine 資產需求驅動切圖／補圖（v3.2，2026-12-03）
+# Spine 資產需求驅動切圖／補圖（v3.3，2026-12-04）
 
 > v1/v2：S4 研究排程（GitHub `HauzerChang/work-all-night` 分支 `claude/spine-s4-inpainting`，工具 `tools/mesh_gen/`，知識 `knowledge/s4-*.md`）。
 > v3：1070s **Symbol_M4（機關蛛）** 全程實戰——平圖拆件 26 輪 → 美術 PSD 交叉驗證 → 照美術 PSD 重建 6 輪交付；
 > 結構標記工具、動態規劃看板（5 個關卡，負責人員共回覆 2 次就批准交付）。v3.1 把以上整理成一條決策流程＋地雷總表。
 > v3.2：bridge 內附在 `assets/bridge/`（含 `bridge_ctl.py` 安裝／檢查／等結果），交給別人也能用自己的 Codex 帳號架起來；拿掉寫死的本機路徑。
+> v3.3：新使用者上手（`references/getting-started.md`：拿到 skill、環境、怎麼開始、工具一覽、常見問題）＋環境檢查 `assets/check_env.py`。
+
+## 新使用者（第一次在這台電腦用）
+1. `python <skill>/assets/check_env.py <專案資料夾>`：列出缺什麼、怎麼補（只看不裝）。
+2. 讀 `references/getting-started.md`：開始方式、人要做的三個關卡、工具一覽、限制。
+3. 照下方第 0 步開工。要教同事怎麼開始，也是給他 getting-started.md。
 
 ## 先讀哪份
 
 | 情況 | 讀 |
 |---|---|
+| 第一次用、教別人怎麼開始、環境缺東西 | `references/getting-started.md`＋`assets/check_env.py` |
 | 開工、要跟負責人員確認結構／偏好／審核方式 | `references/collaboration.md`（關卡設計、人力預算、M4 實際來回） |
 | 要畫圖給人看、或讀人畫的標記 | `references/annotate-tool.md` |
 | 要負責人員審結構／動作／交付、選版本 | `references/planning-board.md` |
@@ -35,6 +42,7 @@ description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做
 ```
 
 ### 第 0 步：需求與偏好（一次問完）
+（這台電腦第一次用：先跑 `assets/check_env.py <專案>`，缺的列給對方。）
 動畫名稱與長度、節奏拍點、能不能出格、盤面縮放（M4：原圖 ×0.0891＝盤面 1x px）、預覽勾不勾預乘 Alpha（1070s：**不勾**）、
 補圖用 CPU 還是生圖（要生圖就先 `bridge_ctl.py status` 看 bridge 架好沒、Codex 登入了沒）、交付格式（spine 三檔／分層 PSD／GIF／壓縮檔）、回覆語言。有沒有美術分層 PSD？**這題決定路線，最先問。**
 
