@@ -627,3 +627,4 @@
 - `s4-rig-v11-vcut.md` — chunk348:x=330 垂直切線 AC11v(幾何精確滑移閘,影像配準 1.67px 雜訊而棄)+ chain `anchor2` 第二錨(rest_sleeve_r 左緣綁 chest,s_scale 60):Arm_Sway 5.54→0.045px,四動畫無退步
 - `s4-rig-v12-cut-census.md` — chunk349:硬切線普查 AC11c(全層對、長直線判定、幾何 slip;色差判定被同色異物騙而棄)、揭露 v11 角落隱性退步、三層角落 slip 守恆、長髮 x=261 Head_Tilt 29→4.5px
 - `s4-rig-v13-hand-exposure.md` — chunk350:左手擺開曝光區(手形糊塊/白透底邊/淡 α 輪廓線)整區重補 + **AC5h** 區域紋理閘 `s4_zone_gate.py`(同形平移負對照定門檻、hole=close5 α 凹陷);patch_fill 新 `--target_mask/--src_box/--ring/--zone_alpha(_k)`;close 核 11 封天然 BG 楔 → Tail_Swish 真縫 17→188 教訓;AC9r 碎片化假象
+- `s4-rig-v14-sleeve-halo.md` — chunk351:前件外緣暗暈轉移(halo_transfer)+ AC12d 攜帶暗邊閘;「暗屬於誰看 setup 上下層」規則表

@@ -93,4 +93,5 @@ for f in range(len(M)):
     out.append((int(sm.sum()), int(st[1:, 4].max()) if n > 1 else 0)); kept_masks.append(sm)
 res = {'seams_carry_per_frame': out, 'detached': detached, 'AC3s_c': all(h <= 60 and b < 25 for h, b in out)}
 json.dump(res, open(os.path.join(fr_dir, 'seam_carry.json'), 'w'))
+if os.environ.get('SEAM_KEPT'): np.savez_compressed(os.path.join(fr_dir, 'seam_kept.npz'), m=np.array(kept_masks))  # chunk351:真縫位置診斷
 print(json.dumps({'AC3s_c': res['AC3s_c'], 'max': [max(o[0] for o in out), max(o[1] for o in out)]}))
