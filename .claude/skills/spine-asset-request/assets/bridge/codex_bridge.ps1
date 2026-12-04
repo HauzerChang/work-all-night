@@ -3,6 +3,7 @@
 #   * parallel jobs, model auto-detect, settings in bridge_config.json (re-read every loop)
 #   * self-restart: when this .ps1 file changes on disk it exits with code 3 and codex_bridge.cmd relaunches it
 #   * a task whose expected output file is missing goes to briefs\failed\ instead of briefs\done\
+#   * QuickEdit is turned off at start, so a click in the window cannot freeze the loop
 #
 # Claude drops task files into briefs\todo\*.md (optional first line "images: a.png,b.png";
 # a line "Save the result as `out/xxx.png`" names the expected output).
@@ -13,6 +14,23 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $self = $MyInvocation.MyCommand.Path
 $selfStamp = (Get-Item $self).LastWriteTimeUtc
 Set-Location $root
+
+# --- keep the console from freezing --------------------------------------------------------
+# A click in this window puts the console into QuickEdit "Select" mode (title starts with "Select"),
+# which pauses every Write-Host and stalls the whole loop until a key is pressed. Turn QuickEdit off.
+try {
+    Add-Type -Name ConsoleMode -Namespace BridgeWin32 -ErrorAction Stop -MemberDefinition @'
+[DllImport("kernel32.dll", SetLastError = true)] public static extern IntPtr GetStdHandle(int nStdHandle);
+[DllImport("kernel32.dll", SetLastError = true)] public static extern bool GetConsoleMode(IntPtr hConsole, out uint mode);
+[DllImport("kernel32.dll", SetLastError = true)] public static extern bool SetConsoleMode(IntPtr hConsole, uint mode);
+'@
+    $hIn = [BridgeWin32.ConsoleMode]::GetStdHandle(-10)
+    [uint32]$conMode = 0
+    if ([BridgeWin32.ConsoleMode]::GetConsoleMode($hIn, [ref]$conMode)) {
+        $newMode = [uint32](($conMode -bor 0x80) -band (-bnot 0x40))   # set ENABLE_EXTENDED_FLAGS, clear ENABLE_QUICK_EDIT_MODE
+        if ([BridgeWin32.ConsoleMode]::SetConsoleMode($hIn, $newMode)) { Write-Host "QuickEdit off: clicking this window no longer pauses the bridge." }
+    }
+} catch { Write-Host "could not turn off QuickEdit (bridge still works): $_" }
 foreach ($d in "briefs\todo", "briefs\running", "briefs\done", "briefs\failed", "logs", "out") { New-Item -ItemType Directory -Force (Join-Path $root $d) | Out-Null }
 
 function Find-Codex {

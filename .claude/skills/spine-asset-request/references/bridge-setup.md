@@ -82,6 +82,7 @@
 | `ERROR`：no model accepted | 看 `logs/probe_*.txt`；沒登入或方案不支援；或在 `bridge_config.json` 填 `model` |
 | 任務進 `failed\` 但 exit=0 | Codex 跑完卻沒存到指定路徑 → 看 `logs/<task>.last.txt`（常見：生圖工具不可用、路徑寫錯） |
 | 任務一直在 `todo\` | bridge 沒開，或 `parallel` 滿了 |
+| 跑了一兩張就停、`bridge_status.json` 的 `time` 不再更新 | 視窗標題是「選取 Codex bridge」＝視窗被點到進了主控台選取模式，輸出卡住整個迴圈停。請使用者在 bridge 視窗按 Esc。2026-12-04 起的版本啟動時會關掉選取模式，不會再發生 |
 | 啟動後立刻結束 | 資料夾裡有 `STOP` 檔（`CTL start` 會幫忙刪） |
 | 遮罩外被改到 | `bridge_apply.py` 會量 ECC 漂移，異常就停下回報（M4 四次任務遮罩外 0 像素變動，但不保證） |
 | 雙擊 `install_autostart.cmd` 沒效果 | 2026-12-03 以前的版本少了引號、其實沒建立捷徑 → 用內附版（`CTL install <資料夾> --force`） |
