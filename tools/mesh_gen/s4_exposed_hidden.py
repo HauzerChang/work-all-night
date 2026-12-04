@@ -8,23 +8,39 @@ python tools/mesh_gen/s4_exposed_hidden.py <layers_dir> <spine_dir> <verts_all.j
 import json, sys, os, glob, argparse, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('layers'); ap.add_argument('spine'); ap.add_argument('verts'); ap.add_argument('fr')
 ap.add_argument('--slot', default='tails_mass'); ap.add_argument('--out', required=True); ap.add_argument('--png')
+ap.add_argument('--setup-slots', help='chunk352:slot 不在 manifest(rest_* region)時,α 取 <dir>/setup_<slot>.png,前件 = draw order 在其之上的 setup_*.png')
 a = ap.parse_args(); W0, H0 = 460, 898
 m = json.load(open(os.path.join(a.layers, 'manifest.json'))); full = {}
 for p in m['parts']:
     im = cv2.imread(os.path.join(a.layers, p['file']), -1); x, y = p['offset']; h, w = im.shape[:2]
     c = np.zeros((H0, W0), np.uint8); c[y:y + h, x:x + w] = im[:, :, 3]; full[p['id']] = c >= 128
-P0 = next(p for p in m['parts'] if p['id'] == a.slot)
-front = np.zeros((H0, W0), bool)
-for q in m['parts']:
-    if q['z'] < P0['z']: front |= full[q['id']]
-al = full[a.slot]; hidden = al & front
 sk = json.load(open(os.path.join(a.spine, 'jiuwei.json'))); V = json.load(open(a.verts))['slots'][a.slot]
-att = sk['skins'][0]['attachments'][a.slot][a.slot]; assert V['type'] == 'mesh'
-T = np.array(att['triangles']).reshape(-1, 3); names = [b['name'] for b in sk['bones']]; wb = {}
+if any(p['id'] == a.slot for p in m['parts']):
+    P0 = next(p for p in m['parts'] if p['id'] == a.slot)
+    front = np.zeros((H0, W0), bool)
+    for q in m['parts']:
+        if q['z'] < P0['z']: front |= full[q['id']]
+    al = full[a.slot]
+else:  # chunk352:rest_* 等不在 manifest 的件
+    order = [s['name'] for s in sk['slots']]; ld = lambda n: cv2.imread(os.path.join(a.setup_slots, f'setup_{n}.png'), -1)
+    al = ld(a.slot)[:, :, 3] >= 128; front = np.zeros((H0, W0), bool)
+    for n in order[order.index(a.slot) + 1:]:
+        im = ld(n)
+        if im is not None: front |= im[:, :, 3] >= 128
+hidden = al & front
+att = sk['skins'][0]['attachments'][a.slot][a.slot]; names = [b['name'] for b in sk['bones']]; wb = {}
 for b in sk['bones']:
     px, py = wb.get(b.get('parent'), (0, 0)); wb[b['name']] = (px + b.get('x', 0), py + b.get('y', 0))
-sb = next(s['bone'] for s in sk['slots'] if s['name'] == a.slot); vv = att['vertices']
-if len(vv) == len(att['uvs']): S = np.array(vv, float).reshape(-1, 2) + wb[sb]
+sb = next(s['bone'] for s in sk['slots'] if s['name'] == a.slot)
+if V['type'] == 'region':  # chunk352:region = 4 角(uv 0,1/0,0/1,0/1,1 → 左下/左上/右上/右下,y 朝上),rotation 0
+    assert not att.get('rotation'), 'region rotation 未支援'
+    cx, cy = att.get('x', 0) + wb[sb][0], att.get('y', 0) + wb[sb][1]; hw, hh = att['width'] * att.get('scaleX', 1) / 2, att['height'] * att.get('scaleY', 1) / 2
+    S = np.array([[cx - hw, cy - hh], [cx - hw, cy + hh], [cx + hw, cy + hh], [cx + hw, cy - hh]]); T = np.array([[0, 1, 2], [2, 3, 0]])
+    vv = []
+else:
+    assert V['type'] == 'mesh'; T = np.array(att['triangles']).reshape(-1, 3); vv = att['vertices']
+if V['type'] == 'region': pass
+elif len(vv) == len(att['uvs']): S = np.array(vv, float).reshape(-1, 2) + wb[sb]
 else:
     S = []; i = 0
     while i < len(vv):

@@ -1,0 +1,36 @@
+# 用法: bash tools/mesh_gen/s4_data/chunk60/rig_v15/run.sh <tag> <spine-webgl.js> [work_dir] [anim=Idle] [frames=12]  (chunk352:+AC5h_hr/AC12d hand_right/AC10f)
+# 用法: bash tools/mesh_gen/s4_data/chunk60/rig_v12/run.sh <tag> <spine-webgl.js> [work_dir] [anim=Idle] [frames=12]
+# build → PER_SLOT render(指定動畫)→ AC1–AC4/AC3s eval → vertex dump → AC3s_c(攜帶天然縫/非關節分離)→ AC6 cloth → AC8 mesh 剪切
+# 環境變數:RIGD(cfg 目錄)、EVAL_ARGS(傳給 s4_rig_eval.py,例:--tails-range 29.3,73 --face-range 0.5,4)
+set -e; T=$1; RT=$2; A=${4:-Idle}; N=${5:-12}; D=${RIGD:-tools/mesh_gen/s4_data/chunk60/rig_v15}; W=${3:-/tmp/s4_rig_v15}/$T/$A
+python tools/mesh_gen/s4_rig_build_v2.py --cfg $D/cfg_$T.json --out $W/spine >/dev/null
+PER_SLOT=1 node tools/mesh_gen/s4_rig_render.js $W/spine $W/fr $RT $N $A >/dev/null
+python tools/mesh_gen/s4_rig_eval.py $W/fr $EVAL_ARGS ${GAPREF:---setup-gap-ref 3634} | python -c "import json,sys;r=json.load(sys.stdin);print('AC',r['AC'],'seams_max',max(s[0] for s in r['seams_per_frame']),max(s[1] for s in r['seams_per_frame']),'amp',r['amp_p95'],'loop',r['loop_maxdiff'])"
+node tools/mesh_gen/s4_rig_vertex_dump.js $W/spine $W/verts.json $RT sash_train,sleeve_left,hair_main,tails_mass 24 $A >/dev/null
+ALL=$(python -c "import json;print(','.join(s['name'] for s in json.load(open('$W/spine/jiuwei.json'))['slots']))")
+node tools/mesh_gen/s4_rig_vertex_dump.js $W/spine $W/verts_all.json $RT $ALL $N $A >/dev/null
+python tools/mesh_gen/s4_rig_seam_carry.py $W/fr $W/spine $W/verts_all.json
+for s in "sash_train y" "sleeve_left x-" "tails_mass radial" "hair_main y"; do set -- $s; python tools/mesh_gen/s4_rig_cloth_metric_v2.py $W/verts.json --slot $1 --axis $2 --json $W/fr/ac6v2_$1.json; done  # chunk345 AC6v2(角度相位、徑向)
+python tools/mesh_gen/s4_rig_mesh_distort.py $W/spine/jiuwei.json $W/verts_all.json --slot tails_mass --slot sash_train --slot sleeve_left --slot hair_main --slot rest_sleeve_r --json $W/fr/distort.json
+python tools/mesh_gen/s4_rig_motion_metric.py $W/spine/jiuwei.json --anim $A 2>/dev/null | tail -1 || true
+mkdir -p $D/eval/$T/$A; cp $W/fr/sheet.png $W/fr/idle.gif $W/fr/report.json $W/fr/distort.json $W/fr/seam_carry.json $W/fr/ac6v2_*.json $D/eval/$T/$A/ 2>/dev/null || true
+# chunk344 追加:AC9r 渲染封閉孔 + AC5c 渲染裂線
+python tools/mesh_gen/s4_render_holes.py $W/fr --json $W/fr/holes.json
+python tools/mesh_gen/s4_render_crack.py $W/fr | tail -1
+cp $W/fr/holes.json $D/eval/$T/$A/ 2>/dev/null || true
+python tools/mesh_gen/s4_hcut_step.py $W/fr --json $W/fr/hcut.json | cut -c1-120; cp $W/fr/hcut.json $D/eval/$T/$A/ 2>/dev/null || true   # chunk347 AC11h
+python tools/mesh_gen/s4_vcut_slip.py $W/spine $W/verts_all.json --x 330,331 --json $W/fr/vcut.json | python -c "import json,sys;r=json.load(sys.stdin);print('AC11v',r['AC11v'],'max',r['max'],'worst',r['worst'])"; cp $W/fr/vcut.json $D/eval/$T/$A/ 2>/dev/null || true   # chunk348 AC11v
+python tools/mesh_gen/s4_cut_census.py $W/fr $W/spine $W/verts_all.json --json $W/fr/census.json --mask-out $W/fr/census.png | cut -c1-160; cp $W/fr/census.json $W/fr/census.png $D/eval/$T/$A/ 2>/dev/null || true   # chunk349 AC11c
+# chunk350 AC5h:手擺開曝光區整區紋理閘(hand_left 下 tails_mass 隱藏補圖;Arm_Sway 才有大曝光)
+LY=$(python -c "import json;print(json.load(open('$D/cfg_$T.json'))['layers'])")
+python tools/mesh_gen/s4_exposed_hidden.py $LY $W/spine $W/verts_all.json $W/fr --slot tails_mass --out $W/fr/exp.npz >/dev/null
+python tools/mesh_gen/s4_zone_gate.py $LY $W/fr/exp.npz --front hand_left --dilate 12 --json $W/fr/ac5h.json | python -c "import json,sys;r=json.load(sys.stdin);print('AC5h',r['AC5h'],'zone',r['zone_px'],'Er',r['Er'],'line',r['line'],'fgn',r['fgn'],'hole',r['hole'])"; cp $W/fr/ac5h.json $D/eval/$T/$A/ 2>/dev/null || true
+# chunk351 AC12d:前件攜帶暗邊(sleeve_left 外緣暗暈擺開成暗條;門檻 40,負對照 hand_left/sash_train ≤21)
+for s in sleeve_left hand_left; do python tools/mesh_gen/s4_dark_carry.py $W/fr --slot $s --json $W/fr/ac12d_$s.json | python -c "import json,sys;r=json.load(sys.stdin);print('AC12d',r['slot'],r['AC12d'],'max',r['max'],'mean',r['mean'])"; cp $W/fr/ac12d_$s.json $D/eval/$T/$A/ 2>/dev/null || true; done
+# chunk352:右手(hand_right)擺開曝光區(rest_tails_r region)AC5h_hr + 手指縫 AC12d + 漏切殘留 AC10f
+REST=$(python -c "import json;print(json.load(open('$D/cfg_$T.json'))['rest_fg'])")
+python tools/mesh_gen/s4_exposed_hidden.py $LY $W/spine $W/verts_all.json $W/fr --slot rest_tails_r --setup-slots $W/fr/slots --out $W/fr/exp_rtr.npz >/dev/null
+python tools/mesh_gen/s4_rest_part.py $LY $REST $W/fr/slots/setup_rest_tails_r.png $W/Lr
+python tools/mesh_gen/s4_zone_gate.py $W/Lr $W/fr/exp_rtr.npz --slot rest_tails_r --front hand_right --dilate 12 --json $W/fr/ac5h_hr.json | python -c "import json,sys;r=json.load(sys.stdin);print('AC5h_hr',r['AC5h'],'zone',r['zone_px'],'Er',r['Er'],'line',r['line'],'fgn',r['fgn'],'hole',r['hole'])"; cp $W/fr/ac5h_hr.json $D/eval/$T/$A/
+python tools/mesh_gen/s4_dark_carry.py $W/fr --slot hand_right --json $W/fr/ac12d_hand_right.json | python -c "import json,sys;r=json.load(sys.stdin);print('AC12d',r['slot'],r['AC12d'],'max',r['max'],'mean',r['mean'])"; cp $W/fr/ac12d_hand_right.json $D/eval/$T/$A/
+python tools/mesh_gen/s4_leftover_count.py $W/fr --front hand_right --mask tools/mesh_gen/s4_data/chunk60/rig_v15/claim_hand_right.png --src assets/jiuwei_yanlian_char_crop.png --json $W/fr/ac10f.json | python -c "import json,sys;r=json.load(sys.stdin);print('AC10f',r['AC10f'],'max',r['max'],'chance',r['chance'])"; cp $W/fr/ac10f.json $D/eval/$T/$A/

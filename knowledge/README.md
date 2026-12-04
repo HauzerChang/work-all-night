@@ -628,3 +628,4 @@
 - `s4-rig-v12-cut-census.md` — chunk349:硬切線普查 AC11c(全層對、長直線判定、幾何 slip;色差判定被同色異物騙而棄)、揭露 v11 角落隱性退步、三層角落 slip 守恆、長髮 x=261 Head_Tilt 29→4.5px
 - `s4-rig-v13-hand-exposure.md` — chunk350:左手擺開曝光區(手形糊塊/白透底邊/淡 α 輪廓線)整區重補 + **AC5h** 區域紋理閘 `s4_zone_gate.py`(同形平移負對照定門檻、hole=close5 α 凹陷);patch_fill 新 `--target_mask/--src_box/--ring/--zone_alpha(_k)`;close 核 11 封天然 BG 楔 → Tail_Swish 真縫 17→188 教訓;AC9r 碎片化假象
 - `s4-rig-v14-sleeve-halo.md` — chunk351:前件外緣暗暈轉移(halo_transfer)+ AC12d 攜帶暗邊閘;「暗屬於誰看 setup 上下層」規則表
+- `s4-rig-v15-hand-right-claim.md` — chunk352:AC12d 全件普查(暗色比例表、rest_* 不適用)、**GrabCut 漏切末梢認領**(幽靈指尖,AC10t 抓不到)+ **AC10f**(平移機率基準)、region rest 層曝光補圖(`--setup-slots`/`s4_rest_part`/`s4_rest_merge`)、halo_transfer `--interior`、前件開孔要補後層 α 細縫

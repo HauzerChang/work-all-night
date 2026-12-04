@@ -12,6 +12,8 @@ ap.add_argument('--ring', type=int, default=2); ap.add_argument('--soft', type=i
 ap.add_argument('--keep-alpha', type=int, default=100); ap.add_argument('--keep-over', default='', help='setup 時正下方為此件者 halo 留在前件(例 hand_left:袖口內陰影屬袖,chunk351 r4)')
 ap.add_argument('--fringe', type=int, default=0, help='α 16–127 的暗中性外緣(鄰 halo 或外部 ≤N px)一併 α=0、不抄(chunk351 r7:α<128 的暗灰邊擺開成灰條)')
 ap.add_argument('--keep-mask', help='全畫布 png:>0 處 halo 留在前件(它兼任其他動畫的縫底墊,chunk351 r9 Tail_Swish 手/大腿間)')
+ap.add_argument('--interior', type=int, default=0, help='chunk352:>0 → 改選「不觸外緣」且面積 ≥N 的暗中性連通塊(指縫透出的背景;手外輪廓線屬手不動)')
+ap.add_argument('--roi', help='chunk352:x0,y0,x1,y1 只在此框內選(全畫布座標)')
 ap.add_argument('--report'); ap.add_argument('--mask-png'); ap.add_argument('--dry', action='store_true'); a = ap.parse_args()
 H, W = 898, 460
 if not a.dry and os.path.abspath(a.layers) != os.path.abspath(a.out_layers): shutil.copytree(a.layers, a.out_layers, dirs_exist_ok=True)
@@ -31,7 +33,12 @@ dist = cv2.distanceTransform(al.astype(np.uint8), cv2.DIST_L2, 5)
 bgr = Fr[:, :, :3].astype(np.int16); Y = cv2.cvtColor(Fr[:, :, :3], cv2.COLOR_BGR2GRAY); ch = bgr.max(2) - bgr.min(2)
 cand = (al & (dist <= a.band) & (Y < a.ymax) & (ch < a.cmax)).astype(np.uint8)
 n, lab = cv2.connectedComponents(cand, connectivity=8); touch = set(np.unique(lab[al & (dist <= a.ring) & (cand > 0)])) - {0}
-halo = np.isin(lab, list(touch)) & (cand > 0)
+if a.interior:
+    ar = np.bincount(lab.ravel()); inner = [k for k in range(1, n) if k not in touch and ar[k] >= a.interior]
+    halo = np.isin(lab, inner) & (cand > 0)
+else: halo = np.isin(lab, list(touch)) & (cand > 0)
+if a.roi:
+    x0, y0, x1, y1 = map(int, a.roi.split(',')); rm = np.zeros_like(halo); rm[y0:y1, x0:x1] = True; halo &= rm
 # setup 下方件:draw order 中 front 之前的 slots,由上往下找第一個 α≥200
 order = [s.strip() for s in a.order.split(',') if s.strip()]
 fi = order.index(a.front); below = order[:fi][::-1]
