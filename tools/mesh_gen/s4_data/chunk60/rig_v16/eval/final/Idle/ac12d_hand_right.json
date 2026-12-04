@@ -1,0 +1,23 @@
+{
+ "slot": "hand_right",
+ "per_frame": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "max": 0,
+ "mean": 0.0,
+ "worst_frame": null,
+ "thr": 40,
+ "AC12d": true
+}
