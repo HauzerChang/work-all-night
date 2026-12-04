@@ -9,18 +9,19 @@ description: 根據 spine 動畫需求判斷現有素材夠不夠，不夠就做
 > v3：1070s **Symbol_M4（機關蛛）** 全程實戰——平圖拆件 26 輪 → 美術 PSD 交叉驗證 → 照美術 PSD 重建 6 輪交付；
 > 結構標記工具、動態規劃看板（5 個關卡，負責人員共回覆 2 次就批准交付）。v3.1 把以上整理成一條決策流程＋地雷總表。
 > v3.2：bridge 內附在 `assets/bridge/`（含 `bridge_ctl.py` 安裝／檢查／等結果），交給別人也能用自己的 Codex 帳號架起來；拿掉寫死的本機路徑。
-> v3.3：新使用者上手（`references/getting-started.md`：拿到 skill、環境、怎麼開始、工具一覽、常見問題）＋環境檢查 `assets/check_env.py`。
+> v3.3：新使用者上手（`references/getting-started.md`：拿到 skill、環境、怎麼開始、工具一覽、常見問題、沒權限時免安裝用法）＋環境檢查 `assets/check_env.py`。
 
 ## 新使用者（第一次在這台電腦用）
 1. `python <skill>/assets/check_env.py <專案資料夾>`：列出缺什麼、怎麼補（只看不裝）。
 2. 讀 `references/getting-started.md`：開始方式、人要做的三個關卡、工具一覽、限制。
 3. 照下方第 0 步開工。要教同事怎麼開始，也是給他 getting-started.md。
+4. 沒權限安裝 skill（共用帳號）：不用安裝，zip 解壓到 `<專案>/.claude/skills/` 或用專案 `CLAUDE.md` 指過去即可（getting-started.md「不能安裝時」）；但一定要在 Claude Code 裡用。
 
 ## 先讀哪份
 
 | 情況 | 讀 |
 |---|---|
-| 第一次用、教別人怎麼開始、環境缺東西 | `references/getting-started.md`＋`assets/check_env.py` |
+| 第一次用、教別人怎麼開始、環境缺東西、沒權限安裝 skill | `references/getting-started.md`＋`assets/check_env.py` |
 | 開工、要跟負責人員確認結構／偏好／審核方式 | `references/collaboration.md`（關卡設計、人力預算、M4 實際來回） |
 | 要畫圖給人看、或讀人畫的標記 | `references/annotate-tool.md` |
 | 要負責人員審結構／動作／交付、選版本 | `references/planning-board.md` |

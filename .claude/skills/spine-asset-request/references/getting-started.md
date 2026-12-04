@@ -12,6 +12,21 @@
 
 兩種名稱同時存在時內容可能不同步：留一份當主要版本就好。
 
+### 不能安裝時（共用帳號、沒有權限）
+skill 只是一個資料夾（說明文件＋腳本）；「安裝」只多了「Claude 自動知道它、遇到相關需求自己載入」。不安裝也能用，能力一樣。
+**前提：要用他電腦上的 Claude Code**。在 claude.ai 網頁對話上傳 zip，AI 只讀得懂流程與知識；標記工具、看板、渲染驗收、bridge 都是本機程式，網頁對話跑不了。
+
+| 做法 | 怎麼做 | 會不會自動觸發 |
+|---|---|---|
+| ① 放進專案的 skill 資料夾（建議） | zip 解壓成 `<專案>/.claude/skills/spine-asset-request/SKILL.md` | 會：Claude Code 當成這個專案的 skill 載入，通常不需要帳號權限 |
+| ② 放任何地方＋專案 `CLAUDE.md` 指過去 | 解壓到例如 `<專案>/tools/spine-asset-request/`，在 `<專案>/CLAUDE.md` 加一行：「做 spine 動畫、切圖補圖時，先讀 `tools/spine-asset-request/SKILL.md`，照它的流程和工具做。」 | 每次開新對話都會讀到 CLAUDE.md；① 被公司設定擋掉時用這個 |
+| ③ 每次開場直接講 | 「先讀 `<路徑>/spine-asset-request/SKILL.md`，照這個 skill 幫我做 Symbol_X 的 win 動畫。」 | 不會，每個新對話都要講 |
+
+- 文件裡的 `<skill>` 就是解壓後的 `spine-asset-request/` 資料夾；腳本都用自己的位置找相鄰檔案，放哪裡都能跑（2026-12-04 實測：解壓到任意資料夾，環境檢查、標記工具、看板、`bridge_ctl.py` 都正常）。
+- 出新版要重新解壓覆蓋。專案是 git repo 的話，①、② 會把 skill 一起放進版本控制（要不要提交自己決定）。
+- 共用帳號：claude.ai 上的對話紀錄共用的人都看得到，不要貼機密。
+- GPT 生圖走的是那台電腦上登入的 **Codex 帳號**，跟 Claude 帳號無關，費用算在那個 Codex 帳號；只用 CPU 補圖就不需要 Codex。
+
 ## 2. 環境（第一次）
 **要在 Windows 的 Claude Code 跑**（桌面版 Code 分頁或終端機）。claude.ai 的 Chat／Cowork 只能讀文件，跑不了本機工具。
 
@@ -72,6 +87,7 @@ Python／Node 套件可以請 Claude 代裝；**Codex 的安裝與登入、網�
 | 渲染說找不到 Playwright／瀏覽器 | 專案裡 `npm i -D playwright && npx playwright install chromium`，或設 `PLAYWRIGHT_PATH` |
 | bridge 任務一直不動 | `bridge_ctl.py status <資料夾>`；常見是視窗沒開、Codex 沒登入（`bridge-setup.md` 常見問題） |
 | 在 claude.ai Chat／Cowork 裡叫不動工具 | 那裡沒有本機 shell；改用 Claude Code |
+| 共用帳號、沒權限安裝 skill | 不用安裝：照第 1 節「不能安裝時」解壓到專案裡用 |
 
 ## 給 Claude：新使用者第一次開工時
 1. 跑 `check_env.py <專案>`，把缺的列給對方；Python／Node 套件問過後可代裝，Codex 與登入請本人做。
