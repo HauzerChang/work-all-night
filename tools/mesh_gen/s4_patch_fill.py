@@ -14,6 +14,12 @@ ap.add_argument('--residue', type=int, default=0, help='>0:可見區內距前件
 ap.add_argument('--alpha_close', type=int, default=0, help='>0:隱藏區半透明裂縫(close_k(α)−α>30)→ α=close 值並加入補圖目標(chunk343:舊髮界 α 136–182 → 擺出時透底成暗線)')
 ap.add_argument('--em', type=int, default=0, help='Wexler 2007 EM 迭代次數(密集 patch NN + 高斯加權投票)')
 ap.add_argument('--em_step', type=int, default=3)
+ap.add_argument('--target_mask', help='chunk350:額外目標區(全畫布灰階 png,>0)∩ hidden —— 例 s4_zone_gate 的 zone(手擺開曝光區)')
+ap.add_argument('--src_clean', type=int, default=0, help='chunk350:>0 → patch 來源排除任何前件 α>此值的像素(半透明袖下的異物不當來源)')
+ap.add_argument('--src_box', help='chunk350:x0,y0,x1,y1 → patch 來源限此框(全畫布座標;避開手/大腿間暗楔+袖口橘線)')
+ap.add_argument('--ring', type=int, default=0, help='chunk350:>0 → target_mask 範圍內、前件不透明區外緣 N px 的後件像素也補(切件殘留亮框;會改 setup 這圈像素)')
+ap.add_argument('--zone_alpha_k', type=int, default=11, help='zone_alpha 的 close 核徑(大核會把天然 BG 楔(手/腿間)也封起來 → 大擺幅時成真縫,chunk350 r6)')
+ap.add_argument('--zone_alpha', type=int, default=0, help='chunk350:>0 → target_mask 外擴此 px 內 α 裂縫(close 11 − α>30)補 α=255 並加入目標(手緣透底白邊)')
 ap.add_argument('--poisson', action='store_true', help='補完後梯度域混合(Jacobi),邊界取周圍已知像素')
 a = ap.parse_args(); H, W = 898, 460; r = a.patch // 2
 m = json.load(open(a.layers.rstrip('/') + '/manifest.json')); P = next(p for p in m['parts'] if p['id'] == a.slot)
@@ -27,6 +33,7 @@ if a.smooth:
     K = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (a.smooth, a.smooth))
     tgt = cv2.morphologyEx(cv2.morphologyEx(tgt, cv2.MORPH_CLOSE, K), cv2.MORPH_OPEN, K)
 tgt = (tgt > 0) & hid
+if a.target_mask: tgt |= (cv2.imread(a.target_mask, 0) > 0) & hid
 lab0 = cv2.cvtColor(np.ascontiguousarray(c[:, :, :3]), cv2.COLOR_BGR2LAB).astype(np.float32); info = {}
 if a.foreign:
     ref = vis & (cv2.erode(al.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0); X = lab0[ref][::7]
@@ -57,10 +64,33 @@ if a.alpha_close:
             t_ = np.zeros((H, W), bool); t_[qy:qy + qh, qx:qx + qw] = qi[:, :, 3] >= 128; FR |= t_
     ac = (Ac.astype(int) - A > 30) & (Ac >= 200) & FR
     info['alpha_crack_px'] = int(ac.sum()); c[:, :, 3][ac] = Ac[ac]; al = c[:, :, 3] >= 128; tgt |= ac
+if a.target_mask and a.zone_alpha:
+    A = c[:, :, 3]; Ac = cv2.morphologyEx(A, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (a.zone_alpha_k, a.zone_alpha_k)))
+    zm = cv2.dilate((cv2.imread(a.target_mask, 0) > 0).astype(np.uint8), np.ones((2 * a.zone_alpha + 1,) * 2, np.uint8)) > 0
+    zc_ = (Ac.astype(int) - A > 8) & (Ac >= 200) & zm   # 淺 α 凹陷(192–250)也算:擺開後成亮輪廓線(chunk350 r4)
+    info['zone_alpha_px'] = int(zc_.sum()); c[:, :, 3][zc_] = Ac[zc_]; al = c[:, :, 3] >= 128; tgt |= zc_; hid = hid | zc_
+if a.target_mask and a.ring:
+    fa = np.zeros((H, W), np.uint8)
+    for q in m['parts']:
+        if q['z'] < P['z']:
+            qi = cv2.imread(a.layers.rstrip('/') + '/' + q['file'], -1); qx, qy = q['offset']; qh, qw = qi.shape[:2]
+            t_ = np.zeros((H, W), np.uint8); t_[qy:qy + qh, qx:qx + qw] = qi[:, :, 3]; fa = np.maximum(fa, t_)
+    zm = cv2.dilate((cv2.imread(a.target_mask, 0) > 0).astype(np.uint8), np.ones((2 * a.ring + 1,) * 2, np.uint8)) > 0
+    fb = cv2.dilate((fa >= 128).astype(np.uint8), np.ones((2 * a.ring + 1,) * 2, np.uint8)) > 0
+    rg = zm & al & fb & (fa < 128)  # 前件外緣 ring px(前件 α 二值 → 殘留亮框落在後件可見側)
+    info['ring_px'] = int(rg.sum()); tgt |= rg
 orig = c.copy()
 lab = cv2.cvtColor(np.ascontiguousarray(c[:, :, :3]), cv2.COLOR_BGR2LAB).astype(np.float32)
 known = al & ~tgt; conf = known.astype(np.float32)
-src_ok = cv2.erode((vis & ~tgt).astype(np.uint8), np.ones((a.patch, a.patch), np.uint8)) > 0
+srcm = vis & ~tgt
+if a.src_clean:
+    for q in m['parts']:
+        if q['z'] < P['z']:
+            qi = cv2.imread(a.layers.rstrip('/') + '/' + q['file'], -1); qx, qy = q['offset']; qh, qw = qi.shape[:2]
+            t_ = np.zeros((H, W), bool); t_[qy:qy + qh, qx:qx + qw] = qi[:, :, 3] > a.src_clean; srcm &= ~t_
+if a.src_box:
+    bx = [int(v) for v in a.src_box.split(',')]; bm = np.zeros((H, W), bool); bm[bx[1]:bx[3], bx[0]:bx[2]] = True; srcm &= bm
+src_ok = cv2.erode(srcm.astype(np.uint8), np.ones((a.patch, a.patch), np.uint8)) > 0
 sy, sx = np.nonzero(src_ok); keep = (sy % 2 == 0) & (sx % 2 == 0); sy, sx = sy[keep], sx[keep]
 pad = lambda A: np.pad(A, ((r, r), (r, r)) + ((0, 0),) * (A.ndim - 2))
 labp = pad(lab); off = np.arange(-r, r + 1)
