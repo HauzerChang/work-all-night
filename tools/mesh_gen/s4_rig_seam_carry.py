@@ -59,6 +59,8 @@ def bdist(a, b):
     A, B = anc(a), anc(b); c = next(x for x in A if x in B); return A.index(c) + B.index(c)
 def slot_alpha(f):
     return {q.split(f'f{f:02d}_', 1)[1][:-4]: cv2.imread(q, -1)[:, :, 3] >= 128 for q in glob.glob(os.path.join(fr_dir, 'slots', f'f{f:02d}_*.png'))}
+# chunk358:底墊件 '<x>_under'(s4_underlay.py)視為與同骨的本體件同一部件(否則與本體同骨 → 天然分離縫被誤留)
+UNDER = {u: next((x for x in slot_bone if x != u and not x.endswith('_under') and slot_bone[x] == slot_bone[u]), u) for u in slot_bone if u.endswith('_under')}
 detached = []
 out = []; kept_masks = []
 for f in range(len(M)):
@@ -85,7 +87,7 @@ for f in range(len(M)):
     n, lab, st, _ = cv2.connectedComponentsWithStats(sm.astype(np.uint8)); det = []
     for k in range(1, n):
         ring = cv2.dilate((lab == k).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
-        touch = [nm for nm, al in slot_alpha(f).items() if (al & ring).any()]
+        touch = sorted({UNDER.get(nm, nm) for nm, al in slot_alpha(f).items() if (al & ring).any()})
         if touch and not any(bdist(slot_bone[x], slot_bone[y]) <= 2 for i, x in enumerate(touch) for y in touch[i + 1:]):
             sm[lab == k] = False; det.append([int(st[k, 4]), touch])
     detached.append(det)

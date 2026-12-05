@@ -1,0 +1,13 @@
+{
+ "slot": "sleeve_left",
+ "type": "mesh",
+ "axis": "x-",
+ "bend_p95_max": 6.55,
+ "root_amp_deg": 1.587,
+ "tip_amp_deg": 6.087,
+ "angle_ratio": 3.84,
+ "h1_root": 1.0,
+ "h1_tip": 1.0,
+ "lag_cycle": 0.165,
+ "AC6v2": true
+}

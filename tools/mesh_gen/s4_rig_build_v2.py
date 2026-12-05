@@ -196,6 +196,10 @@ def main():
         else: P[k] = v
     if cfg.get('layers'):
         v1.D = cfg['layers'].rstrip('/') + '/'   # 例:rig_v2/layers(s4_seam_harmonize 產物)
+    for u in cfg.get('underlay', []):
+        # chunk358:上層件被改歸搬走處的底墊件(s4_underlay.py 產;manifest part),插在 below 件之下、綁 bone
+        if u['name'] not in v1.BACK: v1.BACK.insert(v1.BACK.index(u['below']) if u['below'] in v1.BACK else 0, u['name'])
+        v1.PART_BONE[u['name']] = u['bone']
     if cfg.get('rest_split_v2'):
         v1.split_rest = split_rest_v2
     if cfg.get('rest_fg'): v1.REST = cfg['rest_fg']   # chunk345:s4_seam_underlay 產的 rest
