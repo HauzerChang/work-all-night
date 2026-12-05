@@ -12,6 +12,7 @@ ap.add_argument('--cont', type=float, default=40.0); ap.add_argument('--thr', ty
 ap.add_argument('--minlen', type=int, default=8); ap.add_argument('--json'); ap.add_argument('--mask-out')
 ap.add_argument('--a', type=int, default=128); ap.add_argument('--run', type=int, default=15)
 ap.add_argument('--mode', default='straight', choices=['straight', 'color', 'both'])
+ap.add_argument('--edges-out', help='chunk356:每層對連續(=硬切)邊像素座標 JSON {"U|L": [[x,y],..]},給 anchor2 pts 用')
 a = ap.parse_args()
 sk = json.load(open(os.path.join(a.spine, 'jiuwei.json'))); V = json.load(open(a.verts))['slots']
 X0, H0 = sk['skeleton']['x'], sk['skeleton']['height']
@@ -100,6 +101,7 @@ for ui, U in enumerate(slots):
             d['x'].append(xs[k]); d['y'].append(ys[k]); d['c'].append(cont); d['s'].append(st)
 
 layers = {}
+edges = {}
 out = []; maskimg = np.zeros((H, W, 3), np.uint8)
 for (U, L), d in pairs.items():
     xs = np.concatenate(d['x']); ys = np.concatenate(d['y']); cc_ = np.concatenate(d['c']); st_ = np.concatenate(d['s'])
@@ -117,6 +119,7 @@ for (U, L), d in pairs.items():
         S[f] = np.linalg.norm(disp(LU, lu, f, xs, ys) - disp(LL, ll, f, xs, ys), axis=1)
     S[:, ~ok] = 0
     per_px = S.max(0); cm = c & ok
+    edges[f'{U}|{L}'] = [[int(x), int(y)] for x, y in zip(xs[cm], ys[cm])]
     r = {'upper': U, 'lower': L, 'edge_px': int(len(xs)), 'cont_px': int(cm.sum()),
          'slip_max_all': round(float(per_px.max()) if len(xs) else 0, 3)}
     if cm.any():
@@ -134,5 +137,6 @@ fails = [r for r in out if r['cont_over_thr_px'] >= a.minlen and r['cont_slip_ma
 o = {'n_pairs': len(out), 'n_fail': len(fails), 'AC11c': len(fails) == 0, 'pairs': out}
 print(json.dumps({'AC11c': o['AC11c'], 'n_fail': len(fails), 'top': [(r['upper'], r['lower'], r['cont_px'], r['cont_over_thr_px'], r['cont_slip_max'], r.get('worst')) for r in out[:10]]}))
 if a.json: json.dump(o, open(a.json, 'w'), indent=1)
+if a.edges_out: json.dump(edges, open(a.edges_out, 'w'))
 if a.mask_out:
     bg = (setup[..., :3] * 0.35).astype(np.uint8); m = maskimg.any(2); bg[m] = maskimg[m]; cv2.imwrite(a.mask_out, bg)

@@ -632,3 +632,4 @@
 - `s4-rig-v16-hair-front-mesh.md` — chunk353:漏切普查負結果(`s4_claim_census.py`,GrabCut 吞同色鄰物)、**零骨鏈**(region→mesh 只為切邊 anchor2)、前髮 x=232/x=351/下緣斜切 Head_Tilt Σslip 36→17、帶寬=件寬才過 AC8、黏邊 strength 0.5 保 59% 擺幅
 - `s4-rig-v17-rest-head-mesh.md` — chunk354:rest_head 下緣零骨鏈(region 產物也能直接 chain)、**上層切邊要複製下層同像素權重場**(否則錯位只換方向)、耳墜層左緣 x=326 綁 earrings(避三層角落);Head_Tilt 四對 Σslip 25.9→5.1
 - `s4-rig-v18-ac12d-comove.md` — chunk355:AC12d 改材料座標 co-move 排除(正/負對照重校)、袖口內側 anchor2 綁 hand_l、**隱藏縫底墊換色**(被蓋住像素是 setup 自由度;抄下層無效、混到 Y≈85)
+- `s4-rig-v19-pts-anchor-alpha-bleed.md` — chunk356:anchor2 點集化(census --edges-out)讓下層在上層框裁邊綁上層骨(Head_Tilt 頭部五對 Σ 17→2.3);動起來才出現的 1px 切邊暗線 = straight-alpha 雙線性混入 atlas 黑 texel,atlas 擴色(含打包間隙)+ PMA 真值閘 AC13f(660→≤17)

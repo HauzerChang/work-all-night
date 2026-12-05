@@ -109,7 +109,12 @@ def add_chain(sk, ch, atlas_dir):
     for an2 in ch.get('anchor2', []):
         # chunk348:第二錨(例:rest_sleeve_r 左緣 x=330 與 rest_torso 硬切 → 左緣綁 chest)。
         # f2 = 1 − smoothstep(0, 1, d2/s_scale2):線上 100% anchor2,s_scale2 px 外 0;其他權重按 (1−f2) 縮放。
-        d2 = seg_dist(Pimg, an2['line'][0], an2['line'][1]) / an2['s_scale']
+        if an2.get('pts') is not None:
+            # chunk356:點集錨(census --edges-out 的硬切邊像素),d2 = 離最近邊點距離
+            from scipy.spatial import cKDTree
+            d2 = cKDTree(np.asarray(an2['pts'], float)).query(Pimg)[0] / an2['s_scale']
+        else:
+            d2 = seg_dist(Pimg, an2['line'][0], an2['line'][1]) / an2['s_scale']
         f2 = 1.0 - np.clip(d2, 0, 1) ** 2 * (3 - 2 * np.clip(d2, 0, 1))
         f2 = f2 * an2.get('strength', 1.0)
         if an2['bone'] not in seq: seq = seq + [an2['bone']]; Wt = np.hstack([Wt, np.zeros((len(P), 1))])
@@ -258,6 +263,32 @@ def main():
         if ct: ct.strip_last_frame_curves(sk['animations'][ea['name']])
     sk.pop('_dur'); sk['skeleton']['hash'] = 'jiuwei_rig_v2'
     json.dump(sk, open(a.out + '/jiuwei.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    if cfg.get('alpha_bleed'):
+        # chunk356:atlas α=0 texel 的 RGB 原為近黑 → straight-alpha 雙線性取樣在「動起來的次像素切邊」混進黑 → 1px 暗線
+        # (Head_Tilt y=215/x=261 實測 RGB ≈ 72% 鄰點)。逐 region 向外擴色 N 圈(只改 α=0 texel,setup 1:1 取樣不變)。
+        n_it = int(cfg['alpha_bleed']) if not isinstance(cfg['alpha_bleed'], bool) else 4
+        for L, i in [(L, i) for i, L in enumerate(lines) if L in reg]:
+            x, y = map(int, lines[i + 2].split(':')[1].split(',')); w, h = map(int, lines[i + 3].split(':')[1].split(','))
+            r = page[y:y + h, x:x + w]; known = (r[..., 3] > 0).astype(np.float32); rgb = r[..., :3].astype(np.float32)
+            for _ in range(n_it):
+                cs = cv2.boxFilter(rgb * known[..., None], -1, (3, 3), normalize=False, borderType=cv2.BORDER_CONSTANT)
+                cn = cv2.boxFilter(known, -1, (3, 3), normalize=False, borderType=cv2.BORDER_CONSTANT)
+                new = (known == 0) & (cn > 0)
+                rgb[new] = cs[new] / cn[new][:, None]; known[new] = 1
+            r[..., :3] = np.where((r[..., 3] == 0)[..., None], np.clip(np.round(rgb), 0, 255).astype(np.uint8), r[..., :3])
+        # 第二段:region 內容貼齊 rect 邊(框裁切件,如 rest_sleeve_r 左上 L 角)時,取樣會越過 rect 讀到 2px 打包間隙 → 間隙也擴色
+        inrect = np.zeros(page.shape[:2], bool)
+        for L, i in [(L, i) for i, L in enumerate(lines) if L in reg]:
+            x, y = map(int, lines[i + 2].split(':')[1].split(',')); w, h = map(int, lines[i + 3].split(':')[1].split(','))
+            inrect[y:y + h, x:x + w] = True
+        known = (inrect & (page[..., 3] > 0)).astype(np.float32); rgb = page[..., :3].astype(np.float32)
+        for _ in range(2):
+            cs = cv2.boxFilter(rgb * known[..., None], -1, (3, 3), normalize=False, borderType=cv2.BORDER_CONSTANT)
+            cn = cv2.boxFilter(known, -1, (3, 3), normalize=False, borderType=cv2.BORDER_CONSTANT)
+            new = (known == 0) & (cn > 0) & ~inrect
+            rgb[new] = cs[new] / cn[new][:, None]; known[new] = 1
+        gap = ~inrect & (known > 0); page[gap, :3] = np.clip(np.round(rgb[gap]), 0, 255).astype(np.uint8)
+        cv2.imwrite(a.out + '/jiuwei.png', page)
     print(json.dumps({'bones': len(sk['bones']), 'chains': info}))
 
 if __name__ == '__main__': main()
