@@ -1,0 +1,62 @@
+[
+ {
+  "from": "hair_main",
+  "to": "tails_mass",
+  "roi": [
+   10,
+   260,
+   70,
+   330
+  ],
+  "rule": "pink",
+  "moved_px": 645
+ },
+ {
+  "from": "hair_main",
+  "to": "sleeve_left",
+  "roi": [
+   170,
+   330,
+   235,
+   440
+  ],
+  "rule": "grabcut",
+  "moved_px": 437
+ },
+ {
+  "from": "tails_mass",
+  "to": "sash_train",
+  "roi": [
+   95,
+   630,
+   129,
+   800
+  ],
+  "rule": "sat",
+  "moved_px": 757
+ },
+ {
+  "from": "hair_main",
+  "to": "sleeve_left",
+  "roi": [
+   160,
+   290,
+   275,
+   510
+  ],
+  "rule": "lab",
+  "moved_px": 8524
+ },
+ {
+  "from": "hair_main",
+  "to": "sleeve_left",
+  "roi": [
+   205,
+   186,
+   275,
+   290
+  ],
+  "rule": "lab",
+  "moved_px": 3828
+ }
+]

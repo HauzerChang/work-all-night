@@ -7,14 +7,15 @@ python tools/mesh_gen/s4_color_reassign.py --layers IN --out OUT --from hair_mai
   rule=gap :to 與 --between 件各外擴 thr px(水平)交集、兩者皆不覆蓋 = 夾縫;配 --copy(from 底墊保留)、--grow 0;
   rule=sat :HSV S > thr(白毛 vs 紅金布;暗部不排除);
   rule=grabcut:to 件內部=FG、ROI 內距 to >far 的 from=BG 的 GrabCut;
+  rule=lab:Lab L>thr 或 b*>thr2(chunk359:hair_main 內上臂半透明袖 vs 藍紫髮);
   rule=ref :以 to 件在 ROI 外擴 24px 的不重疊像素 vs from 件 ROI 外像素做 Lab 最近均值(2 類)判 to 類。
   只保留與 to 件(α≥128)8 連通的分類塊;再在「非 from 主色(rule 判為非 to 且非暗)以外」外擴 --grow px 吃反鋸齒。
 移動:from α=0;to RGB=原圖、α=255(bbox 自動擴張;manifest offset/size 更新)。"""
 import json, os, shutil, argparse, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('--layers', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--from', dest='frm', required=True); ap.add_argument('--to', required=True); ap.add_argument('--roi', required=True)
-ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_argument('--rule', default='pink', choices=['pink', 'ref', 'grabcut', 'sat', 'gap'])
-ap.add_argument('--thr', type=float, default=15); ap.add_argument('--far', type=int, default=18); ap.add_argument('--grow', type=int, default=1)
+ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_argument('--rule', default='pink', choices=['pink', 'ref', 'grabcut', 'sat', 'gap', 'lab'])
+ap.add_argument('--thr', type=float, default=15); ap.add_argument('--thr2', type=float, default=-12, help='rule=lab:b* 門檻'); ap.add_argument('--far', type=int, default=18); ap.add_argument('--grow', type=int, default=1)
 ap.add_argument('--between', help='rule=gap:夾縫另一側的件(例 hair_main)'); ap.add_argument('--copy', action='store_true', help='from 不刪(下層底墊保留)');
 ap.add_argument('--inpaint', type=int, default=0, help='>0:from 件被搬走處以 Telea(半徑 N)用 from 剩餘像素補(下層底墊,防擺開成洞)');
 ap.add_argument('--mask-png'); ap.add_argument('--dry', action='store_true'); a = ap.parse_args(); H, W = 898, 460
@@ -32,6 +33,8 @@ if a.rule == 'pink':
 elif a.rule == 'gap':  # to 與 --between 兩件之間 ≤grow px 的夾縫(兩個框裁直線之間露出的下層 from 細縫)
     _, FB = full(a.between); bm = FB[..., 3] >= 128; g = int(a.thr); kk = np.ones((1, 2 * g + 1), np.uint8)
     cls = (cv2.dilate(tm.astype(np.uint8), kk) > 0) & (cv2.dilate(bm.astype(np.uint8), kk) > 0) & ~tm & ~bm; dark = np.zeros((H, W), bool)
+elif a.rule == 'lab':  # chunk359:Lab L>thr(亮:半透明袖/膚)或 b*>thr2(暖)= to 類;藍紫暗髮(低 L、b*<thr2)留
+    lb = cv2.cvtColor(src, cv2.COLOR_BGR2LAB).astype(int); cls = (lb[..., 0] > a.thr) | (lb[..., 2] - 128 > a.thr2); dark = (s.max(2) < 85) & (s.max(2) - s.min(2) < 28)  # r5/r6:近黑中性(對齊 AC12d Y<70、chroma<28)(b*≈0 會過 b* 門檻)排除 → AC12d 暗攜帶
 elif a.rule == 'sat':  # 飽和度 > thr(白/灰毛低飽和;紅/金布高飽和)
     cls = cv2.cvtColor(src, cv2.COLOR_BGR2HSV)[..., 1].astype(int) > a.thr; dark = np.zeros((H, W), bool)
 elif a.rule == 'grabcut':  # to 件(內縮 1px)= FGD;from 件在 ROI 內距 to >far = BGD;ROI 外 from = BGD;其餘 PR

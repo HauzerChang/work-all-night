@@ -1,0 +1,102 @@
+{
+ "tails_mass": {
+  "tris": 1124,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.474,
+  "r_min": 0.969,
+  "r_max": 1.032,
+  "worst_frame": 21,
+  "AC8": true
+ },
+ "sash_train": {
+  "tris": 447,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.065,
+  "r_min": 0.951,
+  "r_max": 1.049,
+  "worst_frame": 13,
+  "AC8": true
+ },
+ "sleeve_left": {
+  "tris": 618,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.247,
+  "r_min": 0.73,
+  "r_max": 1.276,
+  "worst_frame": 3,
+  "AC8": true
+ },
+ "hair_main": {
+  "tris": 335,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.124,
+  "r_min": 0.901,
+  "r_max": 1.108,
+  "worst_frame": 12,
+  "AC8": true
+ },
+ "rest_sleeve_r": {
+  "tris": 428,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.074,
+  "r_min": 0.928,
+  "r_max": 1.075,
+  "worst_frame": 9,
+  "AC8": true
+ },
+ "rest_head": {
+  "tris": 250,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.042,
+  "r_min": 0.959,
+  "r_max": 1.042,
+  "worst_frame": 21,
+  "AC8": true
+ },
+ "hair_front_right": {
+  "tris": 187,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.194,
+  "r_min": 0.854,
+  "r_max": 1.148,
+  "worst_frame": 14,
+  "AC8": true
+ },
+ "hair_front_left": {
+  "tris": 163,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.138,
+  "r_min": 0.875,
+  "r_max": 1.124,
+  "worst_frame": 1,
+  "AC8": true
+ },
+ "rest_torso": {
+  "tris": 860,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.041,
+  "r_min": 0.95,
+  "r_max": 1.051,
+  "worst_frame": 22,
+  "AC8": true
+ },
+ "earrings": {
+  "tris": 147,
+  "fold_max": 0,
+  "bad_frac_max": 0.0,
+  "shear_p99_max": 1.244,
+  "r_min": 0.833,
+  "r_max": 1.162,
+  "worst_frame": 2,
+  "AC8": true
+ }
+}

@@ -635,3 +635,4 @@
 - `s4-rig-v19-pts-anchor-alpha-bleed.md` — chunk356:anchor2 點集化(census --edges-out)讓下層在上層框裁邊綁上層骨(Head_Tilt 頭部五對 Σ 17→2.3);動起來才出現的 1px 切邊暗線 = straight-alpha 雙線性混入 atlas 黑 texel,atlas 擴色(含打包間隙)+ PMA 真值閘 AC13f(660→≤17)
 - `s4-rig-v20-box-crop-reassign.md` — chunk357:AC11c 大項真因 = SAM split box 把鄰件一角框進本件(尾尖在 hair_main、布角在 tails_mass)→ `s4_color_reassign.py` 依色改歸(pink/sat/grabcut);**下層被搬走要 --inpaint 補底墊**(否則跟著擺的洞 52→744,既有閘全看不到);n_fail 四動畫各 −2~−3
 - `s4-rig-v21-carry-hole-underlay.md` — chunk358:**AC9c 攜帶缺口閘**(close15 透底孔 vs 上一版 rig + 自身凹口條件;正/負對照校準)、上層件被改歸搬走處的**底墊件**(另立 slot 放下層件之下、只放 setup 已蓋處、no-pink+feather 防殘影)、加輔助件要同步檢查 AC3s_c detach 等依 slot 集合的閘
+- `s4-rig-v22-arm-reassign.md` — chunk359:hair_main 含整條左上臂(肩/臂環/上臂袖)→ Lab 色規則改歸 sleeve_left + 夾縫吸收(`s4_gap_absorb.py`,下層平移拷貝重補)+ arm_l 點集錨;sleeve_left|tails_mass 83px 對消失;底墊別名 `_under\d*$`;AC5h 自校門檻漂移教訓

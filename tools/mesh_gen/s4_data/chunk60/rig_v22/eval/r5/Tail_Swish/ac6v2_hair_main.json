@@ -1,0 +1,13 @@
+{
+ "slot": "hair_main",
+ "type": "mesh",
+ "axis": "y",
+ "bend_p95_max": 4.97,
+ "root_amp_deg": 1.588,
+ "tip_amp_deg": 1.939,
+ "angle_ratio": 1.22,
+ "h1_root": 1.0,
+ "h1_tip": 1.0,
+ "lag_cycle": 0.063,
+ "AC6v2": false
+}

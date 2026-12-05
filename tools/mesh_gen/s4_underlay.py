@@ -6,7 +6,7 @@ import argparse, json, os, shutil, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('--layers', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--from', dest='frm', required=True); ap.add_argument('--cover', required=True); ap.add_argument('--roi', required=True)
 ap.add_argument('--name', required=True); ap.add_argument('--k', type=int, default=15); ap.add_argument('--ring', type=int, default=2)
-ap.add_argument('--r', type=int, default=5); ap.add_argument('--z', type=int, default=0); ap.add_argument('--feather', type=float, default=0, help='>0:α 依距 from 不透明區 線性淡出(px),避免底墊成「留在原地的殘影」'); ap.add_argument('--no-pink', action='store_true', help='Telea 源排除粉色(R−B>15)像素'); ap.add_argument('--old', help='改歸前 layers:凹口 = old from α − 現 from α(實際被搬走)'); a = ap.parse_args()
+ap.add_argument('--r', type=int, default=5); ap.add_argument('--z', type=int, default=0); ap.add_argument('--feather', type=float, default=0, help='>0:α 依距 from 不透明區 線性淡出(px),避免底墊成「留在原地的殘影」'); ap.add_argument('--no-pink', action='store_true', help='Telea 源排除粉色(R−B>15)像素'); ap.add_argument('--solid', type=float, default=0, help='chunk359:配 --feather:距 from 不透明 ≤solid px 全實,之後 feather px 淡出'); ap.add_argument('--fill-all', action='store_true', help='chunk359:大凹口 —— Telea 遮罩含 reg 外擴 12px 內所有 from 透明像素(否則透明黑 RGB 被當已知源 → 黑芯)'); ap.add_argument('--old', help='改歸前 layers:凹口 = old from α − 現 from α(實際被搬走)'); a = ap.parse_args()
 if os.path.abspath(a.out) != os.path.abspath(a.layers):
     shutil.rmtree(a.out, ignore_errors=True); shutil.copytree(a.layers, a.out)
 m = json.load(open(os.path.join(a.out, 'manifest.json'))); W, H = m['size']
@@ -27,12 +27,13 @@ reg &= (C[:, :, 3] >= 250) | (F[:, :, 3] >= 250)   # setup 必須被 from/cover 
 src = F[:, :, :3].copy(); badm = reg & (A == 0)
 if a.no_pink:
     R, B = src[:, :, 2].astype(int), src[:, :, 0].astype(int); badm |= (A > 0) & (R - B > 15) & roi
+if a.fill_all: badm |= (cv2.dilate(reg.astype(np.uint8), np.ones((25, 25), np.uint8)) > 0) & (A == 0)
 bad = badm.astype(np.uint8) * 255
 fill = cv2.inpaint(src, bad, a.r, cv2.INPAINT_TELEA)
 U = np.zeros((H, W, 4), np.uint8); U[reg, :3] = fill[reg]; U[reg, 3] = 255
 if a.feather > 0:
     d = cv2.distanceTransform((A == 0).astype(np.uint8), cv2.DIST_L2, 5)
-    U[:, :, 3] = np.where(reg, np.clip(255 * (1 - (d - 1) / a.feather), 0, 255), 0).astype(np.uint8)
+    U[:, :, 3] = np.where(reg, np.clip(255 * (1 - (d - 1 - a.solid) / a.feather), 0, 255), 0).astype(np.uint8)
 ys, xs = np.nonzero(reg); bx0, by0, bx1, by1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
 fn = f"{len(m['parts']):02d}_{a.name}.png"; cv2.imwrite(os.path.join(a.out, fn), U[by0:by1, bx0:bx1])
 m['parts'] = [q for q in m['parts'] if q['id'] != a.name] + [dict(name=a.name, id=a.name, z=a.z, opacity=255, offset=[int(bx0), int(by0)],
