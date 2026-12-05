@@ -637,3 +637,4 @@
 - `s4-rig-v21-carry-hole-underlay.md` — chunk358:**AC9c 攜帶缺口閘**(close15 透底孔 vs 上一版 rig + 自身凹口條件;正/負對照校準)、上層件被改歸搬走處的**底墊件**(另立 slot 放下層件之下、只放 setup 已蓋處、no-pink+feather 防殘影)、加輔助件要同步檢查 AC3s_c detach 等依 slot 集合的閘
 - `s4-rig-v22-arm-reassign.md` — chunk359:hair_main 含整條左上臂(肩/臂環/上臂袖)→ Lab 色規則改歸 sleeve_left + 夾縫吸收(`s4_gap_absorb.py`,下層平移拷貝重補)+ arm_l 點集錨;sleeve_left|tails_mass 83px 對消失;底墊別名 `_under\d*$`;AC5h 自校門檻漂移教訓
 - `s4-rig-v23-offset-refill-alpha-cover.md` — chunk360:平移拷貝配平滑偏移場(AC5h)、alpha_bleed_known 近透明 texel 擴色(AC13f)、渲染 α 非覆蓋率(ALPHA_COVER=1)
+- `s4-rig-v24-hand-crop-cool-reassign.md` — chunk361:hand_left 框裁藍灰底 b* 軸改歸(rule cool)+ islands + to-blend 接縫重補;ROI 邊界成新直切、co-move 排除副作用(AC12d 1→38)教訓;AC11c hand_left|tails 39→20px
