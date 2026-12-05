@@ -1,0 +1,28 @@
+{
+ "slot": "tails_mass",
+ "front": "hand_left",
+ "zone_px": 2692,
+ "bbox": [
+  124,
+  433,
+  205,
+  565
+ ],
+ "n_neg": 60,
+ "thr": {
+  "Er_lo": 0.9174,
+  "line_hi": 0.0019,
+  "fgn_hi": 0.0033
+ },
+ "Er": 0.945,
+ "line": 0.0015,
+ "fgn": 0.0004,
+ "hole": 0,
+ "pass": {
+  "Er": true,
+  "line": true,
+  "fgn": true,
+  "hole": true
+ },
+ "AC5h": true
+}

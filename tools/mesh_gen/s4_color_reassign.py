@@ -18,7 +18,7 @@ ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_
 ap.add_argument('--thr', type=float, default=15); ap.add_argument('--thr2', type=float, default=-12, help='rule=lab:b* 門檻'); ap.add_argument('--far', type=int, default=18); ap.add_argument('--grow', type=int, default=1)
 ap.add_argument('--between', help='rule=gap:夾縫另一側的件(例 hair_main)'); ap.add_argument('--copy', action='store_true', help='from 不刪(下層底墊保留)');
 ap.add_argument('--inpaint', type=int, default=0, help='>0:from 件被搬走處以 Telea(半徑 N)用 from 剩餘像素補(下層底墊,防擺開成洞)');
-ap.add_argument('--mask-png'); ap.add_argument('--dry', action='store_true'); a = ap.parse_args(); H, W = 898, 460
+ap.add_argument('--rim', type=int, default=0, help='chunk360:>0 只取距 to 件 ≤N px 的 from 像素(搬走時留在 from 的反鋸齒邊 → 擺動時成亮輪廓線)');ap.add_argument('--mask-png'); ap.add_argument('--dry', action='store_true'); a = ap.parse_args(); H, W = 898, 460
 if not a.dry and os.path.abspath(a.layers) != os.path.abspath(a.out): shutil.copytree(a.layers, a.out, dirs_exist_ok=True)
 LD = a.layers if a.dry else a.out; M = json.load(open(LD + '/manifest.json'))
 def full(pid):
@@ -52,6 +52,7 @@ else:
     mt, mf = lab[rt].mean(0), lab[rf].mean(0)
     cls = np.linalg.norm(lab - mt, axis=2) < np.linalg.norm(lab - mf, axis=2)
 cand = roi & fm & cls & ~dark if a.rule != 'gap' else roi & cls
+if a.rim > 0: cand &= cv2.distanceTransform(1 - tm.astype(np.uint8), cv2.DIST_L2, 5) <= a.rim
 n, labm = cv2.connectedComponents((cand | tm).astype(np.uint8), connectivity=8)
 ids = np.unique(labm[tm]); keep = cand & np.isin(labm, ids[ids > 0])
 if a.grow > 0:  # 吃反鋸齒:外擴到非 from 主色(非 cls 且亮)以外

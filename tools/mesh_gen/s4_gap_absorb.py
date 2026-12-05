@@ -6,7 +6,7 @@ python tools/mesh_gen/s4_gap_absorb.py --layers IN --out OUT --to sleeve_left --
 import argparse, json, os, shutil, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('--layers', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--to', required=True); ap.add_argument('--roi', required=True); ap.add_argument('--k', type=int, default=9)
-ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_argument('--dry', action='store_true'); ap.add_argument('--refill-pinholes', action='store_true', help='r9 試驗(棄):--no-dark 排除後被包圍的針孔補回 → AC13f 不變、AC12d 1→56'); ap.add_argument('--no-dark', action='store_true', help='r8:不吸收原圖近黑中性像素(max<85、chroma<28,對齊 AC12d)—— 否則暗縫隨上層擺開成暗條'); ap.add_argument('--lower-shift', type=int, default=0, help='r5:≠0 時下層改用「水平平移 dx 處自身像素」拷貝(保紋理能量;Telea 糊 → AC5h Er 掉)'); ap.add_argument('--inpaint-lower', help='chunk359 r4:下層件(例 tails_mass)在被吸收像素 ±2px 處以 Telea(自身其餘像素)重補 —— 否則縫裡的上層紋理留在下層,上層擺開成殘影'); a = ap.parse_args()
+ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_argument('--dry', action='store_true'); ap.add_argument('--refill-pinholes', action='store_true', help='r9 試驗(棄):--no-dark 排除後被包圍的針孔補回 → AC13f 不變、AC12d 1→56'); ap.add_argument('--no-dark', action='store_true', help='r8:不吸收原圖近黑中性像素(max<85、chroma<28,對齊 AC12d)—— 否則暗縫隨上層擺開成暗條'); ap.add_argument('--lower-shift', type=int, default=0, help='r5:≠0 時下層改用「水平平移 dx 處自身像素」拷貝(保紋理能量;Telea 糊 → AC5h Er 掉)'); ap.add_argument('--inpaint-lower', help='chunk359 r4:下層件(例 tails_mass)在被吸收像素 ±2px 處以 Telea(自身其餘像素)重補 —— 否則縫裡的上層紋理留在下層,上層擺開成殘影'); ap.add_argument('--lower-offset', type=float, default=0, help='chunk360:平移拷貝後加平滑偏移場(邊界環 known−拷貝 的差以 Telea 內插 + Gauss σ)消亮度階;0=關'); ap.add_argument('--offset-ring', type=int, default=3); a = ap.parse_args()
 if not a.dry and os.path.abspath(a.out) != os.path.abspath(a.layers): shutil.copytree(a.layers, a.out, dirs_exist_ok=True)
 LD = a.layers if a.dry else a.out; M = json.load(open(LD + '/manifest.json')); W, H = M['size']
 def full(p):
@@ -32,6 +32,15 @@ if not a.dry and add.any():
         if a.lower_shift:
             ys, xs = np.nonzero(hk); xs2 = np.clip(xs + a.lower_shift, 0, W - 1); ok = known[ys, xs2]
             ip[ys[ok], xs[ok]] = FL[ys[ok], xs2[ok], :3]; rep['shift_ok_frac'] = round(float(ok.mean()), 3)
+            if a.lower_offset:  # chunk360:邊界環上 known 與「若也平移拷貝」的差 → 平滑內插進洞,保留拷貝的高頻
+                ring = known & (cv2.dilate(hk.astype(np.uint8), np.ones((2 * a.offset_ring + 1,) * 2, np.uint8)) > 0)
+                ry, rx = np.nonzero(ring); rx2 = np.clip(rx + a.lower_shift, 0, W - 1); rk = known[ry, rx2]
+                D = np.zeros((H, W, 3), np.float32); D[ry[rk], rx[rk]] = FL[ry[rk], rx[rk], :3].astype(np.float32) - FL[ry[rk], rx2[rk], :3].astype(np.float32)
+                dm = np.ones((H, W), np.uint8); dm[ry[rk], rx[rk]] = 0
+                Dp = np.stack([cv2.inpaint((D[..., c] + 128).clip(0, 255).astype(np.uint8), dm, 7, cv2.INPAINT_TELEA).astype(np.float32) - 128 for c in range(3)], -1)
+                Dp = cv2.GaussianBlur(Dp, (0, 0), a.lower_offset)
+                ip[ys[ok], xs[ok]] = (ip[ys[ok], xs[ok]].astype(np.float32) + Dp[ys[ok], xs[ok]]).clip(0, 255).astype(np.uint8)
+                rep['offset_abs_mean'] = round(float(np.abs(Dp[ys[ok], xs[ok]]).mean()), 2)
         FL[hk, :3] = ip[hk]
         cv2.imwrite(LD + '/' + PL['file'], FL[PL['offset'][1]:PL['offset'][1] + PL['size'][1], PL['offset'][0]:PL['offset'][0] + PL['size'][0]])
         rep['lower_inpainted_px'] = int(hk.sum())

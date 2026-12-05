@@ -273,13 +273,14 @@ def main():
         n_it = int(cfg['alpha_bleed']) if not isinstance(cfg['alpha_bleed'], bool) else 4
         for L, i in [(L, i) for i, L in enumerate(lines) if L in reg]:
             x, y = map(int, lines[i + 2].split(':')[1].split(',')); w, h = map(int, lines[i + 3].split(':')[1].split(','))
-            r = page[y:y + h, x:x + w]; known = (r[..., 3] > 0).astype(np.float32); rgb = r[..., :3].astype(np.float32)
+            kt = int(cfg.get('alpha_bleed_known', 0))  # chunk360:α≤kt 的近透明 texel(常為近黑 RGB)也視為未知、一併擴色 → 否則它們把黑帶進切邊雙線性
+            r = page[y:y + h, x:x + w]; known = (r[..., 3] > kt).astype(np.float32); rgb = r[..., :3].astype(np.float32)
             for _ in range(n_it):
                 cs = cv2.boxFilter(rgb * known[..., None], -1, (3, 3), normalize=False, borderType=cv2.BORDER_CONSTANT)
                 cn = cv2.boxFilter(known, -1, (3, 3), normalize=False, borderType=cv2.BORDER_CONSTANT)
                 new = (known == 0) & (cn > 0)
                 rgb[new] = cs[new] / cn[new][:, None]; known[new] = 1
-            r[..., :3] = np.where((r[..., 3] == 0)[..., None], np.clip(np.round(rgb), 0, 255).astype(np.uint8), r[..., :3])
+            r[..., :3] = np.where((r[..., 3] <= kt)[..., None], np.clip(np.round(rgb), 0, 255).astype(np.uint8), r[..., :3])
         # 第二段:region 內容貼齊 rect 邊(框裁切件,如 rest_sleeve_r 左上 L 角)時,取樣會越過 rect 讀到 2px 打包間隙 → 間隙也擴色
         inrect = np.zeros(page.shape[:2], bool)
         for L, i in [(L, i) for i, L in enumerate(lines) if L in reg]:
