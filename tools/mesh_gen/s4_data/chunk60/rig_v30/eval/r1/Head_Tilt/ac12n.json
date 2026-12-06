@@ -1,0 +1,20 @@
+{
+ "AC12n": false,
+ "max": 10,
+ "worst_frame": 9,
+ "mean": 1.96,
+ "thr": 4,
+ "roi": "225,170,365,245",
+ "per_slot": {
+  "hair_front_right": {
+   "max": 1,
+   "mean": 0.0,
+   "worst_frame": "20"
+  },
+  "rest_torso": {
+   "max": 10,
+   "mean": 1.9,
+   "worst_frame": "09"
+  }
+ }
+}

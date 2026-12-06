@@ -643,3 +643,4 @@
 - `s4-rig-v27-corner-rebind-weight-renorm.md` —— chunk364:三方角點(袖/毛/胸)反綁共用 chest 場;builder `weight_renorm`(Σw 精確 1,改權重 setup 頂點差 0);`s4_anchor_audit.py` 錨鄰居稽核(stale/orphan,正 3/負 0 校準)。
 - `s4-rig-v28-copy-weight-anchor.md` —— chunk365:builder anchor2 `copy_from`(下層件在切邊繼承上層件權重場,hfr|rest_torso HT 2.5→0.5);s_scale 不可漏到鄰角;8px 窄件夾兩運動 = 綁定極限需改像素;AC11c(nat) 3/4/3/3→2/3/2/2
 - `s4-rig-v29-region-edge-pin-partition.md` —— chunk366:上層 region 件 → 下層切邊 pts 直接綁上層骨(fox_ears/head);s_scale ≥1.5×grid;窄件兩錨 pts 分區不重疊;AC11c(nat) 2/3/2/2→**0/0/0/0**(首次全過)
+- `s4-rig-v30-neck-hidden-pad-ac12n.md` —— chunk367:AC12n 頸肩被帶出的隱藏暗(`s4_neck_dark.py`;`--qvis` 反推材料點可見性,三條天然負對照);hfl 藏在 head 下的暗髮底墊換 sleeve_left 色(底墊兼縫背襯不可清 α,r2/r4/r5 開洞);AC12n 6/12/6/6→0/0/0/0
