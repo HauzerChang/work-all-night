@@ -642,3 +642,4 @@
 - `s4-rig-v26-stale-anchor-zero-chain.md` — chunk363:改歸後 stale 錨(rest_torso 舊 head pts 鄰居已換 → 移除)、region 件(skirt/belt)轉零骨鏈 mesh 鄰邊綁下層骨(line 鍵必填、所有鄰邊一次綁);AC11c(nat) 7/9/7/7→5/6/5/5
 - `s4-rig-v27-corner-rebind-weight-renorm.md` —— chunk364:三方角點(袖/毛/胸)反綁共用 chest 場;builder `weight_renorm`(Σw 精確 1,改權重 setup 頂點差 0);`s4_anchor_audit.py` 錨鄰居稽核(stale/orphan,正 3/負 0 校準)。
 - `s4-rig-v28-copy-weight-anchor.md` —— chunk365:builder anchor2 `copy_from`(下層件在切邊繼承上層件權重場,hfr|rest_torso HT 2.5→0.5);s_scale 不可漏到鄰角;8px 窄件夾兩運動 = 綁定極限需改像素;AC11c(nat) 3/4/3/3→2/3/2/2
+- `s4-rig-v29-region-edge-pin-partition.md` —— chunk366:上層 region 件 → 下層切邊 pts 直接綁上層骨(fox_ears/head);s_scale ≥1.5×grid;窄件兩錨 pts 分區不重疊;AC11c(nat) 2/3/2/2→**0/0/0/0**(首次全過)
