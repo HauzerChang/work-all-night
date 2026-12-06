@@ -12,6 +12,9 @@ ap.add_argument('--cont', type=float, default=40.0); ap.add_argument('--thr', ty
 ap.add_argument('--minlen', type=int, default=8); ap.add_argument('--json'); ap.add_argument('--mask-out')
 ap.add_argument('--a', type=int, default=128); ap.add_argument('--run', type=int, default=15)
 ap.add_argument('--mode', default='straight', choices=['straight', 'color', 'both'])
+ap.add_argument('--nat', action='store_true', help='chunk362:天然直輪廓排除 —— 連續邊每段(8 連通、≥--nat-minlen px)在原圖量「內 1–2px vs 外 2–3px」Lab ΔE 中位數 ≥--nat-de 且 L 階符號一致度 ≥--nat-sign → 判天然輪廓(線稿/明暗分界),不計 cont')
+ap.add_argument('--nat-de', type=float, default=15.0); ap.add_argument('--nat-sign', type=float, default=0.95); ap.add_argument('--nat-minlen', type=int, default=6)
+ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png')
 ap.add_argument('--edges-out', help='chunk356:每層對連續(=硬切)邊像素座標 JSON {"U|L": [[x,y],..]},給 anchor2 pts 用')
 a = ap.parse_args()
 sk = json.load(open(os.path.join(a.spine, 'jiuwei.json'))); V = json.load(open(a.verts))['slots']
@@ -98,8 +101,25 @@ for ui, U in enumerate(slots):
             ker = np.ones((a.run, 1), np.uint8) if dx != 0 else np.ones((1, a.run), np.uint8)
             st = cv2.morphologyEx(img, cv2.MORPH_OPEN, ker)[ys[k], xs[k]] > 0
             key = (U, L); d = pairs.setdefault(key, {'x': [], 'y': [], 'c': [], 's': []})
-            d['x'].append(xs[k]); d['y'].append(ys[k]); d['c'].append(cont); d['s'].append(st)
+            d['x'].append(xs[k]); d['y'].append(ys[k]); d['c'].append(cont); d['s'].append(st); d.setdefault('n', []).append(np.tile([dx, dy], (int(k.sum()), 1)))
 
+if a.nat:
+    _s = cv2.imread(a.src)[:, :, :3]; LAB = cv2.cvtColor(_s, cv2.COLOR_BGR2LAB).astype(np.float32); LAB[..., 0] *= 100 / 255; LAB[..., 1:] -= 128
+def natural(xs, ys, nn, c):
+    """chunk362:回傳 bool[n],c 中屬「天然輪廓段」的像素。"""
+    out_ = np.zeros(len(xs), bool)
+    if not c.any(): return out_
+    img = np.zeros((H, W), np.uint8); img[ys[c], xs[c]] = 1
+    nl, lab_ = cv2.connectedComponents(img, connectivity=8); seg = lab_[ys, xs]
+    def g(ox, oy): return LAB[np.clip(oy, 0, H - 1), np.clip(ox, 0, W - 1)]
+    dx, dy = nn[:, 0], nn[:, 1]
+    li = (g(xs - dx, ys - dy) + g(xs - 2 * dx, ys - 2 * dy)) / 2; lo = (g(xs + 2 * dx, ys + 2 * dy) + g(xs + 3 * dx, ys + 3 * dy)) / 2
+    dE = np.linalg.norm(li - lo, axis=1); sg = np.sign(lo[:, 0] - li[:, 0])
+    for j in range(1, nl):
+        m = c & (seg == j)
+        if m.sum() >= a.nat_minlen and np.median(dE[m]) >= a.nat_de and abs(sg[m].mean()) >= a.nat_sign: out_[m] = True
+    return out_
+nat_report = {}
 layers = {}
 edges = {}
 out = []; maskimg = np.zeros((H, W, 3), np.uint8)
@@ -107,8 +127,13 @@ for (U, L), d in pairs.items():
     xs = np.concatenate(d['x']); ys = np.concatenate(d['y']); cc_ = np.concatenate(d['c']); st_ = np.concatenate(d['s'])
     c = st_ if a.mode == 'straight' else (cc_ if a.mode == 'color' else (st_ & cc_))
     # 去重(同一 p 多方向)
+    nn_ = np.concatenate(d['n'])
     key = ys * W + xs; _, ix = np.unique(key, return_index=True); cc = np.zeros(len(key), bool)
-    np.logical_or.at(cc, np.searchsorted(np.unique(key), key), c); xs, ys = xs[ix], ys[ix]; c = cc[np.searchsorted(np.unique(key), key[ix])]
+    np.logical_or.at(cc, np.searchsorted(np.unique(key), key), c); xs, ys = xs[ix], ys[ix]; c = cc[np.searchsorted(np.unique(key), key[ix])]; nn_ = nn_[ix]
+    if a.nat:
+        nat = natural(xs, ys, nn_, c)
+        if nat.any(): nat_report[f'{U}|{L}'] = int(nat.sum())
+        c = c & ~nat
     for s in (U, L):
         if s not in layers: layers[s] = layer(s)
     LU, LL = layers[U], layers[L]; lu, ll = locate(LU, xs, ys), locate(LL, xs, ys)
@@ -135,7 +160,8 @@ for (U, L), d in pairs.items():
 out.sort(key=lambda r: (-r['cont_slip_max'] * (r['cont_over_thr_px'] >= a.minlen), -r['cont_px']))
 fails = [r for r in out if r['cont_over_thr_px'] >= a.minlen and r['cont_slip_max'] > a.thr]
 o = {'n_pairs': len(out), 'n_fail': len(fails), 'AC11c': len(fails) == 0, 'pairs': out}
-print(json.dumps({'AC11c': o['AC11c'], 'n_fail': len(fails), 'top': [(r['upper'], r['lower'], r['cont_px'], r['cont_over_thr_px'], r['cont_slip_max'], r.get('worst')) for r in out[:10]]}))
+if a.nat: o['natural_excluded'] = nat_report
+print(json.dumps({'AC11c': o['AC11c'], 'n_fail': len(fails), **({'nat': nat_report} if a.nat else {}), 'top': [(r['upper'], r['lower'], r['cont_px'], r['cont_over_thr_px'], r['cont_slip_max'], r.get('worst')) for r in out[:10]]}))
 if a.json: json.dump(o, open(a.json, 'w'), indent=1)
 if a.edges_out: json.dump(edges, open(a.edges_out, 'w'))
 if a.mask_out:

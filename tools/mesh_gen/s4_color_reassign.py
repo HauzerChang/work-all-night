@@ -19,7 +19,7 @@ ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_
 ap.add_argument('--thr', type=float, default=15); ap.add_argument('--thr2', type=float, default=-12, help='rule=lab:b* 門檻'); ap.add_argument('--far', type=int, default=18); ap.add_argument('--grow', type=int, default=1)
 ap.add_argument('--between', help='rule=gap:夾縫另一側的件(例 hair_main)'); ap.add_argument('--copy', action='store_true', help='from 不刪(下層底墊保留)');
 ap.add_argument('--inpaint', type=int, default=0, help='>0:from 件被搬走處以 Telea(半徑 N)用 from 剩餘像素補(下層底墊,防擺開成洞)');
-ap.add_argument('--rim', type=int, default=0, help='chunk360:>0 只取距 to 件 ≤N px 的 from 像素(搬走時留在 from 的反鋸齒邊 → 擺動時成亮輪廓線)');ap.add_argument('--to-blend', type=int, default=0, help='chunk361:>0 to 件在 from 原覆蓋區內、距搬入像素 ≤N px 的舊隱藏補圖以 Telea 重補(原圖暗底 vs 淡補圖接縫 → AC5h line)');ap.add_argument('--islands', type=int, default=0, help='chunk361:>0 改歸後 from 件在 ROI 內 <N px 的孤立塊一併改歸(防漂浮碎片)');ap.add_argument('--mask-png'); ap.add_argument('--dry', action='store_true'); a = ap.parse_args(); H, W = 898, 460
+ap.add_argument('--rim', type=int, default=0, help='chunk360:>0 只取距 to 件 ≤N px 的 from 像素(搬走時留在 from 的反鋸齒邊 → 擺動時成亮輪廓線)');ap.add_argument('--to-blend', type=int, default=0, help='chunk361:>0 to 件在 from 原覆蓋區內、距搬入像素 ≤N px 的舊隱藏補圖以 Telea 重補(原圖暗底 vs 淡補圖接縫 → AC5h line)');ap.add_argument('--islands', type=int, default=0, help='chunk361:>0 改歸後 from 件在 ROI 內 <N px 的孤立塊一併改歸(防漂浮碎片)');ap.add_argument('--clear', default='', help='chunk362:逗號分隔件名;搬入像素處把這些件 α 清 0(from 為頂層、to 在下層時,夾在中間件的隱藏底墊會蓋到搬下來的像素,例 head→sleeve_left 時 hair_front_left/choker)');ap.add_argument('--mask-png'); ap.add_argument('--dry', action='store_true'); a = ap.parse_args(); H, W = 898, 460
 if not a.dry and os.path.abspath(a.layers) != os.path.abspath(a.out): shutil.copytree(a.layers, a.out, dirs_exist_ok=True)
 LD = a.layers if a.dry else a.out; M = json.load(open(LD + '/manifest.json'))
 def full(pid):
@@ -81,6 +81,12 @@ if not a.dry and keep.any():
     for P, F in ((PF, FF), (PT, FT)):
         ys, xs = np.nonzero(F[:, :, 3]); bx0, by0, bx1, by1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
         P['offset'] = [int(bx0), int(by0)]; P['size'] = [int(bx1 - bx0), int(by1 - by0)]; cv2.imwrite(LD + '/' + P['file'], F[by0:by1, bx0:bx1])
+    cl = [c for c in a.clear.split(',') if c]
+    for cid in cl:
+        PC, FC = full(cid); hit = keep & (FC[..., 3] > 0); rep.setdefault('cleared', {})[cid] = int(hit.sum())
+        if hit.any():
+            FC[hit] = 0; ys, xs = np.nonzero(FC[:, :, 3]); bx0, by0, bx1, by1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+            PC['offset'] = [int(bx0), int(by0)]; PC['size'] = [int(bx1 - bx0), int(by1 - by0)]; cv2.imwrite(LD + '/' + PC['file'], FC[by0:by1, bx0:bx1])
     json.dump(M, open(LD + '/manifest.json', 'w'), indent=1)
     if a.to_blend > 0: rep['to_blend_px'] = rep_blend
     rp = LD + '/color_reassign_report.json'; R = json.load(open(rp)) if os.path.exists(rp) else []; R.append(rep); json.dump(R, open(rp, 'w'), indent=1)

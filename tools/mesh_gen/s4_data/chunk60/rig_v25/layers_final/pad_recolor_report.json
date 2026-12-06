@@ -1,0 +1,13 @@
+{
+ "cand": 122,
+ "recolored": 111,
+ "to": {
+  "hand_left": 30,
+  "tails_mass": 27,
+  "leg_left": 54
+ },
+ "skip_visible": 11,
+ "skip_nobelow": 0,
+ "radius_med": 32.0,
+ "radius_max": 32
+}

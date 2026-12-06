@@ -638,3 +638,4 @@
 - `s4-rig-v22-arm-reassign.md` — chunk359:hair_main 含整條左上臂(肩/臂環/上臂袖)→ Lab 色規則改歸 sleeve_left + 夾縫吸收(`s4_gap_absorb.py`,下層平移拷貝重補)+ arm_l 點集錨;sleeve_left|tails_mass 83px 對消失;底墊別名 `_under\d*$`;AC5h 自校門檻漂移教訓
 - `s4-rig-v23-offset-refill-alpha-cover.md` — chunk360:平移拷貝配平滑偏移場(AC5h)、alpha_bleed_known 近透明 texel 擴色(AC13f)、渲染 α 非覆蓋率(ALPHA_COVER=1)
 - `s4-rig-v24-hand-crop-cool-reassign.md` — chunk361:hand_left 框裁藍灰底 b* 軸改歸(rule cool)+ islands + to-blend 接縫重補;ROI 邊界成新直切、co-move 排除副作用(AC12d 1→38)教訓;AC11c hand_left|tails 39→20px
+- `s4-rig-v25-census-nat-shoulder.md` — chunk362:census `--nat` 天然直輪廓排除(ΔE 中位 + L 階符號一致度;正 12/負 4 校準,門檻窗)、rest 框裁遺留塊 `s4_rest_to_layer.py`、頂層搬下層的夾層隱藏底墊 `--clear`(setup 403px 錯教訓);AC11c(nat) 9/11/9/9→7/9/7/7
