@@ -122,6 +122,12 @@ def add_chain(sk, ch, atlas_dir):
     vout = []
     for k in range(len(P)):
         wx, wy = v1.sp(*Pimg[k]); infl = [(seq[q], Wt[k, q]) for q in range(len(seq)) if Wt[k, q] > 1e-4]
+        if ch.get('_weight_renorm'):
+            # chunk364:權重 round(4) 後 Σw≠1(誤差 ~1e-4)× 骨世界座標(~600px)→ setup 頂點偏 0.04px,改權重時邊緣像素變 13。
+            # 先正規化,round 後把殘差補到最大權重 → Σw==1(4 位小數精確)。
+            tot = sum(wt for _, wt in infl); rw = [round(float(wt) / tot, 4) for _, wt in infl]
+            j = int(np.argmax(rw)); rw[j] = round(rw[j] + (1.0 - sum(rw)), 4)
+            infl = [(bn, r) for (bn, _), r in zip(infl, rw)]
         vout.append(len(infl))
         for bn, wt in infl:
             vout += [bidx[bn], round(wx - w[bn][0], 2), round(wy - w[bn][1], 2), round(float(wt), 4)]
@@ -258,6 +264,7 @@ def main():
             reg[L] = page[y:y + h, x:x + w]
     info = {}
     for ch in cfg.get('chains', []):
+        if cfg.get('weight_renorm'): ch['_weight_renorm'] = True
         ch['_img'] = reg[ch['slot']]; info[ch['slot']] = add_chain(sk, ch, a.out)
     if cfg.get('smooth') and ct: smooth_all(sk)
     if ct: ct.strip_last_frame_curves(sk['animations']['Idle'])
