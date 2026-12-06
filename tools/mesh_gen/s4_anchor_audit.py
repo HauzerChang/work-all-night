@@ -35,7 +35,9 @@ def near_ids(ys, xs):
 bones_of = {s: {sbone[s]} for s in slots}
 for ch in cfg.get('chains', []):
     bs = bones_of.setdefault(ch['slot'], set()); bs.add(ch['anchor_bone']); bs |= {b[0] for b in ch.get('bones', [])}
-    bs |= {a['bone'] for a in ch.get('anchor2', [])}
+    bs |= {a['bone'] for a in ch.get('anchor2', []) if 'bone' in a}
+    for a in ch.get('anchor2', []):   # chunk365 copy_from 錨:本件吃到來源件的骨
+        if a.get('copy_from'): bs |= bones_of.get(a['copy_from'], set())
 def samples(an):
     if an.get('pts') is not None: return np.asarray(an['pts'], float)
     (x0, y0), (x1, y1) = an['line']; n = int(max(abs(x1 - x0), abs(y1 - y0))) + 1
@@ -44,6 +46,9 @@ out = []
 for ch in cfg.get('chains', []):
     me = slots.index(ch['slot']) if ch['slot'] in slots else None
     for k, an in enumerate(ch.get('anchor2', [])):
+        if an.get('copy_from'):
+            # chunk365:權重場複製錨 —— 稽核「來源件仍是切邊鄰居」(改歸/重切後來源不再相鄰 = stale)
+            an = dict(an, bone='@' + an['copy_from'])
         if an['bone'] == sbone.get(ch['slot']):
             # 錨骨 = 件自身 slot 骨:內部釘選(例:sleeve_left 搬入像素 arm_l 點集),非接縫錨 → 不稽核
             out.append({'slot': ch['slot'], 'k': k, 'bone': an['bone'], 'kind': 'pts' if an.get('pts') is not None else 'line',
@@ -57,7 +62,7 @@ for ch in cfg.get('chains', []):
             n_any += 1; ok = False
             for j in ids:
                 nb_cnt[slots[j]] = nb_cnt.get(slots[j], 0) + 1
-                if an['bone'] in bones_of.get(slots[j], set()): ok = True
+                if an['bone'] in bones_of.get(slots[j], set()) or an['bone'] == '@' + slots[j]: ok = True
             n_match += ok
         frac = n_match / n_any if n_any else 0.0
         st = 'ORPHAN' if n_any == 0 else ('STALE' if frac < A.min_frac else 'OK')

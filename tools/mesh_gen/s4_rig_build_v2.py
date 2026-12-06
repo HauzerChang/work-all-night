@@ -33,6 +33,8 @@ def world_of(sk):
         else: w[b['name']] = (b.get('x', 0), b.get('y', 0))
     return w
 
+BUILT = {}   # chunk365:slot → (頂點 img 座標, 骨序, 權重) 供 copy_from 錨
+
 def add_chain(sk, ch, atlas_dir):
     slot = ch['slot']
     # 新骨
@@ -117,8 +119,24 @@ def add_chain(sk, ch, atlas_dir):
             d2 = seg_dist(Pimg, an2['line'][0], an2['line'][1]) / an2['s_scale']
         f2 = 1.0 - np.clip(d2, 0, 1) ** 2 * (3 - 2 * np.clip(d2, 0, 1))
         f2 = f2 * an2.get('strength', 1.0)
+        if an2.get('copy_from') is not None:
+            # chunk365:權重場複製錨 —— 下層件在切邊 pts 附近改用「上層件在最近切邊點的權重向量」(上層 mesh 頂點 IDW 內插),
+            # 兩件在切邊處同權重 → 同變形(Spine 加權頂點對權重線性)→ 切邊滑移 ≈0;離邊 s_scale 內平滑回本件權重。
+            # 上層件須先於本件建(cfg chains 順序)。適用「接縫兩側骨相對位移大、上層又不能被釘」(rig_v27 hfr|rest_torso)的情況。
+            from scipy.spatial import cKDTree
+            src = BUILT[an2['copy_from']]; sP, sseq, sW = src
+            ptsA = np.asarray(an2['pts'], float); ip = cKDTree(ptsA).query(Pimg)[1]
+            dd, ii = cKDTree(sP).query(ptsA, k=4); wi = 1.0 / np.maximum(dd, 1e-3) ** 2; wi /= wi.sum(1, keepdims=True)
+            Wp = np.einsum('pk,pkb->pb', wi, sW[ii])          # 每個切邊點的上層權重向量(在 sseq 骨上)
+            for bn in sseq:
+                if bn not in seq: seq = seq + [bn]; Wt = np.hstack([Wt, np.zeros((len(P), 1))])
+            Wc = np.zeros_like(Wt)
+            for q, bn in enumerate(sseq): Wc[:, seq.index(bn)] = Wp[ip, q]
+            Wt = Wt * (1 - f2)[:, None] + Wc * f2[:, None]
+            continue
         if an2['bone'] not in seq: seq = seq + [an2['bone']]; Wt = np.hstack([Wt, np.zeros((len(P), 1))])
         j2 = seq.index(an2['bone']); Wt = Wt * (1 - f2)[:, None]; Wt[:, j2] += f2
+    BUILT[slot] = (Pimg.copy(), list(seq), Wt.copy())
     vout = []
     for k in range(len(P)):
         wx, wy = v1.sp(*Pimg[k]); infl = [(seq[q], Wt[k, q]) for q in range(len(seq)) if Wt[k, q] > 1e-4]
