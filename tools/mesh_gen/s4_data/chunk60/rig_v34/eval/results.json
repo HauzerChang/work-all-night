@@ -1,0 +1,364 @@
+{
+ "final": {
+  "Idle": {
+   "seam_sum": 179,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 26,
+   "AC9c": true,
+   "AC4_tails": 12.68,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "hair_under": 627
+   }
+  },
+  "Head_Tilt": {
+   "seam_sum": 392,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 100,
+   "AC9c": true,
+   "AC4_tails": 12.68,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "hair_under": 1936
+   }
+  },
+  "Arm_Sway": {
+   "seam_sum": 366,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 45,
+   "AC9c": true,
+   "AC4_tails": 12.68,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "hair_under": 1170
+   }
+  },
+  "Tail_Swish": {
+   "seam_sum": 885,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 312,
+   "AC9c": true,
+   "AC4_tails": 52.02,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "hair_under": 4421
+   }
+  }
+ },
+ "r1h": {
+  "Idle": {
+   "seam_sum": 179,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 26,
+   "AC9c": true,
+   "AC4_tails": 12.48,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 627
+   }
+  },
+  "Head_Tilt": {
+   "seam_sum": 392,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 100,
+   "AC9c": true,
+   "AC4_tails": 12.49,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1936
+   }
+  },
+  "Arm_Sway": {
+   "seam_sum": 366,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 45,
+   "AC9c": true,
+   "AC4_tails": 12.49,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1170
+   }
+  },
+  "Tail_Swish": {
+   "seam_sum": 2698,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 1959,
+   "AC9c": true,
+   "AC4_tails": 51.04,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 5842,
+    "hair_under": 4421
+   }
+  }
+ },
+ "r1a": {
+  "Idle": {
+   "seam_sum": 179,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 26,
+   "AC9c": true,
+   "AC4_tails": 12.48,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 627
+   }
+  },
+  "Head_Tilt": {
+   "seam_sum": 392,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 100,
+   "AC9c": true,
+   "AC4_tails": 12.49,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1936
+   }
+  },
+  "Arm_Sway": {
+   "seam_sum": 366,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 45,
+   "AC9c": true,
+   "AC4_tails": 12.49,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 133,
+    "hair_under": 1170
+   }
+  },
+  "Tail_Swish": {
+   "seam_sum": 2391,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 1610,
+   "AC9c": true,
+   "AC4_tails": 51.04,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 6823,
+    "hair_under": 4421
+   }
+  }
+ },
+ "r2a": {
+  "Idle": {
+   "seam_sum": 179,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 26,
+   "AC9c": true,
+   "AC4_tails": 12.76,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 627
+   }
+  },
+  "Head_Tilt": {
+   "seam_sum": 392,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 100,
+   "AC9c": true,
+   "AC4_tails": 12.76,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1936
+   }
+  },
+  "Arm_Sway": {
+   "seam_sum": 366,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 45,
+   "AC9c": true,
+   "AC4_tails": 12.76,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1170
+   }
+  },
+  "Tail_Swish": {
+   "seam_sum": 1816,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 1243,
+   "AC9c": true,
+   "AC4_tails": 51.52,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 1248,
+    "hair_under": 4421
+   }
+  }
+ },
+ "r2b": {
+  "Idle": {
+   "seam_sum": 179,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 26,
+   "AC9c": true,
+   "AC4_tails": 12.76,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 627
+   }
+  },
+  "Head_Tilt": {
+   "seam_sum": 392,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 100,
+   "AC9c": true,
+   "AC4_tails": 12.76,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1936
+   }
+  },
+  "Arm_Sway": {
+   "seam_sum": 366,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 45,
+   "AC9c": true,
+   "AC4_tails": 12.76,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1170
+   }
+  },
+  "Tail_Swish": {
+   "seam_sum": 1670,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 1097,
+   "AC9c": true,
+   "AC4_tails": 51.76,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 770,
+    "hair_under": 4421
+   }
+  }
+ },
+ "r2c": {
+  "Idle": {
+   "seam_sum": 179,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 26,
+   "AC9c": true,
+   "AC4_tails": 12.82,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 627
+   }
+  },
+  "Head_Tilt": {
+   "seam_sum": 392,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 100,
+   "AC9c": true,
+   "AC4_tails": 12.82,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1936
+   }
+  },
+  "Arm_Sway": {
+   "seam_sum": 366,
+   "AC3s": false,
+   "AC3p": true,
+   "core_sum": 45,
+   "AC9c": true,
+   "AC4_tails": 12.82,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 0,
+    "hair_under": 1170
+   }
+  },
+  "Tail_Swish": {
+   "seam_sum": 1327,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 754,
+   "AC9c": true,
+   "AC4_tails": 51.9,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "tails_back": 57,
+    "hair_under": 4421
+   }
+  }
+ },
+ "r3c": {
+  "Tail_Swish": {
+   "seam_sum": 1185,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 730,
+   "AC9c": true,
+   "AC4_tails": 51.7,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "hair_under": 4362
+   }
+  }
+ },
+ "r3a": {
+  "Tail_Swish": {
+   "seam_sum": 1376,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 882,
+   "AC9c": true,
+   "AC4_tails": 47.11,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "hair_under": 4058
+   }
+  }
+ },
+ "r3b": {
+  "Tail_Swish": {
+   "seam_sum": 735,
+   "AC3s": false,
+   "AC3p": false,
+   "core_sum": 205,
+   "AC9c": false,
+   "AC4_tails": 38.74,
+   "AC14u_sum": {
+    "hair_under2": 0,
+    "hair_under": 3534
+   }
+  }
+ }
+}

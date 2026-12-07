@@ -1,0 +1,13 @@
+{
+ "slot": "tails_mass",
+ "type": "mesh",
+ "axis": "radial",
+ "bend_p95_max": 30.83,
+ "root_amp_deg": 1.449,
+ "tip_amp_deg": 10.005,
+ "angle_ratio": 6.9,
+ "h1_root": 1.0,
+ "h1_tip": 1.0,
+ "lag_cycle": 0.082,
+ "AC6v2": true
+}

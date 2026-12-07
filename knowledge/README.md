@@ -649,3 +649,4 @@
 - `s4-rig-v32-foreign-island.md` — chunk369:AC12s 全對普查(s4_speck_census)、異件碎塊歸位 AC12g(s4_foreign_island:顏色判別 + O-over-S + 迭代不動點)、hair_main AC6v2 依賴遠端雜點
 - `s4-rig-v33-hair-pinned-band.md` — chunk370:hair_main AC6v2 末梢帶一半是 anchor2 chest 釘住頂點(v32 過關靠遠端雜點撐)→ 評估器 `--pin-bones chest` 排除釘住頂點(正 4/4、負 tip-rot0 / phase=head 0/4);layers 去 `--skip hair_main`,四動畫閘全同 v32、setup 差 0。
 - `s4-ac3s-clusterA-underlay-tradeoff.md` — chunk371:AC3s 長期 ❌ 分解(A 髮尾交界 / B 袖尾 / C 腿袖)、底墊補縫↔外漏同像素不同相位(外擴 2614 中 1521 外漏)、新閘 AC14u 底墊外漏(`s4_underlay_leak.py`)、cluster A = 背景口袋視差變寬(負結果,v33 仍 final)
+- `s4-ac3p-pocket-clusterB.md` — chunk372:AC3p 口袋變寬分類(合成 128 例校準)+ cluster B 楔尖背襯/降幅負結果
