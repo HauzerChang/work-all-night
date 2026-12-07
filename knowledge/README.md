@@ -647,3 +647,4 @@
 - `s4-rig-v31-arm-speck-slip-regress.md` —— chunk368:改歸殘留碎塊+對位針孔(AC12s、s4_speck_fill)、碎塊移除改變 AC6v2 取樣(頂點配對驗證)、AC11r Σslip 回歸、AC12n 全身負結果
 
 - `s4-rig-v32-foreign-island.md` — chunk369:AC12s 全對普查(s4_speck_census)、異件碎塊歸位 AC12g(s4_foreign_island:顏色判別 + O-over-S + 迭代不動點)、hair_main AC6v2 依賴遠端雜點
+- `s4-rig-v33-hair-pinned-band.md` — chunk370:hair_main AC6v2 末梢帶一半是 anchor2 chest 釘住頂點(v32 過關靠遠端雜點撐)→ 評估器 `--pin-bones chest` 排除釘住頂點(正 4/4、負 tip-rot0 / phase=head 0/4);layers 去 `--skip hair_main`,四動畫閘全同 v32、setup 差 0。

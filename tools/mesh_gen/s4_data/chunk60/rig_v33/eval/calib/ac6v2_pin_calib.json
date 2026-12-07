@@ -1,0 +1,394 @@
+{
+ "v32/Idle/nopin": {
+  "AC6v2": true,
+  "angle_ratio": 1.41,
+  "lag_cycle": 0.062,
+  "root_amp_deg": 1.956,
+  "tip_amp_deg": 2.767
+ },
+ "v32/Idle/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.51,
+  "lag_cycle": 0.074,
+  "root_amp_deg": 2.08,
+  "tip_amp_deg": 3.149
+ },
+ "v32/Head_Tilt/nopin": {
+  "AC6v2": true,
+  "angle_ratio": 1.36,
+  "lag_cycle": 0.032,
+  "root_amp_deg": 8.314,
+  "tip_amp_deg": 11.32
+ },
+ "v32/Head_Tilt/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.31,
+  "lag_cycle": 0.046,
+  "root_amp_deg": 8.746,
+  "tip_amp_deg": 11.458
+ },
+ "v32/Arm_Sway/nopin": {
+  "AC6v2": true,
+  "angle_ratio": 1.34,
+  "lag_cycle": 0.06,
+  "root_amp_deg": 2.215,
+  "tip_amp_deg": 2.966
+ },
+ "v32/Arm_Sway/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.42,
+  "lag_cycle": 0.073,
+  "root_amp_deg": 2.325,
+  "tip_amp_deg": 3.305
+ },
+ "v32/Tail_Swish/nopin": {
+  "AC6v2": true,
+  "angle_ratio": 1.46,
+  "lag_cycle": 0.085,
+  "root_amp_deg": 1.581,
+  "tip_amp_deg": 2.305
+ },
+ "v32/Tail_Swish/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.63,
+  "lag_cycle": 0.094,
+  "root_amp_deg": 1.675,
+  "tip_amp_deg": 2.735
+ },
+ "h1/Idle/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.18,
+  "lag_cycle": 0.043,
+  "root_amp_deg": 1.962,
+  "tip_amp_deg": 2.305
+ },
+ "h1/Idle/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.56,
+  "lag_cycle": 0.064,
+  "root_amp_deg": 2.079,
+  "tip_amp_deg": 3.246
+ },
+ "h1/Head_Tilt/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.18,
+  "lag_cycle": 0.021,
+  "root_amp_deg": 8.295,
+  "tip_amp_deg": 9.817
+ },
+ "h1/Head_Tilt/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.39,
+  "lag_cycle": 0.039,
+  "root_amp_deg": 8.727,
+  "tip_amp_deg": 12.151
+ },
+ "h1/Arm_Sway/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.14,
+  "lag_cycle": 0.04,
+  "root_amp_deg": 2.222,
+  "tip_amp_deg": 2.529
+ },
+ "h1/Arm_Sway/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.47,
+  "lag_cycle": 0.064,
+  "root_amp_deg": 2.324,
+  "tip_amp_deg": 3.416
+ },
+ "h1/Tail_Swish/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.17,
+  "lag_cycle": 0.058,
+  "root_amp_deg": 1.588,
+  "tip_amp_deg": 1.865
+ },
+ "h1/Tail_Swish/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.65,
+  "lag_cycle": 0.082,
+  "root_amp_deg": 1.675,
+  "tip_amp_deg": 2.769
+ },
+ "n1/Idle/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.28,
+  "lag_cycle": 0.033,
+  "root_amp_deg": 1.882,
+  "tip_amp_deg": 2.401
+ },
+ "n1/Idle/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.7,
+  "lag_cycle": 0.044,
+  "root_amp_deg": 2.079,
+  "tip_amp_deg": 3.535
+ },
+ "n1/Head_Tilt/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.28,
+  "lag_cycle": 0.011,
+  "root_amp_deg": 8.001,
+  "tip_amp_deg": 10.204
+ },
+ "n1/Head_Tilt/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.55,
+  "lag_cycle": 0.019,
+  "root_amp_deg": 8.726,
+  "tip_amp_deg": 13.495
+ },
+ "n1/Arm_Sway/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.23,
+  "lag_cycle": 0.032,
+  "root_amp_deg": 2.14,
+  "tip_amp_deg": 2.63
+ },
+ "n1/Arm_Sway/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.61,
+  "lag_cycle": 0.046,
+  "root_amp_deg": 2.324,
+  "tip_amp_deg": 3.73
+ },
+ "n1/Tail_Swish/nopin": {
+  "AC6v2": true,
+  "angle_ratio": 1.31,
+  "lag_cycle": 0.048,
+  "root_amp_deg": 1.503,
+  "tip_amp_deg": 1.965
+ },
+ "n1/Tail_Swish/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.83,
+  "lag_cycle": 0.059,
+  "root_amp_deg": 1.674,
+  "tip_amp_deg": 3.057
+ },
+ "n2/Idle/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.07,
+  "lag_cycle": 0.011,
+  "root_amp_deg": 2.024,
+  "tip_amp_deg": 2.173
+ },
+ "n2/Idle/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.24,
+  "lag_cycle": 0.018,
+  "root_amp_deg": 2.079,
+  "tip_amp_deg": 2.575
+ },
+ "n2/Head_Tilt/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.13,
+  "lag_cycle": 0.002,
+  "root_amp_deg": 8.433,
+  "tip_amp_deg": 9.548
+ },
+ "n2/Head_Tilt/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.26,
+  "lag_cycle": 0.005,
+  "root_amp_deg": 8.727,
+  "tip_amp_deg": 10.963
+ },
+ "n2/Arm_Sway/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.06,
+  "lag_cycle": 0.011,
+  "root_amp_deg": 2.274,
+  "tip_amp_deg": 2.414
+ },
+ "n2/Arm_Sway/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.21,
+  "lag_cycle": 0.018,
+  "root_amp_deg": 2.324,
+  "tip_amp_deg": 2.802
+ },
+ "n2/Tail_Swish/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.08,
+  "lag_cycle": 0.017,
+  "root_amp_deg": 1.626,
+  "tip_amp_deg": 1.749
+ },
+ "n2/Tail_Swish/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.26,
+  "lag_cycle": 0.026,
+  "root_amp_deg": 1.675,
+  "tip_amp_deg": 2.11
+ },
+ "n3/Idle/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.29,
+  "lag_cycle": 0.037,
+  "root_amp_deg": 1.706,
+  "tip_amp_deg": 2.205
+ },
+ "n3/Idle/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.74,
+  "lag_cycle": 0.049,
+  "root_amp_deg": 1.884,
+  "tip_amp_deg": 3.284
+ },
+ "n3/Head_Tilt/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.28,
+  "lag_cycle": 0.013,
+  "root_amp_deg": 7.35,
+  "tip_amp_deg": 9.372
+ },
+ "n3/Head_Tilt/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.55,
+  "lag_cycle": 0.023,
+  "root_amp_deg": 7.971,
+  "tip_amp_deg": 12.322
+ },
+ "n3/Arm_Sway/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.24,
+  "lag_cycle": 0.035,
+  "root_amp_deg": 1.957,
+  "tip_amp_deg": 2.421
+ },
+ "n3/Arm_Sway/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.63,
+  "lag_cycle": 0.051,
+  "root_amp_deg": 2.118,
+  "tip_amp_deg": 3.458
+ },
+ "n3/Tail_Swish/nopin": {
+  "AC6v2": true,
+  "angle_ratio": 1.34,
+  "lag_cycle": 0.054,
+  "root_amp_deg": 1.313,
+  "tip_amp_deg": 1.76
+ },
+ "n3/Tail_Swish/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.92,
+  "lag_cycle": 0.065,
+  "root_amp_deg": 1.465,
+  "tip_amp_deg": 2.806
+ },
+ "n4/Idle/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.32,
+  "lag_cycle": 0.013,
+  "root_amp_deg": 1.955,
+  "tip_amp_deg": 2.589
+ },
+ "n4/Idle/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.74,
+  "lag_cycle": 0.015,
+  "root_amp_deg": 2.215,
+  "tip_amp_deg": 3.849
+ },
+ "n4/Head_Tilt/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.29,
+  "lag_cycle": 0.002,
+  "root_amp_deg": 8.083,
+  "tip_amp_deg": 10.435
+ },
+ "n4/Head_Tilt/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.57,
+  "lag_cycle": 0.003,
+  "root_amp_deg": 8.886,
+  "tip_amp_deg": 13.945
+ },
+ "n4/Arm_Sway/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.28,
+  "lag_cycle": 0.014,
+  "root_amp_deg": 2.219,
+  "tip_amp_deg": 2.844
+ },
+ "n4/Arm_Sway/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.66,
+  "lag_cycle": 0.017,
+  "root_amp_deg": 2.475,
+  "tip_amp_deg": 4.097
+ },
+ "n4/Tail_Swish/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.37,
+  "lag_cycle": 0.024,
+  "root_amp_deg": 1.594,
+  "tip_amp_deg": 2.186
+ },
+ "n4/Tail_Swish/pin": {
+  "AC6v2": false,
+  "angle_ratio": 1.85,
+  "lag_cycle": 0.027,
+  "root_amp_deg": 1.841,
+  "tip_amp_deg": 3.406
+ },
+ "h3/Idle/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.18,
+  "lag_cycle": 0.043,
+  "root_amp_deg": 1.962,
+  "tip_amp_deg": 2.305
+ },
+ "h3/Idle/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.56,
+  "lag_cycle": 0.064,
+  "root_amp_deg": 2.079,
+  "tip_amp_deg": 3.246
+ },
+ "h3/Head_Tilt/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.22,
+  "lag_cycle": 0.018,
+  "root_amp_deg": 8.171,
+  "tip_amp_deg": 9.988
+ },
+ "h3/Head_Tilt/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.46,
+  "lag_cycle": 0.032,
+  "root_amp_deg": 8.727,
+  "tip_amp_deg": 12.737
+ },
+ "h3/Arm_Sway/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.14,
+  "lag_cycle": 0.04,
+  "root_amp_deg": 2.222,
+  "tip_amp_deg": 2.529
+ },
+ "h3/Arm_Sway/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.47,
+  "lag_cycle": 0.064,
+  "root_amp_deg": 2.324,
+  "tip_amp_deg": 3.416
+ },
+ "h3/Tail_Swish/nopin": {
+  "AC6v2": false,
+  "angle_ratio": 1.17,
+  "lag_cycle": 0.058,
+  "root_amp_deg": 1.588,
+  "tip_amp_deg": 1.865
+ },
+ "h3/Tail_Swish/pin": {
+  "AC6v2": true,
+  "angle_ratio": 1.65,
+  "lag_cycle": 0.082,
+  "root_amp_deg": 1.675,
+  "tip_amp_deg": 2.769
+ }
+}

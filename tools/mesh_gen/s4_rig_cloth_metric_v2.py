@@ -10,6 +10,9 @@ v2:
   - 一次諧波相位差 lag = φ_tip − φ_root(週期,正=末梢落後;次幀解析)。
   - angle_ratio = 末梢角幅 / 根角幅(布料末梢轉得比根多)。
   - 根段一次諧波能量比 h1_root 太低(<0.5)時相位不可信 → lag 記 None。
+chunk370 `--spine <jiuwei.json> --pin-bones chest`:根/末梢分段**排除被 anchor2 釘在非鏈骨的頂點**(該骨權重 > --pin-w)。
+  hair_main 前側一整片(軀幹上)錨 chest、設計上不擺 → y 分段的末梢帶一半是 chest 頂點,把末梢角幅稀釋(v32 靠 3 個遠端雜點
+  多出的純 hr_tip 頂點才過);排除後只量真正自由擺的那片。校準見 knowledge/s4-rig-v33-hair-pinned-band.md。
 AC6v2:bend_p95_max ≥ 0.8 px 且 angle_ratio ≥ 1.3 且 lag ∈ [0.03, 0.30]。校準見 knowledge/s4-rig-v8-cloth-lag.md。
 """
 import json, argparse, numpy as np
@@ -41,9 +44,28 @@ def pts(R, fr):
         top = UL + (UR - UL) * u; bot = BL + (BR - BL) * u; return top + (bot - top) * v
     return P
 
-def measure(R, axis, center=None):
+def pinned_mask(spine_json, slot, pin_bones, pin_w):
+    sk = json.load(open(spine_json)); bn = [b['name'] for b in sk['bones']]
+    att = [a for sn in sk['skins'] for k, v in sn['attachments'].items() if k == slot for a in v.values()][0]
+    v = att['vertices']
+    if len(v) == len(att['uvs']): return None          # unweighted
+    i = 0; out = []
+    while i < len(v):
+        n = int(v[i]); i += 1; w = 0.0
+        for _ in range(n):
+            if bn[int(v[i])] in pin_bones: w += v[i + 3]
+            i += 4
+        out.append(w > pin_w)
+    return np.array(out)
+
+def measure(R, axis, center=None, pinned=None):
     F = [pts(R, f) for f in R['frames']][:-1]   # 最後一幀 = 第 0 幀(loop)
-    P0 = F[0]; root, tip = bands(P0, axis, center)
+    P0 = F[0]
+    if pinned is not None and len(pinned) == len(P0):
+        free = ~pinned; Pf = P0[free]; r_, t_ = bands(Pf, axis, center)
+        root = np.zeros(len(P0), bool); tip = root.copy(); root[np.nonzero(free)[0][r_]] = True; tip[np.nonzero(free)[0][t_]] = True
+    else:
+        root, tip = bands(P0, axis, center)
     A = np.c_[P0, np.ones(len(P0))]; bend = []; th_r, th_t = [], []
     for P in F:
         u = P - P0; res = u - A @ np.linalg.lstsq(A, u, rcond=None)[0]
@@ -62,8 +84,11 @@ def measure(R, axis, center=None):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('j'); ap.add_argument('--slot', required=True)
     ap.add_argument('--axis', default='y', choices=['y', 'x-', 'radial']); ap.add_argument('--center', default='215,800')
-    ap.add_argument('--json'); a = ap.parse_args()
+    ap.add_argument('--json'); ap.add_argument('--spine'); ap.add_argument('--pin-bones', default='')
+    ap.add_argument('--pin-w', type=float, default=0.5); a = ap.parse_args()
     R = json.load(open(a.j))['slots'][a.slot]
-    out = {'slot': a.slot, 'type': R['type'], 'axis': a.axis, **measure(R, a.axis, tuple(map(float, a.center.split(','))))}
+    out = {'slot': a.slot, 'type': R['type'], 'axis': a.axis, **measure(R, a.axis, tuple(map(float, a.center.split(','))),
+           pinned_mask(a.spine, a.slot, set(a.pin_bones.split(',')), a.pin_w) if (a.spine and a.pin_bones) else None)}
+    if a.spine and a.pin_bones: out['pin_bones'] = a.pin_bones
     print(json.dumps(out))
     if a.json: json.dump(out, open(a.json, 'w'), indent=1)
