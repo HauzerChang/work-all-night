@@ -1,0 +1,512 @@
+{
+ "rows": [
+  {
+   "S": "leg_left",
+   "O": "*",
+   "HH": 89,
+   "n_hh": 88
+  },
+  {
+   "S": "tails_mass",
+   "O": "sash_train",
+   "HHby": 13,
+   "ISL": 55,
+   "n_isl": 10
+  },
+  {
+   "S": "leg_left",
+   "O": "skirt",
+   "HHby": 48,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "leg_left",
+   "O": "sash_train",
+   "HHby": 41,
+   "ISL": 1,
+   "n_isl": 1
+  },
+  {
+   "S": "rest_torso",
+   "O": "tag_pendant",
+   "HHby": 0,
+   "ISL": 41,
+   "n_isl": 1
+  },
+  {
+   "S": "hair_front_left",
+   "O": "head",
+   "HHby": 1,
+   "ISL": 38,
+   "n_isl": 4
+  },
+  {
+   "S": "tails_mass",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 38,
+   "n_isl": 7
+  },
+  {
+   "S": "sleeve_left",
+   "O": "head",
+   "HHby": 0,
+   "ISL": 38,
+   "n_isl": 4
+  },
+  {
+   "S": "hair_under2",
+   "O": "head",
+   "HHby": 0,
+   "ISL": 37,
+   "n_isl": 3
+  },
+  {
+   "S": "sleeve_left",
+   "O": "hair_front_left",
+   "HHby": 0,
+   "ISL": 36,
+   "n_isl": 2
+  },
+  {
+   "S": "hair_under2",
+   "O": "hair_front_left",
+   "HHby": 0,
+   "ISL": 35,
+   "n_isl": 1
+  },
+  {
+   "S": "tails_mass",
+   "O": "boot_right",
+   "HHby": 0,
+   "ISL": 35,
+   "n_isl": 4
+  },
+  {
+   "S": "rest_torso",
+   "O": "hair_front_left",
+   "HHby": 0,
+   "ISL": 35,
+   "n_isl": 1
+  },
+  {
+   "S": "choker",
+   "O": "hair_front_left",
+   "HHby": 0,
+   "ISL": 35,
+   "n_isl": 1
+  },
+  {
+   "S": "choker",
+   "O": "head",
+   "HHby": 1,
+   "ISL": 34,
+   "n_isl": 1
+  },
+  {
+   "S": "rest_torso",
+   "O": "head",
+   "HHby": 0,
+   "ISL": 34,
+   "n_isl": 1
+  },
+  {
+   "S": "boot_right",
+   "O": "sash_train",
+   "HHby": 0,
+   "ISL": 34,
+   "n_isl": 3
+  },
+  {
+   "S": "tails_mass",
+   "O": "sleeve_left",
+   "HHby": 0,
+   "ISL": 30,
+   "n_isl": 8
+  },
+  {
+   "S": "hair_under",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 25,
+   "n_isl": 3
+  },
+  {
+   "S": "skirt",
+   "O": "belt",
+   "HHby": 24,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "skirt",
+   "O": "*",
+   "HH": 24,
+   "n_hh": 24
+  },
+  {
+   "S": "rest_torso",
+   "O": "skirt",
+   "HHby": 0,
+   "ISL": 22,
+   "n_isl": 1
+  },
+  {
+   "S": "rest_sleeve_r",
+   "O": "skirt",
+   "HHby": 0,
+   "ISL": 22,
+   "n_isl": 1
+  },
+  {
+   "S": "tag_pendant",
+   "O": "skirt",
+   "HHby": 0,
+   "ISL": 22,
+   "n_isl": 1
+  },
+  {
+   "S": "hair_under2",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 18,
+   "n_isl": 5
+  },
+  {
+   "S": "rest_sleeve_r",
+   "O": "tag_pendant",
+   "HHby": 17,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "rest_sleeve_r",
+   "O": "*",
+   "HH": 17,
+   "n_hh": 3
+  },
+  {
+   "S": "hair_front_left",
+   "O": "*",
+   "HH": 14,
+   "n_hh": 2
+  },
+  {
+   "S": "hair_under2",
+   "O": "tails_mass",
+   "HHby": 13,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "hair_under2",
+   "O": "*",
+   "HH": 13,
+   "n_hh": 3
+  },
+  {
+   "S": "tails_mass",
+   "O": "*",
+   "HH": 13,
+   "n_hh": 1
+  },
+  {
+   "S": "rest_head",
+   "O": "fox_ears",
+   "HHby": 13,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "rest_head",
+   "O": "*",
+   "HH": 13,
+   "n_hh": 1
+  },
+  {
+   "S": "hair_front_left",
+   "O": "fox_ears",
+   "HHby": 13,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "skirt",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 12,
+   "n_isl": 3
+  },
+  {
+   "S": "rest_torso",
+   "O": "choker",
+   "HHby": 0,
+   "ISL": 10,
+   "n_isl": 2
+  },
+  {
+   "S": "hand_left",
+   "O": "sleeve_left",
+   "HHby": 9,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "hand_left",
+   "O": "*",
+   "HH": 9,
+   "n_hh": 7
+  },
+  {
+   "S": "hair_under2",
+   "O": "hand_left",
+   "HHby": 0,
+   "ISL": 8,
+   "n_isl": 1
+  },
+  {
+   "S": "tails_mass",
+   "O": "hand_left",
+   "HHby": 0,
+   "ISL": 8,
+   "n_isl": 1
+  },
+  {
+   "S": "hair_under2",
+   "O": "sleeve_left",
+   "HHby": 6,
+   "ISL": 1,
+   "n_isl": 1
+  },
+  {
+   "S": "rest_tails_r",
+   "O": "sash_train",
+   "HHby": 6,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "rest_tails_r",
+   "O": "*",
+   "HH": 6,
+   "n_hh": 4
+  },
+  {
+   "S": "rest_head",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 6,
+   "n_isl": 1
+  },
+  {
+   "S": "rest_torso",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 5,
+   "n_isl": 1
+  },
+  {
+   "S": "choker",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 5,
+   "n_isl": 1
+  },
+  {
+   "S": "hair_under2",
+   "O": "rest_head",
+   "HHby": 0,
+   "ISL": 3,
+   "n_isl": 1
+  },
+  {
+   "S": "rest_tails_r",
+   "O": "boot_left",
+   "HHby": 0,
+   "ISL": 3,
+   "n_isl": 1
+  },
+  {
+   "S": "tails_mass",
+   "O": "boot_left",
+   "HHby": 0,
+   "ISL": 3,
+   "n_isl": 1
+  },
+  {
+   "S": "rest_torso",
+   "O": "rest_head",
+   "HHby": 0,
+   "ISL": 3,
+   "n_isl": 1
+  },
+  {
+   "S": "boot_right",
+   "O": "boot_left",
+   "HHby": 0,
+   "ISL": 3,
+   "n_isl": 1
+  },
+  {
+   "S": "hair_under2",
+   "O": "leg_left",
+   "HHby": 0,
+   "ISL": 2,
+   "n_isl": 1
+  },
+  {
+   "S": "tails_mass",
+   "O": "leg_left",
+   "HHby": 0,
+   "ISL": 2,
+   "n_isl": 1
+  },
+  {
+   "S": "earrings",
+   "O": "head",
+   "HHby": 2,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "earrings",
+   "O": "*",
+   "HH": 2,
+   "n_hh": 1
+  },
+  {
+   "S": "hair_main",
+   "O": "head",
+   "HHby": 1,
+   "ISL": 1,
+   "n_isl": 1
+  },
+  {
+   "S": "hair_front_right",
+   "O": "head",
+   "HHby": 2,
+   "ISL": 0,
+   "n_isl": 0
+  },
+  {
+   "S": "hair_front_right",
+   "O": "*",
+   "HH": 2,
+   "n_hh": 1
+  },
+  {
+   "S": "hair_under2",
+   "O": "sash_train",
+   "HHby": 0,
+   "ISL": 1,
+   "n_isl": 1
+  },
+  {
+   "S": "leg_left",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 1,
+   "n_isl": 1
+  },
+  {
+   "S": "sash_train",
+   "O": "hair_main",
+   "HHby": 0,
+   "ISL": 1,
+   "n_isl": 1
+  },
+  {
+   "S": "choker",
+   "O": "*",
+   "HH": 1,
+   "n_hh": 1
+  },
+  {
+   "S": "hair_main",
+   "O": "hair_front_left",
+   "HHby": 0,
+   "ISL": 1,
+   "n_isl": 1
+  },
+  {
+   "S": "hair_main",
+   "O": "*",
+   "HH": 1,
+   "n_hh": 1
+  },
+  {
+   "S": "hair_under",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "rest_torso",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "boot_right",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "boot_left",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "leg_right",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "sash_train",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "tag_pendant",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "belt",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "hand_right",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "sleeve_left",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "fox_ears",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  },
+  {
+   "S": "head",
+   "O": "*",
+   "HH": 0,
+   "n_hh": 0
+  }
+ ],
+ "island": 60
+}

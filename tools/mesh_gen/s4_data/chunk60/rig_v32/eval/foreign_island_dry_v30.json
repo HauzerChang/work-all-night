@@ -1,0 +1,417 @@
+{
+ "moved": [
+  {
+   "O": "boot_right",
+   "S": "tails_mass",
+   "area": 2,
+   "cx": 211,
+   "cy": 838,
+   "dist": 1.9,
+   "dS": 3.8,
+   "dO": 29.6
+  },
+  {
+   "O": "boot_right",
+   "S": "tails_mass",
+   "area": 13,
+   "cx": 207,
+   "cy": 852,
+   "dist": 9.6,
+   "dS": 3.7,
+   "dO": 43.2
+  },
+  {
+   "O": "boot_right",
+   "S": "tails_mass",
+   "area": 18,
+   "cx": 214,
+   "cy": 852,
+   "dist": 2.9,
+   "dS": 5.6,
+   "dO": 43.4
+  },
+  {
+   "O": "boot_right",
+   "S": "tails_mass",
+   "area": 2,
+   "cx": 211,
+   "cy": 861,
+   "dist": 4.8,
+   "dS": 1.4,
+   "dO": 52.1
+  },
+  {
+   "O": "boot_left",
+   "S": "boot_right",
+   "area": 3,
+   "cx": 236,
+   "cy": 676,
+   "dist": 5.7,
+   "dS": 1.5,
+   "dO": 34.0
+  },
+  {
+   "O": "leg_left",
+   "S": "tails_mass",
+   "area": 2,
+   "cx": 191,
+   "cy": 492,
+   "dist": 5.7,
+   "dS": 3.3,
+   "dO": 8.7
+  },
+  {
+   "O": "sash_train",
+   "S": "leg_left",
+   "area": 1,
+   "cx": 191,
+   "cy": 493,
+   "dist": 12.3,
+   "dS": 3.0,
+   "dO": 43.7
+  },
+  {
+   "O": "sash_train",
+   "S": "tails_mass",
+   "area": 3,
+   "cx": 183,
+   "cy": 501,
+   "dist": 11.5,
+   "dS": 4.0,
+   "dO": 40.7
+  },
+  {
+   "O": "sash_train",
+   "S": "tails_mass",
+   "area": 3,
+   "cx": 176,
+   "cy": 527,
+   "dist": 5.2,
+   "dS": 12.5,
+   "dO": 44.1
+  },
+  {
+   "O": "sash_train",
+   "S": "tails_mass",
+   "area": 2,
+   "cx": 166,
+   "cy": 818,
+   "dist": 6.7,
+   "dS": 3.7,
+   "dO": 17.5
+  },
+  {
+   "O": "sash_train",
+   "S": "tails_mass",
+   "area": 2,
+   "cx": 177,
+   "cy": 853,
+   "dist": 2.7,
+   "dS": 6.5,
+   "dO": 9.1
+  },
+  {
+   "O": "sash_train",
+   "S": "tails_mass",
+   "area": 8,
+   "cx": 183,
+   "cy": 860,
+   "dist": 4.8,
+   "dS": 8.9,
+   "dO": 20.6
+  },
+  {
+   "O": "sash_train",
+   "S": "tails_mass",
+   "area": 2,
+   "cx": 169,
+   "cy": 860,
+   "dist": 14.2,
+   "dS": 10.4,
+   "dO": 40.3
+  },
+  {
+   "O": "skirt",
+   "S": "tag_pendant",
+   "area": 26,
+   "cx": 338,
+   "cy": 440,
+   "dist": 11.5,
+   "dS": 24.6,
+   "dO": 107.3
+  },
+  {
+   "O": "hand_left",
+   "S": "tails_mass",
+   "area": 8,
+   "cx": 186,
+   "cy": 484,
+   "dist": 1.9,
+   "dS": 6.6,
+   "dO": 24.5
+  },
+  {
+   "O": "sleeve_left",
+   "S": "tails_mass",
+   "area": 13,
+   "cx": 85,
+   "cy": 338,
+   "dist": 3.8,
+   "dS": 38.7,
+   "dO": 127.1
+  },
+  {
+   "O": "sleeve_left",
+   "S": "tails_mass",
+   "area": 1,
+   "cx": 78,
+   "cy": 344,
+   "dist": 3.3,
+   "dS": 4.8,
+   "dO": 40.7
+  },
+  {
+   "O": "sleeve_left",
+   "S": "tails_mass",
+   "area": 1,
+   "cx": 172,
+   "cy": 357,
+   "dist": 1.9,
+   "dS": 24.9,
+   "dO": 112.0
+  },
+  {
+   "O": "sleeve_left",
+   "S": "tails_mass",
+   "area": 1,
+   "cx": 167,
+   "cy": 362,
+   "dist": 2.9,
+   "dS": 13.9,
+   "dO": 116.8
+  },
+  {
+   "O": "sleeve_left",
+   "S": "tails_mass",
+   "area": 3,
+   "cx": 67,
+   "cy": 390,
+   "dist": 5.2,
+   "dS": 1.2,
+   "dO": 16.2
+  },
+  {
+   "O": "sleeve_left",
+   "S": "tails_mass",
+   "area": 7,
+   "cx": 120,
+   "cy": 408,
+   "dist": 2.9,
+   "dS": 6.8,
+   "dO": 34.1
+  },
+  {
+   "O": "sleeve_left",
+   "S": "tails_mass",
+   "area": 2,
+   "cx": 111,
+   "cy": 420,
+   "dist": 6.8,
+   "dS": 8.7,
+   "dO": 34.3
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 6,
+   "cx": 255,
+   "cy": 250,
+   "dist": 7.4,
+   "dS": 23.2,
+   "dO": 69.1
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 1,
+   "cx": 249,
+   "cy": 289,
+   "dist": 2.9,
+   "dS": 23.7,
+   "dO": 30.5
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 4,
+   "cx": 198,
+   "cy": 302,
+   "dist": 4.8,
+   "dS": 21.2,
+   "dO": 73.9
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 1,
+   "cx": 201,
+   "cy": 322,
+   "dist": 1.9,
+   "dS": 3.8,
+   "dO": 65.5
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 4,
+   "cx": 197,
+   "cy": 343,
+   "dist": 11.9,
+   "dS": 8.9,
+   "dO": 57.2
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 54,
+   "cx": 187,
+   "cy": 364,
+   "dist": 5.5,
+   "dS": 17.4,
+   "dO": 71.5
+  },
+  {
+   "O": "hair_main",
+   "S": "skirt",
+   "area": 1,
+   "cx": 224,
+   "cy": 393,
+   "dist": 22.4,
+   "dS": 48.6,
+   "dO": -1
+  },
+  {
+   "O": "hair_main",
+   "S": "skirt",
+   "area": 2,
+   "cx": 217,
+   "cy": 416,
+   "dist": 47.3,
+   "dS": 50.9,
+   "dO": -1
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 17,
+   "cx": 181,
+   "cy": 459,
+   "dist": 91.3,
+   "dS": 20.6,
+   "dO": -1
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 5,
+   "cx": 201,
+   "cy": 465,
+   "dist": 99.9,
+   "dS": 18.1,
+   "dO": -1
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 2,
+   "cx": 198,
+   "cy": 470,
+   "dist": 106.8,
+   "dS": 19.6,
+   "dO": -1
+  },
+  {
+   "O": "hair_main",
+   "S": "sleeve_left",
+   "area": 12,
+   "cx": 190,
+   "cy": 485,
+   "dist": 120.3,
+   "dS": 17.2,
+   "dO": -1
+  },
+  {
+   "O": "hair_main",
+   "S": "sash_train",
+   "area": 1,
+   "cx": 191,
+   "cy": 493,
+   "dist": 129.7,
+   "dS": 1000000000.0,
+   "dO": -1
+  },
+  {
+   "O": "head",
+   "S": "hair_front_left",
+   "area": 4,
+   "cx": 242,
+   "cy": 189,
+   "dist": 18.8,
+   "dS": 26.2,
+   "dO": -1
+  },
+  {
+   "O": "head",
+   "S": "hair_front_left",
+   "area": 1,
+   "cx": 235,
+   "cy": 196,
+   "dist": 25.8,
+   "dS": 6.7,
+   "dO": -1
+  },
+  {
+   "O": "head",
+   "S": "hair_front_left",
+   "area": 1,
+   "cx": 234,
+   "cy": 198,
+   "dist": 26.7,
+   "dS": 31.3,
+   "dO": -1
+  }
+ ],
+ "moved_px": 239,
+ "skipped_non_manifest": [
+  {
+   "O": "tag_pendant",
+   "S": "rest_torso",
+   "area": 41,
+   "cx": 325,
+   "cy": 440,
+   "dist": 10.5,
+   "dS": 9.4,
+   "dO": 74.1
+  },
+  {
+   "O": "choker",
+   "S": "rest_torso",
+   "area": 1,
+   "cx": 319,
+   "cy": 232,
+   "dist": 11.5,
+   "dS": 17.7,
+   "dO": 37.1
+  },
+  {
+   "O": "hair_main",
+   "S": "rest_head",
+   "area": 6,
+   "cx": 272,
+   "cy": 68,
+   "dist": 7.0,
+   "dS": 27.9,
+   "dO": 51.0
+  }
+ ]
+}
