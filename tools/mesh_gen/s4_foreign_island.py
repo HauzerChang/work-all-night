@@ -11,7 +11,8 @@ ap = argparse.ArgumentParser(); ap.add_argument('--layers', required=True); ap.a
 ap.add_argument('--setup-slots', required=True); ap.add_argument('--order', required=True)
 ap.add_argument('--island', type=int, default=60); ap.add_argument('--ring', type=int, default=11); ap.add_argument('--body', type=int, default=31)
 ap.add_argument('--dmin', type=float, default=0); ap.add_argument('--margin', type=float, default=0.8, help='foreign:dS < margin·dO'); ap.add_argument('--skip', default=''); ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png')
-ap.add_argument('--report'); ap.add_argument('--dry', action='store_true'); ap.add_argument('--iters', type=int, default=4)
+ap.add_argument('--report'); ap.add_argument('--dry', action='store_true')
+ap.add_argument('--rest-in', help='chunk373:rest_fg 全幅圖;給了就把 S=rest_* 的碎塊也歸位到 rest_fg(O over rest)'); ap.add_argument('--rest-out'); ap.add_argument('--iters', type=int, default=4)
 a = ap.parse_args(); H, W = 898, 460
 if not a.dry and os.path.abspath(a.layers) != os.path.abspath(a.out): shutil.rmtree(a.out, ignore_errors=True); shutil.copytree(a.layers, a.out)
 base = a.layers if a.dry else a.out
@@ -34,6 +35,10 @@ def foot(n):
     FOOT[n] = (cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, K7) > 0) | np.isin(lb, [i for i in range(1, nb) if sb[i, 4] < 120])
 for n in SA: foot(n)
 F = {pid: full(pid) for pid in ids}
+if a.rest_in:  # chunk373:rest_* 共用一張 rest_fg(898×460 全幅),所有 rest_* S 指同一陣列
+    RF = cv2.imread(a.rest_in, -1).copy(); _RP = {'id': '_rest'}
+    for n in order:
+        if n.startswith('rest_'): F[n] = (_RP, RF)
 moves = []; skipped = []; done = set()
 for it in range(a.iters):  # chunk369:迭代到不動點(同一碎塊上下兩件重疊時,下件搬走後上件的 S 變成更下層)
   nm = len(moves); skipped = []
@@ -53,12 +58,12 @@ for it in range(a.iters):  # chunk369:迭代到不動點(同一碎塊上下兩�
           dO = float(np.linalg.norm(LAB[bw].mean(0) - c)) if bw.any() else -1
           d = float(dt[m].min()); rec = dict(O=O, S=S, area=int(st[i, 4]), cx=int(cen[i][0]), cy=int(cen[i][1]), dist=round(d, 1), dS=round(dS, 1), dO=round(dO, 1))
           if not ((dO < 0 or dS < a.margin * dO) and d >= a.dmin): continue
-          if S not in ids or S in skip: skipped.append(rec); continue
+          if (S not in ids and not (a.rest_in and S.startswith('rest_'))) or S in skip: skipped.append(rec); continue
           key = (rec['O'], rec['cx'], rec['cy'], rec['area'])
           if key in done: continue
           done.add(key); rec['iter'] = it; moves.append((rec, m))
   for rec, m in moves[nm:]:
-    if rec['O'] in SA: SA[rec['O']] = SA[rec['O']] & ~m
+    if rec['O'] in SA: SA[rec['O']] = SA[rec['O']] & ~m; foot(rec['O'])  # chunk373:O 失去碎塊後足跡也要重算(否則上層碎塊仍判 S=O,v35 r1 剩 sash_train 1px)
     SA[rec['S']] = SA[rec['S']] | m; foot(rec['S'])
   if len(moves) == nm: break
 if not a.dry:
@@ -69,7 +74,10 @@ if not a.dry:
         aa = (cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & ~(FO[..., 3] >= 128) & (FO[..., 3] > 0) & ~m
         FO[m | aa] = 0; rec['aa'] = int(aa.sum())
     touched = {r['S'] for r, _ in moves} | {r['O'] for r, _ in moves}
-    for pid in touched: save(*F[pid])
+    for pid in touched:
+        if pid.startswith('rest_') and pid not in ids: continue
+        save(*F[pid])
+    if a.rest_in and a.rest_out: cv2.imwrite(a.rest_out, RF)
     json.dump(M, open(a.out + '/manifest.json', 'w'), indent=1)
 rep = {'moved': [r for r, _ in moves], 'moved_px': sum(r['area'] for r, _ in moves), 'skipped_non_manifest': skipped}
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
