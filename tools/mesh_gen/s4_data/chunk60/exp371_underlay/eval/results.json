@@ -1,0 +1,149 @@
+{
+ "anims": [
+  "Idle",
+  "Head_Tilt",
+  "Arm_Sway",
+  "Tail_Swish"
+ ],
+ "rounds": {
+  "v33_ref": {
+   "seam_sum": [
+    179,
+    392,
+    366,
+    885
+   ],
+   "AC3s": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "r1_solidify": {
+   "seam_sum": [
+    47,
+    403,
+    120,
+    885
+   ]
+  },
+  "r2_grow1": {
+   "seam_sum": [
+    17,
+    180,
+    39,
+    558
+   ],
+   "AC3s": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "r3_rebind_chest": {
+   "seam_sum": [
+    19,
+    582,
+    39,
+    753
+   ]
+  },
+  "r3_rebind_hip": {
+   "seam_sum": [
+    12,
+    529,
+    82,
+    902
+   ]
+  },
+  "r4_grow2(=exp build)": {
+   "seam_sum": [
+    18,
+    164,
+    40,
+    450
+   ],
+   "AC3s": [
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "holdout_grow_without_HT": {
+   "HT_seam_sum": 180
+  },
+  "r5_grow3_invaffine": {
+   "seam_sum": [
+    18,
+    335,
+    40,
+    619
+   ],
+   "note": "底墊自身圍出新縫"
+  },
+  "r6_prune_leak": {
+   "seam_sum": [
+    47,
+    220,
+    120,
+    863
+   ]
+  },
+  "r7_tails_under_chain": {
+   "seam_sum": [
+    261,
+    921,
+    512,
+    438
+   ],
+   "note": "Swish extra_anim tl 時間軸被 chain 順序改動,AC4 ❌,不可比"
+  }
+ },
+ "AC14u_leak_sum": {
+  "v33": [
+   627,
+   1936,
+   1170,
+   4421
+  ],
+  "v34": [
+   3778,
+   10939,
+   6752,
+   24918
+  ]
+ },
+ "r1_leak_sum": [
+  1348,
+  3719,
+  2487,
+  9068
+ ],
+ "r6_leak_sum": [
+  1355,
+  3724,
+  2490,
+  9065
+ ],
+ "tradeoff": {
+  "grown_px": 2614,
+  "grown_ever_leak": 1521,
+  "solidify_px": 191,
+  "solidify_ever_leak": 171
+ },
+ "clusterA_dist_to_setup_transparent_p50": [
+  7.4,
+  8.1,
+  7.0,
+  6.4
+ ],
+ "clusterA_dist_max": [
+  12.9,
+  13.4,
+  12.9,
+  13.4
+ ]
+}

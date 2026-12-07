@@ -1,0 +1,48 @@
+{
+ "moved": [
+  {
+   "O": "leg_left",
+   "S": "tails_mass",
+   "area": 1,
+   "cx": 191,
+   "cy": 493,
+   "dist": 6.7,
+   "dS": 3.2,
+   "dO": 10.3,
+   "iter": 0
+  }
+ ],
+ "moved_px": 1,
+ "skipped_non_manifest": [
+  {
+   "O": "tag_pendant",
+   "S": "rest_torso",
+   "area": 41,
+   "cx": 325,
+   "cy": 440,
+   "dist": 10.5,
+   "dS": 9.4,
+   "dO": 74.1
+  },
+  {
+   "O": "choker",
+   "S": "rest_torso",
+   "area": 1,
+   "cx": 319,
+   "cy": 232,
+   "dist": 11.5,
+   "dS": 17.7,
+   "dO": 37.1
+  },
+  {
+   "O": "hair_main",
+   "S": "rest_head",
+   "area": 6,
+   "cx": 272,
+   "cy": 68,
+   "dist": 7.0,
+   "dS": 27.9,
+   "dO": 51.0
+  }
+ ]
+}
