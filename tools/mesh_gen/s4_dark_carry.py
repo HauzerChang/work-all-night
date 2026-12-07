@@ -13,6 +13,8 @@ ap = argparse.ArgumentParser(); ap.add_argument('fr'); ap.add_argument('--slot',
 ap.add_argument('--thr', type=int, default=40); ap.add_argument('--spine'); ap.add_argument('--verts'); ap.add_argument('--comove-tol', type=float, default=3.0); ap.add_argument('--chroma', type=int, default=28, help='chunk367:近黑判定 chroma 上限(預設 28 = 中性;頸部紅鍊暗端用 255)'); ap.add_argument('--open', type=int, default=3, help='chunk367:去雜訊 open 核(2 保留 2px 細月牙)')
 ap.add_argument('--qvis', type=int, default=0, help='chunk367(需 --spine):1=旗標像素反推前件 setup 位置 q,若 setup 時本件在 q(3x3)為最上層可見 → 該暗本來就看得到、只是跟件剛性移動 → 排除(只留「setup 被遮住的暗被帶出來」);0=關')
 ap.add_argument('--roi', help='chunk367:x0,y0,x1,y1 只計 ROI 內(AC12n 頸肩區)')
+ap.add_argument('--ring', type=int, default=0, help='chunk368(AC12b 全身):>0 每個旗標連通塊取外環(dilate 2R+1 減 dilate 3,且排除本幀所有暗候選)final Y 中位數;< --ring-y → 塊是「既有暗區的延伸」(手後暗背景、吊牌暗繩)不計;0=關')
+ap.add_argument('--ring-y', type=float, default=100.0); ap.add_argument('--ring-log', action='store_true')
 ap.add_argument('--q-out', help='(需 --spine)殘留旗標像素反推回前件 setup 位置的聯集遮罩 png(修圖目標)')
 a = ap.parse_args()
 CM = None
@@ -101,6 +103,14 @@ for f in frames:
         yy, xx = np.nonzero(m); qq = back(a.slot, int(i), np.c_[xx, yy] + 0.5); ok = ~np.isnan(qq[:, 0]); qq[~ok] = 0
         qx = np.clip((qq[:, 0] - 0.5).round(), 0, 459).astype(int); qy = np.clip((qq[:, 1] - 0.5).round(), 0, 897).astype(int)
         vis = ok & SVIS[qy, qx]; m[yy[vis], xx[vis]] = 0; qvx.append(int(vis.sum()))
+    if a.ring and m.any():  # chunk368:孤立暗塊(外環亮)才算;外環暗 = 既有暗區延伸
+        nl, lab = cv2.connectedComponents(m, connectivity=8)
+        for c in range(1, nl):
+            cm = (lab == c).astype(np.uint8)
+            ring = (cv2.dilate(cm, np.ones((2 * a.ring + 1, 2 * a.ring + 1), np.uint8)) > 0) & ~(cv2.dilate(cm, np.ones((3, 3), np.uint8)) > 0) & top  # 同件外環(本件為最上層的鄰居像素)
+            med = float(np.median(Y[ring])) if ring.sum() >= 4 else 0.0
+            if a.ring_log: ys_, xs_ = np.nonzero(cm); print('ring', i, c, int(cm.sum()), int(xs_.mean()), int(ys_.mean()), round(med, 1), int(ring.sum()), file=__import__('sys').stderr)
+            if med < a.ring_y: m[lab == c] = 0
     n = int(m.sum()); per.append(n)
     if a.q_out and CM is not None and n:
         yy, xx = np.nonzero(m); qq = back(a.slot, int(i), np.c_[xx, yy] + 0.5); qq = qq[~np.isnan(qq[:, 0])]
