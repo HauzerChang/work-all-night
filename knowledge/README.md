@@ -654,3 +654,4 @@
 - `s4-rig-v36-curve-c1.md` — chunk374:stiffness 量法曲率底 vs 真跳變(`stiffness_true`)、`smooth: catmull_c1` 保形去跳變(四動畫閘全同 v35)、精確 sine Hermite 改形會退 AC3p/AC14u、Swish 尾鏈 phase 掃描負結果
 - `s4-exposure-draworder-ac5g.md` — chunk375:`s4_exposed_hidden` 遮擋改只算上層件(舊版底墊也算 → 曝光低估 21%);AC5g 袖擺開曝光區殘影/碎點閘(校準);「臂上緣藍灰點」= 天然碎點密度,去碎點以天然密度為目標
 - `s4-alpha-crack-hidden-refill.md` — chunk376:修正版曝光下 tails_mass 隱藏區重補(AC5t 四動畫 ✅)、合併改用渲染合成 α(setup 差 0)、α 裂縫 = 曝光圖盲區(hair_main 交界黑斷線補實)、AC3s 天然縫扣除被裂縫連通放大
+- `s4-setup-gap-fill.md` — chunk377:setup 件間透明縫(暗底藏縫,AC1g 綠底指標 1495→140)、最上件 + 測地成長 + 原圖色延伸(最下件延伸退 AC11c、歐氏距離成孤島退 AC12g、k7 退 AC12s/AC9r)、AC3p 跳升以每幀透明縫判真回歸

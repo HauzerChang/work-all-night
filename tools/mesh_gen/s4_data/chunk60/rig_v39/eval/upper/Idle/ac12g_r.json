@@ -1,0 +1,39 @@
+{
+ "moved": [
+  {
+   "O": "sash_train",
+   "S": "tails_mass",
+   "area": 1,
+   "cx": 223,
+   "cy": 783,
+   "dist": 1.9,
+   "dS": 30.6,
+   "dO": 45.3,
+   "iter": 0
+  },
+  {
+   "O": "hair_main",
+   "S": "skirt",
+   "area": 8,
+   "cx": 255,
+   "cy": 368,
+   "dist": 2.9,
+   "dS": 15.4,
+   "dO": 45.5,
+   "iter": 0
+  },
+  {
+   "O": "hair_main",
+   "S": "skirt",
+   "area": 23,
+   "cx": 240,
+   "cy": 379,
+   "dist": 2.9,
+   "dS": 32.0,
+   "dO": 46.6,
+   "iter": 0
+  }
+ ],
+ "moved_px": 32,
+ "skipped_non_manifest": []
+}

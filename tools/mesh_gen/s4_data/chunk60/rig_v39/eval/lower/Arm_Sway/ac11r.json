@@ -1,0 +1,26 @@
+{
+ "AC11r": false,
+ "n_regress": 1,
+ "regress": [
+  [
+   "boot_right|tails_mass",
+   0.0,
+   5.05,
+   34,
+   [
+    234,
+    738,
+    21
+   ]
+  ]
+ ],
+ "improve": [],
+ "sum_slip": [
+  2.185,
+  7.235
+ ],
+ "sum_slip_len": [
+  115.875,
+  287.575
+ ]
+}
