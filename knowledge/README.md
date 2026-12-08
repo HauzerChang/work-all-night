@@ -652,3 +652,4 @@
 - `s4-ac3p-pocket-clusterB.md` — chunk372:AC3p 口袋變寬分類(合成 128 例校準)+ cluster B 楔尖背襯/降幅負結果
 - `s4-rig-v35-rest-foreign-island.md` — chunk373:rest_* 下件碎塊歸位改 rest_fg(O over rest,setup 不變)、迭代搬移需重算 O 足跡;AC12g_r 四動畫 0
 - `s4-rig-v36-curve-c1.md` — chunk374:stiffness 量法曲率底 vs 真跳變(`stiffness_true`)、`smooth: catmull_c1` 保形去跳變(四動畫閘全同 v35)、精確 sine Hermite 改形會退 AC3p/AC14u、Swish 尾鏈 phase 掃描負結果
+- `s4-exposure-draworder-ac5g.md` — chunk375:`s4_exposed_hidden` 遮擋改只算上層件(舊版底墊也算 → 曝光低估 21%);AC5g 袖擺開曝光區殘影/碎點閘(校準);「臂上緣藍灰點」= 天然碎點密度,去碎點以天然密度為目標

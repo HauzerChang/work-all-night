@@ -4,10 +4,12 @@ python tools/mesh_gen/s4_exposed_hidden.py <layers_dir> <spine_dir> <verts_all.j
       若該畫面位置「沒有被其他 slot 不透明(α≥128)蓋住」→ 該貼圖像素在此幀可見。
       hidden = 貼圖 α≥128 且 setup 時被前件(manifest z 較小)蓋住;exposed_hidden = hidden ∩ 任一幀可見。
 輸出 npz:hidden, exposed(全畫布 H×W bool)、count(被看見的幀數);印 {hidden, exposed, frames}。
-這是 AC5t(紋理閘)與 patch 補圖的作用範圍:只需讓「真的會被看到」的隱藏區有正確紋理。"""
+這是 AC5t(紋理閘)與 patch 補圖的作用範圍:只需讓「真的會被看到」的隱藏區有正確紋理。
+chunk375 修:遮擋只算 draw order 在本件之上的 slot(舊版連底墊 hair_under2 等也算 → 底墊上方的曝光被漏算;--legacy-cover 可重現舊值)。"""
 import json, sys, os, glob, argparse, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('layers'); ap.add_argument('spine'); ap.add_argument('verts'); ap.add_argument('fr')
 ap.add_argument('--slot', default='tails_mass'); ap.add_argument('--out', required=True); ap.add_argument('--png')
+ap.add_argument('--legacy-cover', action='store_true', help='chunk375 前行為:所有其他 slot 都算遮擋(含 draw order 在下的底墊 hair_under*/rest_tails_r → 低估曝光)')
 ap.add_argument('--setup-slots', help='chunk352:slot 不在 manifest(rest_* region)時,α 取 <dir>/setup_<slot>.png,前件 = draw order 在其之上的 setup_*.png')
 a = ap.parse_args(); W0, H0 = 460, 898
 m = json.load(open(os.path.join(a.layers, 'manifest.json'))); full = {}
@@ -56,6 +58,8 @@ for k, t in enumerate(T): cv2.fillPoly(tid, [np.round(S[t] * 16).astype(np.int32
 ys, xs = np.nonzero(al & (tid >= 0)); tk = tid[ys, xs]; pts = np.c_[xs + 0.5, ys + 0.5, np.ones(len(xs))]
 # 每三角 setup→frame affine
 Sa = np.concatenate([S[T], np.ones((len(T), 3, 1))], 2)  # (n,3,3) rows [x,y,1]
+# chunk375:只有 draw order 在本件之上的 slot 才遮擋(底墊在下面,不能「蓋住」本件)
+_ord = [s['name'] for s in sk['slots']]; above = set(_ord[_ord.index(a.slot) + 1:])
 count = np.zeros((H0, W0), np.int32); nf = len(V['frames'])
 for f in range(nf):
     fr = V['frames'][f]
@@ -67,7 +71,7 @@ for f in range(nf):
     cover = np.zeros((H0, W0), bool)
     for g in glob.glob(os.path.join(a.fr, 'slots', f'f{f:02d}_*.png')):
         nm = os.path.basename(g)[4:-4]
-        if nm != a.slot: cover |= cv2.imread(g, -1)[:, :, 3] >= 128
+        if nm != a.slot and (a.legacy_cover or nm in above): cover |= cv2.imread(g, -1)[:, :, 3] >= 128
     vis = np.zeros(len(xs), bool); vis[ok] = ~cover[qi[ok, 1], qi[ok, 0]]
     count[ys[vis], xs[vis]] += 1
 exposed = hidden & (count > 0)
