@@ -656,3 +656,4 @@
 - `s4-alpha-crack-hidden-refill.md` — chunk376:修正版曝光下 tails_mass 隱藏區重補(AC5t 四動畫 ✅)、合併改用渲染合成 α(setup 差 0)、α 裂縫 = 曝光圖盲區(hair_main 交界黑斷線補實)、AC3s 天然縫扣除被裂縫連通放大
 - `s4-setup-gap-fill.md` — chunk377:setup 件間透明縫(暗底藏縫,AC1g 綠底指標 1495→140)、最上件 + 測地成長 + 原圖色延伸(最下件延伸退 AC11c、歐氏距離成孤島退 AC12g、k7 退 AC12s/AC9r)、AC3p 跳升以每幀透明縫判真回歸
 - `s4-wide-pocket-ac3g.md` — chunk378:亮寬口袋(原圖 L≥13)整塊補滿、動態口袋(袖|裙|腿)不單件補、擺動前件補縫色用 TELEA 自身(原圖暗溝色被袖帶走 = v39 AC12d 回歸)、AC3g 每幀新透明縫閘(opaque-only)、AC9r REF 化;改版必做布林閘全表比對
+- `s4-wrong-top-ac1b.md` — chunk379:上層件隱藏補料蓋住下層可見內容(head 蓋領結、袖蓋手環、腿蓋靴口);AC1b 局部錯色塊閘(全域 AC1 掩蓋)、多層清除(單層清會露出第二層補料)、綠底細線 = α 假象

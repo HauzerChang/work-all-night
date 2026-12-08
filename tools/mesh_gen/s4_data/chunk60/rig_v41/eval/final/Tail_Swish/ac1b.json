@@ -1,0 +1,27 @@
+{
+ "n_blobs": 1,
+ "n_wrong_top": 0,
+ "AC1b": true,
+ "gate": 0,
+ "thr": 40,
+ "min_area": 40,
+ "blob_px": 48,
+ "blobs": [
+  {
+   "bbox": [
+    218,
+    396,
+    8,
+    17
+   ],
+   "area": 48,
+   "mean_d": 52.4,
+   "cx": 221,
+   "cy": 402,
+   "top_slot": "sleeve_left",
+   "top_frac": 0.98,
+   "fixable_frac": 0.0,
+   "kind": "no_under"
+  }
+ ]
+}
