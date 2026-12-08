@@ -2,6 +2,8 @@
 python tools/mesh_gen/s4_rig_build_v2.py --cfg cfg.json --out DIR
 cfg 鍵:
   smooth: true            → 所有 bone timeline 用 catmull_smooth(穿透式切線,只在極值減速;spine-ai-editor curve_tools)
+  smooth: "hermite"       → (chunk374)wave() 產的正弦 timeline 用「精確 sine 導數」的 Hermite bezier(速度在每鍵連續,
+                            非均勻鍵距/邊界 0、dur 切分鍵也不煞車);無導數的 timeline(ears twitch)沿用 catmull
   params: {...}           → 覆寫 v1 PARAMS(同 s4_rig_build --params)
   chains: [ {slot, bones:[[name,pivot_img],...], anchor_bone, line:[[x,y],[x,y]], s_scale, rot:[amp..], phase:[..], grid} ]
           → 把該 slot 的 region 轉成 weighted mesh:頂點依「離身體錨線距離 s」分配權重
@@ -162,7 +164,41 @@ def add_chain(sk, ch, atlas_dir):
 
 def wave(amp, phase, dur):
     times = sorted(set([0.0, 1.0] + [((phase + i * 0.25) % 1.0) for i in range(4)]))
-    return [{'time': round(t * dur, 4), 'angle': round(amp * math.sin(2 * math.pi * (t - phase)), 3)} for t in times]
+    # '_d' = 精確導數(單位/秒),供 smooth="hermite";輸出前 strip_d 移除
+    return [{'time': round(t * dur, 4), 'angle': round(amp * math.sin(2 * math.pi * (t - phase)), 3),
+             '_d': amp * 2 * math.pi / dur * math.cos(2 * math.pi * (t - phase))} for t in times]
+
+def hermite_smooth(frames, key):
+    """chunk374:每鍵用精確導數 _d 造 Hermite 三次(x 手柄 1/3、2/3 → 時間線性 → y 即時間三次多項式),
+    速度在鍵兩側相同(stiffness 理論 0)。dv≈0 段退回 linear(兩端導數必≈0 才會發生,只在數值退化時)。"""
+    for i in range(len(frames) - 1):
+        f, g = frames[i], frames[i + 1]; dt = g['time'] - f['time']; dv = g[key] - f[key]
+        for k in ('curve', 'c2', 'c3', 'c4'): f.pop(k, None)
+        if dt <= 0 or abs(dv) < 1e-4: continue
+        f['curve'] = round(1 / 3, 6); f['c2'] = round(f['_d'] * dt / 3.0 / dv, 6)
+        f['c3'] = round(2 / 3, 6); f['c4'] = round(1.0 - g['_d'] * dt / 3.0 / dv, 6)
+    for k in ('curve', 'c2', 'c3', 'c4'): frames[-1].pop(k, None)
+
+def catmull_c1(frames, key, dur):
+    """chunk374 r2:同 curve_tools.catmull_smooth 的切線(環形 Catmull-Rom,m=(v[i+1]-v[i-1])/(t[i+1]-t[i-1])),
+    但不做 |dv|<0.05 → EASE 退回與 cy clamp(那兩處是鍵處速度跳變來源)→ 運動輪廓≈v35,速度 C1 連續。"""
+    n = len(frames); ts = [f['time'] for f in frames]; vs = [f[key] for f in frames]
+    if abs(vs[0] - vs[-1]) >= 0.05: return ct.catmull_smooth(frames, key, 0.0, dur)
+    m = [0.0] * n
+    for i in range(n):
+        if i == 0 or i == n - 1: tp, vp, tn, vn = ts[-2] - dur, vs[-2], ts[1] + (dur if i == n - 1 else 0), vs[1]
+        else: tp, vp, tn, vn = ts[i - 1], vs[i - 1], ts[i + 1], vs[i + 1]
+        if i == n - 1: tp, tn = ts[-2], ts[1] + dur
+        m[i] = (vn - vp) / (tn - tp) if tn > tp else 0.0
+    m[-1] = m[0]
+    for f, mi in zip(frames, m): f['_d'] = mi
+    hermite_smooth(frames, key)
+
+def strip_d(sk):
+    for A in sk['animations'].values():
+        for tls in A.get('bones', {}).values():
+            for fr in tls.values():
+                for f in fr: f.pop('_d', None)
 
 def split_rest_v2(rest):
     # v1 的 sleeve_r 只在 x 方向重疊,上緣 y=225 是硬切線 → 肩膀轉動時裂縫(chunk338 AC3s 抓到 (370,224))。
@@ -179,8 +215,8 @@ def params_tl(P, dur):
         if bn == 'dur' or not isinstance(pr, dict): continue
         t = {}
         if 'rotate' in pr: t['rotate'] = wave(pr['rotate'], pr['phase'], dur)
-        if 'ty' in pr: t['translate'] = [{'time': k['time'], 'x': 0, 'y': k['angle']} for k in wave(pr['ty'], pr['phase'], dur)]
-        if 'sy' in pr: t['scale'] = [{'time': k['time'], 'x': 1, 'y': round(1 + k['angle'], 4)} for k in wave(pr['sy'], pr['phase'], dur)]
+        if 'ty' in pr: t['translate'] = [{'time': k['time'], 'x': 0, 'y': k['angle'], '_d': k['_d']} for k in wave(pr['ty'], pr['phase'], dur)]
+        if 'sy' in pr: t['scale'] = [{'time': k['time'], 'x': 1, 'y': round(1 + k['angle'], 4), '_d': k['_d']} for k in wave(pr['sy'], pr['phase'], dur)]
         if 'twitch' in pr:
             a, A = pr['at'] * dur, pr['twitch']
             t['rotate'] = [v1.key(0, angle=0), v1.key(a, angle=0), v1.key(a + 0.08, angle=A), v1.key(a + 0.2, angle=-A * 0.4),
@@ -202,11 +238,15 @@ def add_extra_anim(sk, ea, P_idle, chains):
     sk['animations'][ea['name']] = {'bones': tl}
     return dur
 
-def smooth_all(sk, anim='Idle', dur=None):
+def smooth_all(sk, anim='Idle', dur=None, mode=True):
     dur = dur or sk['_dur']
     for bn, tls in sk['animations'][anim]['bones'].items():
         for prop, fr in tls.items():
             if prop == 'rotate' and bn == 'ears': continue  # 抽動保留 ease
+            if mode == 'hermite' and len(fr) >= 2 and all('_d' in f for f in fr):
+                hermite_smooth(fr, 'angle' if prop == 'rotate' else 'y'); continue
+            if mode == 'catmull_c1' and len(fr) >= 3:
+                catmull_c1(fr, 'angle' if prop == 'rotate' else 'y', dur); continue
             if prop == 'rotate': ct.catmull_smooth(fr, 'angle', 0.0, dur)
             elif prop == 'translate': ct.catmull_smooth(fr, 'y', 0.0, dur)
             elif prop == 'scale': ct.catmull_smooth(fr, 'y', 1.0, dur)
@@ -273,6 +313,8 @@ def main():
             return parts
         v1.split_rest = split_feather
     sk = v1.build(P, a.out); sk['_dur'] = P['dur']
+    if cfg.get('smooth') == 'hermite':   # chunk374:Idle 的 v1 params timeline 同公式重產(帶 _d 導數)
+        sk['animations']['Idle']['bones'].update(params_tl(P, P['dur']))
     # 讀回 atlas 的 region 像素(chains 需要 alpha)
     page = cv2.imread(a.out + '/jiuwei.png', -1); lines = open(a.out + '/jiuwei.atlas').read().split('\n')
     reg = {}
@@ -284,13 +326,13 @@ def main():
     for ch in cfg.get('chains', []):
         if cfg.get('weight_renorm'): ch['_weight_renorm'] = True
         ch['_img'] = reg[ch['slot']]; info[ch['slot']] = add_chain(sk, ch, a.out)
-    if cfg.get('smooth') and ct: smooth_all(sk)
+    if cfg.get('smooth') and ct: smooth_all(sk, mode=cfg['smooth'])
     if ct: ct.strip_last_frame_curves(sk['animations']['Idle'])
     for ea in cfg.get('extra_anims', []):
         d = add_extra_anim(sk, ea, P, cfg.get('chains', []))
-        if cfg.get('smooth') and ct: smooth_all(sk, ea['name'], d)
+        if cfg.get('smooth') and ct: smooth_all(sk, ea['name'], d, mode=cfg['smooth'])
         if ct: ct.strip_last_frame_curves(sk['animations'][ea['name']])
-    sk.pop('_dur'); sk['skeleton']['hash'] = 'jiuwei_rig_v2'
+    strip_d(sk); sk.pop('_dur'); sk['skeleton']['hash'] = 'jiuwei_rig_v2'
     json.dump(sk, open(a.out + '/jiuwei.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     if cfg.get('alpha_bleed'):
         # chunk356:atlas α=0 texel 的 RGB 原為近黑 → straight-alpha 雙線性取樣在「動起來的次像素切邊」混進黑 → 1px 暗線
