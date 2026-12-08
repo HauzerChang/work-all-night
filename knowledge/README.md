@@ -655,3 +655,4 @@
 - `s4-exposure-draworder-ac5g.md` — chunk375:`s4_exposed_hidden` 遮擋改只算上層件(舊版底墊也算 → 曝光低估 21%);AC5g 袖擺開曝光區殘影/碎點閘(校準);「臂上緣藍灰點」= 天然碎點密度,去碎點以天然密度為目標
 - `s4-alpha-crack-hidden-refill.md` — chunk376:修正版曝光下 tails_mass 隱藏區重補(AC5t 四動畫 ✅)、合併改用渲染合成 α(setup 差 0)、α 裂縫 = 曝光圖盲區(hair_main 交界黑斷線補實)、AC3s 天然縫扣除被裂縫連通放大
 - `s4-setup-gap-fill.md` — chunk377:setup 件間透明縫(暗底藏縫,AC1g 綠底指標 1495→140)、最上件 + 測地成長 + 原圖色延伸(最下件延伸退 AC11c、歐氏距離成孤島退 AC12g、k7 退 AC12s/AC9r)、AC3p 跳升以每幀透明縫判真回歸
+- `s4-wide-pocket-ac3g.md` — chunk378:亮寬口袋(原圖 L≥13)整塊補滿、動態口袋(袖|裙|腿)不單件補、擺動前件補縫色用 TELEA 自身(原圖暗溝色被袖帶走 = v39 AC12d 回歸)、AC3g 每幀新透明縫閘(opaque-only)、AC9r REF 化;改版必做布林閘全表比對

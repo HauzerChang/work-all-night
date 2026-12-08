@@ -4,17 +4,20 @@ setup 幀(slots/setup_*.png)= 天然基準(原圖本來就看得到的孔);AC9r 
 需 PER_SLOT=1 渲染。孔 = 渲染時透底的暗點/裂縫(chunk343 log 稱「更深 α 洞孤點」)。"""
 import glob, os, json, argparse, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('fr'); ap.add_argument('--slot', default='tails_mass'); ap.add_argument('--amax', type=int, default=800)
-ap.add_argument('--png'); ap.add_argument('--json'); a = ap.parse_args()
+ap.add_argument('--png'); ap.add_argument('--json'); ap.add_argument('--ref', help='chunk378:REF fr_dir(同動畫同幀數,PER_SLOT)。AC9r_ref = 每幀「不在 REF 同幀孔 1px 內」新孔 ≤ --ref-tol;'
+                'setup 孔被補(口袋/縫補實)會壓低 setup×1.5 門檻 → 絕對閘假性 fail。最終 AC9r_any = AC9r or AC9r_ref')
+ap.add_argument('--ref-tol', type=int, default=30); a = ap.parse_args()
 
 
-def holes(prefix):
-    t = cv2.imread(os.path.join(a.fr, 'slots', f'{prefix}_{a.slot}.png'), -1)[:, :, 3]
+def holes(prefix, fr=None):
+    fr = fr or a.fr
+    t = cv2.imread(os.path.join(fr, 'slots', f'{prefix}_{a.slot}.png'), -1)[:, :, 3]
     lo = (t < 128).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(lo, connectivity=4)
     border = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]]).tolist())
     ok = np.array([k not in border and st[k, 4] <= a.amax for k in range(n)]); ok[0] = False
     hm = ok[lab]
     cover = np.zeros_like(hm)
-    for g in glob.glob(os.path.join(a.fr, 'slots', f'{prefix}_*.png')):
+    for g in glob.glob(os.path.join(fr, 'slots', f'{prefix}_*.png')):
         if os.path.basename(g)[len(prefix) + 1:-4] != a.slot: cover |= cv2.imread(g, -1)[:, :, 3] >= 128
     return hm & ~cover
 
@@ -24,6 +27,12 @@ fs = sorted({os.path.basename(g)[:3] for g in glob.glob(os.path.join(a.fr, 'slot
 for f in fs:
     h = holes(f); per.append(int(h.sum())); acc = h.astype(np.int32) if acc is None else acc + h
 r = dict(slot=a.slot, setup=base, thr=thr, per_frame=per, max=max(per), mean=round(float(np.mean(per)), 1), AC9r=bool(max(per) <= thr))
+if a.ref:
+    nw = []
+    for f in fs:
+        R = cv2.dilate(holes(f, a.ref).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; nw.append(int((holes(f) & ~R).sum()))
+    r.update(ref_setup=int(holes('setup', a.ref).sum()), new_per_frame=nw, new_max=max(nw), AC9r_ref=bool(max(nw) <= a.ref_tol))
+    r['AC9r_any'] = bool(r['AC9r'] or r['AC9r_ref'])
 print(json.dumps(r))
 if a.json: open(a.json, 'w').write(json.dumps(r))
 if a.png:

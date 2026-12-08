@@ -1,0 +1,17 @@
+{
+ "moved": [
+  {
+   "O": "hair_main",
+   "S": "skirt",
+   "area": 9,
+   "cx": 235,
+   "cy": 378,
+   "dist": 2.3,
+   "dS": 12.2,
+   "dO": 15.8,
+   "iter": 0
+  }
+ ],
+ "moved_px": 9,
+ "skipped_non_manifest": []
+}

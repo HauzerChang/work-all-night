@@ -1,0 +1,370 @@
+{
+ "n_anchor": 24,
+ "n_bad": 0,
+ "bad": [],
+ "all": [
+  {
+   "slot": "hair_main",
+   "k": 0,
+   "bone": "chest",
+   "kind": "pts",
+   "n": 116,
+   "n_adj": 116,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 116,
+    "tails_mass": 102,
+    "hair_under2": 37,
+    "belt": 25,
+    "sleeve_left": 23
+   }
+  },
+  {
+   "slot": "hair_main",
+   "k": 1,
+   "bone": "head",
+   "kind": "pts",
+   "n": 52,
+   "n_adj": 52,
+   "match_frac": 0.75,
+   "status": "OK",
+   "neighbors": {
+    "sleeve_left": 32,
+    "hair_under2": 24,
+    "rest_head": 20,
+    "rest_torso": 19,
+    "fox_ears": 4
+   }
+  },
+  {
+   "slot": "hair_main",
+   "k": 2,
+   "bone": "head",
+   "kind": "pts",
+   "n": 71,
+   "n_adj": 71,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "hair_front_left": 71,
+    "sleeve_left": 9,
+    "hair_under2": 6
+   }
+  },
+  {
+   "slot": "sleeve_left",
+   "k": 0,
+   "bone": "arm_l",
+   "kind": "pts",
+   "n": 767,
+   "n_adj": 0,
+   "match_frac": null,
+   "status": "SELF",
+   "neighbors": {}
+  },
+  {
+   "slot": "sleeve_left",
+   "k": 1,
+   "bone": "chest",
+   "kind": "pts",
+   "n": 355,
+   "n_adj": 355,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 355,
+    "hair_under2": 307,
+    "choker": 70,
+    "hair_front_left": 67,
+    "hair_main": 52
+   }
+  },
+  {
+   "slot": "sleeve_left",
+   "k": 2,
+   "bone": "hand_l",
+   "kind": "line",
+   "n": 46,
+   "n_adj": 46,
+   "match_frac": 0.848,
+   "status": "OK",
+   "neighbors": {
+    "hair_under2": 46,
+    "tails_mass": 46,
+    "hand_left": 39
+   }
+  },
+  {
+   "slot": "rest_sleeve_r",
+   "k": 0,
+   "bone": "chest",
+   "kind": "line",
+   "n": 296,
+   "n_adj": 296,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 296,
+    "rest_tails_r": 11,
+    "belt": 7
+   }
+  },
+  {
+   "slot": "rest_sleeve_r",
+   "k": 1,
+   "bone": "chest",
+   "kind": "line",
+   "n": 71,
+   "n_adj": 68,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 68,
+    "choker": 1
+   }
+  },
+  {
+   "slot": "rest_sleeve_r",
+   "k": 2,
+   "bone": "chest",
+   "kind": "line",
+   "n": 171,
+   "n_adj": 153,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_tails_r": 140,
+    "rest_torso": 36,
+    "hand_right": 31,
+    "skirt": 30,
+    "tag_pendant": 30
+   }
+  },
+  {
+   "slot": "hair_front_right",
+   "k": 0,
+   "bone": "head",
+   "kind": "line",
+   "n": 103,
+   "n_adj": 77,
+   "match_frac": 0.987,
+   "status": "OK",
+   "neighbors": {
+    "rest_head": 76,
+    "fox_ears": 17,
+    "rest_torso": 17
+   }
+  },
+  {
+   "slot": "hair_front_right",
+   "k": 1,
+   "bone": "chest",
+   "kind": "line",
+   "n": 23,
+   "n_adj": 23,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 23,
+    "choker": 14,
+    "earrings": 6,
+    "rest_head": 5,
+    "head": 4
+   }
+  },
+  {
+   "slot": "hair_front_right",
+   "k": 2,
+   "bone": "chest",
+   "kind": "line",
+   "n": 33,
+   "n_adj": 28,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 28,
+    "rest_head": 27
+   }
+  },
+  {
+   "slot": "hair_front_right",
+   "k": 3,
+   "bone": "earrings",
+   "kind": "line",
+   "n": 33,
+   "n_adj": 33,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "earrings": 33,
+    "choker": 16
+   }
+  },
+  {
+   "slot": "hair_front_left",
+   "k": 0,
+   "bone": "head",
+   "kind": "line",
+   "n": 135,
+   "n_adj": 135,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "hair_main": 135,
+    "fox_ears": 27,
+    "sleeve_left": 22,
+    "hair_under2": 19
+   }
+  },
+  {
+   "slot": "hair_front_left",
+   "k": 1,
+   "bone": "head",
+   "kind": "pts",
+   "n": 57,
+   "n_adj": 57,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "head": 57,
+    "hair_main": 57
+   }
+  },
+  {
+   "slot": "rest_head",
+   "k": 0,
+   "bone": "chest",
+   "kind": "line",
+   "n": 51,
+   "n_adj": 46,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 37,
+    "hair_front_right": 25,
+    "earrings": 14,
+    "choker": 11
+   }
+  },
+  {
+   "slot": "rest_head",
+   "k": 1,
+   "bone": "ears",
+   "kind": "pts",
+   "n": 17,
+   "n_adj": 17,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "fox_ears": 17
+   }
+  },
+  {
+   "slot": "rest_torso",
+   "k": 0,
+   "bone": "@hair_front_right",
+   "kind": "pts",
+   "n": 36,
+   "n_adj": 36,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "hair_front_right": 36,
+    "choker": 15,
+    "rest_head": 3,
+    "head": 3
+   }
+  },
+  {
+   "slot": "earrings",
+   "k": 0,
+   "bone": "head",
+   "kind": "pts",
+   "n": 15,
+   "n_adj": 15,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "head": 15,
+    "hair_front_right": 15
+   }
+  },
+  {
+   "slot": "earrings",
+   "k": 1,
+   "bone": "@hair_front_right",
+   "kind": "pts",
+   "n": 19,
+   "n_adj": 19,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "choker": 19,
+    "hair_front_right": 19,
+    "head": 1
+   }
+  },
+  {
+   "slot": "skirt",
+   "k": 0,
+   "bone": "chest",
+   "kind": "line",
+   "n": 162,
+   "n_adj": 162,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 162,
+    "belt": 16,
+    "rest_tails_r": 11
+   }
+  },
+  {
+   "slot": "skirt",
+   "k": 1,
+   "bone": "chest",
+   "kind": "line",
+   "n": 29,
+   "n_adj": 29,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 29,
+    "belt": 10,
+    "tails_mass": 7,
+    "hair_main": 1
+   }
+  },
+  {
+   "slot": "belt",
+   "k": 0,
+   "bone": "chest",
+   "kind": "pts",
+   "n": 129,
+   "n_adj": 129,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_torso": 129,
+    "skirt": 106
+   }
+  },
+  {
+   "slot": "rest_tails_r",
+   "k": 0,
+   "bone": "chest",
+   "kind": "line",
+   "n": 119,
+   "n_adj": 119,
+   "match_frac": 1.0,
+   "status": "OK",
+   "neighbors": {
+    "rest_sleeve_r": 119,
+    "hand_right": 31,
+    "tag_pendant": 30,
+    "rest_torso": 19
+   }
+  }
+ ]
+}

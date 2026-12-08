@@ -1,0 +1,14 @@
+{
+ "AC11r": true,
+ "n_regress": 0,
+ "regress": [],
+ "improve": [],
+ "sum_slip": [
+  2.003,
+  2.003
+ ],
+ "sum_slip_len": [
+  103.127,
+  103.127
+ ]
+}
