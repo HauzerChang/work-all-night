@@ -1,0 +1,694 @@
+{
+ "n": 14.0,
+ "frames": [
+  {
+   "f": 0,
+   "seam": 14,
+   "core": 1,
+   "core_max": 1,
+   "comps": [
+    {
+     "px": 13,
+     "cx": 81,
+     "cy": 258,
+     "conn": true,
+     "dbg": 4.2,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 36,
+     "cy": 309,
+     "conn": false,
+     "dbg": 13.3,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 1,
+   "seam": 21,
+   "core": 4,
+   "core_max": 4,
+   "comps": [
+    {
+     "px": 17,
+     "cx": 53,
+     "cy": 269,
+     "conn": true,
+     "dbg": 4.6,
+     "pocket": true
+    },
+    {
+     "px": 4,
+     "cx": 37,
+     "cy": 309,
+     "conn": false,
+     "dbg": 12.1,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 2,
+   "seam": 1,
+   "core": 1,
+   "core_max": 1,
+   "comps": [
+    {
+     "px": 1,
+     "cx": 236,
+     "cy": 191,
+     "conn": false,
+     "dbg": 33.5,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 3,
+   "seam": 77,
+   "core": 3,
+   "core_max": 1,
+   "comps": [
+    {
+     "px": 57,
+     "cx": 31,
+     "cy": 318,
+     "conn": true,
+     "dbg": 10.9,
+     "pocket": true
+    },
+    {
+     "px": 17,
+     "cx": 25,
+     "cy": 301,
+     "conn": true,
+     "dbg": 4.8,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 238,
+     "cy": 189,
+     "conn": false,
+     "dbg": 30.8,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 236,
+     "cy": 191,
+     "conn": false,
+     "dbg": 33.5,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 185,
+     "cy": 494,
+     "conn": false,
+     "dbg": 10.5,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 4,
+   "seam": 62,
+   "core": 1,
+   "core_max": 1,
+   "comps": [
+    {
+     "px": 36,
+     "cx": 33,
+     "cy": 320,
+     "conn": true,
+     "dbg": 10.2,
+     "pocket": true
+    },
+    {
+     "px": 25,
+     "cx": 201,
+     "cy": 487,
+     "conn": true,
+     "dbg": 6.1,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 236,
+     "cy": 190,
+     "conn": false,
+     "dbg": 33.1,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 5,
+   "seam": 165,
+   "core": 131,
+   "core_max": 130,
+   "comps": [
+    {
+     "px": 130,
+     "cx": 53,
+     "cy": 333,
+     "conn": true,
+     "dbg": 8.1,
+     "pocket": false
+    },
+    {
+     "px": 31,
+     "cx": 200,
+     "cy": 487,
+     "conn": true,
+     "dbg": 5.7,
+     "pocket": true
+    },
+    {
+     "px": 3,
+     "cx": 193,
+     "cy": 495,
+     "conn": true,
+     "dbg": 3.8,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 210,
+     "cy": 522,
+     "conn": true,
+     "dbg": 22.8,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 6,
+   "seam": 37,
+   "core": 0,
+   "core_max": 0,
+   "comps": [
+    {
+     "px": 21,
+     "cx": 200,
+     "cy": 487,
+     "conn": true,
+     "dbg": 5.2,
+     "pocket": true
+    },
+    {
+     "px": 13,
+     "cx": 191,
+     "cy": 495,
+     "conn": true,
+     "dbg": 5.1,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 205,
+     "cy": 506,
+     "conn": true,
+     "dbg": 5.5,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 206,
+     "cy": 510,
+     "conn": true,
+     "dbg": 9.7,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 207,
+     "cy": 514,
+     "conn": true,
+     "dbg": 13.9,
+     "pocket": true
+    }
+   ]
+  },
+  {
+   "f": 7,
+   "seam": 43,
+   "core": 0,
+   "core_max": 0,
+   "comps": [
+    {
+     "px": 24,
+     "cx": 201,
+     "cy": 488,
+     "conn": true,
+     "dbg": 5.1,
+     "pocket": true
+    },
+    {
+     "px": 17,
+     "cx": 190,
+     "cy": 496,
+     "conn": true,
+     "dbg": 5.1,
+     "pocket": true
+    },
+    {
+     "px": 2,
+     "cx": 193,
+     "cy": 506,
+     "conn": true,
+     "dbg": 4.3,
+     "pocket": true
+    }
+   ]
+  },
+  {
+   "f": 8,
+   "seam": 33,
+   "core": 1,
+   "core_max": 1,
+   "comps": [
+    {
+     "px": 25,
+     "cx": 202,
+     "cy": 488,
+     "conn": true,
+     "dbg": 5.2,
+     "pocket": true
+    },
+    {
+     "px": 7,
+     "cx": 191,
+     "cy": 496,
+     "conn": true,
+     "dbg": 5.1,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 211,
+     "cy": 523,
+     "conn": true,
+     "dbg": 24.2,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 9,
+   "seam": 27,
+   "core": 1,
+   "core_max": 1,
+   "comps": [
+    {
+     "px": 23,
+     "cx": 201,
+     "cy": 488,
+     "conn": true,
+     "dbg": 5.2,
+     "pocket": true
+    },
+    {
+     "px": 2,
+     "cx": 194,
+     "cy": 495,
+     "conn": true,
+     "dbg": 3.8,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 205,
+     "cy": 493,
+     "conn": true,
+     "dbg": 4.6,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 209,
+     "cy": 517,
+     "conn": true,
+     "dbg": 17.6,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 10,
+   "seam": 110,
+   "core": 0,
+   "core_max": 0,
+   "comps": [
+    {
+     "px": 93,
+     "cx": 64,
+     "cy": 339,
+     "conn": true,
+     "dbg": 13.4,
+     "pocket": true
+    },
+    {
+     "px": 16,
+     "cx": 202,
+     "cy": 488,
+     "conn": true,
+     "dbg": 5.3,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 205,
+     "cy": 493,
+     "conn": true,
+     "dbg": 4.6,
+     "pocket": true
+    }
+   ]
+  },
+  {
+   "f": 11,
+   "seam": 28,
+   "core": 1,
+   "core_max": 1,
+   "comps": [
+    {
+     "px": 23,
+     "cx": 39,
+     "cy": 327,
+     "conn": true,
+     "dbg": 7.4,
+     "pocket": true
+    },
+    {
+     "px": 2,
+     "cx": 64,
+     "cy": 336,
+     "conn": true,
+     "dbg": 9.2,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 45,
+     "cy": 331,
+     "conn": false,
+     "dbg": 6.8,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 47,
+     "cy": 331,
+     "conn": true,
+     "dbg": 6.0,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 49,
+     "cy": 330,
+     "conn": true,
+     "dbg": 4.2,
+     "pocket": true
+    }
+   ]
+  },
+  {
+   "f": 12,
+   "seam": 0,
+   "core": 0,
+   "core_max": 0,
+   "comps": []
+  },
+  {
+   "f": 13,
+   "seam": 63,
+   "core": 63,
+   "core_max": 62,
+   "comps": [
+    {
+     "px": 62,
+     "cx": 41,
+     "cy": 330,
+     "conn": false,
+     "dbg": 8.0,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 26,
+     "cy": 295,
+     "conn": false,
+     "dbg": 4.6,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 14,
+   "seam": 0,
+   "core": 0,
+   "core_max": 0,
+   "comps": []
+  },
+  {
+   "f": 15,
+   "seam": 0,
+   "core": 0,
+   "core_max": 0,
+   "comps": []
+  },
+  {
+   "f": 16,
+   "seam": 74,
+   "core": 74,
+   "core_max": 74,
+   "comps": [
+    {
+     "px": 74,
+     "cx": 107,
+     "cy": 411,
+     "conn": true,
+     "dbg": 29.4,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 17,
+   "seam": 280,
+   "core": 280,
+   "core_max": 172,
+   "comps": [
+    {
+     "px": 172,
+     "cx": 117,
+     "cy": 409,
+     "conn": true,
+     "dbg": 40.6,
+     "pocket": false
+    },
+    {
+     "px": 108,
+     "cx": 84,
+     "cy": 342,
+     "conn": true,
+     "dbg": 24.6,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 18,
+   "seam": 137,
+   "core": 137,
+   "core_max": 137,
+   "comps": [
+    {
+     "px": 137,
+     "cx": 85,
+     "cy": 342,
+     "conn": true,
+     "dbg": 25.6,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 19,
+   "seam": 141,
+   "core": 141,
+   "core_max": 140,
+   "comps": [
+    {
+     "px": 140,
+     "cx": 85,
+     "cy": 341,
+     "conn": true,
+     "dbg": 24.3,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 125,
+     "cy": 350,
+     "conn": true,
+     "dbg": 63.9,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 20,
+   "seam": 130,
+   "core": 130,
+   "core_max": 128,
+   "comps": [
+    {
+     "px": 128,
+     "cx": 85,
+     "cy": 339,
+     "conn": true,
+     "dbg": 23.5,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 237,
+     "cy": 194,
+     "conn": false,
+     "dbg": 33.7,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 115,
+     "cy": 346,
+     "conn": true,
+     "dbg": 52.7,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 21,
+   "seam": 117,
+   "core": 117,
+   "core_max": 116,
+   "comps": [
+    {
+     "px": 116,
+     "cx": 84,
+     "cy": 338,
+     "conn": true,
+     "dbg": 21.9,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 237,
+     "cy": 193,
+     "conn": false,
+     "dbg": 33.4,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 22,
+   "seam": 108,
+   "core": 108,
+   "core_max": 106,
+   "comps": [
+    {
+     "px": 106,
+     "cx": 84,
+     "cy": 338,
+     "conn": true,
+     "dbg": 21.6,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 237,
+     "cy": 192,
+     "conn": false,
+     "dbg": 33.0,
+     "pocket": false
+    },
+    {
+     "px": 1,
+     "cx": 36,
+     "cy": 308,
+     "conn": false,
+     "dbg": 13.7,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 23,
+   "seam": 91,
+   "core": 83,
+   "core_max": 79,
+   "comps": [
+    {
+     "px": 79,
+     "cx": 84,
+     "cy": 337,
+     "conn": true,
+     "dbg": 21.6,
+     "pocket": false
+    },
+    {
+     "px": 8,
+     "cx": 44,
+     "cy": 309,
+     "conn": true,
+     "dbg": 8.0,
+     "pocket": true
+    },
+    {
+     "px": 4,
+     "cx": 36,
+     "cy": 308,
+     "conn": false,
+     "dbg": 13.5,
+     "pocket": false
+    }
+   ]
+  },
+  {
+   "f": 24,
+   "seam": 14,
+   "core": 1,
+   "core_max": 1,
+   "comps": [
+    {
+     "px": 13,
+     "cx": 81,
+     "cy": 258,
+     "conn": true,
+     "dbg": 4.2,
+     "pocket": true
+    },
+    {
+     "px": 1,
+     "cx": 36,
+     "cy": 309,
+     "conn": false,
+     "dbg": 13.3,
+     "pocket": false
+    }
+   ]
+  }
+ ],
+ "seam_sum": 1773,
+ "core_sum": 1278,
+ "AC3s": false,
+ "AC3p": false
+}

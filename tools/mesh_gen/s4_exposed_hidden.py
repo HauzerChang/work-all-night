@@ -10,6 +10,7 @@ import json, sys, os, glob, argparse, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('layers'); ap.add_argument('spine'); ap.add_argument('verts'); ap.add_argument('fr')
 ap.add_argument('--slot', default='tails_mass'); ap.add_argument('--out', required=True); ap.add_argument('--png')
 ap.add_argument('--legacy-cover', action='store_true', help='chunk375 前行為:所有其他 slot 都算遮擋(含 draw order 在下的底墊 hair_under*/rest_tails_r → 低估曝光)')
+ap.add_argument('--alpha-crack', type=int, default=0, help='chunk376:>0 → 另追蹤 α 裂縫像素(close_K(α)−α>30、close≥200、α<128;舊版只看 α≥128 → 裂縫透底暗線是盲區),輸出 crack/crack_exposed')
 ap.add_argument('--setup-slots', help='chunk352:slot 不在 manifest(rest_* region)時,α 取 <dir>/setup_<slot>.png,前件 = draw order 在其之上的 setup_*.png')
 a = ap.parse_args(); W0, H0 = 460, 898
 m = json.load(open(os.path.join(a.layers, 'manifest.json'))); full = {}
@@ -30,6 +31,13 @@ else:  # chunk352:rest_* 等不在 manifest 的件
         im = ld(n)
         if im is not None: front |= im[:, :, 3] >= 128
 hidden = al & front
+crk = np.zeros((H0, W0), bool)
+if a.alpha_crack:
+    if any(p['id'] == a.slot for p in m['parts']):
+        _P = next(p for p in m['parts'] if p['id'] == a.slot); _im = cv2.imread(os.path.join(a.layers, _P['file']), -1)
+        A8 = np.zeros((H0, W0), np.uint8); A8[_P['offset'][1]:_P['offset'][1] + _im.shape[0], _P['offset'][0]:_P['offset'][0] + _im.shape[1]] = _im[:, :, 3]
+        Ac = cv2.morphologyEx(A8, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (a.alpha_crack, a.alpha_crack)))
+        crk = (Ac.astype(int) - A8 > 30) & (Ac >= 200) & (A8 < 128)
 att = sk['skins'][0]['attachments'][a.slot][a.slot]; names = [b['name'] for b in sk['bones']]; wb = {}
 for b in sk['bones']:
     px, py = wb.get(b.get('parent'), (0, 0)); wb[b['name']] = (px + b.get('x', 0), py + b.get('y', 0))
@@ -55,7 +63,7 @@ S = np.c_[S[:, 0] + W0 / 2, H0 - S[:, 1]]
 # setup 空間三角形 id 圖
 tid = np.full((H0, W0), -1, np.int32)
 for k, t in enumerate(T): cv2.fillPoly(tid, [np.round(S[t] * 16).astype(np.int32)], int(k), lineType=cv2.LINE_8, shift=4)
-ys, xs = np.nonzero(al & (tid >= 0)); tk = tid[ys, xs]; pts = np.c_[xs + 0.5, ys + 0.5, np.ones(len(xs))]
+ys, xs = np.nonzero((al | crk) & (tid >= 0)); tk = tid[ys, xs]; pts = np.c_[xs + 0.5, ys + 0.5, np.ones(len(xs))]
 # 每三角 setup→frame affine
 Sa = np.concatenate([S[T], np.ones((len(T), 3, 1))], 2)  # (n,3,3) rows [x,y,1]
 # chunk375:只有 draw order 在本件之上的 slot 才遮擋(底墊在下面,不能「蓋住」本件)
@@ -75,8 +83,9 @@ for f in range(nf):
     vis = np.zeros(len(xs), bool); vis[ok] = ~cover[qi[ok, 1], qi[ok, 0]]
     count[ys[vis], xs[vis]] += 1
 exposed = hidden & (count > 0)
-np.savez_compressed(a.out, hidden=hidden, exposed=exposed, count=count)
+crack_exposed = crk & front & (count > 0)
+np.savez_compressed(a.out, hidden=hidden, exposed=exposed, count=count, crack=crk, crack_exposed=crack_exposed)
 if a.png:
     v = np.zeros((H0, W0, 3), np.uint8); v[al] = 60; v[hidden] = (0, 0, 140); v[exposed] = (0, 255, 255); cv2.imwrite(a.png, v)
 print(json.dumps({'slot': a.slot, 'hidden': int(hidden.sum()), 'exposed': int(exposed.sum()), 'frames': nf,
-                  'visible_any': int((al & (count > 0)).sum()), 'alpha': int(al.sum())}))
+                  'visible_any': int((al & (count > 0)).sum()), 'alpha': int(al.sum()), 'crack': int(crk.sum()), 'crack_exposed': int(crack_exposed.sum()), 'crack_seen_unhidden': int((crk & ~front & (count > 0)).sum())}))
