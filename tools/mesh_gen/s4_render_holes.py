@@ -2,11 +2,13 @@
 python tools/mesh_gen/s4_render_holes.py <fr_dir> [--slot tails_mass] [--amax 800] [--png vis.png] [--json out.json]
 setup 幀(slots/setup_*.png)= 天然基準(原圖本來就看得到的孔);AC9r pass:每幀 ≤ max(setup×1.5, setup+30)。
 需 PER_SLOT=1 渲染。孔 = 渲染時透底的暗點/裂縫(chunk343 log 稱「更深 α 洞孤點」)。"""
-import glob, os, json, argparse, cv2, numpy as np
+import sys, glob, os, json, argparse, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('fr'); ap.add_argument('--slot', default='tails_mass'); ap.add_argument('--amax', type=int, default=800)
 ap.add_argument('--png'); ap.add_argument('--json'); ap.add_argument('--ref', help='chunk378:REF fr_dir(同動畫同幀數,PER_SLOT)。AC9r_ref = 每幀「不在 REF 同幀孔 1px 內」新孔 ≤ --ref-tol;'
                 'setup 孔被補(口袋/縫補實)會壓低 setup×1.5 門檻 → 絕對閘假性 fail。最終 AC9r_any = AC9r or AC9r_ref')
 ap.add_argument('--ref-tol', type=int, default=30); a = ap.parse_args()
+if a.ref and not os.path.isdir(a.ref):  # chunk383 (i):REF 不存在 → 警告並略過(舊版崩)
+    print(f'WARN --ref {a.ref} 不存在,略過 AC9r_ref', file=sys.stderr); a.ref = None
 
 
 def holes(prefix, fr=None):

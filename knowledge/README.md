@@ -660,3 +660,4 @@
 - `s4-motion-wrongtop-ac1m.md` — chunk380:類別碼渲染(V/H + setup 座標)、動作幀 wrong-top 化約為 AC1b + 位移帶、boot 隱藏區純黑重補
 - `s4-exposure-mimic-ac5x.md` — chunk381:曝光補料普查、AC5x 擬態蓋件閘(H 用 setup draw order、sheer 紗袖豁免、合成校準)、`s4_mimic_fill` 只補 H 重補(靴 sash 色殘影條);頸部擬態是保護色(補了退 AC12n)
 - `s4-gate-blindspot-ac12g.md` — chunk382:stdout-only 布林閘(AC12g)讓 v41–v43 149px 異件碎塊回歸靜默;`--gate-key` 寫入 json、foreign_island 多 pass 不動點(rig_v44)。
+- `s4-weird-fill-ac5w.md` — chunk383:(h) 怪補料 = 多色件高斯均值假象;AC5w 環帶局部色域判據(λ 時空距離被洞深混淆)、auto 門檻校準、TELEA 修 2 塊(rig_v45);小塊 TELEA 生新怪塊。
