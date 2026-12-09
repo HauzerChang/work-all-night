@@ -1,0 +1,28 @@
+{
+ "tails_mass": {
+  "blobs": [
+   36,
+   20
+  ],
+  "fixed_px": 132
+ },
+ "boot_right": {
+  "blobs": [
+   24
+  ],
+  "fixed_px": 64
+ },
+ "boot_left": {
+  "blobs": [
+   26
+  ],
+  "fixed_px": 45
+ },
+ "hair_front_right": {
+  "blobs": [
+   28,
+   22
+  ],
+  "fixed_px": 94
+ }
+}

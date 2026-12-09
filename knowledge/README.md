@@ -659,3 +659,4 @@
 - `s4-wrong-top-ac1b.md` — chunk379:上層件隱藏補料蓋住下層可見內容(head 蓋領結、袖蓋手環、腿蓋靴口);AC1b 局部錯色塊閘(全域 AC1 掩蓋)、多層清除(單層清會露出第二層補料)、綠底細線 = α 假象
 - `s4-motion-wrongtop-ac1m.md` — chunk380:類別碼渲染(V/H + setup 座標)、動作幀 wrong-top 化約為 AC1b + 位移帶、boot 隱藏區純黑重補
 - `s4-exposure-mimic-ac5x.md` — chunk381:曝光補料普查、AC5x 擬態蓋件閘(H 用 setup draw order、sheer 紗袖豁免、合成校準)、`s4_mimic_fill` 只補 H 重補(靴 sash 色殘影條);頸部擬態是保護色(補了退 AC12n)
+- `s4-gate-blindspot-ac12g.md` — chunk382:stdout-only 布林閘(AC12g)讓 v41–v43 149px 異件碎塊回歸靜默;`--gate-key` 寫入 json、foreign_island 多 pass 不動點(rig_v44)。

@@ -1,0 +1,95 @@
+{
+ "moved": [
+  {
+   "O": "leg_right",
+   "S": "boot_left",
+   "area": 2,
+   "cx": 256,
+   "cy": 549,
+   "dist": 7.5,
+   "dS": 20.2,
+   "dO": 56.5,
+   "iter": 0
+  },
+  {
+   "O": "leg_right",
+   "S": "boot_left",
+   "area": 1,
+   "cx": 253,
+   "cy": 553,
+   "dist": 10.5,
+   "dS": 14.1,
+   "dO": 92.5,
+   "iter": 0
+  },
+  {
+   "O": "leg_right",
+   "S": "boot_left",
+   "area": 1,
+   "cx": 256,
+   "cy": 552,
+   "dist": 10.4,
+   "dS": 5.8,
+   "dO": 61.1,
+   "iter": 0
+  },
+  {
+   "O": "leg_right",
+   "S": "boot_left",
+   "area": 1,
+   "cx": 248,
+   "cy": 555,
+   "dist": 11.3,
+   "dS": 12.3,
+   "dO": 107.5,
+   "iter": 0
+  },
+  {
+   "O": "earrings",
+   "S": "choker",
+   "area": 2,
+   "cx": 323,
+   "cy": 190,
+   "dist": 2.3,
+   "dS": 10.8,
+   "dO": 32.5,
+   "iter": 0
+  },
+  {
+   "O": "hair_front_right",
+   "S": "earrings",
+   "area": 1,
+   "cx": 322,
+   "cy": 188,
+   "dist": 3.7,
+   "dS": 26.2,
+   "dO": 36.1,
+   "iter": 0
+  },
+  {
+   "O": "hair_front_right",
+   "S": "earrings",
+   "area": 1,
+   "cx": 323,
+   "cy": 190,
+   "dist": 2.9,
+   "dS": 3.6,
+   "dO": 22.2,
+   "iter": 0
+  },
+  {
+   "O": "hair_front_right",
+   "S": "earrings",
+   "area": 1,
+   "cx": 324,
+   "cy": 192,
+   "dist": 1.9,
+   "dS": 30.9,
+   "dO": 52.3,
+   "iter": 0
+  }
+ ],
+ "moved_px": 10,
+ "skipped_non_manifest": [],
+ "AC12g": false
+}

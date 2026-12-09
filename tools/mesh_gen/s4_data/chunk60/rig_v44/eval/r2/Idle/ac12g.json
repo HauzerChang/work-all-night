@@ -1,0 +1,29 @@
+{
+ "moved": [
+  {
+   "O": "earrings",
+   "S": "choker",
+   "area": 1,
+   "cx": 323,
+   "cy": 190,
+   "dist": 2.3,
+   "dS": 14.0,
+   "dO": 30.1,
+   "iter": 0
+  },
+  {
+   "O": "earrings",
+   "S": "choker",
+   "area": 1,
+   "cx": 324,
+   "cy": 192,
+   "dist": 1.9,
+   "dS": 20.6,
+   "dO": 61.7,
+   "iter": 0
+  }
+ ],
+ "moved_px": 2,
+ "skipped_non_manifest": [],
+ "AC12g": true
+}

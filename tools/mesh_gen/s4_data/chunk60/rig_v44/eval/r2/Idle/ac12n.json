@@ -1,0 +1,9 @@
+{
+ "AC12n": true,
+ "max": 0,
+ "worst_frame": 0,
+ "mean": 0.0,
+ "thr": 4,
+ "roi": "225,170,365,245",
+ "per_slot": {}
+}

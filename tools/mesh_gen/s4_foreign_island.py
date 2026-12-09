@@ -12,6 +12,7 @@ ap.add_argument('--setup-slots', required=True); ap.add_argument('--order', requ
 ap.add_argument('--island', type=int, default=60); ap.add_argument('--ring', type=int, default=11); ap.add_argument('--body', type=int, default=31)
 ap.add_argument('--dmin', type=float, default=0); ap.add_argument('--margin', type=float, default=0.8, help='foreign:dS < margin·dO'); ap.add_argument('--skip', default=''); ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png')
 ap.add_argument('--report'); ap.add_argument('--dry', action='store_true')
+ap.add_argument('--gate-key', help='chunk382:把布林閘寫進 report(例 AC12g / AC12g_r;否則 s4_gate_table 看不到,v41–v43 149px 回歸漏掉)'); ap.add_argument('--gate-max', type=int, default=4)
 ap.add_argument('--rest-in', help='chunk373:rest_fg 全幅圖;給了就把 S=rest_* 的碎塊也歸位到 rest_fg(O over rest)'); ap.add_argument('--rest-out'); ap.add_argument('--iters', type=int, default=4)
 a = ap.parse_args(); H, W = 898, 460
 if not a.dry and os.path.abspath(a.layers) != os.path.abspath(a.out): shutil.rmtree(a.out, ignore_errors=True); shutil.copytree(a.layers, a.out)
@@ -80,7 +81,10 @@ if not a.dry:
     if a.rest_in and a.rest_out: cv2.imwrite(a.rest_out, RF)
     json.dump(M, open(a.out + '/manifest.json', 'w'), indent=1)
 rep = {'moved': [r for r, _ in moves], 'moved_px': sum(r['area'] for r, _ in moves), 'skipped_non_manifest': skipped}
+if a.gate_key: rep[a.gate_key] = rep['moved_px'] <= a.gate_max
 if a.report: json.dump(rep, open(a.report, 'w'), indent=1)
 print(json.dumps({'n_moved': len(moves), 'moved_px': rep['moved_px'], 'n_skipped': len(skipped), 'skipped_px': sum(r['area'] for r in skipped)}))
-for r, _ in moves: print('  mv', r)
-for r in skipped: print('  skip', r)
+try:
+    for r, _ in moves: print('  mv', r)
+    for r in skipped: print('  skip', r)
+except BrokenPipeError: pass
