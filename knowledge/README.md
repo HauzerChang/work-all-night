@@ -662,3 +662,4 @@
 - `s4-gate-blindspot-ac12g.md` — chunk382:stdout-only 布林閘(AC12g)讓 v41–v43 149px 異件碎塊回歸靜默;`--gate-key` 寫入 json、foreign_island 多 pass 不動點(rig_v44)。
 - `s4-weird-fill-ac5w.md` — chunk383:(h) 怪補料 = 多色件高斯均值假象;AC5w 環帶局部色域判據(λ 時空距離被洞深混淆)、auto 門檻校準、TELEA 修 2 塊(rig_v45);小塊 TELEA 生新怪塊。
 - `s4-weird-pad-sensitivity.md` — chunk384:AC5w ring pad 敏感度(錯位移植正對照、strict near 120 → pad 32–48 平台、pad 32 真資料假陽性、pad 40 敏感度帶閘)、平塊 exemplar 重補(rig_v46)、重跑舊版 all4 覆寫 committed eval 的雷。
+- `s4-flat-patch-texture.md` — chunk385:AC5p 平塊紋理閘(ring 同色 HF 能量比、洞心同幾何校準、每件種子)、s4_hf_inject 紋理注入(LP 保色 + V 同色 HF;ew 平來源懲罰)、rig_v47。
