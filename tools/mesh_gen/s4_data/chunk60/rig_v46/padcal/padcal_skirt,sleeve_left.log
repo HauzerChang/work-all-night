@@ -1,0 +1,8 @@
+sleeve_left 32 {'thr': 12, 'neg_r15': 0.0005, 'neg_r30': 0.0009, 'neg_r45': 0.0273, 'pos_hit': 0, 'pos_n': 0}
+sleeve_left 48 {'thr': 12, 'neg_r15': 0.0003, 'neg_r30': 0.0004, 'neg_r45': 0.026, 'pos_hit': 0, 'pos_n': 0}
+sleeve_left 64 {'thr': 12, 'neg_r15': 0.0002, 'neg_r30': 0.0003, 'neg_r45': 0.023, 'pos_hit': 0, 'pos_n': 0}
+sleeve_left 96 {'thr': 12, 'neg_r15': 0.0002, 'neg_r30': 0.0003, 'neg_r45': 0.0184, 'pos_hit': 0, 'pos_n': 0}
+skirt 32 {'thr': 12, 'neg_r15': 0.0002, 'neg_r30': 0.001, 'neg_r45': 0.0021, 'pos_hit': 0, 'pos_n': 0}
+skirt 48 {'thr': 12, 'neg_r15': 0.0001, 'neg_r30': 0.0007, 'neg_r45': 0.0005, 'pos_hit': 0, 'pos_n': 0}
+skirt 64 {'thr': 12, 'neg_r15': 0.0001, 'neg_r30': 0.0003, 'neg_r45': 0.0002, 'pos_hit': 0, 'pos_n': 0}
+skirt 96 {'thr': 12, 'neg_r15': 0.0, 'neg_r30': 0.0, 'neg_r45': 0.0, 'pos_hit': 0, 'pos_n': 0}

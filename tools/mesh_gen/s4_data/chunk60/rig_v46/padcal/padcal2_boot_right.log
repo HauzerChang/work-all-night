@@ -1,0 +1,4 @@
+boot_right 32 {'thr': 12, 'neg_r15': 0.0024, 'neg_r30': 0.0046, 'neg_r45': 0.0071, 'pos_hit': 7, 'pos_n': 7}
+boot_right 40 {'thr': 12, 'neg_r15': 0.0024, 'neg_r30': 0.0046, 'neg_r45': 0.007, 'pos_hit': 7, 'pos_n': 7}
+boot_right 48 {'thr': 12, 'neg_r15': 0.0024, 'neg_r30': 0.0046, 'neg_r45': 0.0069, 'pos_hit': 7, 'pos_n': 7}
+boot_right 64 {'thr': 12, 'neg_r15': 0.0024, 'neg_r30': 0.0046, 'neg_r45': 0.0068, 'pos_hit': 7, 'pos_n': 7}

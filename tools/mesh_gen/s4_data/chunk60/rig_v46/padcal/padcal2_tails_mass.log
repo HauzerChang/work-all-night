@@ -1,0 +1,4 @@
+tails_mass 32 {'thr': 12, 'neg_r15': 0.0, 'neg_r30': 0.0015, 'neg_r45': 0.0024, 'pos_hit': 16, 'pos_n': 16}
+tails_mass 40 {'thr': 12, 'neg_r15': 0.0, 'neg_r30': 0.0012, 'neg_r45': 0.0023, 'pos_hit': 16, 'pos_n': 16}
+tails_mass 48 {'thr': 12, 'neg_r15': 0.0, 'neg_r30': 0.0008, 'neg_r45': 0.0023, 'pos_hit': 16, 'pos_n': 16}
+tails_mass 64 {'thr': 12, 'neg_r15': 0.0, 'neg_r30': 0.0008, 'neg_r45': 0.0023, 'pos_hit': 14, 'pos_n': 16}
