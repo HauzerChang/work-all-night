@@ -10,6 +10,7 @@ veil 分數 v = median(r_sd) 於一個 tile 群(每件 sheer 下曝光 H tile;�
 AC5v(每件,群 ≥10 tile 才判)= NOT(v_sd < p5_sd)(預設只看對比;--with-chroma 另要求 v_ch < p5_ch)。
 c1 隨機抽樣 null 忽略空間相關 → 天然相鄰群 FP 0.25–0.35(棄);c2 空間相鄰 null + 色度 AND → 合成紗罩召回 0.08–0.4 非單調(色度隨 L 帶變化大,棄);
 c3 空間相鄰 null + 只看 r_sd → 召回 t≥0.2 全 1.0、天然相鄰群 FP 0.05–0.10(≈p5 設計值)。
+chunk391 c4:+ lift_frac(群內 L>V p99+3 且無同帶參照比例 > --lift-max 0.25 → veil;暗件紗罩出帶曾被靜默略過);--tile 8 --min-tiles 5 = AC5v_t8。
 --calib:正對照 = V tile 群疊合成紗罩 lab·(1−t)+g·t(g = L88 a2 b−6,t 0.2/0.35/0.5)後的同統計,報召回。
 """
 import argparse, json, os, sys, tempfile, zlib
@@ -47,6 +48,16 @@ def rel(F, vt, idx, Fq=None):
     return np.array(out).reshape(-1, 2)
 
 
+def lift_frac(F, vt, idx, Fq=None, margin=3.0):
+    """chunk391 c4:群內「比同件 V p99 L 還亮 margin 以上、且 |ΔL|≤8 找不到 ≥8 個 V 參照」的 tile 比例。
+    暗件(boot,V L p99≈10)被紗罩 t≥0.2 抬到 L≈21+ → rel() 全無參照被靜默略過(c3 召回 t0.1 1.0 / t≥0.2 0.0 非單調)。"""
+    L = F[0]; Lq = (Fq if Fq is not None else F)[0]; thr = np.percentile(L[vt], 99) + margin; n = 0
+    for i, j in idx:
+        m = vt & (np.abs(L - Lq[i, j]) <= 8); m[i, j] = False
+        n += bool(Lq[i, j] > thr and m.sum() < 8)
+    return n / max(len(idx), 1)
+
+
 def grp_stats(r):
     return (float(np.median(r[:, 0])), float(np.median(r[:, 1]))) if len(r) else (None, None)
 
@@ -56,8 +67,9 @@ def main():
     ap.add_argument('--anims', default='Idle,Head_Tilt,Arm_Sway,Tail_Swish', type=lambda s: s.split(','))
     ap.add_argument('--exp-cache', required=True); ap.add_argument('--slots'); ap.add_argument('--sheer', default='sleeve_left')
     ap.add_argument('--min-tiles', type=int, default=10); ap.add_argument('--nboot', type=int, default=200); ap.add_argument('--pct', type=float, default=5)
-    ap.add_argument('--calib', action='store_true'); ap.add_argument('--with-chroma', action='store_true'); ap.add_argument('--json')
+    ap.add_argument('--tile', type=int, default=16); ap.add_argument('--lift-max', type=float, default=0.25); ap.add_argument('--calib', action='store_true'); ap.add_argument('--with-chroma', action='store_true'); ap.add_argument('--json')
     a = ap.parse_args()
+    global T; T = a.tile  # chunk391 (s):小 tile 讓暗色小件(boot/skirt 在 T16 群 <10)也能判
     man = json.load(open(os.path.join(a.layers, 'manifest.json')))
     slots = a.slots.split(',') if a.slots else [p['id'] for p in man['parts'] if not p['id'].startswith('hair_under')]
     A_ = argparse.Namespace(layers=a.layers, work=a.work, anims=a.anims, exp_cache=a.exp_cache)
@@ -89,10 +101,11 @@ def main():
                 near = [tuple(q) for q in VA[np.argsort(((VA - VA[c]) ** 2).sum(1), kind='stable')[:k]]]
                 boot.append(grp_stats(rel(F, vt, near)))
             boot = np.array([b for b in boot if b[0] is not None]); p5 = np.percentile(boot, a.pct, axis=0)
-            v_sd, v_ch = grp_stats(rel(F, vt, gidx))
-            veil = v_sd is not None and v_sd < p5[0] and (not a.with_chroma or v_ch < p5[1])
-            out[gname] = {'tiles': n, 'judged': True, 'r_sd': round(v_sd, 3), 'd_ch': round(v_ch, 2),
-                          'p5_r_sd': round(float(p5[0]), 3), 'p5_d_ch': round(float(p5[1]), 2), 'veil': bool(veil)}
+            v_sd, v_ch = grp_stats(rel(F, vt, gidx)); lf = lift_frac(F, vt, gidx)
+            veil_sd = v_sd is not None and v_sd < p5[0] and (not a.with_chroma or v_ch < p5[1])
+            veil = veil_sd or lf > a.lift_max
+            out[gname] = {'tiles': n, 'judged': True, 'r_sd': None if v_sd is None else round(v_sd, 3), 'd_ch': None if v_ch is None else round(v_ch, 2),
+                          'p5_r_sd': round(float(p5[0]), 3), 'p5_d_ch': round(float(p5[1]), 2), 'lift': round(lf, 3), 'veil_sd': bool(veil_sd), 'veil': bool(veil)}
             ok_all &= not veil
             if a.calib:
                 rec = {}
@@ -101,23 +114,24 @@ def main():
                     for _ in range(40):
                         ci, cj = vidx[rng.integers(len(vidx))]
                         near = sorted(vidx, key=lambda q: (q[0] - ci) ** 2 + (q[1] - cj) ** 2)[:k]
-                        s, c = grp_stats(rel(F, vt, near, Fv)); hits += s is not None and s < p5[0] and (not a.with_chroma or c < p5[1])
+                        s, c = grp_stats(rel(F, vt, near, Fv))
+                        hits += (s is not None and s < p5[0] and (not a.with_chroma or c < p5[1])) or lift_frac(F, vt, near, Fv) > a.lift_max
                     rec[str(t)] = hits / 40
                 # 負對照:V 空間相鄰群本身被判 veil 的比例(新 seed 群,≈pct² 量級)
                 fp = 0
                 for _ in range(40):
                     ci, cj = vidx[rng.integers(len(vidx))]
                     near = sorted(vidx, key=lambda q: (q[0] - ci) ** 2 + (q[1] - cj) ** 2)[:k]
-                    s, c = grp_stats(rel(F, vt, near)); fp += s is not None and s < p5[0] and (not a.with_chroma or c < p5[1])
+                    s, c = grp_stats(rel(F, vt, near)); fp += (s is not None and s < p5[0] and (not a.with_chroma or c < p5[1])) or lift_frac(F, vt, near) > a.lift_max
                 out[gname]['calib_recall'] = rec; out[gname]['calib_fp_spatial'] = fp / 40
         res[sid] = out
     worst = None
     for sid, o in res.items():
         for g in ('sheer', 'other'):
             q = o.get(g, {})
-            if q.get('judged') and (worst is None or q['r_sd'] - q['p5_r_sd'] < worst[2]):
+            if q.get('judged') and q['r_sd'] is not None and (worst is None or q['r_sd'] - q['p5_r_sd'] < worst[2]):
                 worst = (sid, g, q['r_sd'] - q['p5_r_sd'])
-    summ = {'AC5v': bool(ok_all), 'worst': worst[0] if worst else None, 'worst_group': worst[1] if worst else None,
+    summ = {'tile': T, 'AC5v': bool(ok_all), 'worst': worst[0] if worst else None, 'worst_group': worst[1] if worst else None,
             'worst_margin_sd': round(worst[2], 3) if worst else None, 'parts': res}
     print(json.dumps({k: v for k, v in summ.items() if k != 'parts'}))
     for sid, o in res.items():

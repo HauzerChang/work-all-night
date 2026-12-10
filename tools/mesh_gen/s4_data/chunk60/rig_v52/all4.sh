@@ -25,3 +25,6 @@ python tools/mesh_gen/s4_tex_coh.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --json
 python tools/mesh_gen/s4_gap_band.py $LY $W/$T/Arm_Sway/spine/jiuwei.json --json $E/ac12v.json > $W.$T.ac12v.log 2>&1; python -c "import json;r=json.load(open('$E/ac12v.json'));print('AC12v',r['AC12v'],r['worst'],r['worst_area'],r['sum_like_C'],r['n_like_C'])"
 # chunk390 (r):AC5v 紗罩色調閘(s4_veil_tint.py:半透明蓋件下曝光 H tile 群的 L 對比 r_sd(對同件 V 同 L 帶)< 天然空間相鄰群 p5 → veil;合成紗罩 t≥0.2 召回 1.0、t 0.1 0.73–0.78)
 python tools/mesh_gen/s4_veil_tint.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --json $E/ac5v.json > $W.$T.ac5v.log 2>&1; python -c "import json;r=json.load(open('$E/ac5v.json'));print('AC5v',r['AC5v'],r['worst'],r['worst_group'],r['worst_margin_sd'])"
+# chunk391 (s):AC5v_t8 —— T8 tile、群 ≥5 tile 才判(m3 負結果:3-tile 群把天然平滑皮膚/布邊判 veil),+ c4 L-lift(暗件紗罩把 L 抬出 V p99+3 → 無同 L 帶參照,c3 靜默略過;群內比例 >0.25 → veil)。
+#   boot_right 端到端注入 t0.15/0.3:T16 看不到、T8m5 lift 0.54/0.98 抓到(AC5w 也抓到 → 冗餘獨立偵測器)
+python tools/mesh_gen/s4_veil_tint.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --tile 8 --min-tiles 5 --json $E/ac5v_t8.json > $W.$T.ac5v_t8.log 2>&1; python -c "import json;r=json.load(open('$E/ac5v_t8.json'));print('AC5v_t8',r['AC5v'],r['worst'],r['worst_group'],r['worst_margin_sd'])"
