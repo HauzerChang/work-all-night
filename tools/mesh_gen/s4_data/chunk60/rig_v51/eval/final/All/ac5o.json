@@ -1,0 +1,154 @@
+{
+ "AC5o": true,
+ "worst": "tails_mass",
+ "worst_rate": 0.036,
+ "worst_group": 3,
+ "sum_low": 8,
+ "slots": {
+  "hair_main": {
+   "thr": 0.48,
+   "V_tiles": 149,
+   "V_p50": 0.831,
+   "V_grp": 3,
+   "H_tiles": 0,
+   "H_p50": null,
+   "low": 0,
+   "rate": 0.0,
+   "max_group": 0,
+   "grp_lim": 4,
+   "low_xy": [],
+   "ok": true
+  },
+  "sleeve_left": {
+   "thr": 0.284,
+   "V_tiles": 123,
+   "V_p50": 0.606,
+   "V_grp": 4,
+   "H_tiles": 0,
+   "H_p50": null,
+   "low": 0,
+   "rate": 0.0,
+   "max_group": 0,
+   "grp_lim": 4,
+   "low_xy": [],
+   "ok": true
+  },
+  "skirt": {
+   "thr": 0.277,
+   "V_tiles": 90,
+   "V_p50": 0.509,
+   "V_grp": 5,
+   "H_tiles": 0,
+   "H_p50": null,
+   "low": 0,
+   "rate": 0.0,
+   "max_group": 0,
+   "grp_lim": 5,
+   "low_xy": [],
+   "ok": true
+  },
+  "sash_train": {
+   "thr": 0.346,
+   "V_tiles": 158,
+   "V_p50": 0.699,
+   "V_grp": 3,
+   "H_tiles": 0,
+   "H_p50": null,
+   "low": 0,
+   "rate": 0.0,
+   "max_group": 0,
+   "grp_lim": 4,
+   "low_xy": [],
+   "ok": true
+  },
+  "leg_left": {
+   "thr": 0.47,
+   "V_tiles": 20,
+   "V_p50": 0.758,
+   "V_grp": 1,
+   "H_tiles": 0,
+   "H_p50": null,
+   "low": 0,
+   "rate": 0.0,
+   "max_group": 0,
+   "grp_lim": 4,
+   "low_xy": [],
+   "ok": true
+  },
+  "boot_left": {
+   "thr": 0.217,
+   "V_tiles": 85,
+   "V_p50": 0.548,
+   "V_grp": 2,
+   "H_tiles": 1,
+   "H_p50": 0.669,
+   "low": 0,
+   "rate": 0.0,
+   "max_group": 0,
+   "grp_lim": 4,
+   "low_xy": [],
+   "ok": true
+  },
+  "boot_right": {
+   "thr": 0.194,
+   "V_tiles": 32,
+   "V_p50": 0.681,
+   "V_grp": 2,
+   "H_tiles": 20,
+   "H_p50": 0.623,
+   "low": 0,
+   "rate": 0.0,
+   "max_group": 0,
+   "grp_lim": 4,
+   "low_xy": [],
+   "ok": true
+  },
+  "tails_mass": {
+   "thr": 0.419,
+   "V_tiles": 352,
+   "V_p50": 0.698,
+   "V_grp": 5,
+   "H_tiles": 225,
+   "H_p50": 0.666,
+   "low": 8,
+   "rate": 0.036,
+   "max_group": 3,
+   "grp_lim": 5,
+   "low_xy": [
+    [
+     72,
+     336
+    ],
+    [
+     84,
+     336
+    ],
+    [
+     84,
+     348
+    ],
+    [
+     168,
+     516
+    ],
+    [
+     144,
+     528
+    ],
+    [
+     168,
+     540
+    ],
+    [
+     240,
+     612
+    ],
+    [
+     168,
+     780
+    ]
+   ],
+   "ok": true
+  }
+ }
+}

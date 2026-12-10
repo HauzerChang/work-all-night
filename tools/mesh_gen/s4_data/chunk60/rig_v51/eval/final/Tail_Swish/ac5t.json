@@ -1,0 +1,1 @@
+{"slot": "tails_mass", "thr": {"Er_lo": 0.398, "Er_hi": 1.876, "coh_hi": 0.889}, "neg_rate": 0.07, "gate": 0.14, "calib_neg_orig": 0.0, "calib_pos_telea": 0.513, "calib_pos_crack": 0.923, "calib_ok": true, "tiles": 140, "flagged": 5, "rate": 0.036, "dead": 0, "crack": 3, "streak": 2, "AC5t": true, "flag_tiles": [[288, 16], [304, 96], [448, 224], [480, 208], [512, 192]]}
