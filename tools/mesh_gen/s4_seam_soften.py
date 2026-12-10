@@ -2,7 +2,7 @@
 """chunk386 (l):方塊硬接縫柔化(只改 H,配 s4_hidden_merge → setup 逐位元同)。
 
 python tools/mesh_gen/s4_seam_soften.py <layers> <slot> <step_mask.png(全畫布,s4_lp_step --mask-dir 的 <slot>.png)> <out.png(全畫布 RGBA)>
-    [--mode poisson|telea] [--grow 6] [--hid hid.npz]
+    [--mode poisson|telea] [--grow 6] [--hid hid.npz] [--cut 1]
 poisson:Ω = dilate(step, grow) ∩ α≥128 ∩ hidden(若給 --hid);導引場 = 原圖相鄰差,但「兩端都在 dilate(step,1) 內」的相鄰對(接縫跨越對)設 0;
          Dirichlet 邊界 = Ω 外原值 → 解 Δf = div g(每通道 sparse)。效果:接縫處的色階被攤平到 Ω 內(紋理保留)。
 telea  :band = dilate(step,1) ∩ hidden → cv2.inpaint TELEA r3(對照組)。
@@ -42,6 +42,7 @@ def poisson(img, omega, cut):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('layers'); ap.add_argument('slot'); ap.add_argument('mask'); ap.add_argument('out')
     ap.add_argument('--mode', default='poisson'); ap.add_argument('--grow', type=int, default=6); ap.add_argument('--hid')
+    ap.add_argument('--cut', type=int, default=1, help='接縫跨越帶半徑(chunk387:軟邊用 3)')
     a = ap.parse_args()
     m = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = next(p for p in m['parts'] if p['id'] == a.slot)
     C = wf.load_part(a.layers, P); al = C[:, :, 3] >= 128
@@ -53,7 +54,7 @@ def main():
         band = (cv2.dilate(st.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & hid & al
         out = cv2.inpaint(bgr, band.astype(np.uint8), 3, cv2.INPAINT_TELEA); ch = band
     else:
-        cut = cv2.dilate(st.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+        cut = cv2.dilate(st.astype(np.uint8), np.ones((2 * a.cut + 1,) * 2, np.uint8)) > 0
         om = (cv2.dilate(st.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * a.grow + 1,) * 2)) > 0) & al & hid
         out = poisson(bgr, om, cut); ch = om
     R = C.copy(); R[:, :, :3] = out; cv2.imwrite(a.out, R)

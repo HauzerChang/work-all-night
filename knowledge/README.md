@@ -664,3 +664,4 @@
 - `s4-weird-pad-sensitivity.md` — chunk384:AC5w ring pad 敏感度(錯位移植正對照、strict near 120 → pad 32–48 平台、pad 32 真資料假陽性、pad 40 敏感度帶閘)、平塊 exemplar 重補(rig_v46)、重跑舊版 all4 覆寫 committed eval 的雷。
 - `s4-flat-patch-texture.md` — chunk385:AC5p 平塊紋理閘(ring 同色 HF 能量比、洞心同幾何校準、每件種子)、s4_hf_inject 紋理注入(LP 保色 + V 同色 HF;ew 平來源懲罰)、rig_v47。
 - `s4-block-seam-ac5b.md` —— (chunk386)AC5b 方塊硬接縫閘(1px 硬階梯 + 沿邊直線;LP 相干/網格相位/軸向能量三條負結果)+ Poisson 接縫柔化(telea 只把硬縫變軟縫 = 落入閘盲區的假 pass)。
+- `s4-long-line-ac5l.md` —— (chunk387)AC5L 長直軸向軟接縫閘(≥32px 軸向 LP 脊;小軟方塊三條負結果)、天然線延續豁免、Poisson --cut 3 軟邊柔化(rig_v49)、skirt 左緣平 tile 目視判可接受。

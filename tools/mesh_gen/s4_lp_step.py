@@ -38,6 +38,38 @@ def hard_steps(bgr, al, t=4.0, r=3.0, run=4):
     return out
 
 
+def soft_steps(bgr, al, t=4.0, r=2.0, run=6, g=2, w=4, sig=1.0):
+    """chunk387 (n) 第二尺度:羽化 1–3px 的軟方塊邊。σ1 後,邊位 i|i+1 兩側各取 w px 平台(跳過 ±g 過渡帶):
+    step = ‖mean(B) − mean(A)‖ ≥ t 且 ≥ r × (平台內平均 |鄰接差| 之和 × w)(兩側平穩);沿軸非極大抑制;沿邊 ≥ run px 直線。"""
+    L = to_lab(bgr)
+    if sig > 0: L = cv2.GaussianBlur(L, (0, 0), sig)
+    out = np.zeros(bgr.shape[:2], bool)
+    for ax in (1, 0):
+        X = L if ax == 1 else L.transpose(1, 0, 2); M = al if ax == 1 else al.T
+        H, W = M.shape; n = W
+        cs = np.concatenate([np.zeros((H, 1, 3), np.float32), np.cumsum(X, axis=1)], axis=1)
+        d = np.linalg.norm(np.diff(X, axis=1), axis=2); cd = np.concatenate([np.zeros((H, 1), np.float32), np.cumsum(d, axis=1)], axis=1)
+        cm = np.concatenate([np.zeros((H, 1), np.int32), np.cumsum(M.astype(np.int32), axis=1)], axis=1)
+        step = np.zeros((H, n - 1), np.float32); ok = np.zeros((H, n - 1), bool)
+        i = np.arange(g + w - 1, n - 1 - g - w)          # 邊在 i|i+1
+        a0, a1 = i - g - w + 1, i - g + 1                 # A = [a0, a1)
+        b0, b1 = i + g + 1, i + g + w + 1                 # B = [b0, b1)
+        mA = (cs[:, a1] - cs[:, a0]) / w; mB = (cs[:, b1] - cs[:, b0]) / w
+        st = np.linalg.norm(mB - mA, axis=2)
+        # 平台內鄰接差(A 內 w−1 個、B 內 w−1 個)平均
+        vA = (cd[:, a1 - 1] - cd[:, a0]) / (w - 1); vB = (cd[:, b1 - 1] - cd[:, b0]) / (w - 1)
+        full = (cm[:, b1] - cm[:, a0]) == (b1 - a0)
+        step[:, i] = st; ok[:, i] = full & (st >= t) & (st >= r * (vA + vB) * w)
+        # 非極大抑制(沿軸)
+        sp = np.pad(step, ((0, 0), (1, 1)))
+        ok &= (step >= sp[:, :-2]) & (step > sp[:, 2:])
+        k = np.ones((run, 1), np.uint8)
+        ok = (cv2.dilate(cv2.erode(ok.astype(np.uint8), k), k) > 0) & ok
+        ok = np.pad(ok, ((0, 0), (0, 1)))
+        out |= ok if ax == 1 else ok.T
+    return out
+
+
 def tile_counts(M, S, T, minpx=60):
     ys, xs = np.nonzero(M); out = {}
     if not len(ys): return out
@@ -53,12 +85,17 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('layers'); ap.add_argument('work')
     ap.add_argument('--anims', default='Idle,Head_Tilt,Arm_Sway,Tail_Swish', type=lambda s: s.split(','))
     ap.add_argument('--exp-cache', required=True); ap.add_argument('--slots')
-    ap.add_argument('--t', type=float, default=4); ap.add_argument('--r', type=float, default=3); ap.add_argument('--run', type=int, default=4)
+    ap.add_argument('--t', type=float); ap.add_argument('--r', type=float); ap.add_argument('--run', type=int)
     ap.add_argument('--tile', type=int, default=16); ap.add_argument('--nmin', type=int, default=4); ap.add_argument('--kpct', type=float, default=98)
     ap.add_argument('--rate-k', type=float, default=3); ap.add_argument('--gate', type=int, default=3, help='最大相連 block tile 數')
+    ap.add_argument('--mode', default='hard', choices=['hard', 'soft']); ap.add_argument('--key', default='AC5b')
     ap.add_argument('--calib', action='store_true'); ap.add_argument('--n', type=int, default=60)
     ap.add_argument('--json'); ap.add_argument('--png'); ap.add_argument('--mask-dir')
     a = ap.parse_args(); T = a.tile
+    dflt = {'hard': (4, 3, 4), 'soft': (4, 2, 6)}[a.mode]
+    a.t = dflt[0] if a.t is None else a.t; a.r = dflt[1] if a.r is None else a.r; a.run = dflt[2] if a.run is None else a.run
+    steps = hard_steps if a.mode == 'hard' else soft_steps
+    PADW = 4 if a.mode == 'hard' else 10
     man = json.load(open(os.path.join(a.layers, 'manifest.json')))
     slots = a.slots.split(',') if a.slots else [p['id'] for p in man['parts'] if not p['id'].startswith('hair_under')]
     A_ = argparse.Namespace(layers=a.layers, work=a.work, anims=a.anims, exp_cache=a.exp_cache)
@@ -69,7 +106,7 @@ def main():
         C, _, hid, V, cnt = wf.slot_data(A_, p, None, tmp); ex = cnt > 0
         if V.sum() < 300 or not ex.any(): continue
         bgr = np.ascontiguousarray(C[:, :, :3]); al = C[:, :, 3] >= 128
-        S = hard_steps(bgr, al, a.t, a.r, a.run)
+        S = steps(bgr, al, a.t, a.r, a.run)
         if vis is None: vis = np.zeros(bgr.shape, np.uint8)
         nat = np.array(list(tile_counts(V, S, T).values()) or [0])
         nk = max(a.nmin, int(np.ceil(np.percentile(nat, a.kpct)))) if len(nat) >= 10 else max(a.nmin, 8)
@@ -105,7 +142,7 @@ def main():
                 for i in rng.choice(len(vy), min(a.n, len(vy)), replace=False):
                     cy, cx = int(vy[i]), int(vx[i])
                     Hh, Ww = V.shape
-                    if not (T // 2 + 4 <= cy < Hh - T // 2 - 4 and T // 2 + 4 <= cx < Ww - T // 2 - 4): continue
+                    if not (T // 2 + PADW <= cy < Hh - T // 2 - PADW and T // 2 + PADW <= cx < Ww - T // 2 - PADW): continue
                     ws = (slice(cy - T // 2, cy + T // 2), slice(cx - T // 2, cx + T // 2))
                     neg.append(int(S[ws][V[ws]].sum()))
                     for B in (8, 12):
@@ -116,15 +153,15 @@ def main():
                             if abs(int(sy[j]) - cy) + abs(int(sx[j]) - cx) < 2 * B: continue
                             if 4 <= np.linalg.norm(Lf[sy[j], sx[j]] - m0) <= 12: src = (int(sy[j]) - B // 2, int(sx[j]) - B // 2); break
                         if src is None: continue
-                        for fe in (0, 1):
+                        for fe in ((0, 1) if a.mode == 'hard' else (0, 1, 2, 3)):
                             img = bgr.copy(); patch = bgr[src[0]:src[0] + B, src[1]:src[1] + B].astype(np.float32)
                             w = np.ones((B, B), np.float32)
                             if fe:
                                 w = np.minimum(1, (cv2.distanceTransform(np.pad(np.ones((B, B), np.uint8), 1), cv2.DIST_L2, 3)[1:-1, 1:-1]) / (fe + 1))
                             reg = img[y0:y0 + B, x0:x0 + B].astype(np.float32)
                             img[y0:y0 + B, x0:x0 + B] = np.clip(reg * (1 - w[..., None]) + patch * w[..., None], 0, 255).astype(np.uint8)
-                            win = (slice(cy - T // 2 - 4, cy + T // 2 + 4), slice(cx - T // 2 - 4, cx + T // 2 + 4))
-                            Sc = hard_steps(img[win], al[win], a.t, a.r, a.run)[4:-4, 4:-4]
+                            P = PADW; win = (slice(cy - T // 2 - P, cy + T // 2 + P), slice(cx - T // 2 - P, cx + T // 2 + P))
+                            Sc = steps(img[win], al[win], a.t, a.r, a.run)[P:-P, P:-P]
                             pos.setdefault(f'B{B}f{fe}', []).append(int(Sc[V[ws]].sum()))
             cal[sid] = {'n': len(neg), 'neg_hit': round(float(np.mean(np.array(neg) >= nk)), 3) if neg else None,
                         **{k: round(float(np.mean(np.array(v) >= nk)), 3) for k, v in pos.items()}}
@@ -132,7 +169,7 @@ def main():
             os.makedirs(a.mask_dir, exist_ok=True); cv2.imwrite(os.path.join(a.mask_dir, f'{sid}.png'), sh.astype(np.uint8) * 255); cv2.imwrite(os.path.join(a.mask_dir, f'{sid}_blk.png'), bm.astype(np.uint8) * 255)
         e2 = ex & ~bm; vis[e2] = np.maximum(vis[e2], (bgr[e2] * 0.5).astype(np.uint8)); vis[bm] = (bgr[bm] * 0.5 + np.array([0, 0, 120])).clip(0, 255).astype(np.uint8); vis[sh] = (0, 255, 255)
     worst = max(res, key=lambda s: (res[s]['max_group'], res[s]['rate']))
-    out = {'AC5b': all(r['ok'] for r in res.values()), 'gate': a.gate, 'rate_gate': a.rate_k * (100 - a.kpct) / 100, 'worst': worst,
+    out = {a.key: all(r['ok'] for r in res.values()), 'gate': a.gate, 'rate_gate': a.rate_k * (100 - a.kpct) / 100, 'worst': worst,
            'worst_group': res[worst]['max_group'], 'sum_block_tiles': sum(r['block_tiles'] for r in res.values()),
            'sum_step_exp': sum(r['step_exp'] for r in res.values()), 'sum_step_exp_w': sum(r['step_exp_w'] for r in res.values()), 'slots': res}
     if cal: out['calib'] = cal
