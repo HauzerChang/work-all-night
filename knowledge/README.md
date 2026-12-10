@@ -667,3 +667,4 @@
 - `s4-long-line-ac5l.md` —— (chunk387)AC5L 長直軸向軟接縫閘(≥32px 軸向 LP 脊;小軟方塊三條負結果)、天然線延續豁免、Poisson --cut 3 軟邊柔化(rig_v49)、skirt 左緣平 tile 目視判可接受。
 - `s4-tex-coherence-ac5o.md` —— (chunk388)AC5o 紋理相干崩塌閘(結構張量相干 tile;方向差/短軸向線/平坦三條負結果)、大塊相干搬移負結果(接縫流向相衝)、沿流向 LIC + 流向噪聲 HF 修 tails mosaic(rig_v50)。
 - `s4-gap-band-ac12v.md` —— (chunk389)(p) 袖口殘影其實在 V(切件歸屬錯,補圖閘全盲);AC12v 蓋件夾縫帶閘(閉運算夾帶 + 平衡 kNN 投票像 C;正對照召回 0.94)、改歸 C + 流向補 P + 擬態重補(rig_v51);H 輪廓回聲(AC5e)/NN 色距/外緣 rim 三條負結果。
+- `s4-veil-tint-ac5v.md` —— (chunk390)(r) 紗袖下 H「紗色調」實為同 L 帶對比壓縮(色度無鑑別力、需 L 匹配 + 空間相鄰 null);AC5v 閘(合成紗罩 t≥0.2 召回 1.0)、L 高頻回復 + 增強後潛伏接縫冒出 AC5L 的陷阱(rig_v52)。

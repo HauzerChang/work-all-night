@@ -1,0 +1,235 @@
+{
+ "AC12v": true,
+ "worst": null,
+ "worst_area": 0,
+ "sum_like_C": 0,
+ "n_bands": 16,
+ "n_like_C": 0,
+ "pairs": {},
+ "bands": [
+  {
+   "C": "boot_left",
+   "P": "boot_right",
+   "area": 127,
+   "bbox": [
+    244,
+    673,
+    253,
+    702
+   ],
+   "voteC": 0.459,
+   "n_ref": 355,
+   "like_C": false
+  },
+  {
+   "C": "leg_left",
+   "P": "tails_mass",
+   "area": 99,
+   "bbox": [
+    196,
+    458,
+    208,
+    490
+   ],
+   "voteC": 0.495,
+   "n_ref": 307,
+   "like_C": false
+  },
+  {
+   "C": "leg_left",
+   "P": "leg_right",
+   "area": 55,
+   "bbox": [
+    258,
+    496,
+    272,
+    510
+   ],
+   "voteC": 0.553,
+   "n_ref": 286,
+   "like_C": false
+  },
+  {
+   "C": "sash_train",
+   "P": "tails_mass",
+   "area": 210,
+   "bbox": [
+    172,
+    531,
+    187,
+    559
+   ],
+   "voteC": 0.018,
+   "n_ref": 400,
+   "like_C": false
+  },
+  {
+   "C": "sash_train",
+   "P": "tails_mass",
+   "area": 157,
+   "bbox": [
+    180,
+    818,
+    194,
+    833
+   ],
+   "voteC": 0.422,
+   "n_ref": 400,
+   "like_C": false
+  },
+  {
+   "C": "hand_left",
+   "P": "tails_mass",
+   "area": 105,
+   "bbox": [
+    160,
+    515,
+    166,
+    533
+   ],
+   "voteC": 0.016,
+   "n_ref": 400,
+   "like_C": false
+  },
+  {
+   "C": "sleeve_left",
+   "P": "tails_mass",
+   "area": 76,
+   "bbox": [
+    100,
+    344,
+    159,
+    365
+   ],
+   "voteC": 0.62,
+   "n_ref": 200,
+   "like_C": false
+  },
+  {
+   "C": "sleeve_left",
+   "P": "tails_mass",
+   "area": 92,
+   "bbox": [
+    120,
+    399,
+    136,
+    414
+   ],
+   "voteC": 0.585,
+   "n_ref": 400,
+   "like_C": false
+  },
+  {
+   "C": "sleeve_left",
+   "P": "tails_mass",
+   "area": 79,
+   "bbox": [
+    181,
+    467,
+    193,
+    487
+   ],
+   "voteC": 0.467,
+   "n_ref": 400,
+   "like_C": false
+  },
+  {
+   "C": "sleeve_left",
+   "P": "hand_left",
+   "area": 230,
+   "bbox": [
+    157,
+    445,
+    179,
+    474
+   ],
+   "voteC": 0.539,
+   "n_ref": 400,
+   "like_C": false
+  },
+  {
+   "C": "earrings",
+   "P": "choker",
+   "area": 37,
+   "bbox": [
+    315,
+    186,
+    325,
+    193
+   ],
+   "voteC": 0.587,
+   "n_ref": 51,
+   "like_C": false
+  },
+  {
+   "C": "hair_main",
+   "P": "tails_mass",
+   "area": 58,
+   "bbox": [
+    24,
+    282,
+    31,
+    299
+   ],
+   "voteC": 0.246,
+   "n_ref": 367,
+   "like_C": false
+  },
+  {
+   "C": "hair_main",
+   "P": "tails_mass",
+   "area": 30,
+   "bbox": [
+    37,
+    315,
+    46,
+    322
+   ],
+   "voteC": 0.524,
+   "n_ref": 198,
+   "like_C": false
+  },
+  {
+   "C": "hair_main",
+   "P": "sleeve_left",
+   "area": 48,
+   "bbox": [
+    213,
+    235,
+    223,
+    242
+   ],
+   "voteC": 0.202,
+   "n_ref": 400,
+   "like_C": false
+  },
+  {
+   "C": "hair_main",
+   "P": "sleeve_left",
+   "area": 38,
+   "bbox": [
+    190,
+    300,
+    197,
+    308
+   ],
+   "voteC": 0.293,
+   "n_ref": 346,
+   "like_C": false
+  },
+  {
+   "C": "head",
+   "P": "choker",
+   "area": 31,
+   "bbox": [
+    280,
+    182,
+    287,
+    189
+   ],
+   "voteC": 0.18,
+   "n_ref": 223,
+   "like_C": false
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "front": "sleeve_left",
+ "hidden_above_nopaste": 1597,
+ "halo_px": 3665,
+ "kept_no_below": 4,
+ "kept_over": 983,
+ "to": {
+  "leg_left": 54,
+  "sash_train": 0,
+  "tails_mass": 1108
+ },
+ "fringe_px": 16
+}

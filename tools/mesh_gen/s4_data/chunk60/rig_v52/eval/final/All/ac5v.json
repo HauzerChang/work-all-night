@@ -1,0 +1,73 @@
+{
+ "AC5v": true,
+ "worst": "tails_mass",
+ "worst_group": "sheer",
+ "worst_margin_sd": 0.115,
+ "parts": {
+  "hair_main": {
+   "v_tiles": 79,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "skirt": {
+   "v_tiles": 46,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "sash_train": {
+   "v_tiles": 85,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "boot_left": {
+   "v_tiles": 45,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "tails_mass": {
+   "v_tiles": 195,
+   "sheer": {
+    "tiles": 61,
+    "judged": true,
+    "r_sd": 0.99,
+    "d_ch": -1.65,
+    "p5_r_sd": 0.875,
+    "p5_d_ch": -2.8,
+    "veil": false
+   },
+   "other": {
+    "tiles": 61,
+    "judged": true,
+    "r_sd": 1.235,
+    "d_ch": -2.7,
+    "p5_r_sd": 0.88,
+    "p5_d_ch": -2.86,
+    "veil": false
+   }
+  }
+ }
+}

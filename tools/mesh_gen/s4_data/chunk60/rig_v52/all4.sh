@@ -1,0 +1,27 @@
+#!/bin/bash
+# chunk370(同 v32):四動畫全閘一鍵(REF=上一版 final 同動畫幀,需先跑 v22 到 $REFW)。bash all4.sh <tag> <spine-webgl.js> <work> <refwork>
+T=$1; RT=$2; W=$3; RW=$4; S=tools/mesh_gen/s4_data/chunk60/rig_v52/run.sh
+REF=$RW/final/Idle/fr bash $S $T $RT $W Idle 12 > $W.$T.Idle.log 2>&1 &
+REF=$RW/final/Head_Tilt/fr EVAL_ARGS="--face-range 2,14" bash $S $T $RT $W Head_Tilt 24 > $W.$T.Head_Tilt.log 2>&1 &
+REF=$RW/final/Arm_Sway/fr EVAL_ARGS="--face-range 0.5,6" bash $S $T $RT $W Arm_Sway 24 > $W.$T.Arm_Sway.log 2>&1 &
+REF=$RW/final/Tail_Swish/fr EVAL_ARGS="--tails-range 29.3,73 --face-range 0.5,4" bash $S $T $RT $W Tail_Swish 24 > $W.$T.Tail_Swish.log 2>&1 &
+wait
+# chunk382 (g):AC5x 擬態蓋件閘(需四動畫曝光聯集,~80 秒)放在 wait 之後;寫到 eval/<tag>/All/ 讓 s4_gate_table 收得到(它只掃 <anim>/*.json)
+LY=$(python -c "import json;print(json.load(open('tools/mesh_gen/s4_data/chunk60/rig_v52/cfg_$T.json'))['layers'])"); E=tools/mesh_gen/s4_data/chunk60/rig_v52/eval/$T/All; mkdir -p $E
+python tools/mesh_gen/s4_exposure_census.py $LY assets/jiuwei_yanlian_char_crop.png $W/$T --json $E/ac5x.json > $W.$T.ac5x.log 2>&1; python -c "import json;r=json.load(open('$E/ac5x.json'));print('AC5x',r['AC5x'],r['worst'],r['worst_blob'],r['sum_mimic_exp'],r['sum_mimic_exp_w'])"
+# chunk383 (h):AC5w 怪補料閘(s4_weird_fill.py ring 模式,auto 門檻 = max(12, 1.5×天然 p99.5);曝光 H 色不在本件環帶可見色域內且不像原圖,最大塊 ≤40)
+python tools/mesh_gen/s4_weird_fill.py $LY assets/jiuwei_yanlian_char_crop.png $W/$T --exp-cache $W/$T/expc_ac5w --json $E/ac5w.json > $W.$T.ac5w.log 2>&1; python -c "import json;r=json.load(open('$E/ac5w.json'));print('AC5w',r['AC5w'],r['worst'],r['worst_blob'],r['sum_weird_exp'],r['sum_weird_exp_w'])"
+# chunk384 (j):AC5w pad 敏感度帶 —— pad 40 也必須過(strict 錯位移植正對照 pad 32–48 全召回、64 掉;pad 32 真資料假陽性毛束 88px;pad 40 抓到 v45 平塊 64px)
+python tools/mesh_gen/s4_weird_fill.py $LY assets/jiuwei_yanlian_char_crop.png $W/$T --exp-cache $W/$T/expc_ac5w --ring-pad 40 --json $E/ac5w_p40.json > $W.$T.ac5w_p40.log 2>&1; python -c "import json;r=json.load(open('$E/ac5w_p40.json'));print('AC5w_p40',r['AC5w'],r['worst'],r['worst_blob'],r['sum_weird_exp'],r['sum_weird_exp_w'])"
+# chunk385 (k):AC5p 平塊紋理閘(s4_flat_patch.py:曝光 H 12px tile 高頻能量 / ring 內同色 V 能量 < k(天然 p2,≤0.5);每件 平 tile 率 ≤6% 且最大塊 ≤576px)
+python tools/mesh_gen/s4_flat_patch.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --json $E/ac5p.json > $W.$T.ac5p.log 2>&1; python -c "import json;r=json.load(open('$E/ac5p.json'));print('AC5p',r['AC5p'],r['worst'],r['worst_blob'],r['sum_flat'],r['sum_flat_w'])"
+# chunk386 (l):AC5b 方塊硬接縫閘(s4_lp_step.py:曝光 H 16px tile 硬直線階梯數 ≥ 天然 V p98 → block tile;每件 rate ≤6% 且最大相連群 ≤3 tile;硬貼方塊召回 0.75–0.91、天然 1.8%)
+python tools/mesh_gen/s4_lp_step.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --json $E/ac5b.json > $W.$T.ac5b.log 2>&1; python -c "import json;r=json.load(open('$E/ac5b.json'));print('AC5b',r['AC5b'],r['worst'],r['worst_group'],r['sum_block_tiles'],r['sum_step_exp_w'])"
+# chunk387 (n):AC5L 長直軸向軟接縫閘(s4_long_line.py:σ1.5 梯度軸向 ±15° 1px 脊沿邊 ≥32px;曝光 H 線像素 ≤ max(8, 3×同件 V 天然密度×|H|);tails B48 軟貼召回 0.63–0.79、天然 0)
+python tools/mesh_gen/s4_long_line.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --json $E/ac5l.json > $W.$T.ac5l.log 2>&1; python -c "import json;r=json.load(open('$E/ac5l.json'));print('AC5L',r['AC5L'],r['worst'],r['worst_line_H'],r['sum_line_H'],r['sum_line_H_w'])"
+# chunk388 (o):AC5o 紋理相干崩塌閘(s4_tex_coh.py:結構張量相干 ρ4 tile 12;曝光 H low(< 同件 V p5)比例 ≤0.10 且最大群 ≤ max(4, V 群);合成 mosaic B4–B12 召回 0.78–1.0、天然 0)
+python tools/mesh_gen/s4_tex_coh.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --json $E/ac5o.json > $W.$T.ac5o.log 2>&1; python -c "import json;r=json.load(open('$E/ac5o.json'));print('AC5o',r['AC5o'],r['worst'],r['worst_rate'],r['worst_group'],r['sum_low'])"
+# chunk389 (p):AC12v 蓋件夾縫帶閘(s4_gap_band.py:C 閉運算 k15 夾住的 P 可見細帶(半寬 ≤6、夾住度 ≥0.55),平衡 kNN 投票像 C ≥0.65 → 每對面積 ≤60;正對照挖帶召回 0.94)
+python tools/mesh_gen/s4_gap_band.py $LY $W/$T/Arm_Sway/spine/jiuwei.json --json $E/ac12v.json > $W.$T.ac12v.log 2>&1; python -c "import json;r=json.load(open('$E/ac12v.json'));print('AC12v',r['AC12v'],r['worst'],r['worst_area'],r['sum_like_C'],r['n_like_C'])"
+# chunk390 (r):AC5v 紗罩色調閘(s4_veil_tint.py:半透明蓋件下曝光 H tile 群的 L 對比 r_sd(對同件 V 同 L 帶)< 天然空間相鄰群 p5 → veil;合成紗罩 t≥0.2 召回 1.0、t 0.1 0.73–0.78)
+python tools/mesh_gen/s4_veil_tint.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --json $E/ac5v.json > $W.$T.ac5v.log 2>&1; python -c "import json;r=json.load(open('$E/ac5v.json'));print('AC5v',r['AC5v'],r['worst'],r['worst_group'],r['worst_margin_sd'])"

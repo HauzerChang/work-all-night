@@ -1,0 +1,30 @@
+{
+ "AC7_hidden_black": false,
+ "total": 6965,
+ "per_part": {
+  "hair_front_left": 461,
+  "hair_front_right": 311,
+  "hair_main": 575,
+  "earrings": 710,
+  "choker": 418,
+  "sleeve_left": 866,
+  "skirt": 691,
+  "tag_pendant": 41,
+  "leg_left": 541,
+  "leg_right": 369,
+  "tails_mass": 1982
+ },
+ "fixed_px": {
+  "hair_front_left": 599,
+  "hair_front_right": 391,
+  "hair_main": 727,
+  "earrings": 889,
+  "choker": 538,
+  "sleeve_left": 1063,
+  "skirt": 867,
+  "tag_pendant": 41,
+  "leg_left": 758,
+  "leg_right": 460,
+  "tails_mass": 2358
+ }
+}

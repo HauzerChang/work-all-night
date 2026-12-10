@@ -1,0 +1,87 @@
+{
+ "AC5v": true,
+ "worst": "tails_mass",
+ "worst_group": "sheer",
+ "worst_margin_sd": 0.013,
+ "parts": {
+  "hair_main": {
+   "v_tiles": 79,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "skirt": {
+   "v_tiles": 46,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "sash_train": {
+   "v_tiles": 85,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "boot_left": {
+   "v_tiles": 45,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "tails_mass": {
+   "v_tiles": 195,
+   "sheer": {
+    "tiles": 61,
+    "judged": true,
+    "r_sd": 0.888,
+    "d_ch": -1.63,
+    "p5_r_sd": 0.875,
+    "p5_d_ch": -2.8,
+    "veil": false,
+    "calib_recall": {
+     "0.1": 0.775,
+     "0.2": 1.0,
+     "0.35": 1.0,
+     "0.5": 1.0
+    },
+    "calib_fp_spatial": 0.025
+   },
+   "other": {
+    "tiles": 61,
+    "judged": true,
+    "r_sd": 1.235,
+    "d_ch": -2.7,
+    "p5_r_sd": 0.871,
+    "p5_d_ch": -3.15,
+    "veil": false,
+    "calib_recall": {
+     "0.1": 0.725,
+     "0.2": 1.0,
+     "0.35": 1.0,
+     "0.5": 1.0
+    },
+    "calib_fp_spatial": 0.05
+   }
+  }
+ }
+}

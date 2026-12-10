@@ -7,7 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
-> **chunk 389(2026-12-10)**:排程觸發,bridge 第三輪未到 → **rig_v51**(cfg 同 v50,換 layers)。(p) 查因翻轉:袖口殘影不在 H,而是 sleeve_left 袖口荷葉邊外條與袖身間 5–8px 紗帶切給了 tails_mass **V**(setup 正常、袖一動帶留尾上、袖透空)→ 新閘 **AC12v**(`s4_gap_band.py`:C 閉運算 k15 夾住的 P 可見細帶,平衡 kNN 投票像 C ≥0.65,每對 ≤60px;正對照召回 0.94、天然中位 0.54)。v50 ❌ sleeve|tails 516、sash|tails 319。修:`s4_gap_reassign.py` 帶改歸 C(像素原樣,setup RGB 同)+ P 處 TELEA→`s4_flow_smooth` + 段 B `s4_mimic_fill`(AC5x tails 35→15)。**224 項閘 0 回歸**、AC5x worst 33 同 Σw −4.4%。負結果:H 輪廓回聲(AC5e)、NN 色距、袖外 rim。
+> **chunk 390(2026-12-10)**:排程觸發,bridge 第三輪未到 → **rig_v52**(cfg 同 v51,換 layers)。(r) 紗袖下 tails H「紗色調」查因:色相/色度(Δb −2、Δch −1.6)在天然範圍、無鑑別力;真正訊號是**同 L 帶對比壓縮** → 新閘 **AC5v**(`s4_veil_tint.py`:曝光 H tile 分 sheer/other 群,群 median r_sd(5×5 L sd / 同件 V 同 L±8 中位)< 天然 V **空間相鄰**群 p5 → veil;合成紗罩 t≥0.2 召回 1.0、t0.1 0.73–0.78、FP ≤0.05;隨機 null 與色度 AND 兩版負結果)。v51 ✅ 但貼線(0.888 vs p5 0.875)→ `s4_veil_restore.py` 只放大 L 高頻(k 1.224、feather 6)→ r_sd 0.999;放大揭露 y≈438 潛伏橫向接縫(AC5L ❌ 25px)→ `s4_seam_soften` poisson → **225 項 0 回歸**、setup 5px Δ=1、REPRO_OK。見 `log/s4-2026-12-10-390.md`、`rig_v52/README.md`、`knowledge/s4-veil-tint-ac5v.md`。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → 同 chunk 352 流程(cfg 基底 **`rig_v52/cfg_final.json`**;layers 鏈 → `rig_v51/build.sh`(兩段)→ `rig_v52/build.sh`;用 **`rig_v52/run.sh` + `rig_v52/all4.sh`**(含 AC5x/AC5w/AC5w_p40/AC5p/AC5b/AC5L/AC5o/AC12v/AC5v));改版後必跑閘表;**任何增強類修補後必跑 AC5L/AC5b**;
+> (2) 否則:**(q)** LIC 筆觸風格閘(只在有判據時);**(a)** 袖|裙|腿動態口袋 ~(213,454);**(c)** 暗口袋 / no_under 錯色塊;**(d)** Swish f17–f23 髮|尾黑楔 cluster B;**(s)** 新:AC5v 推廣到「other」群以外的暗色件(boot/skirt 目前 H tile <10 未判)—— 降 tile 到 12 或改像素群。一鍵:`rig_v52/all4.sh final <rt> /tmp/w52 /tmp/none`(**事後 `git checkout -- tools/mesh_gen/s4_data/chunk60/rig_v52/eval`**)→ cp 當 REF。
+
+> (前次)**chunk 389(2026-12-10)**:排程觸發,bridge 第三輪未到 → **rig_v51**(cfg 同 v50,換 layers)。(p) 查因翻轉:袖口殘影不在 H,而是 sleeve_left 袖口荷葉邊外條與袖身間 5–8px 紗帶切給了 tails_mass **V**(setup 正常、袖一動帶留尾上、袖透空)→ 新閘 **AC12v**(`s4_gap_band.py`:C 閉運算 k15 夾住的 P 可見細帶,平衡 kNN 投票像 C ≥0.65,每對 ≤60px;正對照召回 0.94、天然中位 0.54)。v50 ❌ sleeve|tails 516、sash|tails 319。修:`s4_gap_reassign.py` 帶改歸 C(像素原樣,setup RGB 同)+ P 處 TELEA→`s4_flow_smooth` + 段 B `s4_mimic_fill`(AC5x tails 35→15)。**224 項閘 0 回歸**、AC5x worst 33 同 Σw −4.4%。負結果:H 輪廓回聲(AC5e)、NN 色距、袖外 rim。
 > **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → 同 chunk 352 流程(cfg 基底 **`rig_v51/cfg_final.json`**;layers 鏈 → `rig_v50/build.sh` → `rig_v51/build.sh`(兩段);用 **`rig_v51/run.sh` + `rig_v51/all4.sh`**(含 AC5x/AC5w/AC5w_p40/AC5p/AC5b/AC5L/AC5o/AC12v));改版後必跑閘表;
 > (2) 否則:**(r)** AC12v 只看 setup 可見帶 —— 同類「蓋件形狀」錯也可能藏在 H(袖下 tails H 有紗色調 = 原圖透過紗袖的色,AC5x 紗袖豁免)→ 做「紗色調 H」判據(H 色相對 V 的 b* 偏移,對照天然)再決定是否去色;**(q)** LIC 筆觸風格閘(只在有判據時);**(a)** 袖|裙|腿動態口袋 ~(213,454);**(c)** 暗口袋 / no_under 錯色塊;**(d)** Swish f17–f23 髮|尾黑楔 cluster B。一鍵:`rig_v51/all4.sh final <rt> /tmp/w51 /tmp/none`(**事後 `git checkout -- tools/mesh_gen/s4_data/chunk60/rig_v51/eval`**)→ cp 當 REF。見 `log/s4-2026-12-10-389.md`、`rig_v51/README.md`、`knowledge/s4-gap-band-ac12v.md`。
 
@@ -2418,3 +2422,4 @@ trade-off 接受與否;(2) 候選17 API key+費用授權與否(且 1b 已解決�
   跨材質家族需個別重新校準,不強行套用會製造假信心的全域正規化。回歸:原 3 材質校準與
   `psd_inplace_patch.py` 端到端數字皆與 session 008 一致。見
   `knowledge/s4-inpaint-tone-gap-limits.md`、`log/s4-2026-08-29-009.md`。
+- 2026-12-10:**chunk 390 rig_v52** —— (r) 紗袖下 H 紗色調 = 同 L 帶對比壓縮(非色調);新 AC5v 閘(空間相鄰 null、只看對比;合成紗罩 t≥0.2 召回 1.0)+ L 高頻回復;增強揭露潛伏接縫 → AC5L 回歸 → poisson 柔化;225 項 0 回歸。見 `log/s4-2026-12-10-390.md`。
