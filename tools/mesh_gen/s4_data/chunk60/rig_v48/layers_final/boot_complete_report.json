@@ -1,0 +1,14 @@
+{
+ "score": 0.885,
+ "recall": 1.0,
+ "leak": 0.057,
+ "angle": 0.0,
+ "scale": 0,
+ "sy": 0,
+ "dx": 0,
+ "dy": 0,
+ "visible_px": 12277,
+ "filled_px": 5458,
+ "discarded_leak_px": 1074,
+ "visible_changed_px": 0
+}

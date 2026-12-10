@@ -1,0 +1,24 @@
+{
+ "boot_right": {
+  "V_black_max": 365,
+  "thr": 100,
+  "H_black_comps": [
+   1625,
+   147,
+   27,
+   23,
+   21
+  ],
+  "fixed_px": 2177
+ },
+ "boot_left": {
+  "V_black_max": 186,
+  "thr": 100,
+  "H_black_comps": [
+   415,
+   100,
+   2
+  ],
+  "fixed_px": 623
+ }
+}
