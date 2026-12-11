@@ -673,3 +673,4 @@
 - `s4-mimic-depth-audit.md` —— (chunk393)(u) 第 6 次「參照缺席 → 略過」:AC5x 高斯參照在深 H(離 V >~30–50px)ok=False 不判、AC5w 把像原圖的交給 AC5x → 深處異色蓋件拷貝兩閘皆盲(召回深度 ≥32 為 0;δ=12 分工縫聯集 0.31–0.62);`--fallback ring`(色距最近 ring V)全深度/全 δ 聯集 ≥0.94、天然 FP blob 1/112;v53 真資料無藏缺陷(盲候選 1px)。
 - `s4-skip-census-ac12v.md` —— (chunk394)(w) 其餘閘 skip/noref 普查(AC12v 2 帶 356px、AC5b untiled 6235px ≈12%、AC5v 少量)+ 第 7 次「參照缺席 → 略過」:AC12v P 外環 V 缺席 → 帶靜默丟(遮蔽掃描召回 0.97→0.20);`--fallback wide` tier1(P V 6–64px)召回 0.94;tier2(P alpha 含 H)因 H 由 C 周邊補出 → 污染、端到端抓不到 → 只報告。
 - `s4-strip-exposure-ac5s.md` —— (chunk395)(x) AC5b untiled 6235px 細條稽核:硬直線判據在細條物理不適用(負結果)、端到端覆蓋矩陣證實 rim/flat/blur 細條 0 閘抓到;AC5s 絕對判 null 失準(真塊 36–74% 旗標、等邊距版 72% 不判 = 第 8 次靜默略過)→ 改相對 v53 基線回歸閘(away20 0.94、chroma 0.84、合法微變 ≤0.06;flat 0.13 已知限制)。
+- `s4-strip-mirror-null.md` —— (chunk396) AC5s 絕對判 null 改良負結果:鏡像殼/配對差/輪廓緣段 null 真塊旗標率最好 0.25 vs FP 0.03,旗標全天然 → 維持 delta 閘;稽核 crop 用洋紅底(棋盤底會把針孔看成白點)。
