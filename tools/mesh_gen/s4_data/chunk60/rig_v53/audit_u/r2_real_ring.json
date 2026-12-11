@@ -1,0 +1,178 @@
+{
+ "fox_ears": {
+  "thr_w": 12,
+  "exposed": 70,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 0,
+  "depth_exp_max": 12.2
+ },
+ "hair_front_left": {
+  "thr_w": 19.6,
+  "exposed": 319,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 33,
+  "depth_exp_max": 12.4
+ },
+ "hair_front_right": {
+  "thr_w": 14.8,
+  "exposed": 419,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 12,
+  "depth_exp_max": 14.0
+ },
+ "hair_main": {
+  "thr_w": 12,
+  "exposed": 426,
+  "noref_exp": 53,
+  "noref_exp_w": 874,
+  "noref_like_src": 7,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 19,
+  "depth_exp_max": 34.2
+ },
+ "earrings": {
+  "thr_w": 86.1,
+  "exposed": 173,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 0,
+  "depth_exp_max": 13.2
+ },
+ "choker": {
+  "thr_w": 16.8,
+  "exposed": 399,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 28,
+  "depth_exp_max": 12.4
+ },
+ "sleeve_left": {
+  "thr_w": 12,
+  "exposed": 442,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 14,
+  "depth_exp_max": 7.8
+ },
+ "hand_left": {
+  "thr_w": 15.7,
+  "exposed": 297,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 0,
+  "depth_exp_max": 12.2
+ },
+ "belt": {
+  "thr_w": 17.7,
+  "exposed": 24,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 0,
+  "depth_exp_max": 12.2
+ },
+ "skirt": {
+  "thr_w": 12,
+  "exposed": 981,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 0,
+  "depth_exp_max": 25.6
+ },
+ "sash_train": {
+  "thr_w": 12,
+  "exposed": 87,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 14,
+  "depth_exp_max": 10.2
+ },
+ "leg_left": {
+  "thr_w": 12,
+  "exposed": 423,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 8,
+  "depth_exp_max": 24.0
+ },
+ "leg_right": {
+  "thr_w": 12,
+  "exposed": 358,
+  "noref_exp": 37,
+  "noref_exp_w": 760,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 4,
+  "depth_exp_max": 34.8
+ },
+ "boot_left": {
+  "thr_w": 12,
+  "exposed": 723,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 10,
+  "depth_exp_max": 12.6
+ },
+ "boot_right": {
+  "thr_w": 12,
+  "exposed": 5046,
+  "noref_exp": 448,
+  "noref_exp_w": 7281,
+  "noref_like_src": 247,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 17,
+  "depth_exp_max": 46.0
+ },
+ "tails_mass": {
+  "thr_w": 12,
+  "exposed": 37561,
+  "noref_exp": 12880,
+  "noref_exp_w": 62185,
+  "noref_like_src": 837,
+  "blind_cand": 1,
+  "blind_cand_blob": 0,
+  "x_blob": 15,
+  "depth_exp_max": 111.7
+ }
+}

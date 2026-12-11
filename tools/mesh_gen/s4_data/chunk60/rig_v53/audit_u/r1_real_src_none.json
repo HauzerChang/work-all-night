@@ -1,0 +1,85 @@
+{
+ "hair_main": {
+  "thr_w": 12,
+  "exposed": 426,
+  "noref_exp": 53,
+  "noref_exp_w": 874,
+  "noref_like_src": 7,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 19,
+  "depth_exp_max": 34.2,
+  "synth": {}
+ },
+ "skirt": {
+  "thr_w": 12,
+  "exposed": 981,
+  "noref_exp": 0,
+  "noref_exp_w": 0,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 0,
+  "depth_exp_max": 25.6,
+  "synth": {}
+ },
+ "leg_right": {
+  "thr_w": 12,
+  "exposed": 358,
+  "noref_exp": 37,
+  "noref_exp_w": 760,
+  "noref_like_src": 0,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 4,
+  "depth_exp_max": 34.8,
+  "synth": {}
+ },
+ "boot_right": {
+  "thr_w": 12,
+  "exposed": 5046,
+  "noref_exp": 448,
+  "noref_exp_w": 7281,
+  "noref_like_src": 247,
+  "blind_cand": 0,
+  "blind_cand_blob": 0,
+  "x_blob": 17,
+  "depth_exp_max": 46.0,
+  "synth": {
+   "0-16": {
+    "n": 2,
+    "x": 1.0,
+    "w": 0.0,
+    "u": 1.0,
+    "noref": 0.0
+   }
+  }
+ },
+ "tails_mass": {
+  "thr_w": 12,
+  "exposed": 37561,
+  "noref_exp": 12880,
+  "noref_exp_w": 62185,
+  "noref_like_src": 837,
+  "blind_cand": 1,
+  "blind_cand_blob": 0,
+  "x_blob": 15,
+  "depth_exp_max": 111.7,
+  "synth": {
+   "0-16": {
+    "n": 16,
+    "x": 0.75,
+    "w": 0.0,
+    "u": 0.75,
+    "noref": 0.23
+   },
+   "16-32": {
+    "n": 1,
+    "x": 0.0,
+    "w": 0.0,
+    "u": 0.0,
+    "noref": 0.47
+   }
+  }
+ }
+}

@@ -12,7 +12,7 @@ python tools/mesh_gen/s4_exposure_census.py <layers> <src.png> <work> [--anims I
   mimic = d_own > 25 且 d_cov < 12 且 d_own − d_cov > 15  —— 像蓋件、不像自己。
 報告每件 hidden / exposed / exposed 幀數和 / mimic 曝光像素 / mimic 最大連通塊 / mimic 曝光加權(Σcount)。
 --sheer(預設 sleeve_left 紗袖)蓋住處不算擬態(原圖 = 透出的本件)。
-AC5x:每件 mimic 曝光最大塊 ≤ gate(預設 40px)。--mask-dir 輸出每件 mimic∩exposed 遮罩(全畫布 png)供修補。
+AC5x:每件 mimic 曝光最大塊 ≤ gate(預設 40px)。--fallback ring(chunk393):ok=False 的深 H 不再略過(見 knowledge/s4-mimic-depth-audit.md)。--mask-dir 輸出每件 mimic∩exposed 遮罩(全畫布 png)供修補。
 """
 import argparse, json, os, subprocess, sys, tempfile
 import cv2, numpy as np
@@ -84,6 +84,11 @@ def analyse(a):
         L = lab(np.ascontiguousarray(C[:, :, :3]))
         ref, ok = own_ref(L, V)
         d_own = np.linalg.norm(L - ref, axis=2); d_cov = np.linalg.norm(L - src, axis=2)
+        noref = hid & ~ok; n_noref_exp = int((noref & (cnt > 0)).sum())
+        if a.fallback == 'ring' and noref.any():
+            # chunk393 (u):高斯參照權重不足(離 V >~50px)的 H 舊版靜默略過 → 改用 ring 色域距離(色距最近本件 V,s4_weird_fill.dring)
+            from s4_weird_fill import dring
+            d_own[noref] = dring(L, V, noref)[noref]; ok = ok | noref
         sh = sheer_cover(a.work, a.anims[0], sid, a.sheer) if a.sheer else np.zeros_like(hid)
         mim_sheer = hid & ok & sh & (d_own > a.own) & (d_cov < a.cov) & (d_own - d_cov > a.margin)
         mim = hid & ok & ~sh & (d_own > a.own) & (d_cov < a.cov) & (d_own - d_cov > a.margin)
@@ -96,7 +101,7 @@ def analyse(a):
         r = {'hidden': int(hid.sum()), 'exposed': int(ex.sum()), 'exp_frames': int(cnt.sum()),
              'mimic': int(mim.sum()), 'mimic_exp': int(me.sum()), 'mimic_exp_w': int(cnt[me].sum()),
              'mimic_sheer_exp': int((mim_sheer & (cnt > 0)).sum()), 'mimic_max_blob': big, 'blob_bbox': [int(v) for v in st[bi, :4]] if bi else None,
-             'd_own_exp_med': round(float(np.median(d_own[ex])), 1) if ex.any() else None}
+             'noref_exp': n_noref_exp, 'd_own_exp_med': round(float(np.median(d_own[ex])), 1) if ex.any() else None}
         res[sid] = r
         if a.mask_dir:
             os.makedirs(a.mask_dir, exist_ok=True)
@@ -109,7 +114,8 @@ def analyse(a):
     out = {'AC5x': all(r['mimic_max_blob'] <= a.gate for r in res.values()), 'gate': a.gate,
            'worst': worst, 'worst_blob': res[worst]['mimic_max_blob'],
            'sum_mimic_exp': sum(r['mimic_exp'] for r in res.values()),
-           'sum_mimic_exp_w': sum(r['mimic_exp_w'] for r in res.values()), 'slots': res}
+           'sum_mimic_exp_w': sum(r['mimic_exp_w'] for r in res.values()), 'fallback': a.fallback,
+           'sum_noref_exp': sum(r['noref_exp'] for r in res.values()), 'slots': res}
     if a.json:
         json.dump(out, open(a.json, 'w'), indent=1)
     if a.png:
@@ -129,6 +135,8 @@ def main():
     ap.add_argument('--sheer', default='sleeve_left', type=lambda s: [x for x in s.split(',') if x],
                     help='半透明畫風蓋件:被它蓋住處原圖 = 透出的本件 → 取原圖色合理,不算擬態(另報 mimic_sheer_exp)')
     ap.add_argument('--margin', type=float, default=15); ap.add_argument('--gate', type=int, default=40)
+    ap.add_argument('--fallback', default='none', choices=['none', 'ring'],
+                    help='chunk393:無高斯參照(ok=False)的 H:none=略過(舊);ring=用 ring 色域最近色距當 d_own(深處擬態召回 0→1.0)')
     analyse(ap.parse_args())
 
 

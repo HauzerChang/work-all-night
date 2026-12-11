@@ -36,3 +36,7 @@ setup ×4 **逐位元同**;動作幀差 >8 最多 454px(Tail_Swish f08,尾尖與
 → AC1m:`bash rig_v42/ac1m.sh rig_v52/cfg_final.json /tmp/w52/final <rt>`;`bash rig_v42/ac1m.sh rig_v53/cfg_final.json /tmp/w53/final <rt> /tmp/w52/final`,cp `fr/ac1m.json` 進 eval/final/<anim>/
 → `python tools/mesh_gen/s4_gate_table.py rig_v52/eval/final rig_v53/eval/final`。
 稽核:`python tools/mesh_gen/s4_ref_skip_audit.py <layers> /tmp/w52/final --exp-cache /tmp/w52/final/expc_ac5w --p-json rig_v52/eval/final/All/ac5p.json --w-json rig_v52/eval/final/All/ac5w.json --src assets/jiuwei_yanlian_char_crop.png --slots tails_mass [--p-fallback none|all|knn]`。
+
+## chunk393 追記(u):AC5x_ring(不換版)
+AC5x 高斯參照在深 H(離 V >~30–50px)`ok=False` 靜默略過,AC5w 又把像原圖的交給 AC5x → 深處異色蓋件拷貝兩閘皆盲(合成召回深度 ≥32 為 0)。
+`s4_exposure_census.py --fallback ring` 修;v53 真資料結果逐件同 → `all4.sh` 末行加 AC5x_ring、`eval/final/All/ac5x_ring.json`;`gate_table_v53_u.json` 228 項 0 回歸。稽核資料 `audit_u/`;見 `knowledge/s4-mimic-depth-audit.md`。

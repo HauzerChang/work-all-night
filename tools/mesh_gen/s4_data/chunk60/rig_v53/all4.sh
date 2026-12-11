@@ -31,3 +31,6 @@ python tools/mesh_gen/s4_veil_tint.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --ti
 # chunk392 (t):AC5p_knn —— AC5p 同色參照(ΔLab≤15)<60 的 tile 舊版靜默略過(v52 tails_mass 87/322 tile);knn 退路 = ring 內色距最近 60 個 V 當能量參照(k 仍由同色天然分布定)。
 #   色偏掃描(s4_ref_skip_audit):舊 AC5p 召回 δ16→0.92、δ30→0.33、δ60→0;knn 全 δ 1.0(δ60 0.92);天然 FP(knn 參照)≤0.037。'all'(不限色)退路天然 FP 達 0.37 → 負結果。
 python tools/mesh_gen/s4_flat_patch.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --fallback knn --json $E/ac5p_knn.json > $W.$T.ac5p_knn.log 2>&1; python -c "import json;r=json.load(open('$E/ac5p_knn.json'));print('AC5p_knn',r['AC5p'],r['worst'],r['worst_blob'],r['sum_flat'],r['sum_noref_tiles'])"
+# chunk393 (u):AC5x_ring —— AC5x 高斯參照權重不足(離 V >~50px 深 H,v53 tails_mass 12880 曝光 px)舊版靜默略過,AC5w 又把像原圖(d_cov<12)的交給 AC5x → 深處「異色蓋件拷貝」兩閘皆盲。
+#   s4_mimic_depth_audit 機制掃描(層+原圖同換異色):舊召回 tails 深度 0-16 0.94 → 16-32 0.69 → ≥32 全 0;ring 退路(色距最近 ring V)全深度 1.0;天然 FP(V 盤 r40/60 留一,蓋件=本件色最壞)blob>40 1/112、px ≤0.5%。
+python tools/mesh_gen/s4_exposure_census.py $LY assets/jiuwei_yanlian_char_crop.png $W/$T --fallback ring --json $E/ac5x_ring.json > $W.$T.ac5x_ring.log 2>&1; python -c "import json;r=json.load(open('$E/ac5x_ring.json'));print('AC5x_ring',r['AC5x'],r['worst'],r['worst_blob'],r['sum_mimic_exp'],r['sum_noref_exp'])"

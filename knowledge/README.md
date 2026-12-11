@@ -670,3 +670,4 @@
 - `s4-veil-tint-ac5v.md` —— (chunk390)(r) 紗袖下 H「紗色調」實為同 L 帶對比壓縮(色度無鑑別力、需 L 匹配 + 空間相鄰 null);AC5v 閘(合成紗罩 t≥0.2 召回 1.0)、L 高頻回復 + 增強後潛伏接縫冒出 AC5L 的陷阱(rig_v52)。
 - `s4-veil-tint-ac5v.md`(chunk391 追記)—— (s) 暗件紗罩把 L 推出同帶參照 → 靜默略過(第 4 種 miscalibration:非單調召回);c4 L-lift 修法 + AC5v_t8(T8、群≥5;3-tile 群把天然平滑判 veil 為負結果);boot 端到端注入 T16 盲、T8 抓到(與 AC5w 冗餘獨立)。
 - `s4-ref-skip-audit.md` —— (chunk392)(t) 同帶參照「出帶/參照不足 → 靜默略過」第 5 次:AC5p 色偏掃描召回非單調(δ30 0.33、δ60 0)、v52 tails 87/322 tile noref;knn 退路(色距最近 60 V,FP ≤0.037;不限色 'all' FP 0.37 負結果)、揭露袖下平塊 → hf_inject split24/radius260(rig_v53)。
+- `s4-mimic-depth-audit.md` —— (chunk393)(u) 第 6 次「參照缺席 → 略過」:AC5x 高斯參照在深 H(離 V >~30–50px)ok=False 不判、AC5w 把像原圖的交給 AC5x → 深處異色蓋件拷貝兩閘皆盲(召回深度 ≥32 為 0;δ=12 分工縫聯集 0.31–0.62);`--fallback ring`(色距最近 ring V)全深度/全 δ 聯集 ≥0.94、天然 FP blob 1/112;v53 真資料無藏缺陷(盲候選 1px)。
