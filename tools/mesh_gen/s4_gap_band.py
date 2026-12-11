@@ -22,6 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from s4_exposure_census import lab, W0, H0  # noqa: E402
 
 
+def is_under(n):   # chunk397:底墊件(cfg underlay)= 名稱 hair_under* 或 *_under
+    return n.startswith('hair_under') or n.endswith('_under')
+
 def load(layers):
     man = json.load(open(os.path.join(layers, 'manifest.json'))); out = {}
     for p in man['parts']:
@@ -77,7 +80,7 @@ def analyse(P, order, k=15, wmax=6.0, amin=30, enc=0.55, ratio=0.65, inject=None
     out = []
     for c in ids:
         for p in ids:
-            if idx[c] <= idx[p] or c.startswith('hair_under') or p.startswith('hair_under'): continue
+            if idx[c] <= idx[p] or is_under(c) or is_under(p): continue   # chunk397:所有底墊件(hair_under*、pocket_under)不是切出件,不判
             if not (cv2.dilate(al[c].astype(np.uint8), np.ones((k, k), np.uint8)) > 0)[vis[p]].any(): continue
             for m in bands(al[c], vis[p], al[p], k, wmax, amin, enc):
                 ct = colour_test(Lab[p], Lab[c], m, al[c], vis[c], vis[p] & ~m, fallback=fallback, Pa=al[p])
@@ -112,9 +115,9 @@ def main():
         # 正對照:每個 C(有下層件)輪廓內側挖細帶塞給下層 → 召回
         rng = np.random.default_rng(0); hit = tot = 0; det = []
         idx = {s: i for i, s in enumerate(order)}
-        for c in [s for s in order if s in P and not s.startswith('hair_under')]:
+        for c in [s for s in order if s in P and not is_under(s)]:
             Ca = P[c][..., 3] >= 128; dt = cv2.distanceTransform(Ca.astype(np.uint8), cv2.DIST_L2, 5)
-            lower = [p for p in order if p in P and idx[p] < idx[c] and not p.startswith('hair_under')]
+            lower = [p for p in order if p in P and idx[p] < idx[c] and not is_under(p)]
             for _ in range(4):
                 ring = (dt >= 4) & (dt <= 10)
                 ys, xs = np.nonzero(ring)

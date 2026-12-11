@@ -1,0 +1,10 @@
+{
+ "cand": 64,
+ "recolored": 37,
+ "to": {
+  "sleeve_left": 35,
+  "rest_torso": 2
+ },
+ "skip_visible": 27,
+ "skip_nobelow": 0
+}

@@ -1,0 +1,695 @@
+{
+ "AC1m": true,
+ "gate": 0,
+ "tol": 4.0,
+ "n_wt_max": 0,
+ "setup_n_wt": 0,
+ "wt_px_sum": 0,
+ "thr": 40,
+ "min_area": 20,
+ "setup_max": 0,
+ "motion_max": 120,
+ "motion_px_sum": 1296,
+ "worst": "f16",
+ "frames": {
+  "setup": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": []
+  },
+  "f00": {
+   "n": 1,
+   "px": 47,
+   "max": 47,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 47,
+     "bbox": [
+      210,
+      438,
+      8,
+      10
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 4.6,
+     "rel": 20.1,
+     "excess": -15.5
+    }
+   ],
+   "new_max_raw": 47,
+   "new_max": 0
+  },
+  "f01": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f02": {
+   "n": 1,
+   "px": 62,
+   "max": 62,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 62,
+     "bbox": [
+      217,
+      446,
+      6,
+      14
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 5.7,
+     "rel": 7.2,
+     "excess": -1.5
+    }
+   ],
+   "new_max_raw": 62,
+   "new_max": 0
+  },
+  "f03": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f04": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f05": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f06": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f07": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f08": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f09": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f10": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f11": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f12": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 8,
+   "new_max": 0
+  },
+  "f13": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 7,
+   "new_max": 0
+  },
+  "f14": {
+   "n": 0,
+   "px": 0,
+   "max": 0,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [],
+   "new_max_raw": 0,
+   "new_max": 0
+  },
+  "f15": {
+   "n": 1,
+   "px": 54,
+   "max": 54,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 54,
+     "bbox": [
+      210,
+      439,
+      8,
+      11
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 5.5,
+     "rel": 20.1,
+     "excess": -14.6
+    }
+   ],
+   "new_max_raw": 54,
+   "new_max": 0
+  },
+  "f16": {
+   "n": 3,
+   "px": 165,
+   "max": 120,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 120,
+     "bbox": [
+      207,
+      452,
+      16,
+      18
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 7.4,
+     "rel": 29.0,
+     "excess": -21.6
+    },
+    {
+     "area": 25,
+     "bbox": [
+      296,
+      674,
+      4,
+      8
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 3.8,
+     "rel": 7.2,
+     "excess": -3.4
+    },
+    {
+     "area": 20,
+     "bbox": [
+      212,
+      440,
+      5,
+      6
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 3.8,
+     "rel": 30.8,
+     "excess": -27.0
+    }
+   ],
+   "new_max_raw": 120,
+   "new_max": 0
+  },
+  "f17": {
+   "n": 2,
+   "px": 64,
+   "max": 42,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 42,
+     "bbox": [
+      295,
+      672,
+      6,
+      11
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 5.7,
+     "rel": 7.2,
+     "excess": -1.5
+    },
+    {
+     "area": 22,
+     "bbox": [
+      212,
+      440,
+      5,
+      5
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 5.5,
+     "rel": 41.5,
+     "excess": -36.0
+    }
+   ],
+   "new_max_raw": 22,
+   "new_max": 0
+  },
+  "f18": {
+   "n": 4,
+   "px": 172,
+   "max": 55,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 55,
+     "bbox": [
+      205,
+      462,
+      8,
+      10
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 6.6,
+     "rel": 39.8,
+     "excess": -33.2
+    },
+    {
+     "area": 47,
+     "bbox": [
+      296,
+      671,
+      6,
+      12
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 5.7,
+     "rel": 7.2,
+     "excess": -1.5
+    },
+    {
+     "area": 42,
+     "bbox": [
+      292,
+      693,
+      5,
+      14
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 3.8,
+     "rel": 7.2,
+     "excess": -3.4
+    },
+    {
+     "area": 28,
+     "bbox": [
+      301,
+      652,
+      4,
+      9
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 3.8,
+     "rel": 7.2,
+     "excess": -3.4
+    }
+   ],
+   "new_max_raw": 55,
+   "new_max": 0
+  },
+  "f19": {
+   "n": 4,
+   "px": 194,
+   "max": 59,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 59,
+     "bbox": [
+      205,
+      462,
+      9,
+      10
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 7.4,
+     "rel": 43.3,
+     "excess": -36.0
+    },
+    {
+     "area": 49,
+     "bbox": [
+      296,
+      670,
+      7,
+      13
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 5.5,
+     "rel": 7.2,
+     "excess": -1.7
+    },
+    {
+     "area": 49,
+     "bbox": [
+      293,
+      692,
+      5,
+      15
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 3.8,
+     "rel": 9.0,
+     "excess": -5.2
+    },
+    {
+     "area": 37,
+     "bbox": [
+      301,
+      650,
+      5,
+      12
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 4.6,
+     "rel": 7.2,
+     "excess": -2.6
+    }
+   ],
+   "new_max_raw": 59,
+   "new_max": 0
+  },
+  "f20": {
+   "n": 4,
+   "px": 185,
+   "max": 57,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 57,
+     "bbox": [
+      205,
+      462,
+      9,
+      10
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 7.4,
+     "rel": 43.2,
+     "excess": -35.8
+    },
+    {
+     "area": 51,
+     "bbox": [
+      297,
+      669,
+      7,
+      13
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 5.7,
+     "rel": 9.0,
+     "excess": -3.3
+    },
+    {
+     "area": 41,
+     "bbox": [
+      302,
+      649,
+      5,
+      13
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 4.6,
+     "rel": 7.2,
+     "excess": -2.6
+    },
+    {
+     "area": 36,
+     "bbox": [
+      294,
+      692,
+      4,
+      12
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 3.8,
+     "rel": 9.0,
+     "excess": -5.2
+    }
+   ],
+   "new_max_raw": 57,
+   "new_max": 0
+  },
+  "f21": {
+   "n": 3,
+   "px": 102,
+   "max": 43,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 43,
+     "bbox": [
+      298,
+      671,
+      6,
+      11
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 5.7,
+     "rel": 7.2,
+     "excess": -1.5
+    },
+    {
+     "area": 31,
+     "bbox": [
+      205,
+      463,
+      5,
+      8
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 5.5,
+     "rel": 38.0,
+     "excess": -32.5
+    },
+    {
+     "area": 28,
+     "bbox": [
+      303,
+      651,
+      4,
+      10
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 3.8,
+     "rel": 7.2,
+     "excess": -3.4
+    }
+   ],
+   "new_max_raw": 31,
+   "new_max": 0
+  },
+  "f22": {
+   "n": 4,
+   "px": 95,
+   "max": 29,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 29,
+     "bbox": [
+      211,
+      457,
+      4,
+      10
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 3.8,
+     "rel": 32.4,
+     "excess": -28.6
+    },
+    {
+     "area": 25,
+     "bbox": [
+      300,
+      673,
+      4,
+      8
+     ],
+     "top": "boot_right",
+     "under": "rest_tails_r",
+     "thick": 3.8,
+     "rel": 7.2,
+     "excess": -3.4
+    },
+    {
+     "area": 21,
+     "bbox": [
+      218,
+      455,
+      4,
+      6
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 3.8,
+     "rel": 34.4,
+     "excess": -30.6
+    },
+    {
+     "area": 20,
+     "bbox": [
+      212,
+      439,
+      5,
+      5
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 4.6,
+     "rel": 39.8,
+     "excess": -35.1
+    }
+   ],
+   "new_max_raw": 29,
+   "new_max": 0
+  },
+  "f23": {
+   "n": 1,
+   "px": 109,
+   "max": 109,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 109,
+     "bbox": [
+      212,
+      438,
+      11,
+      23
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 7.4,
+     "rel": 27.2,
+     "excess": -19.8
+    }
+   ],
+   "new_max_raw": 109,
+   "new_max": 0
+  },
+  "f24": {
+   "n": 1,
+   "px": 47,
+   "max": 47,
+   "n_wt": 0,
+   "wt_px": 0,
+   "blobs": [
+    {
+     "area": 47,
+     "bbox": [
+      210,
+      438,
+      8,
+      10
+     ],
+     "top": "tails_mass",
+     "under": "pocket_under",
+     "thick": 4.6,
+     "rel": 20.1,
+     "excess": -15.5
+    }
+   ],
+   "new_max_raw": 47,
+   "new_max": 0
+  }
+ },
+ "new_max": 0,
+ "new_max_raw": 120,
+ "AC1m_r": true
+}

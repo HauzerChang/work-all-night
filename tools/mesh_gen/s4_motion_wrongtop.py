@@ -144,10 +144,11 @@ def evaluate(a):
     order = order_of(a.real)
     frames = sorted(os.path.basename(f)[:3] for f in glob.glob(os.path.join(a.real, 'f[0-9][0-9].png')))
     res = {}
-    ms = {}
+    ms = {}; Tc = {}
+    ref_order = order_of(a.ref[0]) if a.ref else []
     for pf in ['setup'] + frames:
         m, T = frame_flags(a.real, a.code, pf, order, a.thr)
-        ms[pf] = m
+        ms[pf] = m; Tc[pf] = {'best': T['best'], 'idx': T['idx']}
         bl = blobs(m, T, order, a.min_area)
         wt = [b for b in bl if b['excess'] > a.tol]
         res[pf] = {'n': len(bl), 'px': int(sum(b['area'] for b in bl)), 'max': bl[0]['area'] if bl else 0,
@@ -156,6 +157,21 @@ def evaluate(a):
         for pf in frames:
             mr, _ = frame_flags(a.ref[0], a.ref[1], pf, order, a.thr)
             new = ms[pf] & ~cv2.dilate(mr.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
+            n, lab, st, _ = cv2.connectedComponentsWithStats(new.astype(np.uint8), connectivity=8)
+            res[pf]['new_max_raw'] = int(st[1:, cv2.CC_STAT_AREA].max()) if n > 1 else 0
+            # chunk397:下層 L 是 REF 沒有的新件(新增底墊,例 pocket_under)→ 上層像素本身沒變、只是底下多了 V,
+            # 舊版會把「原本蓋在透明上的 H」算成新旗標(袖|裙|腿口袋底墊 Arm 58px,excess −1 位移帶)。這類不計;raw 保留。
+            newslots = [i for i, sl in enumerate(order) if sl not in ref_order]
+            if newslots:
+                new &= ~np.isin(Tc[pf]['best'], newslots)
+                # 新件自身 H 當 top、且 REF 同像素非不透明(α<250)= 補原本的洞,不是蓋住原可見內容
+                rf = cv2.imread(os.path.join(a.ref[0], f'{pf}.png'), -1)
+                if rf is not None and rf.ndim == 3 and rf.shape[2] == 4:
+                    new &= ~(np.isin(Tc[pf]['idx'], newslots) & (rf[:, :, 3] < 250))   # 250 = frame_flags 的不透明門檻(REF 邊緣 α 247–249 時新件 H 被當 top,顯示差 ≤2)
+                    # 顯示與 REF 同(α 與 RGB 差 ≤3)= 只是底下多了新件改變了 H/V 堆疊判讀,畫面沒變 → 不可能是視覺回歸(Tail_Swish f23 tails 邊 α247 1px)
+                    cu = cv2.imread(os.path.join(a.real, f'{pf}.png'), -1)
+                    if cu is not None and cu.shape == rf.shape:
+                        new &= ~(np.abs(cu.astype(np.int16) - rf.astype(np.int16)).max(2) <= 3)
             n, lab, st, _ = cv2.connectedComponentsWithStats(new.astype(np.uint8), connectivity=8)
             res[pf]['new_max'] = int(st[1:, cv2.CC_STAT_AREA].max()) if n > 1 else 0
     mx = max(res[f]['max'] for f in frames)
@@ -166,6 +182,7 @@ def evaluate(a):
          'worst': max(frames, key=lambda f: res[f]['max']), 'frames': res}
     if a.ref:
         r['new_max'] = max(res[f]['new_max'] for f in frames)
+        r['new_max_raw'] = max(res[f]['new_max_raw'] for f in frames)
         r['AC1m_r'] = r['new_max'] <= a.gate
     if a.png:
         w = r['worst']

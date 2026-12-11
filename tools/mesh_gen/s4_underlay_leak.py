@@ -5,7 +5,12 @@ python tools/mesh_gen/s4_underlay_leak.py <fr_dir> --part hair_under --order a,b
 import argparse, glob, json, os, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('d'); ap.add_argument('--part', required=True); ap.add_argument('--order', required=True)
 ap.add_argument('--k', type=int, default=15); ap.add_argument('--min', type=int, default=4); ap.add_argument('--ref', default=None)
-ap.add_argument('--tol', type=int, default=20); ap.add_argument('--json', default=None); ap.add_argument('--map', default=None); a = ap.parse_args()
+ap.add_argument('--tol', type=int, default=20); ap.add_argument('--json', default=None); ap.add_argument('--map', default=None)
+# chunk397:--interior-ok —— 底墊露出處若落在「其他件聯集的封閉內洞」(fill holes,不連到畫面外背景)內 = 補件內口袋,不算外漏(pocket_under:袖|裙|腿口袋 >15px 寬,close15 蓋不住)
+ap.add_argument('--interior-ok', action='store_true'); a = ap.parse_args()
+def fill_holes(m):
+    h, w = m.shape; ff = np.zeros((h + 2, w + 2), np.uint8); inv = (~m).astype(np.uint8)
+    cv2.floodFill(inv, ff, (0, 0), 0); return m | (inv > 0)
 order = a.order.split(','); above = order[order.index(a.part) + 1:]; K = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (a.k, a.k))
 def leak(d):
     out = []; maps = []
@@ -20,6 +25,7 @@ def leak(d):
             m = cv2.imread(q, -1)[:, :, 3] >= 128; O |= m
             if s in above: A |= m
         cl = cv2.morphologyEx(O.astype(np.uint8), cv2.MORPH_CLOSE, K) > 0
+        if a.interior_ok: cl = fill_holes(cl)
         L = U & ~A & ~cl; n, lab, st, _ = cv2.connectedComponentsWithStats(L.astype(np.uint8))
         keep = np.zeros_like(L)
         for k in range(1, n):
