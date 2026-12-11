@@ -1,0 +1,1549 @@
+{
+ "base": {
+  "skirt": {
+   "AC5w": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "weird_exp": 2
+    }
+   },
+   "AC5x_ring": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "mimic_exp": 35
+    }
+   },
+   "AC5p_knn": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "tiles": 9
+    }
+   },
+   "AC5o": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "max_group": 0,
+     "low": 0
+    }
+   },
+   "AC5L": {
+    "ok": true,
+    "judged": true,
+    "m": {}
+   },
+   "AC5b": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "max_group": 0,
+     "block_tiles": 0,
+     "tiles": 4
+    }
+   },
+   "AC5v_t8": {
+    "ok": null,
+    "err": "'slots'"
+   }
+  },
+  "choker": {
+   "AC5w": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "weird_exp": 0
+    }
+   },
+   "AC5x_ring": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "mimic_exp": 69
+    }
+   },
+   "AC5p_knn": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "tiles": 3
+    }
+   },
+   "AC5o": {
+    "ok": null,
+    "err": "[Errno 2] No such file or directory: '/tmp/tmpbo4nqfc_.json'"
+   },
+   "AC5L": {
+    "ok": true,
+    "judged": true,
+    "m": {}
+   },
+   "AC5b": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "max_group": 0,
+     "block_tiles": 0,
+     "tiles": 1
+    }
+   },
+   "AC5v_t8": {
+    "ok": null,
+    "err": "'slots'"
+   }
+  }
+ },
+ "cases": [
+  {
+   "slot": "skirt",
+   "blob": 153,
+   "bbox": [
+    205,
+    411,
+    8,
+    39
+   ],
+   "defect": "rim+10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 2
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 35
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 153,
+   "bbox": [
+    205,
+    411,
+    8,
+    39
+   ],
+   "defect": "rim-10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 2
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 35
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 153,
+   "bbox": [
+    205,
+    411,
+    8,
+    39
+   ],
+   "defect": "rim+20",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 2
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 35
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 153,
+   "bbox": [
+    205,
+    411,
+    8,
+    39
+   ],
+   "defect": "flat",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 2
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 35
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 153,
+   "bbox": [
+    205,
+    411,
+    8,
+    39
+   ],
+   "defect": "foreign",
+   "foreign": "sleeve_left",
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 2
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 35
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 153,
+   "bbox": [
+    205,
+    411,
+    8,
+    39
+   ],
+   "defect": "blur",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 2
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 35
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 119,
+   "bbox": [
+    239,
+    347,
+    23,
+    30
+   ],
+   "defect": "rim+10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 12
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 30
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 119,
+   "bbox": [
+    239,
+    347,
+    23,
+    30
+   ],
+   "defect": "rim-10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 28
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 119,
+   "bbox": [
+    239,
+    347,
+    23,
+    30
+   ],
+   "defect": "rim+20",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 26
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 31
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 119,
+   "bbox": [
+    239,
+    347,
+    23,
+    30
+   ],
+   "defect": "flat",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 28
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 119,
+   "bbox": [
+    239,
+    347,
+    23,
+    30
+   ],
+   "defect": "foreign",
+   "foreign": "sleeve_left",
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 24
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 1,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "skirt",
+   "blob": 119,
+   "bbox": [
+    239,
+    347,
+    23,
+    30
+   ],
+   "defect": "blur",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 33
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 9
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 4
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 136,
+   "bbox": [
+    245,
+    172,
+    37,
+    21
+   ],
+   "defect": "rim+10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 60
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmp2xzm_qpw.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 136,
+   "bbox": [
+    245,
+    172,
+    37,
+    21
+   ],
+   "defect": "rim-10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 61
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmpljv77btj.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 136,
+   "bbox": [
+    245,
+    172,
+    37,
+    21
+   ],
+   "defect": "rim+20",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 57
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmpicisw2rh.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 136,
+   "bbox": [
+    245,
+    172,
+    37,
+    21
+   ],
+   "defect": "flat",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 57
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmprme77v6c.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 136,
+   "bbox": [
+    245,
+    172,
+    37,
+    21
+   ],
+   "defect": "foreign",
+   "foreign": "sleeve_left",
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 57
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmpvhfy1qpz.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 136,
+   "bbox": [
+    245,
+    172,
+    37,
+    21
+   ],
+   "defect": "blur",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 60
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmphq60m15h.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 75,
+   "bbox": [
+    284,
+    182,
+    36,
+    12
+   ],
+   "defect": "rim+10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 67
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmpnrkkhejz.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 75,
+   "bbox": [
+    284,
+    182,
+    36,
+    12
+   ],
+   "defect": "rim-10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 67
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmpklsyqtp1.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 75,
+   "bbox": [
+    284,
+    182,
+    36,
+    12
+   ],
+   "defect": "rim+20",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 90
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmpvlrqsqzg.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 75,
+   "bbox": [
+    284,
+    182,
+    36,
+    12
+   ],
+   "defect": "flat",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 66
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmp3mr_ctbj.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 75,
+   "bbox": [
+    284,
+    182,
+    36,
+    12
+   ],
+   "defect": "foreign",
+   "foreign": "sleeve_left",
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 76
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmp5m2_n9qg.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "choker",
+   "blob": 75,
+   "bbox": [
+    284,
+    182,
+    36,
+    12
+   ],
+   "defect": "blur",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 66
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": null,
+     "err": "[Errno 2] No such file or directory: '/tmp/tmpe3_0dnk5.json'"
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  }
+ ],
+ "recall_any": {
+  "rim+10": 0.0,
+  "rim-10": 0.0,
+  "rim+20": 0.0,
+  "flat": 0.0,
+  "foreign": 0.0,
+  "blur": 0.0
+ },
+ "n": 24
+}

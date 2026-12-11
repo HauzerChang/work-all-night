@@ -1,0 +1,1607 @@
+{
+ "base": {
+  "tails_mass": {
+   "AC5w": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "weird_exp": 195
+    }
+   },
+   "AC5x_ring": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "mimic_exp": 500
+    }
+   },
+   "AC5p_knn": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "tiles": 322
+    }
+   },
+   "AC5o": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "max_group": 3,
+     "low": 8
+    }
+   },
+   "AC5L": {
+    "ok": true,
+    "judged": true,
+    "m": {}
+   },
+   "AC5b": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "max_group": 1,
+     "block_tiles": 3,
+     "tiles": 201
+    }
+   },
+   "AC5v_t8": {
+    "ok": null,
+    "err": "'slots'"
+   }
+  },
+  "leg_left": {
+   "AC5w": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "weird_exp": 0
+    }
+   },
+   "AC5x_ring": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "mimic_exp": 45
+    }
+   },
+   "AC5p_knn": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "tiles": 3
+    }
+   },
+   "AC5o": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "max_group": 0,
+     "low": 0
+    }
+   },
+   "AC5L": {
+    "ok": true,
+    "judged": true,
+    "m": {}
+   },
+   "AC5b": {
+    "ok": true,
+    "judged": true,
+    "m": {
+     "max_group": 0,
+     "block_tiles": 0,
+     "tiles": 1
+    }
+   },
+   "AC5v_t8": {
+    "ok": null,
+    "err": "'slots'"
+   }
+  }
+ },
+ "cases": [
+  {
+   "slot": "tails_mass",
+   "blob": 104,
+   "bbox": [
+    256,
+    312,
+    6,
+    40
+   ],
+   "defect": "rim+10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 195
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 8
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 4,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 104,
+   "bbox": [
+    256,
+    312,
+    6,
+    40
+   ],
+   "defect": "rim-10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 200
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 10
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 4,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 104,
+   "bbox": [
+    256,
+    312,
+    6,
+    40
+   ],
+   "defect": "rim+20",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 195
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 10
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 4,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 104,
+   "bbox": [
+    256,
+    312,
+    6,
+    40
+   ],
+   "defect": "flat",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 195
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 9
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 4,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 104,
+   "bbox": [
+    256,
+    312,
+    6,
+    40
+   ],
+   "defect": "foreign",
+   "foreign": "boot_right",
+   "caught": [
+    "AC5L"
+   ],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 195
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 9
+     }
+    },
+    "AC5L": {
+     "ok": false,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 4,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 104,
+   "bbox": [
+    256,
+    312,
+    6,
+    40
+   ],
+   "defect": "blur",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 195
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 8
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 3,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 93,
+   "bbox": [
+    199,
+    707,
+    20,
+    7
+   ],
+   "defect": "rim+10",
+   "foreign": null,
+   "caught": [
+    "AC5w"
+   ],
+   "gates": {
+    "AC5w": {
+     "ok": false,
+     "judged": true,
+     "m": {
+      "weird_exp": 268
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 8
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 3,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 93,
+   "bbox": [
+    199,
+    707,
+    20,
+    7
+   ],
+   "defect": "rim-10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 187
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 8
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 3,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 93,
+   "bbox": [
+    199,
+    707,
+    20,
+    7
+   ],
+   "defect": "rim+20",
+   "foreign": null,
+   "caught": [
+    "AC5w"
+   ],
+   "gates": {
+    "AC5w": {
+     "ok": false,
+     "judged": true,
+     "m": {
+      "weird_exp": 268
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 8
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 3,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 93,
+   "bbox": [
+    199,
+    707,
+    20,
+    7
+   ],
+   "defect": "flat",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 175
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 8
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 3,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 93,
+   "bbox": [
+    199,
+    707,
+    20,
+    7
+   ],
+   "defect": "foreign",
+   "foreign": "boot_right",
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 175
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 8
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 3,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "tails_mass",
+   "blob": 93,
+   "bbox": [
+    199,
+    707,
+    20,
+    7
+   ],
+   "defect": "blur",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 175
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 500
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 322
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 3,
+      "low": 8
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 3,
+      "tiles": 201
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 103,
+   "bbox": [
+    188,
+    502,
+    18,
+    35
+   ],
+   "defect": "rim+10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 7
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 103,
+   "bbox": [
+    188,
+    502,
+    18,
+    35
+   ],
+   "defect": "rim-10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 1
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 35
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 103,
+   "bbox": [
+    188,
+    502,
+    18,
+    35
+   ],
+   "defect": "rim+20",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 7
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 103,
+   "bbox": [
+    188,
+    502,
+    18,
+    35
+   ],
+   "defect": "flat",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 32
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 103,
+   "bbox": [
+    188,
+    502,
+    18,
+    35
+   ],
+   "defect": "foreign",
+   "foreign": "boot_right",
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 51
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 103,
+   "bbox": [
+    188,
+    502,
+    18,
+    35
+   ],
+   "defect": "blur",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 62
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 43,
+   "bbox": [
+    191,
+    480,
+    10,
+    7
+   ],
+   "defect": "rim+10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 45
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 1,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 43,
+   "bbox": [
+    191,
+    480,
+    10,
+    7
+   ],
+   "defect": "rim-10",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 45
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 43,
+   "bbox": [
+    191,
+    480,
+    10,
+    7
+   ],
+   "defect": "rim+20",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 45
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 1,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 43,
+   "bbox": [
+    191,
+    480,
+    10,
+    7
+   ],
+   "defect": "flat",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 45
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 43,
+   "bbox": [
+    191,
+    480,
+    10,
+    7
+   ],
+   "defect": "foreign",
+   "foreign": "boot_right",
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 45
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 1,
+      "block_tiles": 1,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  },
+  {
+   "slot": "leg_left",
+   "blob": 43,
+   "bbox": [
+    191,
+    480,
+    10,
+    7
+   ],
+   "defect": "blur",
+   "foreign": null,
+   "caught": [],
+   "gates": {
+    "AC5w": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "weird_exp": 0
+     }
+    },
+    "AC5x_ring": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "mimic_exp": 45
+     }
+    },
+    "AC5p_knn": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "tiles": 3
+     }
+    },
+    "AC5o": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "low": 0
+     }
+    },
+    "AC5L": {
+     "ok": true,
+     "judged": true,
+     "m": {}
+    },
+    "AC5b": {
+     "ok": true,
+     "judged": true,
+     "m": {
+      "max_group": 0,
+      "block_tiles": 0,
+      "tiles": 1
+     }
+    },
+    "AC5v_t8": {
+     "ok": null,
+     "err": "'slots'"
+    }
+   }
+  }
+ ],
+ "recall_any": {
+  "rim+10": 0.25,
+  "rim-10": 0.0,
+  "rim+20": 0.25,
+  "flat": 0.0,
+  "foreign": 0.25,
+  "blur": 0.0
+ },
+ "n": 24
+}

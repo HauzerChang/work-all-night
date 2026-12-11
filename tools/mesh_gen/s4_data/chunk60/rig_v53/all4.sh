@@ -38,3 +38,7 @@ python tools/mesh_gen/s4_exposure_census.py $LY assets/jiuwei_yanlian_char_crop.
 #   s4_gap_band_noref_audit 遮蔽掃描:舊召回 keep∞/12 0.97 → keep6 0.29 → keep0 0.20;wide(tier1 = P V 6–64px)召回 0.94(環隙 24/40);
 #   tier2(P alpha 含 H)只報告不判閘(H 由周邊補 → 被 C 污染;端到端 earrings 全換髮色 vote 0.617 抓不到)。
 python tools/mesh_gen/s4_gap_band.py $LY $W/$T/Arm_Sway/spine/jiuwei.json --fallback wide --json $E/ac12v_wide.json > $W.$T.ac12v_wide.log 2>&1; python -c "import json;r=json.load(open('$E/ac12v_wide.json'));print('AC12v_wide',r['AC12v'],r['worst'],r['worst_area'],r['n_tier'],r['n_noref_bands'],len(r['t2_report']))"
+# chunk395 (x):AC5s_delta —— 小曝光 tile(<60px,v53 6235px)tile 型閘全不判;端到端注入覆蓋矩陣(s4_untiled_inject)rim±10/flat/blur 在 hair/skirt/choker/leg 細條上 0 閘抓到。
+#   s4_strip_gate:每個 untiled 連通塊 vs 單側鄰 V 帶的 dL/dab/hf,形狀匹配 null 標準化成 z;絕對判 null 失準(偽塊 FP 2–4%、真塊 ~40% 旗標且目視多天然)→ 只報告;
+#   判閘 = 相對 v53 基線(audit_x/ac5s_baseline_v53.json)的回歸:z 增 ≥0.5 且新 z ≥0.75,或 hf 降 ≥0.5。校準 away20 0.94、chroma 0.84、rim±20 0.64–0.71、blur 0.68、flat 0.13(細條紋理無定義);合法 rim±3 ≤0.06、noise 0。
+python tools/mesh_gen/s4_strip_gate.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --baseline tools/mesh_gen/s4_data/chunk60/rig_v53/audit_x/ac5s_baseline_v53.json --json $E/ac5s.json > $W.$T.ac5s.log 2>&1; python -c "import json;r=json.load(open('$E/ac5s.json'));print('AC5s',r['AC5s'],r['worst'],r['worst_blob'],r['n_judged'],r['n_flag_abs'],r['sum_noref_px'])"
