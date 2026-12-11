@@ -1,0 +1,59 @@
+{
+ "n_blobs": 3,
+ "n_wrong_top": 0,
+ "AC1b": true,
+ "gate": 0,
+ "thr": 30,
+ "min_area": 20,
+ "blob_px": 116,
+ "blobs": [
+  {
+   "bbox": [
+    218,
+    389,
+    12,
+    25
+   ],
+   "area": 76,
+   "mean_d": 48.9,
+   "cx": 222,
+   "cy": 399,
+   "top_slot": "sleeve_left",
+   "top_frac": 0.97,
+   "fixable_frac": 0.0,
+   "kind": "no_under"
+  },
+  {
+   "bbox": [
+    99,
+    421,
+    9,
+    4
+   ],
+   "area": 20,
+   "mean_d": 44.9,
+   "cx": 103,
+   "cy": 422,
+   "top_slot": "tails_mass",
+   "top_frac": 1.0,
+   "fixable_frac": 0.0,
+   "kind": "no_under"
+  },
+  {
+   "bbox": [
+    205,
+    450,
+    4,
+    16
+   ],
+   "area": 20,
+   "mean_d": 39.9,
+   "cx": 205,
+   "cy": 456,
+   "top_slot": "tails_mass",
+   "top_frac": 1.0,
+   "fixable_frac": 0.0,
+   "kind": "no_under"
+  }
+ ]
+}

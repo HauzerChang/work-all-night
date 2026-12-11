@@ -7,6 +7,10 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 392(2026-12-11)**:排程觸發,bridge 第三輪未到 → (t) 同帶參照盲區稽核 → **rig_v53**(cfg 同 v52,換 layers)。AC5p 每 tile 只用 ΔLab≤15 同色 V(≥60)當參照,不足就靜默略過 = **第 5 次同型 miscalibration**:合成平塊色偏掃描舊召回 δ30 0.33、δ60 0(非單調),且 v52 真資料 tails_mass **87/322 tile noref**(主因同色參照數不足,非色偏)。新 `--fallback knn`(ring 內色距最近 60 V;k 不變)召回全 1.0、天然 FP ≤0.037(`all` 不限色版 FP 0.37 = 負結果)→ 揭露袖下右緣真平塊 795px → `s4_hf_inject --split 24 --radius 260` 修 → **227 項 0 回歸**、setup 逐位元同。見 `log/s4-2026-12-11-392.md`、`rig_v53/README.md`、`knowledge/s4-ref-skip-audit.md`。
+> **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → 同 chunk 352 流程(cfg 基底 **`rig_v53/cfg_final.json`**;用 **`rig_v53/run.sh` + `rig_v53/all4.sh`**(現含 AC5p_knn));改版後必跑閘表 + AC1m(`rig_v42/ac1m.sh`);任何增強類修補後必跑 AC5L/AC5b;
+> (2) 否則:**(u)** 新:AC5w / AC5x 的 ring 參照同型稽核(AC5w ring 內 V 為空時 999 → 會 FP 而非盲,但 pad 外遠端 H 呢?掃 ring pad 與 H 深度看召回單調性);**(q)** LIC 筆觸風格閘(只在有判據時);**(a)** 袖|裙|腿動態口袋 ~(213,454);**(c)** 暗口袋 / no_under 錯色塊;**(d)** Swish f17–f23 髮|尾黑楔 cluster B;**(v)** hf_inject dLab 50+ 格的紋理方向逐格驗(AC5o 局部)。一鍵:`rig_v53/all4.sh final <rt> /tmp/w53 /tmp/none`(**事後 `git checkout -- tools/mesh_gen/s4_data/chunk60/rig_v53/eval`**)→ cp 當 REF。
+
 > **chunk 391(2026-12-10)**:排程觸發,bridge 第三輪未到 → (s) AC5v 推廣到暗色小件。rig 不換版(**final 仍 = rig_v52**)。發現**第 4 種評估器 miscalibration**:暗件(boot_right)紗罩把 L 推出同帶參照 → tile 被靜默略過,校準召回 t0.1 1.0 / t≥0.2 0.0 → 新 **c4 L-lift**(群內 L>V p99+3 且無參照比例 >0.25 → veil),召回全 1.0。新 **AC5v_t8**(T8、群 ≥5 tile;m3 把天然平滑皮膚/布邊判 veil = 負結果)加到 `rig_v52/all4.sh` 末行;boot 端到端注入 T16 盲、T8 抓到(AC5w 也抓 → 冗餘獨立)。gate table **226 項 0 回歸**。見 `log/s4-2026-12-10-391.md`。
 > **下一步(排程)**:(1) 若出現 `chunk60/filled_round3/` → 同 chunk 352 流程(cfg 基底 **`rig_v52/cfg_final.json`**;用 **`rig_v52/run.sh` + `rig_v52/all4.sh`**(現含 AC5v_t8));改版後必跑閘表;任何增強類修補後必跑 AC5L/AC5b;
 > (2) 否則:**(q)** LIC 筆觸風格閘(只在有判據時);**(a)** 袖|裙|腿動態口袋 ~(213,454);**(c)** 暗口袋 / no_under 錯色塊;**(d)** Swish f17–f23 髮|尾黑楔 cluster B;**(t)** 新:其他「同帶參照」類閘(AC5p ring 同色 V、AC5o 同件 V p5 等)稽核是否有同樣「出帶 → 靜默略過」盲區(掃強擾動看召回是否單調)。一鍵:`rig_v52/all4.sh final <rt> /tmp/w52 /tmp/none`(**事後 `git checkout -- tools/mesh_gen/s4_data/chunk60/rig_v52/eval`**)→ cp 當 REF。

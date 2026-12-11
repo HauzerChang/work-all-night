@@ -1,0 +1,11 @@
+{
+ "slot": "tails_mass",
+ "k": 1.224,
+ "r_sd_before": 0.887,
+ "r_sd_after": 0.999,
+ "target": 1.0,
+ "sigma": 2.0,
+ "feather": 6,
+ "px_mask": 16127,
+ "px_changed": 16127
+}

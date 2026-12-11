@@ -22,6 +22,7 @@ def main():
     ap.add_argument('--exp-cache', required=True); ap.add_argument('--work', default='')
     ap.add_argument('--sigma', type=float, default=2.5); ap.add_argument('--radius', type=int, default=140)
     ap.add_argument('--grow', type=int, default=4); ap.add_argument('--feather', type=int, default=3); ap.add_argument('--gain', type=float, default=1.0); ap.add_argument("--ew", type=float, default=8.0, help="來源紋理不足懲罰權重")
+    ap.add_argument('--split', type=int, default=0, help='chunk392:>0 時把 > split² 像素的塊切成 split×split 格各自搜尋(大塊整體放不進 V → src null)')
     a = ap.parse_args()
     man = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = next(p for p in man['parts'] if p['id'] == a.slot)
     A = argparse.Namespace(layers=a.layers, work=a.work, anims=['Idle', 'Head_Tilt', 'Arm_Sway', 'Tail_Swish'], exp_cache=a.exp_cache)
@@ -32,6 +33,13 @@ def main():
     tgt = cv2.imread(a.mask, 0) > 0
     tgt = (cv2.dilate(tgt.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * a.grow + 1,) * 2)) > 0) & hid & al
     n, lb = cv2.connectedComponents(tgt.astype(np.uint8), connectivity=8)
+    if a.split > 0:  # 大塊依格切開,重新編號
+        g = (np.arange(H)[:, None] // a.split) * 1000 + (np.arange(W)[None, :] // a.split); lb2 = np.zeros_like(lb); k = 0
+        for c in range(1, n):
+            m = lb == c
+            if m.sum() <= a.split * a.split: k += 1; lb2[m] = k; continue
+            for gv in np.unique(g[m]): k += 1; lb2[m & (g == gv)] = k
+        lb, n = lb2, k + 1
     out = bgr.copy(); Eref = float(np.median(E[V])); log = []
     for c in range(1, n):
         ys, xs = np.nonzero(lb == c)

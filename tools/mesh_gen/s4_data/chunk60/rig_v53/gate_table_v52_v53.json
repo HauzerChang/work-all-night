@@ -1,0 +1,47 @@
+{
+ "n_A": 226,
+ "n_B": 227,
+ "per_anim_B": {
+  "All": 11,
+  "Arm_Sway": 54,
+  "Head_Tilt": 54,
+  "Idle": 54,
+  "Tail_Swish": 54
+ },
+ "regress": [],
+ "improve": [],
+ "new_in_B": [
+  [
+   "All/ac5p_knn.AC5p",
+   true
+  ]
+ ],
+ "missing_in_B": [],
+ "fail_B": [
+  "Arm_Sway/ac3p.AC3s",
+  "Arm_Sway/ac5f.AC5f",
+  "Arm_Sway/census_raw.AC11c",
+  "Arm_Sway/holes.AC9r",
+  "Arm_Sway/report.AC.AC3_holes",
+  "Arm_Sway/report.AC.AC3s_seams",
+  "Head_Tilt/ac3p.AC3s",
+  "Head_Tilt/ac5f.AC5f",
+  "Head_Tilt/census_raw.AC11c",
+  "Head_Tilt/holes.AC9r",
+  "Head_Tilt/report.AC.AC3_holes",
+  "Head_Tilt/report.AC.AC3s_seams",
+  "Idle/ac3p.AC3s",
+  "Idle/ac5f.AC5f",
+  "Idle/census_raw.AC11c",
+  "Idle/holes.AC9r",
+  "Idle/report.AC.AC3_holes",
+  "Idle/report.AC.AC3s_seams",
+  "Tail_Swish/ac3p.AC3p",
+  "Tail_Swish/ac3p.AC3s",
+  "Tail_Swish/ac5f.AC5f",
+  "Tail_Swish/census_raw.AC11c",
+  "Tail_Swish/holes.AC9r",
+  "Tail_Swish/report.AC.AC3_holes",
+  "Tail_Swish/report.AC.AC3s_seams"
+ ]
+}
