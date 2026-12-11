@@ -6,6 +6,14 @@
  "n_bands": 16,
  "n_like_C": 0,
  "pairs": {},
+ "t2_report": [],
+ "n_tier": [
+  16,
+  0,
+  0
+ ],
+ "n_noref_bands": 2,
+ "noref_area": 356,
  "bands": [
   {
    "C": "boot_left",
@@ -19,7 +27,9 @@
    ],
    "voteC": 0.459,
    "n_ref": 355,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "leg_left",
@@ -33,7 +43,9 @@
    ],
    "voteC": 0.495,
    "n_ref": 307,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "leg_left",
@@ -47,7 +59,9 @@
    ],
    "voteC": 0.553,
    "n_ref": 286,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "sash_train",
@@ -61,7 +75,9 @@
    ],
    "voteC": 0.018,
    "n_ref": 400,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "sash_train",
@@ -75,7 +91,24 @@
    ],
    "voteC": 0.422,
    "n_ref": 400,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "skirt",
+   "P": "tails_mass",
+   "area": 110,
+   "bbox": [
+    233,
+    357,
+    265,
+    383
+   ],
+   "voteC": null,
+   "n_ref": 0,
+   "like_C": false,
+   "noref": true
   },
   {
    "C": "hand_left",
@@ -89,7 +122,9 @@
    ],
    "voteC": 0.016,
    "n_ref": 400,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "sleeve_left",
@@ -103,7 +138,9 @@
    ],
    "voteC": 0.62,
    "n_ref": 200,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "sleeve_left",
@@ -117,7 +154,9 @@
    ],
    "voteC": 0.585,
    "n_ref": 400,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "sleeve_left",
@@ -131,7 +170,9 @@
    ],
    "voteC": 0.467,
    "n_ref": 400,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "sleeve_left",
@@ -145,7 +186,9 @@
    ],
    "voteC": 0.539,
    "n_ref": 400,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "earrings",
@@ -159,7 +202,9 @@
    ],
    "voteC": 0.587,
    "n_ref": 51,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "hair_main",
@@ -173,7 +218,9 @@
    ],
    "voteC": 0.246,
    "n_ref": 367,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "hair_main",
@@ -187,7 +234,9 @@
    ],
    "voteC": 0.524,
    "n_ref": 198,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "hair_main",
@@ -201,7 +250,9 @@
    ],
    "voteC": 0.202,
    "n_ref": 400,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   },
   {
    "C": "hair_main",
@@ -215,7 +266,24 @@
    ],
    "voteC": 0.293,
    "n_ref": 346,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "hair_front_right",
+   "P": "earrings",
+   "area": 246,
+   "bbox": [
+    319,
+    148,
+    326,
+    188
+   ],
+   "voteC": null,
+   "n_ref": 0,
+   "like_C": false,
+   "noref": true
   },
   {
    "C": "head",
@@ -229,7 +297,9 @@
    ],
    "voteC": 0.18,
    "n_ref": 223,
-   "like_C": false
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
   }
  ]
 }

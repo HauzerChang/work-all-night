@@ -7,6 +7,13 @@
  "sum_block_tiles": 3,
  "sum_step_exp": 52,
  "sum_step_exp_w": 632,
+ "sum_untiled_exp": 6235,
+ "skipped_parts": {
+  "earrings": {
+   "V": 246,
+   "exposed": 173
+  }
+ },
  "slots": {
   "fox_ears": {
    "nk": 4,
@@ -21,6 +28,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 70,
+   "untiled_tiles": 3,
+   "nat_tiles": 16,
+   "nk_fallback": false,
    "dens_V": 0.0,
    "dens_H": 0.0,
    "ok": true
@@ -38,6 +49,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 319,
+   "untiled_tiles": 15,
+   "nat_tiles": 14,
+   "nk_fallback": false,
    "dens_V": 0.0013,
    "dens_H": 0.0,
    "ok": true
@@ -55,6 +70,10 @@
    "step_exp": 1,
    "step_exp_w": 31,
    "block_w": 0,
+   "untiled_exp": 343,
+   "untiled_tiles": 14,
+   "nat_tiles": 16,
+   "nk_fallback": false,
    "dens_V": 0.0007,
    "dens_H": 0.0024,
    "ok": true
@@ -72,6 +91,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 426,
+   "untiled_tiles": 25,
+   "nat_tiles": 131,
+   "nk_fallback": false,
    "dens_V": 0.0041,
    "dens_H": 0.0,
    "ok": true
@@ -89,6 +112,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 339,
+   "untiled_tiles": 12,
+   "nat_tiles": 9,
+   "nk_fallback": true,
    "dens_V": 0.0,
    "dens_H": 0.0,
    "ok": true
@@ -106,6 +133,10 @@
    "step_exp": 4,
    "step_exp_w": 67,
    "block_w": 0,
+   "untiled_exp": 313,
+   "untiled_tiles": 18,
+   "nat_tiles": 108,
+   "nk_fallback": false,
    "dens_V": 0.0012,
    "dens_H": 0.009,
    "ok": true
@@ -123,6 +154,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 228,
+   "untiled_tiles": 11,
+   "nat_tiles": 12,
+   "nk_fallback": false,
    "dens_V": 0.0017,
    "dens_H": 0.0,
    "ok": true
@@ -140,6 +175,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 24,
+   "untiled_tiles": 2,
+   "nat_tiles": 9,
+   "nk_fallback": true,
    "dens_V": 0.0037,
    "dens_H": 0.0,
    "ok": true
@@ -157,6 +196,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 428,
+   "untiled_tiles": 20,
+   "nat_tiles": 68,
+   "nk_fallback": false,
    "dens_V": 0.0018,
    "dens_H": 0.0,
    "ok": true
@@ -174,6 +217,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 87,
+   "untiled_tiles": 4,
+   "nat_tiles": 118,
+   "nk_fallback": false,
    "dens_V": 0.0025,
    "dens_H": 0.0,
    "ok": true
@@ -191,6 +238,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 282,
+   "untiled_tiles": 20,
+   "nat_tiles": 20,
+   "nk_fallback": false,
    "dens_V": 0.0017,
    "dens_H": 0.0,
    "ok": true
@@ -208,6 +259,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 211,
+   "untiled_tiles": 14,
+   "nat_tiles": 11,
+   "nk_fallback": false,
    "dens_V": 0.0049,
    "dens_H": 0.0,
    "ok": true
@@ -225,6 +280,10 @@
    "step_exp": 0,
    "step_exp_w": 0,
    "block_w": 0,
+   "untiled_exp": 331,
+   "untiled_tiles": 19,
+   "nat_tiles": 76,
+   "nk_fallback": false,
    "dens_V": 0.0017,
    "dens_H": 0.0,
    "ok": true
@@ -242,6 +301,10 @@
    "step_exp": 3,
    "step_exp_w": 67,
    "block_w": 0,
+   "untiled_exp": 896,
+   "untiled_tiles": 29,
+   "nat_tiles": 43,
+   "nk_fallback": false,
    "dens_V": 0.0014,
    "dens_H": 0.0006,
    "ok": true
@@ -264,6 +327,10 @@
    "step_exp": 44,
    "step_exp_w": 467,
    "block_w": 7562,
+   "untiled_exp": 1938,
+   "untiled_tiles": 80,
+   "nat_tiles": 263,
+   "nk_fallback": false,
    "dens_V": 0.0009,
    "dens_H": 0.0012,
    "ok": true

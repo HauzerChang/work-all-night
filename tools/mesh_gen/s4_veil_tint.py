@@ -58,6 +58,17 @@ def lift_frac(F, vt, idx, Fq=None, margin=3.0):
     return n / max(len(idx), 1)
 
 
+def noref_count(F, vt, idx, Fq=None, margin=3.0):
+    """chunk394 (w):群內 |ΔL|≤8 找不到 ≥8 個 V 參照的 tile 數(rel() 靜默丟棄);分 lifted(>V p99+margin,c4 lift 接手)/ unlifted(盲)。"""
+    L = F[0]; Lq = (Fq if Fq is not None else F)[0]; thr = np.percentile(L[vt], 99) + margin; nl = nu = 0
+    for i, j in idx:
+        m = vt & (np.abs(L - Lq[i, j]) <= 8); m[i, j] = False
+        if m.sum() < 8:
+            if Lq[i, j] > thr: nl += 1
+            else: nu += 1
+    return nl, nu
+
+
 def grp_stats(r):
     return (float(np.median(r[:, 0])), float(np.median(r[:, 1]))) if len(r) else (None, None)
 
@@ -73,7 +84,7 @@ def main():
     man = json.load(open(os.path.join(a.layers, 'manifest.json')))
     slots = a.slots.split(',') if a.slots else [p['id'] for p in man['parts'] if not p['id'].startswith('hair_under')]
     A_ = argparse.Namespace(layers=a.layers, work=a.work, anims=a.anims, exp_cache=a.exp_cache)
-    tmp = tempfile.mkdtemp(); res = {}; ok_all = True
+    tmp = tempfile.mkdtemp(); res = {}; ok_all = True; skipped = {}
     for p in man['parts']:
         sid = p['id']
         if sid not in slots or sid in a.sheer.split(','):
@@ -86,6 +97,8 @@ def main():
         groups = {'sheer': ht & (fr(sh) >= 0.5)}; groups['other'] = ht & ~groups['sheer']
         vidx = list(zip(*np.nonzero(vt)))
         if len(vidx) < 20:
+            nh = int(ht.sum())
+            if nh: skipped[sid] = {'v_tiles': len(vidx), 'h_tiles': nh}   # chunk394 (w):V 太少整件不判
             continue
         rv = rel(F, vt, vidx)
         rng = np.random.default_rng(zlib.crc32(sid.encode()))
@@ -94,6 +107,7 @@ def main():
             gidx = list(zip(*np.nonzero(gm))); n = len(gidx)
             if n < a.min_tiles:
                 out[gname] = {'tiles': n, 'judged': False}; continue
+            nl_, nu_ = noref_count(F, vt, gidx)
             k = min(n, len(rv))
             # 天然 null = V 內「空間相鄰」k 個 tile 的群(H 群本身也空間相鄰;隨機抽樣忽略空間相關 → p5 過緊,c1 誤判 FP 0.25–0.35)
             VA = np.array(vidx); boot = []
@@ -105,7 +119,8 @@ def main():
             veil_sd = v_sd is not None and v_sd < p5[0] and (not a.with_chroma or v_ch < p5[1])
             veil = veil_sd or lf > a.lift_max
             out[gname] = {'tiles': n, 'judged': True, 'r_sd': None if v_sd is None else round(v_sd, 3), 'd_ch': None if v_ch is None else round(v_ch, 2),
-                          'p5_r_sd': round(float(p5[0]), 3), 'p5_d_ch': round(float(p5[1]), 2), 'lift': round(lf, 3), 'veil_sd': bool(veil_sd), 'veil': bool(veil)}
+                          'p5_r_sd': round(float(p5[0]), 3), 'p5_d_ch': round(float(p5[1]), 2), 'lift': round(lf, 3), 'veil_sd': bool(veil_sd), 'veil': bool(veil),
+                          'noref_lifted': nl_, 'noref_unlifted': nu_}
             ok_all &= not veil
             if a.calib:
                 rec = {}
@@ -132,7 +147,11 @@ def main():
             if q.get('judged') and q['r_sd'] is not None and (worst is None or q['r_sd'] - q['p5_r_sd'] < worst[2]):
                 worst = (sid, g, q['r_sd'] - q['p5_r_sd'])
     summ = {'tile': T, 'AC5v': bool(ok_all), 'worst': worst[0] if worst else None, 'worst_group': worst[1] if worst else None,
-            'worst_margin_sd': round(worst[2], 3) if worst else None, 'parts': res}
+            'worst_margin_sd': round(worst[2], 3) if worst else None,
+            'sum_noref_unlifted': sum(o[g].get('noref_unlifted', 0) for o in res.values() for g in ('sheer', 'other') if g in o),
+            'sum_noref_lifted': sum(o[g].get('noref_lifted', 0) for o in res.values() for g in ('sheer', 'other') if g in o),
+            'unjudged_h_tiles': sum(o[g]['tiles'] for o in res.values() for g in ('sheer', 'other') if g in o and not o[g]['judged']),
+            'skipped_parts': skipped, 'parts': res}
     print(json.dumps({k: v for k, v in summ.items() if k != 'parts'}))
     for sid, o in res.items():
         print(sid, json.dumps(o, ensure_ascii=False))

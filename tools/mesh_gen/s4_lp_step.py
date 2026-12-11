@@ -99,18 +99,22 @@ def main():
     man = json.load(open(os.path.join(a.layers, 'manifest.json')))
     slots = a.slots.split(',') if a.slots else [p['id'] for p in man['parts'] if not p['id'].startswith('hair_under')]
     A_ = argparse.Namespace(layers=a.layers, work=a.work, anims=a.anims, exp_cache=a.exp_cache)
-    tmp = tempfile.mkdtemp(); res = {}; cal = {}; vis = None
+    tmp = tempfile.mkdtemp(); res = {}; cal = {}; vis = None; skipped = {}
     for p in man['parts']:
         sid = p['id']
         if sid not in slots: continue
         C, _, hid, V, cnt = wf.slot_data(A_, p, None, tmp); ex = cnt > 0
-        if V.sum() < 300 or not ex.any(): continue
+        if V.sum() < 300 or not ex.any():
+            if ex.any(): skipped[sid] = {'V': int(V.sum()), 'exposed': int(ex.sum())}   # chunk394 (w)
+            continue
         bgr = np.ascontiguousarray(C[:, :, :3]); al = C[:, :, 3] >= 128
         S = steps(bgr, al, a.t, a.r, a.run)
         if vis is None: vis = np.zeros(bgr.shape, np.uint8)
         nat = np.array(list(tile_counts(V, S, T).values()) or [0])
         nk = max(a.nmin, int(np.ceil(np.percentile(nat, a.kpct)))) if len(nat) >= 10 else max(a.nmin, 8)
         th = tile_counts(ex, S, T); blk = {k for k, v in th.items() if v >= nk}
+        ty, tx = np.nonzero(ex); tid_, tcnt_ = np.unique((ty // T) * 10000 + (tx // T), return_counts=True)   # chunk394 (w):曝光 <minpx 的 tile 不判
+        und_ = np.array([(int(t // 10000), int(t % 10000)) not in th for t in tid_], bool); tk = int(und_.sum()); untiled = int(tcnt_[und_].sum())
         # 相連 block tile 群(8 連通 tile 網格)
         best, seen = 0, set(); bestset = []
         for k0 in blk:
@@ -131,6 +135,7 @@ def main():
                     'block_tiles': len(blk), 'rate': round(rate, 3), 'max_group': best,
                     'group_bbox': [min(x for _, x in bestset) * T, min(y for y, _ in bestset) * T, (max(x for _, x in bestset) + 1) * T, (max(y for y, _ in bestset) + 1) * T] if bestset else None,
                     'step_exp': int(sh.sum()), 'step_exp_w': int(cnt[sh].sum()), 'block_w': int(cnt[bm].sum()),
+                    'untiled_exp': untiled, 'untiled_tiles': tk, 'nat_tiles': int(len(nat)), 'nk_fallback': bool(len(nat) < 10),
                     'dens_V': round(float(S[V].mean()), 4), 'dens_H': round(float(sh.sum() / max(ex.sum(), 1)), 4)}
         res[sid]['ok'] = best <= a.gate and (len(th) < 10 or rate <= a.rate_k * (100 - a.kpct) / 100)
         if a.calib:
@@ -171,7 +176,8 @@ def main():
     worst = max(res, key=lambda s: (res[s]['max_group'], res[s]['rate']))
     out = {a.key: all(r['ok'] for r in res.values()), 'gate': a.gate, 'rate_gate': a.rate_k * (100 - a.kpct) / 100, 'worst': worst,
            'worst_group': res[worst]['max_group'], 'sum_block_tiles': sum(r['block_tiles'] for r in res.values()),
-           'sum_step_exp': sum(r['step_exp'] for r in res.values()), 'sum_step_exp_w': sum(r['step_exp_w'] for r in res.values()), 'slots': res}
+           'sum_step_exp': sum(r['step_exp'] for r in res.values()), 'sum_step_exp_w': sum(r['step_exp_w'] for r in res.values()),
+           'sum_untiled_exp': sum(r['untiled_exp'] for r in res.values()), 'skipped_parts': skipped, 'slots': res}
     if cal: out['calib'] = cal
     if a.json: json.dump(out, open(a.json, 'w'), indent=1)
     if a.png and vis is not None: cv2.imwrite(a.png, vis)

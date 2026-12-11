@@ -34,3 +34,7 @@ python tools/mesh_gen/s4_flat_patch.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --f
 # chunk393 (u):AC5x_ring —— AC5x 高斯參照權重不足(離 V >~50px 深 H,v53 tails_mass 12880 曝光 px)舊版靜默略過,AC5w 又把像原圖(d_cov<12)的交給 AC5x → 深處「異色蓋件拷貝」兩閘皆盲。
 #   s4_mimic_depth_audit 機制掃描(層+原圖同換異色):舊召回 tails 深度 0-16 0.94 → 16-32 0.69 → ≥32 全 0;ring 退路(色距最近 ring V)全深度 1.0;天然 FP(V 盤 r40/60 留一,蓋件=本件色最壞)blob>40 1/112、px ≤0.5%。
 python tools/mesh_gen/s4_exposure_census.py $LY assets/jiuwei_yanlian_char_crop.png $W/$T --fallback ring --json $E/ac5x_ring.json > $W.$T.ac5x_ring.log 2>&1; python -c "import json;r=json.load(open('$E/ac5x_ring.json'));print('AC5x_ring',r['AC5x'],r['worst'],r['worst_blob'],r['sum_mimic_exp'],r['sum_noref_exp'])"
+# chunk394 (w):AC12v_wide —— AC12v colour_test 參照不足(P 帶外 6–24px V <20)舊版靜默丟帶(v53 skirt|tails 110px、hfr|earrings 246px)。
+#   s4_gap_band_noref_audit 遮蔽掃描:舊召回 keep∞/12 0.97 → keep6 0.29 → keep0 0.20;wide(tier1 = P V 6–64px)召回 0.94(環隙 24/40);
+#   tier2(P alpha 含 H)只報告不判閘(H 由周邊補 → 被 C 污染;端到端 earrings 全換髮色 vote 0.617 抓不到)。
+python tools/mesh_gen/s4_gap_band.py $LY $W/$T/Arm_Sway/spine/jiuwei.json --fallback wide --json $E/ac12v_wide.json > $W.$T.ac12v_wide.log 2>&1; python -c "import json;r=json.load(open('$E/ac12v_wide.json'));print('AC12v_wide',r['AC12v'],r['worst'],r['worst_area'],r['n_tier'],r['n_noref_bands'],len(r['t2_report']))"
