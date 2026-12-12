@@ -1,0 +1,38 @@
+{
+ "slot": "hair_under",
+ "E_px": 1011,
+ "forbid_removed": 0,
+ "F_px": 0,
+ "per_anim": {
+  "Tail_Swish": {
+   "gap_px": 1718,
+   "mapped": 1718,
+   "new": 628,
+   "setup_visible_rej": 13,
+   "protect_px": 0
+  }
+ },
+ "args": {
+  "layers": "tools/mesh_gen/s4_data/chunk60/rig_v55/layers_final",
+  "out": "/tmp/L56b",
+  "slot": "hair_under",
+  "work": "/tmp/w55/final",
+  "anims": "Tail_Swish",
+  "src": "assets/jiuwei_yanlian_char_crop.png",
+  "bbox": "62,300,150,365",
+  "maxd": 100.0,
+  "k": 4,
+  "lmin": 13,
+  "grow": 1,
+  "cover": 250,
+  "mask_out": "tools/mesh_gen/s4_data/chunk60/rig_v56/extend_mask.png",
+  "setup_anim": "Idle",
+  "cover_prefix": "f00",
+  "protect": "",
+  "protect_grow": 2,
+  "pad": "0,0,80,110",
+  "seam_close": 15,
+  "close_excl_self": true,
+  "min_dbg": 14.0
+ }
+}

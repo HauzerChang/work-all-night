@@ -1,0 +1,53 @@
+{
+ "name": "pocket_under",
+ "seeds": [
+  {
+   "bbox": [
+    211,
+    445,
+    12,
+    23
+   ],
+   "px": 128,
+   "srcL_med": 45.5,
+   "seed": true
+  },
+  {
+   "bbox": [
+    237,
+    493,
+    16,
+    3
+   ],
+   "px": 23,
+   "srcL_med": 38.0,
+   "seed": true
+  }
+ ],
+ "R_px": 151,
+ "U_px": 1151,
+ "frames": 88,
+ "M_px": 1404,
+ "offset": [
+  201,
+  415
+ ],
+ "size": [
+  59,
+  85
+ ],
+ "args": {
+  "layers": "tools/mesh_gen/s4_data/chunk60/rig_v53/layers_final",
+  "out": "tools/mesh_gen/s4_data/chunk60/rig_v54/layers_final",
+  "src": "assets/jiuwei_yanlian_char_crop.png",
+  "setup": "/tmp/w53/final/Idle/fr/f00.png",
+  "frames": "/tmp/w53/final/Idle/fr,/tmp/w53/final/Head_Tilt/fr,/tmp/w53/final/Arm_Sway/fr,/tmp/w53/final/Tail_Swish/fr",
+  "bbox": "185,400,260,500",
+  "name": "pocket_under",
+  "dist": 30.0,
+  "lmin": 13,
+  "dil": 2,
+  "min_seed": 20,
+  "mask_out": "tools/mesh_gen/s4_data/chunk60/rig_v54/pocket_mask.png"
+ }
+}

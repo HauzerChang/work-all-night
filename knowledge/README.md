@@ -676,3 +676,4 @@
 - `s4-strip-mirror-null.md` —— (chunk396) AC5s 絕對判 null 改良負結果:鏡像殼/配對差/輪廓緣段 null 真塊旗標率最好 0.25 vs FP 0.03,旗標全天然 → 維持 delta 閘;稽核 crop 用洋紅底(棋盤底會把針孔看成白點)。
 - `s4-pocket-underlay.md` —— (chunk397)(a) 袖|裙|腿動態口袋靜止底墊 pocket_under(每幀透明 400–450→≤7px、setup 與原圖同)+ 新件閘語意(AC14u interior-ok、AC12v 排除底墊、AC1m_r 新件/畫面不變排除);uint8 Lab 溢位雷(rig_v54)。
 - `s4-tail-extend-inverse.md` —— (chunk398)(a2) tails 擺開自身右緣露底 → 頂點仿射反推隱藏延伸(Swish 缺口 359→77、setup 不變構造保證);AC9r_ref `--ref-open-ok`、AC1m_r `--ref-excess`(各附對照);保護集與補缺口衝突 = 負結果
+- `s4-underlay-trim-clusterB.md` —— (chunk399)(d) cluster B 髮|尾楔尖用 hair_under 反推延伸 + AC14u 外漏反推修剪(rig_v56;跨幀角色互換限制)

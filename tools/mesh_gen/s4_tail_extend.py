@@ -28,14 +28,23 @@ def main():
     ap.add_argument('--cover-prefix', default='f00', help='上層覆蓋取自 <setup-anim>/fr/slots/<prefix>_*.png。rig_v55 final 用 f00(Idle t=0,非嚴格 setup → setup 多補 8px 原本透明孔);嚴格 setup 不變請用 setup')
     ap.add_argument('--protect', default='', help='chunk398 r4:逗號分隔件名(例 pocket_under)。各幀該件為可見最上層(α≥250 且其他件 α<128)的像素反推回本件圖層 → 禁止延伸(本件 H 不得在動作中蓋住該件 setup 可見內容 = AC1m wrong-top)')
     ap.add_argument('--protect-grow', type=int, default=2)
+    ap.add_argument('--pad', default='0,0,0,0', help='chunk399:L,T,R,B 擴大本件圖層畫布(region 底墊延伸超出原畫布時用;manifest offset/size 同步更新,uv 映射加 pad 偏移)')
+    ap.add_argument('--seam-close', type=int, default=0, help='chunk399:>0 時缺口只收 close_K(該幀渲染 α≥128) 內的透明像素(楔/縫),不收開放到外部的大片(擺走後原圖位置 = 動作固有的空)')
+    ap.add_argument('--close-excl-self', action='store_true', help='chunk399:--seam-close 的閉運算只用「其他件」per-slot 渲染(f??_<slot>.png),不含本件')
+    ap.add_argument('--min-dbg', type=float, default=0, help='chunk399:>0 時缺口只收距 setup 透明區(<setup-anim>/fr/f00 α<128)≥ 此值的像素(= AC3p 非口袋的深楔;口袋變寬/開口不收)')
     a = ap.parse_args()
+    pl, pt, pr, pb = map(int, a.pad.split(','))
     x0, y0, x1, y1 = map(int, a.bbox.split(','))
     src = cv2.imread(a.src)[..., :3]
     L = cv2.cvtColor(src, cv2.COLOR_BGR2LAB)[..., 0].astype(np.float32) * (100.0 / 255.0)
     man = json.load(open(os.path.join(a.layers, 'manifest.json')))
     part = next(p for p in man['parts'] if p['id'] == a.slot)
-    ox, oy = part['offset']; pw, ph = part['size']
+    ox, oy = part['offset']; pw0, ph0 = part['size']
     lay = cv2.imread(os.path.join(a.layers, part['file']), -1)
+    if pl or pt or pr or pb:
+        lay = cv2.copyMakeBorder(lay, pt, pb, pl, pr, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
+        ox, oy = ox - pl, oy - pt
+    ph, pw = lay.shape[:2]
     alpha = lay[..., 3] > 0
     # setup 上層覆蓋(setup-anim f00 的 per-slot 渲染,slot 順序取該動畫 spine json)
     sdir = os.path.join(a.work, a.setup_anim)
@@ -47,19 +56,31 @@ def main():
         if os.path.exists(f): cov = np.maximum(cov, cv2.imread(f, -1)[..., 3])
     covered = cov >= a.cover
     box = np.zeros((H0, W0), bool); box[y0:y1, x0:x1] = True
+    if a.min_dbg > 0:
+        s0 = cv2.imread(os.path.join(sdir, 'fr', 'f00.png'), -1)[..., 3] >= 128
+        dbg = cv2.distanceTransform(s0.astype(np.uint8), cv2.DIST_L2, 5)
+        box &= dbg >= a.min_dbg
     dist_l = cv2.distanceTransform((~alpha).astype(np.uint8), cv2.DIST_L2, 5)
     E = np.zeros((ph, pw), bool); stats = {}; F = np.zeros((ph, pw), bool)
     prot = set(x for x in a.protect.split(',') if x)
     for an in a.anims.split(','):
         d = os.path.join(a.work, an)
         va = json.load(open(os.path.join(d, 'verts_all.json')))['slots'][a.slot]
-        uv = np.array(va['uv']).reshape(-1, 2) * [pw, ph]          # 圖層座標
+        uv = np.array(va['uv']).reshape(-1, 2) * [pw0, ph0] + [pl, pt]          # 圖層座標(含 pad 偏移)
         fs = sorted(glob.glob(os.path.join(d, 'fr', 'f[0-9]*.png')))
         n_gap = n_map = n_new = n_vis = n_prot = 0
         for fi, fr in enumerate(va['frames']):
             if fr is None or fi >= len(fs): continue
             im = cv2.imread(fs[fi], -1)
             gap = (im[..., 3] < 128) & box & (L >= a.lmin)
+            if a.seam_close > 0:
+                op = (im[..., 3] >= 128).astype(np.uint8)
+                if a.close_excl_self:  # chunk399 r3:閉運算只用其他件(= AC14u 外漏閘的 closure)→ 延伸構造上不露在其他件輪廓外
+                    op = np.zeros((H0, W0), np.uint8)
+                    pref = os.path.join(d, 'fr', 'slots', os.path.basename(fs[fi])[:-4] + '_')
+                    for g in glob.glob(pref + '*.png'):
+                        if g[len(pref):-4] != a.slot: op |= (cv2.imread(g, -1)[..., 3] >= 128).astype(np.uint8)
+                gap &= cv2.morphologyEx(op, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (a.seam_close,) * 2)).astype(bool)
             ys, xs = np.nonzero(gap)
             n_gap += len(xs)
             wv = np.array(fr).reshape(-1, 2); img = np.c_[wv[:, 0] + W0 / 2, H0 - wv[:, 1]]
@@ -120,6 +141,11 @@ def main():
         if os.path.exists(a.out): shutil.rmtree(a.out)
         shutil.copytree(a.layers, a.out)
     cv2.imwrite(os.path.join(a.out, part['file']), out)
+    if pl or pt or pr or pb:
+        mo = json.load(open(os.path.join(a.out, 'manifest.json')))
+        for pp in mo['parts']:
+            if pp['id'] == a.slot: pp['offset'] = [ox, oy]; pp['size'] = [pw, ph]
+        json.dump(mo, open(os.path.join(a.out, 'manifest.json'), 'w'), ensure_ascii=False, indent=1)
     rep = {'slot': a.slot, 'E_px': int(E.sum()), 'forbid_removed': n_forbid, 'F_px': int(F.sum()), 'per_anim': stats, 'args': vars(a)}
     json.dump(rep, open(os.path.join(a.out, a.slot + '_extend_report.json'), 'w'), ensure_ascii=False, indent=1)
     if a.mask_out:

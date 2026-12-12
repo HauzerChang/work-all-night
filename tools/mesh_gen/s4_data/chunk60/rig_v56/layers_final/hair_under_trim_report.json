@@ -1,0 +1,21 @@
+{
+ "slot": "hair_under",
+ "ext_px": 1011,
+ "forbid_px": 662,
+ "cut_px": 440,
+ "ext_left": 571,
+ "per_anim": {
+  "Idle": {
+   "new_leak_px": 0
+  },
+  "Head_Tilt": {
+   "new_leak_px": 0
+  },
+  "Arm_Sway": {
+   "new_leak_px": 0
+  },
+  "Tail_Swish": {
+   "new_leak_px": 2076
+  }
+ }
+}

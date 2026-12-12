@@ -1,0 +1,324 @@
+{
+ "AC12v": true,
+ "worst": null,
+ "worst_area": 0,
+ "sum_like_C": 0,
+ "n_bands": 18,
+ "n_like_C": 0,
+ "pairs": {},
+ "t2_report": [
+  {
+   "C": "hair_front_right",
+   "P": "earrings",
+   "area": 246,
+   "bbox": [
+    319,
+    148,
+    326,
+    188
+   ],
+   "voteC": 0.626,
+   "n_ref": 400,
+   "tier": 2,
+   "like_C": false,
+   "like_C_t2": false
+  }
+ ],
+ "n_tier": [
+  16,
+  1,
+  1
+ ],
+ "n_noref_bands": 0,
+ "noref_area": 0,
+ "bands": [
+  {
+   "C": "boot_left",
+   "P": "boot_right",
+   "area": 127,
+   "bbox": [
+    244,
+    673,
+    253,
+    702
+   ],
+   "voteC": 0.459,
+   "n_ref": 355,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "leg_left",
+   "P": "tails_mass",
+   "area": 99,
+   "bbox": [
+    196,
+    458,
+    208,
+    490
+   ],
+   "voteC": 0.514,
+   "n_ref": 307,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "leg_left",
+   "P": "leg_right",
+   "area": 55,
+   "bbox": [
+    258,
+    496,
+    272,
+    510
+   ],
+   "voteC": 0.553,
+   "n_ref": 286,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "sash_train",
+   "P": "tails_mass",
+   "area": 210,
+   "bbox": [
+    172,
+    531,
+    187,
+    559
+   ],
+   "voteC": 0.018,
+   "n_ref": 400,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "sash_train",
+   "P": "tails_mass",
+   "area": 157,
+   "bbox": [
+    180,
+    818,
+    194,
+    833
+   ],
+   "voteC": 0.422,
+   "n_ref": 400,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "skirt",
+   "P": "tails_mass",
+   "area": 110,
+   "bbox": [
+    233,
+    357,
+    265,
+    383
+   ],
+   "voteC": 0.587,
+   "n_ref": 24,
+   "tier": 1,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "hand_left",
+   "P": "tails_mass",
+   "area": 105,
+   "bbox": [
+    160,
+    515,
+    166,
+    533
+   ],
+   "voteC": 0.016,
+   "n_ref": 400,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "sleeve_left",
+   "P": "tails_mass",
+   "area": 76,
+   "bbox": [
+    100,
+    344,
+    159,
+    365
+   ],
+   "voteC": 0.62,
+   "n_ref": 200,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "sleeve_left",
+   "P": "tails_mass",
+   "area": 92,
+   "bbox": [
+    120,
+    399,
+    136,
+    414
+   ],
+   "voteC": 0.585,
+   "n_ref": 400,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "sleeve_left",
+   "P": "tails_mass",
+   "area": 79,
+   "bbox": [
+    181,
+    467,
+    193,
+    487
+   ],
+   "voteC": 0.468,
+   "n_ref": 400,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "sleeve_left",
+   "P": "hand_left",
+   "area": 230,
+   "bbox": [
+    157,
+    445,
+    179,
+    474
+   ],
+   "voteC": 0.539,
+   "n_ref": 400,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "earrings",
+   "P": "choker",
+   "area": 37,
+   "bbox": [
+    315,
+    186,
+    325,
+    193
+   ],
+   "voteC": 0.587,
+   "n_ref": 51,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "hair_main",
+   "P": "tails_mass",
+   "area": 58,
+   "bbox": [
+    24,
+    282,
+    31,
+    299
+   ],
+   "voteC": 0.246,
+   "n_ref": 367,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "hair_main",
+   "P": "tails_mass",
+   "area": 30,
+   "bbox": [
+    37,
+    315,
+    46,
+    322
+   ],
+   "voteC": 0.524,
+   "n_ref": 198,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "hair_main",
+   "P": "sleeve_left",
+   "area": 48,
+   "bbox": [
+    213,
+    235,
+    223,
+    242
+   ],
+   "voteC": 0.202,
+   "n_ref": 400,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "hair_main",
+   "P": "sleeve_left",
+   "area": 38,
+   "bbox": [
+    190,
+    300,
+    197,
+    308
+   ],
+   "voteC": 0.293,
+   "n_ref": 346,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "hair_front_right",
+   "P": "earrings",
+   "area": 246,
+   "bbox": [
+    319,
+    148,
+    326,
+    188
+   ],
+   "voteC": 0.626,
+   "n_ref": 400,
+   "tier": 2,
+   "like_C": false,
+   "like_C_t2": false
+  },
+  {
+   "C": "head",
+   "P": "choker",
+   "area": 31,
+   "bbox": [
+    280,
+    182,
+    287,
+    189
+   ],
+   "voteC": 0.18,
+   "n_ref": 223,
+   "tier": 0,
+   "like_C": false,
+   "like_C_t2": false
+  }
+ ]
+}
