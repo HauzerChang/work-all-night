@@ -680,3 +680,4 @@
 - `s4-frame-gated-underlay.md` —— (chunk400)(d2) 幀相依顯示底墊件(rig_v57:hair_under3a/b/c + cfg slot_vis attachment timeline;Swish AC3p core 668→409、0 回歸);key 浮點陷阱、密取樣抓時窗間新孔、seam_carry 名稱 regex 隱性耦合
 
 - `s4-dense-sampling-gate.md` — chunk401:密取樣回歸閘 AC3d/AC14d(4× 幀 vs REF)、aligned 自我一致性、取樣間隱藏孔清單(cluster B 楔 Swish f41 239px)
+- `s4-dense-inverse-underlay.md` — chunk402:密幀 work 目錄餵反推 → 取樣間時窗底墊件(rig_v58),hidden 楔 239→83/四動畫三支歸零
