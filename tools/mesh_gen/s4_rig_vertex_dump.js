@@ -25,5 +25,5 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
        rec.frames.push(Array.from(wv).map(v=>Math.round(v*100)/100));}
      o.slots[nm]=rec;}
    return o;},[slots.split(','),+nf]);
- fs.writeFileSync(out,JSON.stringify(res));console.log(JSON.stringify(Object.fromEntries(Object.entries(res.slots).map(([k,v])=>[k,[v.type,v.uv.length/2]]))));
+ fs.writeFileSync(out,JSON.stringify(res));console.log(JSON.stringify(Object.fromEntries(Object.entries(res.slots).map(([k,v])=>[k,[v.type,v.uv?v.uv.length/2:0]]))));
  await b.close();})();

@@ -332,6 +332,14 @@ def main():
         d = add_extra_anim(sk, ea, P, cfg.get('chains', []))
         if cfg.get('smooth') and ct: smooth_all(sk, ea['name'], d, mode=cfg['smooth'])
         if ct: ct.strip_last_frame_curves(sk['animations'][ea['name']])
+    for sn, vis in cfg.get('slot_vis', {}).items():
+        # chunk400 (d2):幀相依顯示件。setup 隱藏(attachment null),各動畫以 attachment timeline 開/關(step)。
+        # vis = {"setup": false, "<anim>": [[time, true|false], ...]}(未列的動畫 = 全程隱藏)
+        for s in sk['slots']:
+            if s['name'] == sn and not vis.get('setup', False): s['attachment'] = None
+        for an, keys in vis.items():
+            if an == 'setup' or an not in sk['animations']: continue
+            sk['animations'][an].setdefault('slots', {})[sn] = {'attachment': [{'time': round(float(t), 4), 'name': sn if on else None} for t, on in keys]}
     strip_d(sk); sk.pop('_dur'); sk['skeleton']['hash'] = 'jiuwei_rig_v2'
     json.dump(sk, open(a.out + '/jiuwei.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     if cfg.get('alpha_bleed'):
