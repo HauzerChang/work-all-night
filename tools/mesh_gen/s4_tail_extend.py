@@ -32,7 +32,9 @@ def main():
     ap.add_argument('--seam-close', type=int, default=0, help='chunk399:>0 時缺口只收 close_K(該幀渲染 α≥128) 內的透明像素(楔/縫),不收開放到外部的大片(擺走後原圖位置 = 動作固有的空)')
     ap.add_argument('--close-excl-self', action='store_true', help='chunk399:--seam-close 的閉運算只用「其他件」per-slot 渲染(f??_<slot>.png),不含本件')
     ap.add_argument('--min-dbg', type=float, default=0, help='chunk399:>0 時缺口只收距 setup 透明區(<setup-anim>/fr/f00 α<128)≥ 此值的像素(= AC3p 非口袋的深楔;口袋變寬/開口不收)')
+    ap.add_argument('--frames', default='', help='chunk400:逗號分隔幀號,只用這些幀的缺口(幀相依顯示件用)')
     a = ap.parse_args()
+    FR = set(int(x) for x in a.frames.split(',') if x)
     pl, pt, pr, pb = map(int, a.pad.split(','))
     x0, y0, x1, y1 = map(int, a.bbox.split(','))
     src = cv2.imread(a.src)[..., :3]
@@ -70,7 +72,7 @@ def main():
         fs = sorted(glob.glob(os.path.join(d, 'fr', 'f[0-9]*.png')))
         n_gap = n_map = n_new = n_vis = n_prot = 0
         for fi, fr in enumerate(va['frames']):
-            if fr is None or fi >= len(fs): continue
+            if fr is None or fi >= len(fs) or (FR and fi not in FR): continue
             im = cv2.imread(fs[fi], -1)
             gap = (im[..., 3] < 128) & box & (L >= a.lmin)
             if a.seam_close > 0:

@@ -15,13 +15,16 @@ ap.add_argument('layers'); ap.add_argument('out'); ap.add_argument('--slot', def
 ap.add_argument('--base', required=True); ap.add_argument('--work', required=True); ap.add_argument('--ref', required=True)
 ap.add_argument('--anims', default='Idle,Head_Tilt,Arm_Sway,Tail_Swish'); ap.add_argument('--grow', type=int, default=2)
 ap.add_argument('--k', type=int, default=4); ap.add_argument('--mask-out')
-a = ap.parse_args()
+ap.add_argument('--frames', default='', help='chunk400:只用這些幀的新外漏(幀相依顯示件)')
+ap.add_argument('--base-empty', action='store_true', help='chunk400:base 無此件(新拆出件)→ 全部像素都算延伸')
+a = ap.parse_args(); FR = set(int(x) for x in a.frames.split(',') if x)
 man = json.load(open(os.path.join(a.layers, 'manifest.json'))); part = next(p for p in man['parts'] if p['id'] == a.slot)
 ox, oy = part['offset']; pw, ph = part['size']; lay = cv2.imread(os.path.join(a.layers, part['file']), -1)
-bman = json.load(open(os.path.join(a.base, 'manifest.json'))); bp = next(p for p in bman['parts'] if p['id'] == a.slot)
-blay = cv2.imread(os.path.join(a.base, bp['file']), -1); bx, by = bp['offset']
-orig = np.zeros((ph, pw), bool); bh, bw = blay.shape[:2]
-orig[by - oy:by - oy + bh, bx - ox:bx - ox + bw] = blay[..., 3] >= 128
+orig = np.zeros((ph, pw), bool)
+if not a.base_empty:
+    bman = json.load(open(os.path.join(a.base, 'manifest.json'))); bp = next(p for p in bman['parts'] if p['id'] == a.slot)
+    blay = cv2.imread(os.path.join(a.base, bp['file']), -1); bx, by = bp['offset']; bh, bw = blay.shape[:2]
+    orig[by - oy:by - oy + bh, bx - ox:bx - ox + bw] = blay[..., 3] >= 128
 ext = (lay[..., 3] >= 128) & ~orig
 here = os.path.dirname(os.path.abspath(__file__)); tmp = tempfile.mkdtemp()
 F = np.zeros((ph, pw), bool); stats = {}
@@ -36,7 +39,7 @@ for an in a.anims.split(','):
     va = json.load(open(os.path.join(d, 'verts_all.json')))['slots'][a.slot]
     uv = np.array(va['uv']).reshape(-1, 2) * [pw, ph]; n_new = 0
     for fi, fr in enumerate(va['frames']):
-        if fr is None or fi >= len(maps['c']): continue
+        if fr is None or fi >= len(maps['c']) or (FR and fi not in FR): continue
         nl = maps['c'][fi] & ~cv2.dilate(maps['r'][fi].astype(np.uint8), np.ones((3, 3), np.uint8)).astype(bool)
         ys, xs = np.nonzero(nl)
         if not len(xs): continue
