@@ -7595,7 +7595,7 @@
      true
     ],
     [
-     0.49,
+     0.47,
      false
     ]
    ]
@@ -7627,5 +7627,5 @@
    ]
   }
  },
- "_note400": "chunk400 (d2):hair_under 延伸拆成三個幀相依顯示件 hair_under3a/b/c(setup 隱藏;Tail_Swish attachment timeline 只在 f05 / f13 / f17–f20 顯示,key 提早 0.01s);s4_tail_extend --frames 分組反推,c 再 s4_underlay_trim --frames 修剪外漏"
+ "_note400": "chunk400 (d2):hair_under 延伸拆成三個幀相依顯示件 hair_under3a/b/c(setup 隱藏;Tail_Swish attachment timeline 只在 f05 / f13 / f17–f20 顯示,key 提早 0.01s);s4_tail_extend --frames 分組反推,c 再 s4_underlay_trim --frames 修剪外漏;r4 密取樣(96 幀)查到 a 在 t≈0.479(f05–f06 之間)圍出新孔 174px → a 關 key 0.49→0.47"
 }
