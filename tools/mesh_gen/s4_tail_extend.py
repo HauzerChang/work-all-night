@@ -69,7 +69,7 @@ def main():
         d = os.path.join(a.work, an)
         va = json.load(open(os.path.join(d, 'verts_all.json')))['slots'][a.slot]
         uv = np.array(va['uv']).reshape(-1, 2) * [pw0, ph0] + [pl, pt]          # 圖層座標(含 pad 偏移)
-        fs = sorted(glob.glob(os.path.join(d, 'fr', 'f[0-9]*.png')))
+        fs = sorted(glob.glob(os.path.join(d, 'fr', 'f[0-9]*.png')), key=lambda p: int(os.path.basename(p)[1:-4]))  # chunk403:數值排序(8× 密幀 f100+ 字典序會錯配頂點)
         n_gap = n_map = n_new = n_vis = n_prot = 0
         for fi, fr in enumerate(va['frames']):
             if fr is None or fi >= len(fs) or (FR and fi not in FR): continue

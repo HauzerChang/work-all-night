@@ -681,3 +681,4 @@
 
 - `s4-dense-sampling-gate.md` — chunk401:密取樣回歸閘 AC3d/AC14d(4× 幀 vs REF)、aligned 自我一致性、取樣間隱藏孔清單(cluster B 楔 Swish f41 239px)
 - `s4-dense-inverse-underlay.md` — chunk402:密幀 work 目錄餵反推 → 取樣間時窗底墊件(rig_v58),hidden 楔 239→83/四動畫三支歸零
+- `s4-8x-window-edge.md` — chunk403:8× 時窗邊緣稽核 AC3w(v58 邊緣無閃縫)+ >99 幀靜默截斷雷(seam_pocket/underlay_leak/tail_extend 已修)+ 單 8× 幀楔底墊 rig_v59(Idle/HT/Arm 8× core_max 77/47/84→22/27/19)

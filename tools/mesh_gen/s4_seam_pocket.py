@@ -13,7 +13,7 @@ su = cv2.imread(d + '/setup.png', -1); sa = su[:, :, 3] >= 128
 inner = cv2.erode(sa.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0; inner[888:, :] = False
 st_tr = ~sa; st_tr[888:, :] = False                     # setup 透明(含外部背景與內部口袋)
 dbg_map = cv2.distanceTransform((~st_tr).astype(np.uint8), cv2.DIST_L2, 3)
-nfr = len(glob.glob(d + '/f[0-9][0-9].png')); frames = range(nfr) if not a.frames else [int(x) for x in a.frames.split(',')]
+nfr = len(glob.glob(d + '/f[0-9][0-9].png') + glob.glob(d + '/f[0-9][0-9][0-9].png')); frames = range(nfr) if not a.frames else [int(x) for x in a.frames.split(',')]  # chunk403:含 f100+(8× 密幀舊版靜默截斷)
 syn = {}
 if a.synth:
     for t in a.synth.split(';'):

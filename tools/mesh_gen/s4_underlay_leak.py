@@ -14,7 +14,7 @@ def fill_holes(m):
 order = a.order.split(','); above = order[order.index(a.part) + 1:]; K = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (a.k, a.k))
 def leak(d):
     out = []; maps = []
-    for fi in range(len(glob.glob(f'{d}/f[0-9][0-9].png'))):
+    for fi in range(len(glob.glob(f'{d}/f[0-9][0-9].png') + glob.glob(f'{d}/f[0-9][0-9][0-9].png'))):
         up = f'{d}/slots/f{fi:02d}_{a.part}.png'
         if not os.path.exists(up): out.append([0, 0]); maps.append(None); continue
         U = cv2.imread(up, -1)[:, :, 3] >= 128; O = np.zeros_like(U); A = np.zeros_like(U)
