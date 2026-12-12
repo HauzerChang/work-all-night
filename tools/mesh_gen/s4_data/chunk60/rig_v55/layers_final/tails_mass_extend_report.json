@@ -1,0 +1,46 @@
+{
+ "slot": "tails_mass",
+ "E_px": 1985,
+ "per_anim": {
+  "Idle": {
+   "gap_px": 524,
+   "mapped": 524,
+   "new": 83,
+   "setup_visible_rej": 320
+  },
+  "Head_Tilt": {
+   "gap_px": 1077,
+   "mapped": 1077,
+   "new": 73,
+   "setup_visible_rej": 681
+  },
+  "Arm_Sway": {
+   "gap_px": 812,
+   "mapped": 812,
+   "new": 2,
+   "setup_visible_rej": 459
+  },
+  "Tail_Swish": {
+   "gap_px": 2291,
+   "mapped": 2252,
+   "new": 792,
+   "setup_visible_rej": 425
+  }
+ },
+ "args": {
+  "layers": "tools/mesh_gen/s4_data/chunk60/rig_v54/layers_final",
+  "out": "/tmp/s4/L55r2",
+  "slot": "tails_mass",
+  "work": "/tmp/w54/final",
+  "anims": "Idle,Head_Tilt,Arm_Sway,Tail_Swish",
+  "src": "assets/jiuwei_yanlian_char_crop.png",
+  "bbox": "170,370,250,570",
+  "maxd": 50,
+  "k": 12,
+  "lmin": 13,
+  "grow": 2,
+  "cover": 250,
+  "mask_out": "/tmp/claude-0/-home-user-work-all-night/5455307e-ece9-5bdd-8dc7-bf68b3a51b48/scratchpad/r2_mask.png",
+  "setup_anim": "Idle"
+ }
+}

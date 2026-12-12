@@ -1,0 +1,13 @@
+{
+ "to": "sash_train",
+ "roi": [
+  226,
+  655,
+  250,
+  692
+ ],
+ "moved_px": 306,
+ "minL": 15,
+ "inpaint": 5,
+ "rest_rgb_change_mean": 15.17
+}

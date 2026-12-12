@@ -6,7 +6,9 @@ import sys, glob, os, json, argparse, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('fr'); ap.add_argument('--slot', default='tails_mass'); ap.add_argument('--amax', type=int, default=800)
 ap.add_argument('--png'); ap.add_argument('--json'); ap.add_argument('--ref', help='chunk378:REF fr_dir(同動畫同幀數,PER_SLOT)。AC9r_ref = 每幀「不在 REF 同幀孔 1px 內」新孔 ≤ --ref-tol;'
                 'setup 孔被補(口袋/縫補實)會壓低 setup×1.5 門檻 → 絕對閘假性 fail。最終 AC9r_any = AC9r or AC9r_ref')
-ap.add_argument('--ref-tol', type=int, default=30); a = ap.parse_args()
+ap.add_argument('--ref-tol', type=int, default=30)
+ap.add_argument('--ref-open-ok', action='store_true', help='chunk398:新孔像素若 REF 同幀合成 fNN.png 已透明(α<128)→ 不計(只是原本開放的透明區被延伸件圍成封閉孔 = 分類改變,非畫面回歸);new_raw 保留舊值')
+a = ap.parse_args()
 if a.ref and not os.path.isdir(a.ref):  # chunk383 (i):REF 不存在 → 警告並略過(舊版崩)
     print(f'WARN --ref {a.ref} 不存在,略過 AC9r_ref', file=sys.stderr); a.ref = None
 
@@ -30,10 +32,15 @@ for f in fs:
     h = holes(f); per.append(int(h.sum())); acc = h.astype(np.int32) if acc is None else acc + h
 r = dict(slot=a.slot, setup=base, thr=thr, per_frame=per, max=max(per), mean=round(float(np.mean(per)), 1), AC9r=bool(max(per) <= thr))
 if a.ref:
-    nw = []
+    nw = []; raw = []
     for f in fs:
-        R = cv2.dilate(holes(f, a.ref).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; nw.append(int((holes(f) & ~R).sum()))
+        R = cv2.dilate(holes(f, a.ref).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; nm = holes(f) & ~R; raw.append(int(nm.sum()))
+        if a.ref_open_ok:
+            rc = os.path.join(a.ref, f + '.png')
+            if os.path.exists(rc): nm &= cv2.imread(rc, -1)[:, :, 3] >= 128   # REF 該幀本來就透明 → 非新透底
+        nw.append(int(nm.sum()))
     r.update(ref_setup=int(holes('setup', a.ref).sum()), new_per_frame=nw, new_max=max(nw), AC9r_ref=bool(max(nw) <= a.ref_tol))
+    if a.ref_open_ok: r.update(new_raw_per_frame=raw, new_max_raw=max(raw), ref_open_ok=True)
     r['AC9r_any'] = bool(r['AC9r'] or r['AC9r_ref'])
 print(json.dumps(r))
 if a.json: open(a.json, 'w').write(json.dumps(r))

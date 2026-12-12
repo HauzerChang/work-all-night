@@ -140,15 +140,26 @@ def blobs(m, T, order, min_area):
     return sorted(out, key=lambda b: -b['area'])
 
 
+def blobs_lab(lab, n, T, order):
+    """chunk398:每個連通塊(不設 min_area)的 thick/rel/excess,同 blobs()。"""
+    out = {}
+    for i in range(1, n):
+        sel = lab == i
+        rel = np.linalg.norm(T['org'][sel] - T['lorg'][sel], axis=1)
+        dt = cv2.distanceTransform(np.pad(sel, 1).astype(np.uint8), cv2.DIST_L2, 3)[1:-1, 1:-1]
+        thick = float(2 * dt.max()); out[i] = {'excess': thick - float(np.median(rel))}
+    return out
+
+
 def evaluate(a):
     order = order_of(a.real)
     frames = sorted(os.path.basename(f)[:3] for f in glob.glob(os.path.join(a.real, 'f[0-9][0-9].png')))
     res = {}
-    ms = {}; Tc = {}
+    ms = {}; Tc = {}; Tfull = {}
     ref_order = order_of(a.ref[0]) if a.ref else []
     for pf in ['setup'] + frames:
         m, T = frame_flags(a.real, a.code, pf, order, a.thr)
-        ms[pf] = m; Tc[pf] = {'best': T['best'], 'idx': T['idx']}
+        ms[pf] = m; Tc[pf] = {'best': T['best'], 'idx': T['idx']}; Tfull[pf] = T
         bl = blobs(m, T, order, a.min_area)
         wt = [b for b in bl if b['excess'] > a.tol]
         res[pf] = {'n': len(bl), 'px': int(sum(b['area'] for b in bl)), 'max': bl[0]['area'] if bl else 0,
@@ -172,6 +183,15 @@ def evaluate(a):
                     cu = cv2.imread(os.path.join(a.real, f'{pf}.png'), -1)
                     if cu is not None and cu.shape == rf.shape:
                         new &= ~(np.abs(cu.astype(np.int16) - rf.astype(np.int16)).max(2) <= 3)
+            if a.ref_excess and new.any():
+                # chunk398:新增旗標像素只在其所屬 B 旗標塊為 wrong-top(excess > tol,AC1m 自身定義)時計;
+                # 位移帶(thick ≤ rel + tol,件相對移動自然露出)只是延伸件在動作中滑過下層,與 AC1m 絕對閘同判準。
+                n2, lab2, st2, _ = cv2.connectedComponentsWithStats(ms[pf].astype(np.uint8), connectivity=8)
+                bl2 = blobs_lab(lab2, n2, Tfull[pf], order)
+                keep = np.zeros(n2, bool)
+                for i, b in bl2.items(): keep[i] = b['excess'] > a.tol
+                res[pf]['new_band_px'] = int((new & ~keep[lab2]).sum())
+                new &= keep[lab2]
             n, lab, st, _ = cv2.connectedComponentsWithStats(new.astype(np.uint8), connectivity=8)
             res[pf]['new_max'] = int(st[1:, cv2.CC_STAT_AREA].max()) if n > 1 else 0
     mx = max(res[f]['max'] for f in frames)
@@ -204,6 +224,7 @@ def main():
     e.add_argument('real'); e.add_argument('code')
     e.add_argument('--thr', type=int, default=40); e.add_argument('--min-area', type=int, default=20)
     e.add_argument('--gate', type=int, default=0)
+    e.add_argument('--ref-excess', action='store_true', help='chunk398:AC1m_r 新旗標只計 excess>tol 的塊(位移帶不計);new_max_raw 保留')
     e.add_argument('--tol', type=float, default=4.0, help='塊厚 − 相對位移 > tol 才算 wrong-top(否則 = 位移帶,件相對移動自然露出)')
     e.add_argument('--ref', nargs=2); e.add_argument('--json'); e.add_argument('--png')
     a = ap.parse_args()
