@@ -61,7 +61,7 @@ def slot_alpha(f):
     return {q.split(f'f{f:02d}_', 1)[1][:-4]: cv2.imread(q, -1)[:, :, 3] >= 128 for q in glob.glob(os.path.join(fr_dir, 'slots', f'f{f:02d}_*.png'))}
 # chunk358:底墊件 '<x>_under'(s4_underlay.py)視為與同骨的本體件同一部件(否則與本體同骨 → 天然分離縫被誤留)
 # chunk359:多個底墊件(hair_under2…)→ 名稱規則 '_under' + 可選數字;本體件不得是另一底墊件(否則 hair_under→hair_under2 互指,天然縫被誤留)
-import re; _isU = lambda x: re.search(r'_under\d*$', x) is not None
+import re; _isU = lambda x: re.search(r'_under\d*[a-z]?$', x) is not None  # chunk400:+[a-z]?(hair_under3a 幀相依分組件)
 UNDER = {u: next((x for x in slot_bone if x != u and not _isU(x) and slot_bone[x] == slot_bone[u]), u) for u in slot_bone if _isU(u)}
 detached = []
 out = []; kept_masks = []

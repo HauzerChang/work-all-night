@@ -1,0 +1,199 @@
+{
+ "tile": 8,
+ "AC5v": true,
+ "worst": "tails_mass",
+ "worst_group": "sheer",
+ "worst_margin_sd": 0.111,
+ "sum_noref_unlifted": 0,
+ "sum_noref_lifted": 3,
+ "unjudged_h_tiles": 11,
+ "skipped_parts": {
+  "choker": {
+   "v_tiles": 17,
+   "h_tiles": 2
+  }
+ },
+ "parts": {
+  "head": {
+   "v_tiles": 57,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "fox_ears": {
+   "v_tiles": 27,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "hair_front_left": {
+   "v_tiles": 30,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "hair_front_right": {
+   "v_tiles": 39,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 1,
+    "judged": false
+   }
+  },
+  "hair_main": {
+   "v_tiles": 354,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "hand_left": {
+   "v_tiles": 28,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "hand_right": {
+   "v_tiles": 23,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "skirt": {
+   "v_tiles": 199,
+   "sheer": {
+    "tiles": 3,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "sash_train": {
+   "v_tiles": 372,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "leg_left": {
+   "v_tiles": 53,
+   "sheer": {
+    "tiles": 1,
+    "judged": false
+   },
+   "other": {
+    "tiles": 0,
+    "judged": false
+   }
+  },
+  "leg_right": {
+   "v_tiles": 22,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 3,
+    "judged": false
+   }
+  },
+  "boot_left": {
+   "v_tiles": 220,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 3,
+    "judged": false
+   }
+  },
+  "boot_right": {
+   "v_tiles": 91,
+   "sheer": {
+    "tiles": 0,
+    "judged": false
+   },
+   "other": {
+    "tiles": 52,
+    "judged": true,
+    "r_sd": 0.987,
+    "d_ch": 0.0,
+    "p5_r_sd": 0.707,
+    "p5_d_ch": 0.0,
+    "lift": 0.058,
+    "veil_sd": false,
+    "veil": false,
+    "noref_lifted": 3,
+    "noref_unlifted": 0
+   }
+  },
+  "tails_mass": {
+   "v_tiles": 833,
+   "sheer": {
+    "tiles": 249,
+    "judged": true,
+    "r_sd": 0.989,
+    "d_ch": -1.94,
+    "p5_r_sd": 0.878,
+    "p5_d_ch": -3.03,
+    "lift": 0.0,
+    "veil_sd": false,
+    "veil": false,
+    "noref_lifted": 0,
+    "noref_unlifted": 0
+   },
+   "other": {
+    "tiles": 302,
+    "judged": true,
+    "r_sd": 1.289,
+    "d_ch": -2.23,
+    "p5_r_sd": 0.903,
+    "p5_d_ch": -2.67,
+    "lift": 0.0,
+    "veil_sd": false,
+    "veil": false,
+    "noref_lifted": 0,
+    "noref_unlifted": 0
+   }
+  }
+ }
+}
