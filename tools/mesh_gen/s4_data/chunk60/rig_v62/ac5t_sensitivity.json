@@ -1,0 +1,38 @@
+{
+ "old": {
+  "base": [
+   1.788,
+   0.078,
+   0.141
+  ],
+  "dEr_hi_absmax": 0.038000000000000034,
+  "dEr_hi_mean_abs": 0.005850000000000022,
+  "n_hi_changed": 17,
+  "drate_absmax": 0.031,
+  "dgate_absmax": 0.0
+ },
+ "shift": {
+  "base": [
+   1.859,
+   0.075,
+   0.115
+  ],
+  "dEr_hi_absmax": 0.03400000000000003,
+  "dEr_hi_mean_abs": 0.005249999999999944,
+  "n_hi_changed": 19,
+  "drate_absmax": 0.0050000000000000044,
+  "dgate_absmax": 0.002999999999999989
+ },
+ "srcsh": {
+  "base": [
+   1.854,
+   0.073,
+   0.118
+  ],
+  "dEr_hi_absmax": 0.0,
+  "dEr_hi_mean_abs": 0.0,
+  "n_hi_changed": 0,
+  "drate_absmax": 0.0,
+  "dgate_absmax": 0.0
+ }
+}
