@@ -1,0 +1,83 @@
+{
+ "edits": [
+  {
+   "slot": "choker",
+   "bbox": [
+    299,
+    207,
+    8,
+    3
+   ],
+   "px": 10,
+   "mean_d_before": 45.5
+  },
+  {
+   "slot": "tails_mass",
+   "bbox": [
+    102,
+    414,
+    4,
+    3
+   ],
+   "px": 6,
+   "mean_d_before": 51.5
+  },
+  {
+   "slot": "hand_left",
+   "bbox": [
+    157,
+    501,
+    6,
+    1
+   ],
+   "px": 6,
+   "mean_d_before": 46.8
+  },
+  {
+   "slot": "boot_left",
+   "bbox": [
+    227,
+    554,
+    5,
+    5
+   ],
+   "px": 11,
+   "mean_d_before": 39.4
+  },
+  {
+   "slot": "hair_front_left",
+   "bbox": [
+    241,
+    189,
+    4,
+    2
+   ],
+   "px": 5,
+   "mean_d_before": 41.0
+  },
+  {
+   "slot": "tails_mass",
+   "bbox": [
+    68,
+    339,
+    2,
+    3
+   ],
+   "px": 11,
+   "mean_d_before": 35.0
+  },
+  {
+   "slot": "tag_pendant",
+   "bbox": [
+    339,
+    446,
+    1,
+    4
+   ],
+   "px": 4,
+   "mean_d_before": 75.8
+  }
+ ],
+ "total_px": 53,
+ "dry": false
+}

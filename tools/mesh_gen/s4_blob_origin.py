@@ -21,6 +21,7 @@ def main():
     ap.add_argument('--json')
     ap.add_argument('--scan', action='store_true', help='不靠 ac1b 塊:直接掃全 setup 的 self_edit 像素(無 median,抓細斑),連通塊 ≥ --min-area 輸出成 blob 格式')
     ap.add_argument('--min-area', type=int, default=4)
+    ap.add_argument('--occl-px', type=int, default=0, help='--scan:距本件 setup 被蓋區(layer α≥128 但非最上)≤N px 的 self_edit 不判閘(遮擋輪廓暗線刻意提亮,chunk405 r3:寫回 → AC5t crack 6→14)')
     ap.add_argument('--gate-px', type=int, default=-1, help='--scan 閘:最大 self_edit 塊 ≤ gate-px(-1 = 只報告)')
     a = ap.parse_args()
     man = json.load(open(os.path.join(a.layers, 'manifest.json')))
@@ -49,13 +50,18 @@ def main():
         cov = im[:, :, 3] >= 128
         under[cov] = top[cov]; top[cov] = i
     if a.scan:
-        se = np.zeros(d.shape, np.uint8)
+        se = np.zeros(d.shape, np.uint8); occl = np.zeros(d.shape, np.uint8)
         for i, s in enumerate(order):
             if s not in lay:
                 continue
             m = (top == i) & (lay[s][:, :, 3] == 255)
             ld = np.abs(lay[s][:, :, :3].astype(np.int16) - src).max(2)
-            se[m & (ld > a.thr) & (d > a.thr)] = 1
+            hit = m & (ld > a.thr) & (d > a.thr)
+            if a.occl_px:
+                cov = ((lay[s][:, :, 3] >= 128) & (top != i) & (top >= 0)).astype(np.uint8)
+                near = cv2.dilate(cov, np.ones((2 * a.occl_px + 1,) * 2, np.uint8)) > 0
+                occl[hit & near] = 1; hit = hit & ~near
+            se[hit] = 1
         n, lab, st, cen = cv2.connectedComponentsWithStats(se, connectivity=8)
         sb = []
         for i in range(1, n):
@@ -66,7 +72,7 @@ def main():
             sb.append({'bbox': [int(q) for q in st[i, :4]], 'area': ar, 'mean_d': round(float(d[sel].mean()), 1),
                        'top_slot': order[int(v[c.argmax()])], 'kind': 'no_under'})
         sb.sort(key=lambda b: -b['area'])
-        r = {'scan': True, 'thr': a.thr, 'min_area': a.min_area, 'self_edit_px': int(se.sum()), 'n_blobs': len(sb),
+        r = {'scan': True, 'thr': a.thr, 'min_area': a.min_area, 'self_edit_px': int(se.sum()), 'occl_px': a.occl_px, 'occl_edit_px': int(occl.sum()), 'n_blobs': len(sb),
              'max_area': max([b['area'] for b in sb], default=0), 'blobs': sb}
         if a.gate_px >= 0:
             r['AC1f'] = r['max_area'] <= a.gate_px; r['gate_px'] = a.gate_px
