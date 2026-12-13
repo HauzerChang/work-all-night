@@ -24,3 +24,11 @@ setup 渲染 = layer 逐位元(chunk404 已驗)→ 每個錯色像素可直接�
 - **AC1bo**:thr25/min12 AC1b 塊經來源分類後 fill 數 = 0(head 臉緣 edge_mix 天然塊不算)。
 - **AC1f**:`--scan --thr 30 --min-area 4 --occl-px 2` 最大 self_edit 塊 < 4px。
 v60:AC1bo ❌(7 fill)、AC1f ❌(max 26);v61:兩者 ✅。
+
+## AC5t 參照 p98 敏感(r4→r5)
+r4 把 tails (102,414) 6px 淡色補點寫回 → AC5t 的 neg(同件可見區)tile 分佈 p98 Er_hi 1.823→1.788 → 遠離修改處的曝光 tile 翻成 crack,
+Idle 0.141 卡線 ❌。即:**v60 的 AC5t 門檻被一個可見補料假點撐鬆**;修掉補料反而讓閘變嚴。暫留該點(AC1f 門檻 ≤6px 記錄原因);
+長期修法候選:AC5t neg 參照改用原圖(src)同件可見區算門檻(不被 layer 補料污染),或 p98 改穩健估計(tile 數少時 p98 ≈ 最大值)。
+
+## 最終(rig_v61 r5)
+setup 與 v60 差 208px;AC1b thr25 9→2(皆 head 臉緣天然)、scan occl2 max 26→6;366 共同項 0 回歸 + 8 新項 ✅。

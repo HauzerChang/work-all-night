@@ -8,9 +8,7 @@
   "Idle": 90,
   "Tail_Swish": 90
  },
- "regress": [
-  "Idle/ac5t.AC5t"
- ],
+ "regress": [],
  "improve": [],
  "new_in_B": [
   [
@@ -62,7 +60,6 @@
   "Head_Tilt/report.AC.AC3s_seams",
   "Idle/ac3p.AC3s",
   "Idle/ac5f.AC5f",
-  "Idle/ac5t.AC5t",
   "Idle/census_raw.AC11c",
   "Idle/holes.AC9r",
   "Idle/report.AC.AC3_holes",

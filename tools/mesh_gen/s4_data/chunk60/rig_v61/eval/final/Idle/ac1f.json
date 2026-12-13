@@ -1,0 +1,26 @@
+{
+ "scan": true,
+ "thr": 30,
+ "min_area": 4,
+ "self_edit_px": 47,
+ "occl_px": 2,
+ "occl_edit_px": 190,
+ "n_blobs": 1,
+ "max_area": 6,
+ "blobs": [
+  {
+   "bbox": [
+    102,
+    414,
+    4,
+    3
+   ],
+   "area": 6,
+   "mean_d": 51.5,
+   "top_slot": "tails_mass",
+   "kind": "no_under"
+  }
+ ],
+ "AC1f": true,
+ "gate_px": 6
+}

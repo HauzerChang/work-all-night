@@ -683,3 +683,4 @@
 - `s4-dense-inverse-underlay.md` — chunk402:密幀 work 目錄餵反推 → 取樣間時窗底墊件(rig_v58),hidden 楔 239→83/四動畫三支歸零
 - `s4-8x-window-edge.md` — chunk403:8× 時窗邊緣稽核 AC3w(v58 邊緣無閃縫)+ >99 幀靜默截斷雷(seam_pocket/underlay_leak/tail_extend 已修)+ 單 8× 幀楔底墊 rig_v59(Idle/HT/Arm 8× core_max 77/47/84→22/27/19)
 - `s4-setup-restore-no-under.md` — chunk404:AC1b no_under 塊 = 件自身 setup 可見像素被改;靜止件 rgb 寫回、擺動前件剪邊 + 暗縫移到下層件(rgb 寫回讓 AC12d 26→58,under 模式 →18);rig_v60 366 項 0 回歸
+- `s4-setup-fill-origin.md` — chunk405:AC1b 塊來源分類(self_edit/edge_mix/resample,注入 12/12)、無 median scan 抓細斜線補料、遮擋輪廓暗線刻意提亮(全寫回 → AC5t crack 6→14)、AC5t neg p98 被補料假點撐鬆;AC1bo/AC1f 閘(rig_v61)
