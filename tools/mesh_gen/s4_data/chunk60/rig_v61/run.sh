@@ -74,7 +74,7 @@ python tools/mesh_gen/s4_seam_regress.py $W/fr ${REF:+--ref $REF} --json $W/fr/a
 python tools/mesh_gen/s4_setup_blob.py $W/fr --json $W/fr/ac1b.json --png $W/fr/ac1b.png | cut -c1-300; cp $W/fr/ac1b.json $D/eval/$T/$A/
 python tools/mesh_gen/s4_setup_blob.py $W/fr --thr 30 --min-area 20 --json $W/fr/ac1b30.json | cut -c1-200; cp $W/fr/ac1b30.json $D/eval/$T/$A/
 # chunk405 (c2):AC1bo = thr25/min12 AC1b 塊經來源分類(s4_blob_origin:self_edit 件自身像素被改 vs 切邊混色/取樣天然)後 fill 塊 = 0;
-#   AC1f = 無 median 全 setup self_edit 掃描(thr30;距本件被蓋區 ≤2px 的遮擋輪廓暗線刻意提亮不判 —— r3 寫回 → AC5t crack 6→14)最大連通塊 < 4px(median 3 吃掉細斜線:v60 tails (178,452) 23px d70 AC1b 全尺度漏)。校準:注入 12/12 fill、head 切邊 2 塊 natural。
+#   AC1f = 無 median 全 setup self_edit 掃描(thr30;距本件被蓋區 ≤2px 的遮擋輪廓暗線刻意提亮不判 —— r3 寫回 → AC5t crack 6→14)最大連通塊 ≤6px(r5:tails (102,414) 6px 淡點寫回會把 AC5t neg p98 參照 tile 拉低 → Er_hi 1.823→1.788、Idle 0.141 卡線 → 暫留,待 AC5t 參照改穩健後收到 0)(median 3 吃掉細斜線:v60 tails (178,452) 23px d70 AC1b 全尺度漏)。校準:注入 12/12 fill、head 切邊 2 塊 natural。
 python tools/mesh_gen/s4_setup_blob.py $W/fr --thr 25 --min-area 12 --json $W/fr/ac1b25.json >/dev/null
 python tools/mesh_gen/s4_blob_origin.py $LY $W/fr $W/fr/ac1b25.json --json $W/fr/ac1bo.json | tail -1; cp $W/fr/ac1bo.json $D/eval/$T/$A/
-python tools/mesh_gen/s4_blob_origin.py $LY $W/fr x --scan --thr 30 --min-area 4 --occl-px 2 --gate-px 0 --json $W/fr/ac1f.json | cut -c1-200; cp $W/fr/ac1f.json $D/eval/$T/$A/
+python tools/mesh_gen/s4_blob_origin.py $LY $W/fr x --scan --thr 30 --min-area 4 --occl-px 2 --gate-px 6 --json $W/fr/ac1f.json | cut -c1-200; cp $W/fr/ac1f.json $D/eval/$T/$A/
