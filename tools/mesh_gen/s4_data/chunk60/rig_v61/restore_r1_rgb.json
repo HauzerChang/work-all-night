@@ -1,0 +1,72 @@
+{
+ "edits": [
+  {
+   "slot": "tails_mass",
+   "bbox": [
+    200,
+    478,
+    4,
+    13
+   ],
+   "px": 38,
+   "mean_d_before": 37.2
+  },
+  {
+   "slot": "tails_mass",
+   "bbox": [
+    234,
+    377,
+    6,
+    8
+   ],
+   "px": 23,
+   "mean_d_before": 38.3
+  },
+  {
+   "slot": "tag_pendant",
+   "bbox": [
+    338,
+    435,
+    2,
+    9
+   ],
+   "px": 22,
+   "mean_d_before": 71.0
+  },
+  {
+   "slot": "tails_mass",
+   "bbox": [
+    89,
+    419,
+    6,
+    4
+   ],
+   "px": 21,
+   "mean_d_before": 62.7
+  },
+  {
+   "slot": "tails_mass",
+   "bbox": [
+    93,
+    342,
+    9,
+    4
+   ],
+   "px": 26,
+   "mean_d_before": 39.3
+  },
+  {
+   "slot": "pocket_under",
+   "bbox": [
+    203,
+    468,
+    7,
+    3
+   ],
+   "px": 11,
+   "mean_d_before": 31.5
+  }
+ ],
+ "total_px": 141,
+ "dry": false
+}
