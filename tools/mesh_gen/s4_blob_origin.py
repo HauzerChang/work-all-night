@@ -105,7 +105,8 @@ def main():
             v = 'natural'
         out.append({'bbox': b['bbox'], 'area': b['area'], 'mean_d': b['mean_d'], 'top_slot': b.get('top_slot'),
                     'kind': b.get('kind'), 'counts': cnt, 'slots': slots, 'verdict': v})
-    r = {'blobs': out, 'n_fill': sum(o['verdict'] != 'natural' for o in out), 'n_natural': sum(o['verdict'] == 'natural' for o in out)}
+    nf = sum(o['verdict'] != 'natural' for o in out)
+    r = {'blobs': out, 'n_fill': nf, 'n_natural': sum(o['verdict'] == 'natural' for o in out), 'AC1bo': nf <= 0}
     if a.json:
         json.dump(r, open(a.json, 'w'), indent=1)
     for o in out:
