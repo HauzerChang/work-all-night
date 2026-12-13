@@ -1,14 +1,14 @@
 {
  "AC5p": true,
  "fallback": "knn",
- "sum_noref_tiles": 95,
+ "sum_noref_tiles": 92,
  "gate": 576,
  "rate_gate": 0.06,
  "pad": 48,
- "worst": "skirt",
- "worst_blob": 426,
- "sum_flat": 1329,
- "sum_flat_w": 12317,
+ "worst": "tails_mass",
+ "worst_blob": 355,
+ "sum_flat": 1217,
+ "sum_flat_w": 11610,
  "slots": {
   "fox_ears": {
    "k": 0.5,
@@ -90,7 +90,7 @@
    "ok": true
   },
   "sleeve_left": {
-   "k": 0.434,
+   "k": 0.428,
    "exposed": 442,
    "tiles": 3,
    "flat_tiles": 0,
@@ -100,7 +100,7 @@
    "blob_bbox": null,
    "ratio_med": 2.192,
    "noref_tiles": 0,
-   "nat_fb_flag": 0.019,
+   "nat_fb_flag": 0.025,
    "rate": 0.0,
    "ok": true
   },
@@ -135,23 +135,23 @@
    "ok": true
   },
   "skirt": {
-   "k": 0.407,
-   "exposed": 981,
+   "k": 0.393,
+   "exposed": 987,
    "tiles": 9,
-   "flat_tiles": 5,
-   "flat_px": 426,
-   "flat_w": 4293,
-   "max_blob": 426,
+   "flat_tiles": 4,
+   "flat_px": 314,
+   "flat_w": 3586,
+   "max_blob": 170,
    "blob_bbox": [
     206,
-    372,
-    34,
-    48
+    396,
+    10,
+    24
    ],
-   "ratio_med": 0.39,
+   "ratio_med": 0.396,
    "noref_tiles": 1,
-   "nat_fb_flag": 0.013,
-   "rate": 0.556,
+   "nat_fb_flag": 0.0,
+   "rate": 0.444,
    "ok": true
   },
   "sash_train": {
@@ -236,8 +236,8 @@
   },
   "tails_mass": {
    "k": 0.5,
-   "exposed": 38972,
-   "tiles": 336,
+   "exposed": 38565,
+   "tiles": 332,
    "flat_tiles": 9,
    "flat_px": 723,
    "flat_w": 3346,
@@ -248,15 +248,15 @@
     18,
     48
    ],
-   "ratio_med": 1.033,
-   "noref_tiles": 90,
+   "ratio_med": 1.035,
+   "noref_tiles": 87,
    "nat_fb_flag": 0.013,
    "rate": 0.027,
    "ok": true
   },
   "pocket_under": {
    "k": 0.5,
-   "exposed": 351,
+   "exposed": 350,
    "tiles": 1,
    "flat_tiles": 0,
    "flat_px": 0,

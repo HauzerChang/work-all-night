@@ -3,10 +3,10 @@
  "AC5v": true,
  "worst": "tails_mass",
  "worst_group": "sheer",
- "worst_margin_sd": 0.134,
+ "worst_margin_sd": 0.141,
  "sum_noref_unlifted": 2,
  "sum_noref_lifted": 0,
- "unjudged_h_tiles": 0,
+ "unjudged_h_tiles": 1,
  "skipped_parts": {
   "boot_right": {
    "v_tiles": 16,
@@ -26,9 +26,9 @@
    }
   },
   "skirt": {
-   "v_tiles": 46,
+   "v_tiles": 47,
    "sheer": {
-    "tiles": 0,
+    "tiles": 1,
     "judged": false
    },
    "other": {
@@ -61,12 +61,12 @@
   "tails_mass": {
    "v_tiles": 195,
    "sheer": {
-    "tiles": 61,
+    "tiles": 59,
     "judged": true,
-    "r_sd": 1.009,
-    "d_ch": -1.65,
+    "r_sd": 1.016,
+    "d_ch": -1.74,
     "p5_r_sd": 0.875,
-    "p5_d_ch": -2.8,
+    "p5_d_ch": -3.15,
     "lift": 0.0,
     "veil_sd": false,
     "veil": false,

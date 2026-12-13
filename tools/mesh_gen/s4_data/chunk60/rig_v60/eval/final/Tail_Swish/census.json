@@ -521,7 +521,7 @@
   {
    "upper": "skirt",
    "lower": "tails_mass",
-   "edge_px": 25,
+   "edge_px": 29,
    "cont_px": 0,
    "slip_max_all": 94.247,
    "cont_slip_max": 0.0,
@@ -611,7 +611,7 @@
   {
    "upper": "sleeve_left",
    "lower": "tails_mass",
-   "edge_px": 658,
+   "edge_px": 654,
    "cont_px": 0,
    "slip_max_all": 106.882,
    "cont_slip_max": 0.0,
@@ -621,7 +621,7 @@
   {
    "upper": "sleeve_left",
    "lower": "skirt",
-   "edge_px": 5,
+   "edge_px": 33,
    "cont_px": 0,
    "slip_max_all": 2.757,
    "cont_slip_max": 0.0,

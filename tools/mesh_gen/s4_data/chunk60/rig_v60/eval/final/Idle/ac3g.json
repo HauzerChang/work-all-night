@@ -3,7 +3,7 @@
  "tol": 12,
  "AC1g_px": 165,
  "AC1g": true,
- "seam_sum": 12559,
+ "seam_sum": 12513,
  "seam_per_frame": [
   896,
   1247,
@@ -14,12 +14,12 @@
   1066,
   1053,
   995,
-  859,
-  776,
+  861,
+  728,
   840,
   896
  ],
- "new_any_max": 0,
+ "new_any_max": 2,
  "new_per_frame": [
   0,
   0,
@@ -30,19 +30,22 @@
   0,
   0,
   0,
-  0,
+  2,
   0,
   0,
   0
  ],
- "new_max": 0,
- "new_sum": 0,
+ "new_max": 2,
+ "new_sum": 2,
  "worst": [
-  0,
-  "f00",
-  null
+  2,
+  "f09",
+  [
+   221,
+   399
+  ]
  ],
  "AC3g": true,
  "ref_seam_sum": 12559,
- "seam_ratio": 1.0
+ "seam_ratio": 0.996
 }

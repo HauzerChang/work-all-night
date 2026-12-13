@@ -5,8 +5,8 @@
  "lam": 0.15,
  "worst": "tails_mass",
  "worst_blob": 25,
- "sum_weird_exp": 390,
- "sum_weird_exp_w": 2284,
+ "sum_weird_exp": 391,
+ "sum_weird_exp_w": 2283,
  "slots": {
   "head": {
    "thr": 18.5,
@@ -142,8 +142,8 @@
   },
   "skirt": {
    "thr": 12,
-   "hidden": 2437,
-   "exposed": 981,
+   "hidden": 2443,
+   "exposed": 987,
    "weird": 2,
    "weird_exp": 2,
    "weird_exp_w": 54,
@@ -232,10 +232,10 @@
   "tails_mass": {
    "thr": 12,
    "hidden": 68589,
-   "exposed": 38972,
+   "exposed": 38565,
    "weird": 3019,
-   "weird_exp": 345,
-   "weird_exp_w": 1061,
+   "weird_exp": 346,
+   "weird_exp_w": 1060,
    "weird_max_blob": 25,
    "blob_bbox": [
     214,
@@ -244,12 +244,12 @@
     7
    ],
    "dloc_exp_med": 1.4,
-   "dloc_exp_p95": 6.7
+   "dloc_exp_p95": 6.8
   },
   "pocket_under": {
    "thr": 90.0,
    "hidden": 1064,
-   "exposed": 351,
+   "exposed": 350,
    "weird": 0,
    "weird_exp": 0,
    "weird_exp_w": 0,

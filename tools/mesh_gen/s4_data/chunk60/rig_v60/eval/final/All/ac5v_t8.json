@@ -3,10 +3,10 @@
  "AC5v": true,
  "worst": "tails_mass",
  "worst_group": "sheer",
- "worst_margin_sd": 0.111,
+ "worst_margin_sd": 0.115,
  "sum_noref_unlifted": 0,
  "sum_noref_lifted": 3,
- "unjudged_h_tiles": 11,
+ "unjudged_h_tiles": 8,
  "skipped_parts": {
   "choker": {
    "v_tiles": 17,
@@ -92,10 +92,19 @@
    }
   },
   "skirt": {
-   "v_tiles": 199,
+   "v_tiles": 200,
    "sheer": {
-    "tiles": 3,
-    "judged": false
+    "tiles": 6,
+    "judged": true,
+    "r_sd": 0.756,
+    "d_ch": -7.09,
+    "p5_r_sd": 0.565,
+    "p5_d_ch": -10.17,
+    "lift": 0.0,
+    "veil_sd": false,
+    "veil": false,
+    "noref_lifted": 0,
+    "noref_unlifted": 0
    },
    "other": {
     "tiles": 0,
@@ -169,11 +178,11 @@
   "tails_mass": {
    "v_tiles": 833,
    "sheer": {
-    "tiles": 249,
+    "tiles": 248,
     "judged": true,
-    "r_sd": 0.989,
-    "d_ch": -1.94,
-    "p5_r_sd": 0.878,
+    "r_sd": 0.991,
+    "d_ch": -1.93,
+    "p5_r_sd": 0.876,
     "p5_d_ch": -3.03,
     "lift": 0.0,
     "veil_sd": false,
@@ -182,12 +191,12 @@
     "noref_unlifted": 0
    },
    "other": {
-    "tiles": 302,
+    "tiles": 298,
     "judged": true,
     "r_sd": 1.287,
     "d_ch": -2.22,
     "p5_r_sd": 0.902,
-    "p5_d_ch": -2.67,
+    "p5_d_ch": -2.7,
     "lift": 0.0,
     "veil_sd": false,
     "veil": false,

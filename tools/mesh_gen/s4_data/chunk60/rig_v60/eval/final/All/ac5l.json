@@ -64,7 +64,7 @@
   "sleeve_left": {
    "exposed": 442,
    "line_V": 96,
-   "dens_V": 0.00411,
+   "dens_V": 0.00412,
    "line_H": 0,
    "line_H_cont": 0,
    "line_H_all": 0,
@@ -95,7 +95,7 @@
    "ok": true
   },
   "skirt": {
-   "exposed": 981,
+   "exposed": 987,
    "line_V": 0,
    "dens_V": 0.0,
    "line_H": 0,
@@ -161,7 +161,7 @@
    "ok": true
   },
   "tails_mass": {
-   "exposed": 38972,
+   "exposed": 38565,
    "line_V": 0,
    "dens_V": 0.0,
    "line_H": 0,
@@ -172,7 +172,7 @@
    "ok": true
   },
   "pocket_under": {
-   "exposed": 351,
+   "exposed": 350,
    "line_V": 0,
    "dens_V": 0.0,
    "line_H": 0,

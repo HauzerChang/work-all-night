@@ -20,9 +20,9 @@
    "ok": true
   },
   "sleeve_left": {
-   "thr": 0.284,
-   "V_tiles": 123,
-   "V_p50": 0.606,
+   "thr": 0.283,
+   "V_tiles": 122,
+   "V_p50": 0.603,
    "V_grp": 4,
    "H_tiles": 0,
    "H_p50": null,
@@ -34,12 +34,12 @@
    "ok": true
   },
   "skirt": {
-   "thr": 0.277,
-   "V_tiles": 90,
+   "thr": 0.278,
+   "V_tiles": 92,
    "V_p50": 0.509,
    "V_grp": 5,
-   "H_tiles": 0,
-   "H_p50": null,
+   "H_tiles": 1,
+   "H_p50": 0.471,
    "low": 0,
    "rate": 0.0,
    "max_group": 0,
@@ -108,7 +108,7 @@
    "V_tiles": 352,
    "V_p50": 0.698,
    "V_grp": 5,
-   "H_tiles": 238,
+   "H_tiles": 236,
    "H_p50": 0.654,
    "low": 13,
    "rate": 0.055,

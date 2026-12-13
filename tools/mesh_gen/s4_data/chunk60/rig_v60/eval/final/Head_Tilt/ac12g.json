@@ -1,6 +1,18 @@
 {
- "moved": [],
- "moved_px": 0,
+ "moved": [
+  {
+   "O": "sleeve_left",
+   "S": "skirt",
+   "area": 1,
+   "cx": 230,
+   "cy": 388,
+   "dist": 1.9,
+   "dS": 11.2,
+   "dO": 64.8,
+   "iter": 0
+  }
+ ],
+ "moved_px": 1,
  "skipped_non_manifest": [],
  "AC12g": true
 }
