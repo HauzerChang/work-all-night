@@ -1,0 +1,78 @@
+{
+ "n_A": 366,
+ "n_B": 374,
+ "per_anim_B": {
+  "All": 14,
+  "Arm_Sway": 90,
+  "Head_Tilt": 90,
+  "Idle": 90,
+  "Tail_Swish": 90
+ },
+ "regress": [
+  "Idle/ac5t.AC5t"
+ ],
+ "improve": [],
+ "new_in_B": [
+  [
+   "Arm_Sway/ac1bo.AC1bo",
+   true
+  ],
+  [
+   "Arm_Sway/ac1f.AC1f",
+   true
+  ],
+  [
+   "Head_Tilt/ac1bo.AC1bo",
+   true
+  ],
+  [
+   "Head_Tilt/ac1f.AC1f",
+   true
+  ],
+  [
+   "Idle/ac1bo.AC1bo",
+   true
+  ],
+  [
+   "Idle/ac1f.AC1f",
+   true
+  ],
+  [
+   "Tail_Swish/ac1bo.AC1bo",
+   true
+  ],
+  [
+   "Tail_Swish/ac1f.AC1f",
+   true
+  ]
+ ],
+ "missing_in_B": [],
+ "fail_B": [
+  "Arm_Sway/ac3p.AC3s",
+  "Arm_Sway/ac5f.AC5f",
+  "Arm_Sway/census_raw.AC11c",
+  "Arm_Sway/holes.AC9r",
+  "Arm_Sway/report.AC.AC3_holes",
+  "Arm_Sway/report.AC.AC3s_seams",
+  "Head_Tilt/ac3p.AC3s",
+  "Head_Tilt/ac5f.AC5f",
+  "Head_Tilt/census_raw.AC11c",
+  "Head_Tilt/holes.AC9r",
+  "Head_Tilt/report.AC.AC3_holes",
+  "Head_Tilt/report.AC.AC3s_seams",
+  "Idle/ac3p.AC3s",
+  "Idle/ac5f.AC5f",
+  "Idle/ac5t.AC5t",
+  "Idle/census_raw.AC11c",
+  "Idle/holes.AC9r",
+  "Idle/report.AC.AC3_holes",
+  "Idle/report.AC.AC3s_seams",
+  "Tail_Swish/ac3p.AC3p",
+  "Tail_Swish/ac3p.AC3s",
+  "Tail_Swish/ac5f.AC5f",
+  "Tail_Swish/census_raw.AC11c",
+  "Tail_Swish/holes.AC9r",
+  "Tail_Swish/report.AC.AC3_holes",
+  "Tail_Swish/report.AC.AC3s_seams"
+ ]
+}
