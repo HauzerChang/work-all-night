@@ -22,7 +22,10 @@ def main():
     ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png')
     ap.add_argument('--dry', action='store_true')
     ap.add_argument('--json')
+    ap.add_argument('--under', default='', help='slot=under_slot,...:該件不改色,改成「剪掉(α→0)+ 原圖像素移到 under_slot」')
+    ap.add_argument('--under-pad', type=int, default=1, help='under 件額外墊在剪口內側(仍被原件蓋住、setup 不變)的寬度')
     a = ap.parse_args()
+    under = dict(kv.split('=') for kv in a.under.split(',') if kv)
     man = json.load(open(os.path.join(a.layers, 'manifest.json')))
     parts = {p['id']: p for p in man['parts']}
     src = cv2.imread(a.src).astype(np.int16)
@@ -48,7 +51,7 @@ def main():
         if s not in edits:
             edits[s] = cv2.imread(os.path.join(a.layers, p['file']), -1)
         im = edits[s]; H, W = im.shape[:2]
-        n = 0; dsum0 = 0
+        n = 0; dsum0 = 0; S = []
         for yy in range(y0, y1):
             for xx in range(x0, x1):
                 if top[yy, xx] != order.index(s) or d[yy, xx] <= a.thr:
@@ -56,9 +59,32 @@ def main():
                 ly, lx = yy - oy, xx - ox
                 if not (0 <= ly < H and 0 <= lx < W) or im[ly, lx, 3] != 255:
                     continue
-                dsum0 += int(d[yy, xx]); n += 1
-                im[ly, lx, :3] = src[yy, xx].astype(np.uint8)
-        rep.append({'slot': s, 'bbox': b['bbox'], 'px': n, 'mean_d_before': round(dsum0 / max(n, 1), 1)})
+                dsum0 += int(d[yy, xx]); n += 1; S.append((yy, xx))
+                if s not in under:
+                    im[ly, lx, :3] = src[yy, xx].astype(np.uint8)
+        e = {'slot': s, 'bbox': b['bbox'], 'px': n, 'mean_d_before': round(dsum0 / max(n, 1), 1)}
+        if s in under and S:
+            u = under[s]; q = parts[u]; qx, qy = q['offset']
+            if u not in edits:
+                edits[u] = cv2.imread(os.path.join(a.layers, q['file']), -1)
+            U = edits[u]; UH, UW = U.shape[:2]
+            M = np.zeros(d.shape, np.uint8)
+            for yy, xx in S: M[yy, xx] = 1
+            Md = cv2.dilate(M, np.ones((2 * a.under_pad + 1,) * 2, np.uint8)) if a.under_pad else M
+            nu = 0; npad = 0
+            for yy, xx in zip(*np.where(Md > 0)):
+                ly, lx = yy - oy, xx - ox
+                inS = M[yy, xx] > 0
+                if not inS and not (0 <= ly < H and 0 <= lx < W and im[ly, lx, 3] == 255):
+                    continue                      # pad 只放在原件仍不透明處(setup 被蓋 → 不變)
+                uy, ux = yy - qy, xx - qx
+                if not (0 <= uy < UH and 0 <= ux < UW) or U[uy, ux, 3] == 255:
+                    continue
+                U[uy, ux, :3] = src[yy, xx].astype(np.uint8); U[uy, ux, 3] = 255; nu += 1; npad += (not inS)
+            for yy, xx in S:
+                im[yy - oy, xx - ox, 3] = 0
+            e.update({'mode': 'under', 'under': u, 'cut_px': len(S), 'under_px': nu, 'under_pad_px': npad})
+        rep.append(e)
     if not a.dry:
         for s, im in edits.items():
             cv2.imwrite(os.path.join(a.layers, parts[s]['file']), im)
