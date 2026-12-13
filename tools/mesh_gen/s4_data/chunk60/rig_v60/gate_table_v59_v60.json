@@ -8,9 +8,7 @@
   "Idle": 86,
   "Tail_Swish": 86
  },
- "regress": [
-  "Arm_Sway/ac12d_sleeve_left.AC12d"
- ],
+ "regress": [],
  "improve": [],
  "new_in_B": [],
  "missing_in_B": [
@@ -48,7 +46,6 @@
   ]
  ],
  "fail_B": [
-  "Arm_Sway/ac12d_sleeve_left.AC12d",
   "Arm_Sway/ac3p.AC3s",
   "Arm_Sway/ac5f.AC5f",
   "Arm_Sway/census_raw.AC11c",
