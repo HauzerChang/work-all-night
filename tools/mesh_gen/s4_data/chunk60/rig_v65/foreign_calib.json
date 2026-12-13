@@ -1,0 +1,127 @@
+{
+ "fox_ears": {
+  "neg_fp": 0.006,
+  "pos_recall": {
+   "head": 0.081
+  }
+ },
+ "hair_front_left": {
+  "neg_fp": 0.015,
+  "pos_recall": {
+   "head": 0.859,
+   "fox_ears": 0.447
+  }
+ },
+ "hair_front_right": {
+  "neg_fp": 0.01,
+  "pos_recall": {
+   "fox_ears": 0.244,
+   "head": 0.521
+  }
+ },
+ "hair_main": {
+  "neg_fp": 0.008,
+  "pos_recall": {
+   "hair_front_left": 0.088,
+   "fox_ears": 0.534,
+   "head": 0.953
+  }
+ },
+ "earrings": {
+  "neg_fp": 0.049,
+  "pos_recall": {
+   "hair_front_right": 0.51,
+   "head": 0.616
+  }
+ },
+ "choker": {
+  "neg_fp": 0.003,
+  "pos_recall": {
+   "hair_front_left": 0.244,
+   "head": 0.058,
+   "hair_front_right": 0.395,
+   "earrings": 0.102,
+   "hair_main": 0.35
+  }
+ },
+ "sleeve_left": {
+  "neg_fp": 0.007,
+  "pos_recall": {
+   "hair_main": 0.583,
+   "hair_front_left": 0.157,
+   "head": 0.046,
+   "choker": 0.079
+  }
+ },
+ "hand_left": {
+  "neg_fp": 0.009,
+  "pos_recall": {
+   "sleeve_left": 0.383
+  }
+ },
+ "belt": {
+  "neg_fp": 0.009,
+  "pos_recall": {
+   "hair_main": 0.382
+  }
+ },
+ "skirt": {
+  "neg_fp": 0.008,
+  "pos_recall": {
+   "sleeve_left": 0.507,
+   "belt": 0.042,
+   "hair_main": 0.7
+  }
+ },
+ "sash_train": {
+  "neg_fp": 0.012,
+  "pos_recall": {
+   "hand_left": 0.474
+  }
+ },
+ "leg_left": {
+  "neg_fp": 0.013,
+  "pos_recall": {
+   "sleeve_left": 0.692,
+   "sash_train": 0.956,
+   "skirt": 0.903
+  }
+ },
+ "leg_right": {
+  "neg_fp": 0.008,
+  "pos_recall": {
+   "leg_left": 0.563,
+   "skirt": 0.791
+  }
+ },
+ "boot_left": {
+  "neg_fp": 0.008,
+  "pos_recall": {
+   "sash_train": 0.617,
+   "leg_right": 0.623,
+   "leg_left": 0.957
+  }
+ },
+ "boot_right": {
+  "neg_fp": 0.012,
+  "pos_recall": {
+   "boot_left": 0.035,
+   "sash_train": 0.619,
+   "leg_right": 0.839
+  }
+ },
+ "tails_mass": {
+  "neg_fp": 0.006,
+  "pos_recall": {
+   "sleeve_left": 0.094,
+   "sash_train": 0.172,
+   "hair_main": 0.376,
+   "leg_left": 0.123,
+   "hand_left": 0.143,
+   "boot_left": 0.03,
+   "boot_right": 0.02,
+   "skirt": 0.625,
+   "rest_torso": 0.388
+  }
+ }
+}

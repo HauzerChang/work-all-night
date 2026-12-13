@@ -687,3 +687,4 @@
 - `s4-ac5t-robust-ref.md` — chunk406:AC5t 參照穩健化(原圖參照 + 16 偏移格,淡點擾動 ΔEr_hi 0.038→0)→ AC5t_r 判閘、舊 AC5t 只報告;隱藏區去碎點 = 負結果(74% 改到的是原圖天然像素 → AC5w/AC12v 回歸);rig_v62 = v61 + (102,414) 寫回
 - `s4-ac5t-hf-reinject.md` — chunk407:AC5t_r crack tile 補料 HF 重注入(flag tile 補料佔比遮罩 + hf_inject --ef-hi);r2 的 16px 拼貼讓 AC5o ❌ → 還原;rig_v63 四動畫 AC5t_r 皆降、374 項 0 回歸;Idle 剩 ~40% 天然粉毛 tile(需同色局部參照)
 - `s4-ac5t-rim-stratify-negative.md` — chunk408:「天然粉毛誤報」假設驗證 —— 同色參照不成立、緣帶分層 `--rim-strat/--edge-pad` calib 過但 E2E 漏 rim crack 與 chunk405 r3 真缺陷 → 不升閘(負結果);真因 = 切圖時遮擋物髮絲烤進 tails 緣帶;原圖 tile hidden 像素 HF 重注入 → rig_v64(AC5t_r 四動畫皆降、setup 0px)
+- `s4-occluder-bake-census.md` — chunk409:烤入遮擋物全件普查(`s4_bake_census.py`:draw-order 前件、foreign 色票 kNN/ghost 局部 ΔE;foreign 誤報 ≤1.5%、異材質召回 0.6–0.96、同材質近盲)+ `s4_bake_fix.py` TELEA 補色兩輪 → rig_v65(foreign 1305→742、曝光加權 ghost 12146→2761、AC5t_r 四動畫皆降、setup 0px)
