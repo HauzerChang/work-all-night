@@ -1,0 +1,28 @@
+{
+ "edits": [
+  {
+   "slot": "pocket_under",
+   "bbox": [
+    205,
+    441,
+    13,
+    23
+   ],
+   "px": 130,
+   "mean_d_before": 39.6
+  },
+  {
+   "slot": "sleeve_left",
+   "bbox": [
+    218,
+    389,
+    12,
+    25
+   ],
+   "px": 86,
+   "mean_d_before": 50.2
+  }
+ ],
+ "total_px": 216,
+ "dry": false
+}

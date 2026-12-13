@@ -7827,5 +7827,6 @@
  },
  "_note400": "chunk400 (d2):hair_under 延伸拆成三個幀相依顯示件 hair_under3a/b/c(setup 隱藏;Tail_Swish attachment timeline 只在 f05 / f13 / f17–f20 顯示,key 提早 0.01s);s4_tail_extend --frames 分組反推,c 再 s4_underlay_trim --frames 修剪外漏;r4 密取樣(96 幀)查到 a 在 t≈0.479(f05–f06 之間)圍出新孔 174px → a 關 key 0.49→0.47",
  "_note402": "chunk402 (g):密幀反推(rig_v58/dense_work.sh 96/48 幀)→ 六個幀相依底墊 hair_under3d/e/f(Swish 密 f40-43/f21-22/f10-12)、3g(Idle 密 f24-26)、3h(HT 密 f52-54)、3i(Arm 密 f49-51);時窗皆落在兩個常規取樣時刻之間 → 24/12 幀渲染逐位元同,只有密閘看得到。",
- "_note403": "chunk403 (g2):8× 密取樣(Swish/HT/Arm 192、Idle 96)揭露 4× 看不到的單密幀髮|尾楔閃縫 → 五個幀相依底墊 hair_under3j(Swish 8× k103)、3k(Idle k63)、3l(HT k99)、3m/3n(Arm k115/k127);時窗 = 該 8× 幀 ±半格(全落在 4× 取樣之間)"
+ "_note403": "chunk403 (g2):8× 密取樣(Swish/HT/Arm 192、Idle 96)揭露 4× 看不到的單密幀髮|尾楔閃縫 → 五個幀相依底墊 hair_under3j(Swish 8× k103)、3k(Idle k63)、3l(HT k99)、3m/3n(Arm k115/k127);時窗 = 該 8× 幀 ±半格(全落在 4× 取樣之間)",
+ "_note404": "chunk404 (c):layers = v59 + s4_setup_restore(AC1b no_under 還原):pocket_under/tails_mass rgb 寫回原圖;sleeve_left 外緣 86px 剪掉、原圖暗縫移到 skirt(under 模式)"
 }

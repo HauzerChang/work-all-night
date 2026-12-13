@@ -1,0 +1,17 @@
+{
+ "edits": [
+  {
+   "slot": "tails_mass",
+   "bbox": [
+    99,
+    421,
+    9,
+    4
+   ],
+   "px": 24,
+   "mean_d_before": 48.9
+  }
+ ],
+ "total_px": 24,
+ "dry": false
+}

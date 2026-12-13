@@ -1,50 +1,17 @@
 {
  "n_A": 366,
- "n_B": 358,
+ "n_B": 366,
  "per_anim_B": {
   "All": 14,
-  "Arm_Sway": 86,
-  "Head_Tilt": 86,
-  "Idle": 86,
-  "Tail_Swish": 86
+  "Arm_Sway": 88,
+  "Head_Tilt": 88,
+  "Idle": 88,
+  "Tail_Swish": 88
  },
  "regress": [],
  "improve": [],
  "new_in_B": [],
- "missing_in_B": [
-  [
-   "Arm_Sway/ac1m.AC1m",
-   true
-  ],
-  [
-   "Arm_Sway/ac1m.AC1m_r",
-   true
-  ],
-  [
-   "Head_Tilt/ac1m.AC1m",
-   true
-  ],
-  [
-   "Head_Tilt/ac1m.AC1m_r",
-   true
-  ],
-  [
-   "Idle/ac1m.AC1m",
-   true
-  ],
-  [
-   "Idle/ac1m.AC1m_r",
-   true
-  ],
-  [
-   "Tail_Swish/ac1m.AC1m",
-   true
-  ],
-  [
-   "Tail_Swish/ac1m.AC1m_r",
-   true
-  ]
- ],
+ "missing_in_B": [],
  "fail_B": [
   "Arm_Sway/ac3p.AC3s",
   "Arm_Sway/ac5f.AC5f",

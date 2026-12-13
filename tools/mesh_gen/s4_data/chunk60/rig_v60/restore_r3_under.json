@@ -1,0 +1,22 @@
+{
+ "edits": [
+  {
+   "slot": "sleeve_left",
+   "bbox": [
+    218,
+    389,
+    12,
+    25
+   ],
+   "px": 86,
+   "mean_d_before": 50.2,
+   "mode": "under",
+   "under": "skirt",
+   "cut_px": 86,
+   "under_px": 92,
+   "under_pad_px": 6
+  }
+ ],
+ "total_px": 86,
+ "dry": false
+}
