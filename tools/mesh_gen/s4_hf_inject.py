@@ -22,6 +22,7 @@ def main():
     ap.add_argument('--exp-cache', required=True); ap.add_argument('--work', default='')
     ap.add_argument('--sigma', type=float, default=2.5); ap.add_argument('--radius', type=int, default=140)
     ap.add_argument('--grow', type=int, default=4); ap.add_argument('--feather', type=int, default=3); ap.add_argument('--gain', type=float, default=1.0); ap.add_argument("--ew", type=float, default=8.0, help="來源紋理不足懲罰權重")
+    ap.add_argument('--ef-hi', type=float, default=0.0, help='chunk407 (h2):>0 時來源能量比 > ef_hi 也罰(ew×超出量);AC5t_r crack = 搬來的毛尖 HF 過強(預設 0 = 舊行為逐位元同)')
     ap.add_argument('--split', type=int, default=0, help='chunk392:>0 時把 > split² 像素的塊切成 split×split 格各自搜尋(大塊整體放不進 V → src null)')
     a = ap.parse_args()
     man = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = next(p for p in man['parts'] if p['id'] == a.slot)
@@ -51,7 +52,7 @@ def main():
                 if sy.min() < 0 or sx.min() < 0 or sy.max() >= H or sx.max() >= W: continue
                 if not Vok[sy, sx].all(): continue
                 dc = float(np.linalg.norm(Llp[sy, sx].mean(0) - mc)); ef = float(np.median(E[sy, sx])) / Eref
-                cost = dc + a.ew * max(0.0, 0.8 - ef)
+                cost = dc + a.ew * max(0.0, 0.8 - ef) + (a.ew * max(0.0, ef - a.ef_hi) if a.ef_hi > 0 else 0.0)
                 if best is None or cost < best[0]: best = (cost, dy, dx, dc, ef)
         if best is None:
             log.append({'comp': c, 'px': len(ys), 'src': None}); continue
