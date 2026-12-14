@@ -7,7 +7,7 @@ python tools/mesh_gen/s4_rig_motion_metric.py jiuwei.json [--anim Idle] [--skip 
 - stiffness_true(chunk374):鍵處速度跳變(eps→0)。catmull(v35)0.06–0.12;smooth="hermite" ≈0。
 """
 import sys, json, glob, argparse, math
-sys.path.insert(0, glob.glob('/root/.claude/skills/synced/*/spine-ai-editor/assets')[0])
+sys.path.insert(0, (glob.glob('/root/.claude/skills/synced/*/spine-ai-editor/assets') + glob.glob('/root/.claude/plugins/synced/*/*/skills/spine-ai-editor/assets'))[0])  # chunk415 路徑容錯
 import curve_tools as ct
 def metric(sk, anim='Idle', skip=('ears',), fps=120):
     A = sk['animations'][anim]; dur = ct.anim_duration(A)

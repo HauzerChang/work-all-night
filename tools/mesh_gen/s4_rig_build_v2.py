@@ -13,11 +13,21 @@ import json, sys, os, math, argparse, copy
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(__file__))
 import s4_rig_build as v1
-CT = '/root/.claude/skills/synced/29c8c397-035c-4924-b4ca-4c81a97d2921_6a1eed6d-66b8-4354-aaca-d9ca05219832/spine-ai-editor/assets'
-if os.path.isdir(CT): sys.path.insert(0, CT)
+# chunk415:skill 同步路徑會變(skills/synced → plugins/synced/*/{spine-ai-editor,lula}/skills/...);找不到 curve_tools 時
+#   以前靜默 ct=None → 曲線退化、動畫與歷史基線不同(415 實測 AC5t_r Idle .093→.115)。現在多路徑搜尋,找不到就 fail(S4_ALLOW_NO_CT=1 才放行)。
+import glob as _glob
+_CT_GLOBS = ['/root/.claude/skills/synced/*/spine-ai-editor/assets',
+             '/root/.claude/plugins/synced/*/spine-ai-editor/skills/spine-ai-editor/assets',
+             '/root/.claude/plugins/synced/*/*/skills/spine-ai-editor/assets',
+             os.path.expanduser('~/.claude/skills/spine-ai-editor/assets'),
+             os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '.claude', 'skills', 'spine-ai-editor', 'assets')]
+CT = next((d for g in _CT_GLOBS for d in sorted(_glob.glob(g)) if os.path.isfile(os.path.join(d, 'curve_tools.py'))), None)
+if CT: sys.path.insert(0, CT)
 try:
     import curve_tools as ct
 except ImportError:
+    if os.environ.get('S4_ALLOW_NO_CT') != '1':
+        raise SystemExit('s4_rig_build_v2: curve_tools.py not found (searched %s); set S4_ALLOW_NO_CT=1 to build without it' % _CT_GLOBS)
     ct = None
 
 def smoothstep(a, b, x):
