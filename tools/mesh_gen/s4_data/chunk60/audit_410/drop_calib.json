@@ -1,0 +1,23 @@
+{
+ "hair_main": {
+  "n": 24,
+  "neg_fp": 0.0,
+  "pos_recall": 0.0,
+  "n_distinct": 24,
+  "pos_recall_distinct": 0.0
+ },
+ "boot_right": {
+  "n": 60,
+  "neg_fp": 0.0,
+  "pos_recall": 0.35,
+  "n_distinct": 49,
+  "pos_recall_distinct": 0.286
+ },
+ "tails_mass": {
+  "n": 60,
+  "neg_fp": 0.017,
+  "pos_recall": 0.983,
+  "n_distinct": 59,
+  "pos_recall_distinct": 0.983
+ }
+}

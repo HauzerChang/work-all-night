@@ -1,0 +1,12 @@
+{
+ "holes": {
+  "Arm_Sway": 14,
+  "Head_Tilt": 12,
+  "Idle": 6,
+  "Tail_Swish": 8
+ },
+ "union": 5,
+ "restored": {
+  "belt": 9
+ }
+}

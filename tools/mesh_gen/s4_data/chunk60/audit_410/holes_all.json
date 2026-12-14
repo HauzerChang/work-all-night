@@ -1,0 +1,41 @@
+{
+ "r1": {
+  "Arm_Sway": 53
+ },
+ "r2": {
+  "Idle": 7,
+  "Head_Tilt": 19,
+  "Arm_Sway": 70,
+  "Tail_Swish": 28
+ },
+ "r3": {
+  "Idle": 462,
+  "Head_Tilt": 1072,
+  "Arm_Sway": 1050,
+  "Tail_Swish": 825
+ },
+ "r4": {
+  "Idle": 342,
+  "Head_Tilt": 819,
+  "Arm_Sway": 854,
+  "Tail_Swish": 640
+ },
+ "r5": {
+  "Idle": 61,
+  "Head_Tilt": 112,
+  "Arm_Sway": 327,
+  "Tail_Swish": 96
+ },
+ "r6": {
+  "Idle": 5,
+  "Head_Tilt": 10,
+  "Arm_Sway": 17,
+  "Tail_Swish": 12
+ },
+ "r7": {
+  "Idle": 6,
+  "Head_Tilt": 12,
+  "Arm_Sway": 14,
+  "Tail_Swish": 8
+ }
+}

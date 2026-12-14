@@ -1,0 +1,357 @@
+{
+ "tol": 20,
+ "opaque": 250,
+ "parts": {
+  "fox_ears": {
+   "hidden": 274,
+   "exposed": 48,
+   "baked": 32,
+   "foreign": 0,
+   "fringe": 32,
+   "fringe_baked_frac": 0.667,
+   "ghost": 0,
+   "ghost_thr": 99.8,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.667,
+   "frames_w": 515,
+   "frames_w_foreign": 0,
+   "pal_thr": 4.0,
+   "occ": {
+    "head": 32
+   }
+  },
+  "hair_front_left": {
+   "hidden": 1268,
+   "exposed": 254,
+   "baked": 134,
+   "foreign": 3,
+   "fringe": 134,
+   "fringe_baked_frac": 0.534,
+   "ghost": 0,
+   "ghost_thr": 67.1,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.528,
+   "frames_w": 2264,
+   "frames_w_foreign": 40,
+   "pal_thr": 3.74,
+   "occ": {
+    "head": 90,
+    "fox_ears": 44
+   }
+  },
+  "hair_front_right": {
+   "hidden": 947,
+   "exposed": 400,
+   "baked": 150,
+   "foreign": 0,
+   "fringe": 148,
+   "fringe_baked_frac": 0.376,
+   "ghost": 9,
+   "ghost_thr": 80.0,
+   "frames_w_ghost": 156,
+   "baked_frac": 0.375,
+   "frames_w": 2528,
+   "frames_w_foreign": 0,
+   "pal_thr": 4.12,
+   "occ": {
+    "fox_ears": 94,
+    "head": 56
+   }
+  },
+  "hair_main": {
+   "hidden": 4299,
+   "exposed": 399,
+   "baked": 260,
+   "foreign": 10,
+   "fringe": 237,
+   "fringe_baked_frac": 0.641,
+   "ghost": 0,
+   "ghost_thr": 83.4,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.652,
+   "frames_w": 4763,
+   "frames_w_foreign": 88,
+   "pal_thr": 3.46,
+   "occ": {
+    "hair_front_left": 186,
+    "fox_ears": 67,
+    "head": 7
+   }
+  },
+  "earrings": {
+   "hidden": 1736,
+   "exposed": 187,
+   "baked": 72,
+   "foreign": 0,
+   "fringe": 71,
+   "fringe_baked_frac": 0.449,
+   "ghost": 0,
+   "ghost_thr": null,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.385,
+   "frames_w": 1293,
+   "frames_w_foreign": 0,
+   "pal_thr": 14.58,
+   "occ": {
+    "hair_front_right": 55,
+    "head": 17
+   }
+  },
+  "choker": {
+   "hidden": 1883,
+   "exposed": 397,
+   "baked": 238,
+   "foreign": 5,
+   "fringe": 211,
+   "fringe_baked_frac": 0.622,
+   "ghost": 0,
+   "ghost_thr": 100.4,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.599,
+   "frames_w": 4176,
+   "frames_w_foreign": 62,
+   "pal_thr": 6.04,
+   "occ": {
+    "hair_front_left": 113,
+    "hair_front_right": 54,
+    "head": 51,
+    "earrings": 15,
+    "hair_main": 5
+   }
+  },
+  "sleeve_left": {
+   "hidden": 504,
+   "exposed": 437,
+   "baked": 112,
+   "foreign": 0,
+   "fringe": 109,
+   "fringe_baked_frac": 0.275,
+   "ghost": 2,
+   "ghost_thr": 53.9,
+   "frames_w_ghost": 43,
+   "baked_frac": 0.256,
+   "frames_w": 3814,
+   "frames_w_foreign": 0,
+   "pal_thr": 5.1,
+   "occ": {
+    "hair_main": 93,
+    "head": 14,
+    "choker": 5
+   }
+  },
+  "hand_left": {
+   "hidden": 1389,
+   "exposed": 265,
+   "baked": 165,
+   "foreign": 9,
+   "fringe": 159,
+   "fringe_baked_frac": 0.624,
+   "ghost": 0,
+   "ghost_thr": 78.2,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.623,
+   "frames_w": 2477,
+   "frames_w_foreign": 71,
+   "pal_thr": 4.12,
+   "occ": {
+    "sleeve_left": 165
+   }
+  },
+  "hand_right": {
+   "hidden": 0,
+   "exposed": 0,
+   "baked": 0,
+   "foreign": 0,
+   "fringe": 0,
+   "fringe_baked_frac": 0.0,
+   "ghost": 0,
+   "ghost_thr": 78.0,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.0,
+   "frames_w": 0,
+   "frames_w_foreign": 0,
+   "pal_thr": null,
+   "occ": {}
+  },
+  "belt": {
+   "hidden": 0,
+   "exposed": 0,
+   "baked": 0,
+   "foreign": 0,
+   "fringe": 0,
+   "fringe_baked_frac": 0.0,
+   "ghost": 0,
+   "ghost_thr": 102.1,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.0,
+   "frames_w": 0,
+   "frames_w_foreign": 0,
+   "pal_thr": null,
+   "occ": {}
+  },
+  "skirt": {
+   "hidden": 2377,
+   "exposed": 932,
+   "baked": 189,
+   "foreign": 25,
+   "fringe": 131,
+   "fringe_baked_frac": 0.277,
+   "ghost": 2,
+   "ghost_thr": 84.0,
+   "frames_w_ghost": 5,
+   "baked_frac": 0.203,
+   "frames_w": 4165,
+   "frames_w_foreign": 281,
+   "pal_thr": 4.58,
+   "occ": {
+    "sleeve_left": 115,
+    "belt": 56,
+    "hair_main": 18
+   }
+  },
+  "tag_pendant": {
+   "hidden": 0,
+   "exposed": 0,
+   "baked": 0,
+   "foreign": 0,
+   "fringe": 0,
+   "fringe_baked_frac": 0.0,
+   "ghost": 0,
+   "ghost_thr": 94.9,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.0,
+   "frames_w": 0,
+   "frames_w_foreign": 0,
+   "pal_thr": null,
+   "occ": {}
+  },
+  "sash_train": {
+   "hidden": 74,
+   "exposed": 74,
+   "baked": 53,
+   "foreign": 0,
+   "fringe": 47,
+   "fringe_baked_frac": 0.701,
+   "ghost": 0,
+   "ghost_thr": 54.0,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.716,
+   "frames_w": 2417,
+   "frames_w_foreign": 0,
+   "pal_thr": 4.12,
+   "occ": {
+    "hand_left": 53
+   }
+  },
+  "leg_left": {
+   "hidden": 2787,
+   "exposed": 192,
+   "baked": 62,
+   "foreign": 58,
+   "fringe": 62,
+   "fringe_baked_frac": 0.323,
+   "ghost": 0,
+   "ghost_thr": 71.3,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.323,
+   "frames_w": 1250,
+   "frames_w_foreign": 1177,
+   "pal_thr": 2.45,
+   "occ": {
+    "sash_train": 59,
+    "skirt": 3
+   }
+  },
+  "leg_right": {
+   "hidden": 2820,
+   "exposed": 332,
+   "baked": 110,
+   "foreign": 17,
+   "fringe": 109,
+   "fringe_baked_frac": 0.381,
+   "ghost": 0,
+   "ghost_thr": 53.1,
+   "frames_w_ghost": 0,
+   "baked_frac": 0.331,
+   "frames_w": 3198,
+   "frames_w_foreign": 249,
+   "pal_thr": 2.45,
+   "occ": {
+    "leg_left": 96,
+    "skirt": 14
+   }
+  },
+  "boot_left": {
+   "hidden": 2290,
+   "exposed": 707,
+   "baked": 341,
+   "foreign": 42,
+   "fringe": 231,
+   "fringe_baked_frac": 0.535,
+   "ghost": 7,
+   "ghost_thr": 51.1,
+   "frames_w_ghost": 41,
+   "baked_frac": 0.482,
+   "frames_w": 5872,
+   "frames_w_foreign": 392,
+   "pal_thr": 3.32,
+   "occ": {
+    "sash_train": 312,
+    "leg_right": 29
+   }
+  },
+  "boot_right": {
+   "hidden": 10195,
+   "exposed": 5044,
+   "baked": 3346,
+   "foreign": 4,
+   "fringe": 867,
+   "fringe_baked_frac": 0.601,
+   "ghost": 1,
+   "ghost_thr": 37.7,
+   "frames_w_ghost": 4,
+   "baked_frac": 0.663,
+   "frames_w": 72908,
+   "frames_w_foreign": 39,
+   "pal_thr": 3.0,
+   "occ": {
+    "boot_left": 2991,
+    "sash_train": 352,
+    "leg_right": 3
+   }
+  },
+  "tails_mass": {
+   "hidden": 68570,
+   "exposed": 38470,
+   "baked": 9485,
+   "foreign": 433,
+   "fringe": 2540,
+   "fringe_baked_frac": 0.336,
+   "ghost": 214,
+   "ghost_thr": 42.5,
+   "frames_w_ghost": 2715,
+   "baked_frac": 0.247,
+   "frames_w": 150760,
+   "frames_w_foreign": 5934,
+   "pal_thr": 4.24,
+   "occ": {
+    "sleeve_left": 5188,
+    "sash_train": 1666,
+    "hair_main": 821,
+    "leg_left": 668,
+    "hand_left": 377,
+    "boot_left": 334,
+    "boot_right": 244,
+    "skirt": 187
+   }
+  }
+ },
+ "total": {
+  "exposed": 48138,
+  "baked": 14749,
+  "fringe": 5088,
+  "foreign": 606,
+  "ghost": 235,
+  "frames_w_ghost": 2964
+ }
+}
