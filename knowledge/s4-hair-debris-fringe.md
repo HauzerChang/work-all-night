@@ -55,3 +55,8 @@ hair_main(α 二值)7 個 8 連通塊,其中 3 個小島 #4/#5/#6(6/17/2 px,canv
 - **AC-fp(`tools/mesh_gen/s4_footprint_delta.py`)**:正對照 tails_mass α 侵蝕 3×3 → a_out 37537 ❌;skirt 3×3 洞 → a_out 267 ❌;v68 → a_out 0 ✅。
 - **裁決(L3)**:對「懸浮碎屑移除」這類修補,α 幾何閘(AC3p/AC3d/AC14u/AC14d)的回歸若 AC-fp 通過,就判為「移除本身」而放行。目視 `audit_414/cmp_v67_v68_debris.png` 顯示 Swish f10 背景上的暗紅條、Arm f12 粉毛上的黑點都消失。→ **rig_v68 = final**(`rig_v68/gate_adjudication_414.json`)。
 - 限制:AC-fp 只證明「改動是局部的」,沒有證明「局部改動比較好看」;後者靠目視 sheet + ΔE。原圖口袋是深藍背景 [5,6,17],遊戲內底圖未知。
+
+## chunk415 — (i8) 剩餘小島:先量「懸浮/可見度」再決定改不改 → rig_v69
+- v68 hair_main 剩 2 個小島:#2(5px @273,196,底 choker)、#4(9px @235,379,底 skirt;= 舊 #7)。兩者 **floating 0**(足跡內其他件合成永遠 α≥0.5)→ 不是 413 型懸浮碎屑,α 幾何閘全不變。
+- 判準改用 `s4_speck_contrast.py`(島 vs 7×7 外環 Lab ΔE):#2 3.9→3.9(本來就融入,不動);#4 10.5→8.2(Arm 13.3→7.8,髮梢暗段拖過淺色髮面)→ 改歸屬 skirt,全閘 0 回歸 → rig_v69。
+- 正對照:足跡像素壓暗 60% → 22.3。注意 speck 是報告指標(未做 null 分布),只拿來比同一島的前後。

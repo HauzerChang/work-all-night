@@ -693,3 +693,5 @@
 - [S4 census foreign 緣帶塊改色推廣(chunk 412,rig_v67)](s4-foreign-edge-recolor.md) — `s4_island_recolor --mask-npz`;緣帶塊用底下合成色、內部/AC5t_r 監看件不動;leg_left 34→16、boot_left 16→11;374 項 0 回歸
 - [S4 hair_main 碎屑孤島改歸屬 + 外緣暈邊(chunk 413,rig_v68)](s4-hair-debris-fringe.md) — 碎屑在 setup 可見 = 原圖暗斑 → 改色/去污破 AC1b、清 α 判破洞;`s4_island_reassign` 寫進底下全墊的 tails_mass → setup 0px、懸浮碎屑消失;新 AC5h `s4_halo_gate`(正對照 125→483)、`s4_debris_hole_check`
 - [S4 (i7b) 否定 + 足跡歸因閘 AC-fp(chunk 414,rig_v68 出版)](s4-hair-debris-fringe.md#chunk414--i7b-否定--足跡歸因閘-ac-fp--rig_v68-出版) — hair_under 複製塞不到口袋(剛體骨);`s4_footprint_delta.py` 證明 v68 的 α 變化 100% 在碎屑足跡內(正對照 2 例旗標)→ AC3p/AC3d/AC14u/AC14d 回歸裁決為移除本身,v68 出版
+- [S4 環境漂移:curve_tools 路徑搬家(chunk 415)](s4-env-curve-tools-drift.md) — skill 改同步到 plugins/synced 後建檔靜默 ct=None → AC5t_r Idle .093→.115;改多路徑 + fail-loud,v68 基線完全重現;每 session 先 quick 重現上一版 AC5t_r 當健檢
+- [S4 (i8) 剩餘小島改歸屬(chunk 415,rig_v69)](s4-hair-debris-fringe.md#chunk415--i8-剩餘小島先量懸浮可見度再決定改不改--rig_v69) — 新 `s4_speck_contrast.py`;#4→skirt speck 10.5→8.2、0 回歸;#2 中性不動
