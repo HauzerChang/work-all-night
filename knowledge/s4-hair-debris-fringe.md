@@ -1,0 +1,28 @@
+# S4 — hair_main 底緣碎屑孤島 + 外緣亮暈邊去污(chunk 413)
+
+## 問題
+chunk412 發現 tails 曝光區「粉毛上的黑塊」= **hair_main 底緣不透明碎屑孤島**(切圖殘渣):
+hair_main(α 二值)7 個 8 連通塊,其中 3 個小島 #4/#5/#6(6/17/2 px,canvas (40–63,320–330),BGR≈[35,25,53] 暗紅黑)
+在 Idle/HT/Arm 浮在 tails 粉毛上成黑點(`audit_413/hair_main_debris_b67_sheet.png`)。
+同時 hair_main 外緣有 1px **亮色 matte 暈邊**(原圖髮與背後粉白毛的混色),動畫中移到別的底上浮成灰白輪廓線。
+
+## 結果
+| 輪 | 內容 | 指標 | 判定 |
+|---|---|---|---|
+| r1 | 3 島清 α(25px) | 動畫破洞 35/49/72/263 px·幀 | ❌ 島 = 口袋墊料(某些幀島下是背景口袋) |
+| r1h | 只清不造洞的 10px(s4_hole_restore 還原 15) | 破洞仍 48/94/96/150(雙線性取樣鄰接改變) | ❌ |
+| r2 | `s4_island_recolor.py --mask-npz`(島 mask)gmed 改色,α 不動 | 島曝光 ΔE vs 底下合成 65.1→**42.5**(Idle 79→41、HT 70→41、Arm 79→44;Swish 30→44 ↑);破洞 0;AC5t_r 不變 | ✅(eqw/median 同 ~42.7,底材隨幀變,靜態色上限) |
+| r4 | + `s4_fringe_decontam.py`(win7,dl25,全件 247px) | AC5h light 127→92,dark 192→211 ↑ | 中性偏負 |
+| **r5** | + decontam `--win 5 --inner-max 3 --dl 25`(202px) | AC5h light 127→**98**、dark 192→196 | ✅ 採用 |
+| r6 | 同 r5 但 clampL(只降 L 保 ab) | 97/196 | ≈ r5 |
+| r7 | win7 inner-max3 dl15 | 78/209(dark ↑17) | ❌ |
+
+## 新評估器 AC5h(`tools/mesh_gen/s4_halo_gate.py`,報告)
+渲染幀上 slot α 邊帶(slot α∈[64,250)、合成 α≥250)沿 α 梯度法向取內 2px / 外 2px 合成 L;
+邊帶比兩側都亮(或都暗)> 12 → halo light/dark(px·幀)。內側點須 slot RGB ≈ 合成(未被前件蓋)。
+**正對照**:hair_main 外緣 1px 隨機 50% 像素 L+50 → light 125→**483**(負 = b67 125)。召回足夠。
+
+## 教訓
+- 再次證實 chunk410:**hair_main 底緣碎屑島同樣是口袋墊料**,清 α 必破洞;碎屑類一律「改色不改 α」。
+- 碎屑島底材在 Swish 是另一種色 → 單一靜態色 ΔE 仍 ~42(8-bit Lab);若要再降需幀相依(attachment 切換)或與底材同步的件。
+- 暈邊去污的目標色要取「貼邊內側」(dt 2–3),取 7×7 大窗中位數會把邊變得比兩側都暗(dark halo ↑)。

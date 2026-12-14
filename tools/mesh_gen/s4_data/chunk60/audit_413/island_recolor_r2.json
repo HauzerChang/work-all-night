@@ -1,0 +1,22 @@
+{
+ "part": "hair_main",
+ "bbox": "39,319,25,12",
+ "shade": 0.0,
+ "anims": {
+  "Arm_Sway": 184,
+  "Head_Tilt": 201,
+  "Idle": 97,
+  "Tail_Swish": 123
+ },
+ "pred_dE": {
+  "Arm_Sway": 42.6,
+  "Head_Tilt": 41.5,
+  "Idle": 38.8,
+  "Tail_Swish": 42.1
+ },
+ "skipped": false,
+ "px": 25,
+ "sampled": 17,
+ "telea": 8,
+ "dE_change_mean": 71.6
+}

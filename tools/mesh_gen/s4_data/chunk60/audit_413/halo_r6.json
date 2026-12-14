@@ -1,0 +1,27 @@
+{
+ "Arm_Sway": {
+  "light": 27,
+  "dark": 50,
+  "n": 470
+ },
+ "Head_Tilt": {
+  "light": 23,
+  "dark": 46,
+  "n": 446
+ },
+ "Idle": {
+  "light": 13,
+  "dark": 30,
+  "n": 269
+ },
+ "Tail_Swish": {
+  "light": 34,
+  "dark": 70,
+  "n": 508
+ },
+ "all": {
+  "light": 97,
+  "dark": 196,
+  "n": 1693
+ }
+}
