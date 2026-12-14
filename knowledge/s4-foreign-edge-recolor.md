@@ -24,4 +24,5 @@ chunk411 證明縫隙墊料孤島要「保 α、改成曝光幀底下件合成�
 
 ## 教訓
 - census `foreign` 與「露出時看起來錯」不等價:改成底下色後 foreign 計數反而**升**(不在本件色票),所以改色類修補的指標要用 eval(ΔE vs 底下合成),不要用 census foreign。
+- census foreign 全件 796 → 723、ghost 239 不變(`audit_412/census_v67.json`)。
 - tails 曝光區裡目視明顯的「粉毛上黑塊」是 **hair_main 邊緣半透明暗齒**(slot 歸屬查得),不是 tails 的 foreign —— 新候選 (i7)。

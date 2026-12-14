@@ -690,3 +690,4 @@
 - `s4-occluder-bake-census.md` — chunk409:烤入遮擋物全件普查(`s4_bake_census.py`:draw-order 前件、foreign 色票 kNN/ghost 局部 ΔE;foreign 誤報 ≤1.5%、異材質召回 0.6–0.96、同材質近盲)+ `s4_bake_fix.py` TELEA 補色兩輪 → rig_v65(foreign 1305→742、曝光加權 ghost 12146→2761、AC5t_r 四動畫皆降、setup 0px)
 - `s4-island-drop-negative.md` — chunk410:異件孤島/緣帶 foreign 清 α = 負結果(`s4_island_drop.py` + under_like calib 負誤判 ≤1.7%;但 setup 底下件全墊 ≠ 動畫有墊 → leg_left 島 = 動畫縫隙墊料、rim 清 α 四動畫 ~3k px·幀破洞);新 `s4_hole_restore.py` 動畫破洞前置閘;final 仍 rig_v65
 - `s4-island-recolor.md` — chunk411:(i3b) 異件孤島「改色不改 α」(`s4_island_recolor.py`:件內座標碼 tag 渲染 → 曝光幀底下合成色幾何中位);leg_left 島 ΔE 24.2→17.7、hair_front_left 32.3→20.9、AC5x worst 33→27、破洞 0、setup 0px → rig_v66;靜態色追不上動態底材(Swish 仍 43.6)
+- [S4 census foreign 緣帶塊改色推廣(chunk 412,rig_v67)](s4-foreign-edge-recolor.md) — `s4_island_recolor --mask-npz`;緣帶塊用底下合成色、內部/AC5t_r 監看件不動;leg_left 34→16、boot_left 16→11;374 項 0 回歸
