@@ -1,0 +1,5 @@
+{"note": "s4_island_recolor.py eval(tag3 定位 + --base-q b65);島曝光 px·幀 ΔE(Lab) vs 底下件合成(= chunk410 r1 清 α 的視覺)",
+ "leg_left": {"b65": {"Arm_Sway": 16.8, "Head_Tilt": 15.4, "Idle": 15.6, "Tail_Swish": 52.1, "all": 24.2, "n": 2805},
+              "r3":  {"Arm_Sway": 10.7, "Head_Tilt": 10.1, "Idle": 9.6, "Tail_Swish": 43.6, "all": 17.7, "n": 2805}},
+ "hair_front_left": {"b65": {"Arm_Sway": 22.3, "Head_Tilt": 43.0, "Idle": 23.9, "Tail_Swish": 22.3, "all": 32.3, "n": 580},
+                     "r3":  {"Arm_Sway": 10.0, "Head_Tilt": 33.3, "Idle": 10.3, "Tail_Swish": 9.1, "all": 20.9, "n": 580}}}

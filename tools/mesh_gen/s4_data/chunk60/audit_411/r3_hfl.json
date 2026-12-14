@@ -1,0 +1,22 @@
+{
+ "part": "hair_front_left",
+ "bbox": "262,193,10,6",
+ "shade": 0.0,
+ "anims": {
+  "Arm_Sway": 126,
+  "Head_Tilt": 275,
+  "Idle": 68,
+  "Tail_Swish": 111
+ },
+ "pred_dE": {
+  "Arm_Sway": 11.9,
+  "Head_Tilt": 35.8,
+  "Idle": 11.1,
+  "Tail_Swish": 10.5
+ },
+ "skipped": false,
+ "px": 35,
+ "sampled": 33,
+ "telea": 2,
+ "dE_change_mean": 34.0
+}

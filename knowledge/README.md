@@ -689,3 +689,4 @@
 - `s4-ac5t-rim-stratify-negative.md` — chunk408:「天然粉毛誤報」假設驗證 —— 同色參照不成立、緣帶分層 `--rim-strat/--edge-pad` calib 過但 E2E 漏 rim crack 與 chunk405 r3 真缺陷 → 不升閘(負結果);真因 = 切圖時遮擋物髮絲烤進 tails 緣帶;原圖 tile hidden 像素 HF 重注入 → rig_v64(AC5t_r 四動畫皆降、setup 0px)
 - `s4-occluder-bake-census.md` — chunk409:烤入遮擋物全件普查(`s4_bake_census.py`:draw-order 前件、foreign 色票 kNN/ghost 局部 ΔE;foreign 誤報 ≤1.5%、異材質召回 0.6–0.96、同材質近盲)+ `s4_bake_fix.py` TELEA 補色兩輪 → rig_v65(foreign 1305→742、曝光加權 ghost 12146→2761、AC5t_r 四動畫皆降、setup 0px)
 - `s4-island-drop-negative.md` — chunk410:異件孤島/緣帶 foreign 清 α = 負結果(`s4_island_drop.py` + under_like calib 負誤判 ≤1.7%;但 setup 底下件全墊 ≠ 動畫有墊 → leg_left 島 = 動畫縫隙墊料、rim 清 α 四動畫 ~3k px·幀破洞);新 `s4_hole_restore.py` 動畫破洞前置閘;final 仍 rig_v65
+- `s4-island-recolor.md` — chunk411:(i3b) 異件孤島「改色不改 α」(`s4_island_recolor.py`:件內座標碼 tag 渲染 → 曝光幀底下合成色幾何中位);leg_left 島 ΔE 24.2→17.7、hair_front_left 32.3→20.9、AC5x worst 33→27、破洞 0、setup 0px → rig_v66;靜態色追不上動態底材(Swish 仍 43.6)

@@ -1,0 +1,21 @@
+{
+ "part": "belt",
+ "bbox": "257,339,5,23",
+ "shade": 0.0,
+ "anims": {
+  "Arm_Sway": 1,
+  "Head_Tilt": 1,
+  "Idle": 1,
+  "Tail_Swish": 0
+ },
+ "pred_dE": {
+  "Arm_Sway": 2.4,
+  "Head_Tilt": 0.0,
+  "Idle": 0.0
+ },
+ "skipped": true,
+ "px": 85,
+ "sampled": 1,
+ "telea": 84,
+ "dE_change_mean": 0
+}
