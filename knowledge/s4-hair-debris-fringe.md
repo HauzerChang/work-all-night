@@ -18,7 +18,8 @@ hair_main(α 二值)7 個 8 連通塊,其中 3 個小島 #4/#5/#6(6/17/2 px,canv
 | r7 | win7 inner-max3 dl15 | 78/209(dark ↑17) | ❌ |
 
 | 全閘(r5 = 舊 v68) | r2 + r5 vs v67 | **AC1b/AC1bo/AC1f 四動畫 ❌**:島 #5 與 hair_main 底緣暈邊 **在 setup 是最上層可見**(222/227 改動像素),改色 = setup 偏離原圖 | ❌ 不採(`audit_413/gate_table_v67_r5_rejected.json`) |
-| **r9** | `s4_island_reassign.py`:3 島 RGB 寫進 tails_mass 同位置(tails 該處 α 全 255)、hair_main 清 α | setup 合成 **逐位元同(0px)**;AC5t_r 不變;s4_hole_restore 報 35/49/72/263 px·幀,但 `s4_debris_hole_check.py` 足跡外 **0** = 全是「島原本懸浮在白色背景口袋上」被移除(`cmp_reassign_b67_r9.png`) | ✅ → rig_v68 |
+| **r9** | `s4_island_reassign.py`:3 島 RGB 寫進 tails_mass 同位置(tails 該處 α 全 255)、hair_main 清 α | setup 合成 **逐位元同(0px)**;AC5t_r 不變;s4_hole_restore 報 35/49/72/263 px·幀,但 `s4_debris_hole_check.py` 足跡外 **0** = 全是「島原本懸浮在白色背景口袋上」被移除(`cmp_reassign_b67_r9.png`) | quick ✅ → rig_v68 候選 |
+| 全閘 v68 | r9 vs v67 | **6 回歸**:AC3p HT core 138→148、AC3d Arm worst_inc 58 / Swish 28、AC14u hair_under Swish 4319→4734、AC14d —— 碎屑在動畫中塞住髮\|尾背景口袋(原圖口袋 = 暗背景,暗碎屑 ≈ 原圖觀感),移走 = 口袋變大 | ❌ 不出版,final 仍 v67 |
 
 ## 關鍵:改色 vs 改歸屬
 - 「碎屑」在 setup 其實可見且 = 原圖(粉毛上的暗斑),只是被切進 hair_main → 動畫時跟頭髮走、離開毛面懸浮。
@@ -35,3 +36,8 @@ hair_main(α 二值)7 個 8 連通塊,其中 3 個小島 #4/#5/#6(6/17/2 px,canv
 - 再次證實 chunk410:**hair_main 底緣碎屑島同樣是口袋墊料**,清 α 必破洞;碎屑類一律「改色不改 α」。
 - 碎屑島底材在 Swish 是另一種色 → 單一靜態色 ΔE 仍 ~42(8-bit Lab);若要再降需幀相依(attachment 切換)或與底材同步的件。
 - 暈邊去污的目標色要取「貼邊內側」(dt 2–3),取 7×7 大窗中位數會把邊變得比兩側都暗(dark halo ↑)。
+
+## 結論(chunk413)
+- hair_main 碎屑 3 島三條路都被閘擋:改色/去污 → AC1b 系(setup 可見);清 α → 破洞;改歸屬 → AC3p/AC3d/AC14u(口袋塞子被拿走)。
+- 碎屑同時扮演「setup 原圖暗斑」+「動畫口袋暗塞子」兩個角色,單件改不了。下一步候選:**改歸屬 + 把島色複製進 hair_under 同位置**
+  (tails 帶走 setup 的暗斑;跟頭髮走的 hair_under 繼續塞口袋;需驗 AC14u 外露不升)。
