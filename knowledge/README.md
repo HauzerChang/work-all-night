@@ -692,3 +692,4 @@
 - `s4-island-recolor.md` — chunk411:(i3b) 異件孤島「改色不改 α」(`s4_island_recolor.py`:件內座標碼 tag 渲染 → 曝光幀底下合成色幾何中位);leg_left 島 ΔE 24.2→17.7、hair_front_left 32.3→20.9、AC5x worst 33→27、破洞 0、setup 0px → rig_v66;靜態色追不上動態底材(Swish 仍 43.6)
 - [S4 census foreign 緣帶塊改色推廣(chunk 412,rig_v67)](s4-foreign-edge-recolor.md) — `s4_island_recolor --mask-npz`;緣帶塊用底下合成色、內部/AC5t_r 監看件不動;leg_left 34→16、boot_left 16→11;374 項 0 回歸
 - [S4 hair_main 碎屑孤島改歸屬 + 外緣暈邊(chunk 413,rig_v68)](s4-hair-debris-fringe.md) — 碎屑在 setup 可見 = 原圖暗斑 → 改色/去污破 AC1b、清 α 判破洞;`s4_island_reassign` 寫進底下全墊的 tails_mass → setup 0px、懸浮碎屑消失;新 AC5h `s4_halo_gate`(正對照 125→483)、`s4_debris_hole_check`
+- [S4 (i7b) 否定 + 足跡歸因閘 AC-fp(chunk 414,rig_v68 出版)](s4-hair-debris-fringe.md#chunk414--i7b-否定--足跡歸因閘-ac-fp--rig_v68-出版) — hair_under 複製塞不到口袋(剛體骨);`s4_footprint_delta.py` 證明 v68 的 α 變化 100% 在碎屑足跡內(正對照 2 例旗標)→ AC3p/AC3d/AC14u/AC14d 回歸裁決為移除本身,v68 出版

@@ -41,3 +41,17 @@ hair_main(α 二值)7 個 8 連通塊,其中 3 個小島 #4/#5/#6(6/17/2 px,canv
 - hair_main 碎屑 3 島三條路都被閘擋:改色/去污 → AC1b 系(setup 可見);清 α → 破洞;改歸屬 → AC3p/AC3d/AC14u(口袋塞子被拿走)。
 - 碎屑同時扮演「setup 原圖暗斑」+「動畫口袋暗塞子」兩個角色,單件改不了。下一步候選:**改歸屬 + 把島色複製進 hair_under 同位置**
   (tails 帶走 setup 的暗斑;跟頭髮走的 hair_under 繼續塞口袋;需驗 AC14u 外露不升)。
+
+## chunk414 — (i7b) 否定 + 足跡歸因閘 AC-fp → rig_v68 出版
+| 輪 | 內容 | HT AC3p core | Swish AC3p core | Swish AC14u sum | 判定 |
+|---|---|---|---|---|---|
+| b67 | 基線 | 138 | 409 | 4319 | — |
+| r0 | = v68(3 島改歸屬 tails) | 148 | 438 | 4734 | 對照(重現 413) |
+| r1 | (i7b)+ 島 RGB/α 複製進 hair_under | 148 | 438 | **4759** | ❌ hair_under 綁 bone hair_main 剛體,不跟髮尾 mesh 走 → 塞不到口袋 |
+| r2 | 逐島改歸屬 i4 / i5 / i6 | 148/138/138 | 409/438/409 | 4554/4554/4319 | i6(2px)中性;口袋效應由 #4、#5 造成 |
+| r3 | 足跡歸因:候選 vs REF 合成 |Δα|≥64 與新可見 hair_under 在 src 移除足跡(+1px)內/外 | — | — | — | 4 動畫 + Arm/Swish 4× 密幀 **足跡外 0** |
+
+- **AC14u 非局部**:close15 閉包取「其他件聯集」,拿掉 6px 碎屑會讓旁邊 REF 早已可見的 hair_under 被重分類成外漏。Swish 超量 415 = 283 重分類 + 132 足跡內新可見,足跡外 0。
+- **AC-fp(`tools/mesh_gen/s4_footprint_delta.py`)**:正對照 tails_mass α 侵蝕 3×3 → a_out 37537 ❌;skirt 3×3 洞 → a_out 267 ❌;v68 → a_out 0 ✅。
+- **裁決(L3)**:對「懸浮碎屑移除」這類修補,α 幾何閘(AC3p/AC3d/AC14u/AC14d)的回歸若 AC-fp 通過,就判為「移除本身」而放行。目視 `audit_414/cmp_v67_v68_debris.png` 顯示 Swish f10 背景上的暗紅條、Arm f12 粉毛上的黑點都消失。→ **rig_v68 = final**(`rig_v68/gate_adjudication_414.json`)。
+- 限制:AC-fp 只證明「改動是局部的」,沒有證明「局部改動比較好看」;後者靠目視 sheet + ΔE。原圖口袋是深藍背景 [5,6,17],遊戲內底圖未知。

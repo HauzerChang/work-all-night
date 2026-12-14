@@ -1,0 +1,77 @@
+{
+ "chunk": 414,
+ "decision": "rig_v68 promoted to final (L3)",
+ "rule": "α-geometry regressions (AC3p/AC3d/AC14u/AC14d) adjudicated as intended debris removal iff AC-fp passes (all |Δα|>=64 and all newly-visible hair_under inside dilated removal footprint of src slot) and positive controls are flagged",
+ "regressions_v67_v68": [
+  "Arm_Sway/ac3d.AC3d",
+  "Head_Tilt/ac3p.AC3p",
+  "Tail_Swish/ac14u_hair_under.AC14u",
+  "Tail_Swish/ac3d.AC14d",
+  "Tail_Swish/ac3d.AC3d",
+  "Tail_Swish/ac3d.underlay.hair_under.AC14d"
+ ],
+ "ACfp": {
+  "Idle": {
+   "ACfp": true,
+   "a_in": 46,
+   "a_out": 0,
+   "u_new_in": 45,
+   "u_new_out": 0
+  },
+  "Head_Tilt": {
+   "ACfp": true,
+   "a_in": 84,
+   "a_out": 0,
+   "u_new_in": 27,
+   "u_new_out": 0
+  },
+  "Arm_Sway": {
+   "ACfp": true,
+   "a_in": 85,
+   "a_out": 0,
+   "u_new_in": 92,
+   "u_new_out": 0
+  },
+  "Tail_Swish": {
+   "ACfp": true,
+   "a_in": 208,
+   "a_out": 0,
+   "u_new_in": 165,
+   "u_new_out": 0
+  },
+  "Arm_Sway_D96": {
+   "ACfp": true,
+   "a_in": 364,
+   "a_out": 0,
+   "u_new_in": 302,
+   "u_new_out": 0
+  },
+  "Tail_Swish_D96": {
+   "ACfp": true,
+   "a_in": 726,
+   "a_out": 0,
+   "u_new_in": 623,
+   "u_new_out": 0
+  }
+ },
+ "positive_controls": {
+  "tails_mass alpha erode 3x3 (Swish)": {
+   "ACfp": false,
+   "a_out": 37537,
+   "u_new_out": 150
+  },
+  "skirt 3x3 hole (Swish)": {
+   "ACfp": false,
+   "a_out": 267
+  }
+ },
+ "AC14u_Swish_excess_breakdown": {
+  "total": 415,
+  "reclassified_already_visible_in_ref": 283,
+  "newly_visible_inside_footprint": 132
+ },
+ "rejected_variants": {
+  "i7b r1 copy-to hair_under": "HT AC3p 148, Swish AC14u 4759 (worse than v68 4734): hair_under follows bone hair_main, not the hair tip mesh",
+  "per-island i4/i5/i6": "i6 neutral (2px), i4 → HT AC3p 148 + Swish AC14u 4554, i5 → Swish AC3p 438/AC14u 4554"
+ }
+}

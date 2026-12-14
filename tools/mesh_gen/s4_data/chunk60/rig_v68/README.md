@@ -1,4 +1,8 @@
-# rig_v68(chunk413)— ⚠️ 候選,未出版(final 仍 = rig_v67)
+# rig_v68(chunk413 建、chunk414 出版)— ✅ final(取代 rig_v67)
+
+> **chunk414 裁決**:6 項回歸全為 α 幾何閘(AC3p/AC3d/AC14u/AC14d)。新閘 **AC-fp**(`s4_footprint_delta.py`)證明候選 vs v67 的合成 |Δα|≥64 與新可見 hair_under **100% 落在碎屑移除足跡內**(4 動畫 + Arm/Swish 4× 密幀,足跡外 0;正對照 tails 侵蝕 / skirt 3×3 洞均旗標)。
+> 即回歸 = 「懸浮碎屑被移除」本身(目視 `audit_414/cmp_v67_v68_debris.png`:Swish f10 背景上暗紅條、Arm f12 粉毛黑點消失)。AC14u Swish 超量 415 中 283 為 close15 重分類(REF 已可見)。依 L3 出版,見 `gate_adjudication_414.json`。
+
 
 綁定 / 曲線 / 時窗 = rig_v67;layers = v67 + hair_main 底緣 3 個碎屑孤島(#4/#5/#6,25px,canvas (40–63,320–330))
 以 `s4_island_reassign.py` 改歸屬到 tails_mass(tails 該處 α 全 255 → setup 合成逐位元同)。重現:`bash rig_v68/build.sh`(逐位元同)。
