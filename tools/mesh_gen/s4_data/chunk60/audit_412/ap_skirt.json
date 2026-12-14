@@ -1,0 +1,22 @@
+{
+ "part": "skirt",
+ "bbox": "235,360,18,17",
+ "shade": 0.0,
+ "anims": {
+  "Arm_Sway": 82,
+  "Head_Tilt": 55,
+  "Idle": 27,
+  "Tail_Swish": 63
+ },
+ "pred_dE": {
+  "Arm_Sway": 41.0,
+  "Head_Tilt": 27.0,
+  "Idle": 31.5,
+  "Tail_Swish": 62.8
+ },
+ "skipped": true,
+ "px": 45,
+ "sampled": 21,
+ "telea": 24,
+ "dE_change_mean": 0
+}

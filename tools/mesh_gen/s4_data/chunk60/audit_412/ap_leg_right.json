@@ -1,0 +1,22 @@
+{
+ "part": "leg_right",
+ "bbox": "255,495,12,13",
+ "shade": 0.0,
+ "anims": {
+  "Arm_Sway": 14,
+  "Head_Tilt": 14,
+  "Idle": 9,
+  "Tail_Swish": 19
+ },
+ "pred_dE": {
+  "Arm_Sway": 1.0,
+  "Head_Tilt": 1.0,
+  "Idle": 0.9,
+  "Tail_Swish": 9.0
+ },
+ "skipped": true,
+ "px": 13,
+ "sampled": 3,
+ "telea": 10,
+ "dE_change_mean": 0
+}

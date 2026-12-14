@@ -1,0 +1,22 @@
+{
+ "part": "tails_mass",
+ "bbox": "221,453,11,20",
+ "shade": 0.0,
+ "anims": {
+  "Arm_Sway": 35,
+  "Head_Tilt": 40,
+  "Idle": 21,
+  "Tail_Swish": 18
+ },
+ "pred_dE": {
+  "Arm_Sway": 6.4,
+  "Head_Tilt": 7.9,
+  "Idle": 5.3,
+  "Tail_Swish": 35.9
+ },
+ "skipped": false,
+ "px": 29,
+ "sampled": 12,
+ "telea": 17,
+ "dE_change_mean": 41.0
+}

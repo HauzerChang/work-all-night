@@ -15,16 +15,25 @@ ap = argparse.ArgumentParser(); ap.add_argument('mode'); ap.add_argument('layers
 ap.add_argument('--part', default='leg_left'); ap.add_argument('--bbox', default='191,455,15,32')
 ap.add_argument('--shade', type=float, default=0.0); ap.add_argument('--min-n', type=int, default=3); ap.add_argument('--agg', default='median', help='median | gmed(Weiszfeld 幾何中位,最小化 Σ ΔE) | eqw(各動畫等權幾何中位)'); ap.add_argument('--json'); ap.add_argument('--base-q', help='未 tag 版同 cfg 的 q dir:島像素 = tag 與 base slot 圖有差(chunk411 r3:belt 天然暗色 R<8 誤當碼)')
 ap.add_argument('--min-sampled', type=float, default=0.5, help='有樣本島像素比 < 此值 → 不改此件(無證據;belt r3 TELEA 改 84px ΔE 24.6)')
+ap.add_argument('--mask-npz', help='chunk412 (i6):改用 census mask(s4_bake_census --mask-dir 的 <part>.npz,畫布座標)∩ --bbox 當「島」(非孤島的緣帶 foreign 塊)')
+ap.add_argument('--mask-key', default='foreign'); ap.add_argument('--gstep', type=int, default=7, help='G 座標碼步長(bbox 高 >33 時用 4)')
 a = ap.parse_args(); H0, W0 = 898, 460
 M = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = next(p for p in M['parts'] if p['id'] == a.part)
 ox, oy = P['offset']; im = cv2.imread(os.path.join(a.layers, P['file']), -1); h, w = im.shape[:2]
 bx, by, bw, bh = map(int, a.bbox.split(','))
 al = (im[:, :, 3] >= 128).astype(np.uint8); n, lb, st, _ = cv2.connectedComponentsWithStats(al, connectivity=8)
-k = [i for i in range(1, n) if st[i, 0] + ox == bx and st[i, 1] + oy == by and st[i, 2] == bw and st[i, 3] == bh]
-assert len(k) == 1, ('island not found', k); isl = lb == k[0]
-# AA 環(α 1–127,與島相鄰)一併改色(α 不動)
-ring = (cv2.dilate(isl.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (im[:, :, 3] > 0) & ~isl & (lb == 0)
+if a.mask_npz:
+    mk = np.load(a.mask_npz)[a.mask_key][oy:oy + h, ox:ox + w]; bb = np.zeros((h, w), bool)
+    bb[max(by - oy, 0):by - oy + bh, max(bx - ox, 0):bx - ox + bw] = True; isl = mk & bb & (im[:, :, 3] >= 128)
+    assert isl.any(), 'empty mask'
+    ring = (cv2.dilate(isl.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (im[:, :, 3] > 0) & (im[:, :, 3] < 128) & ~isl
+else:
+    k = [i for i in range(1, n) if st[i, 0] + ox == bx and st[i, 1] + oy == by and st[i, 2] == bw and st[i, 3] == bh]
+    assert len(k) == 1, ('island not found', k); isl = lb == k[0]
+    # AA 環(α 1–127,與島相鄰)一併改色(α 不動)
+    ring = (cv2.dilate(isl.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (im[:, :, 3] > 0) & ~isl & (lb == 0)
 M_ = isl | ring; ys, xs = np.nonzero(M_); ix = xs + ox - bx; iy = ys + oy - by
+assert ix.min() >= 0 and iy.min() >= 0 and 20 + 10 * ix.max() <= 255 and 20 + a.gstep * iy.max() <= 255, ('code overflow', ix.max(), iy.max())
 def comp(fr_dir, f, names):
     C = np.zeros((H0, W0, 3)); A = np.zeros((H0, W0))
     for q in names:
@@ -41,7 +50,7 @@ def marker(fp, A):
 def anims(qd): return [d for d in sorted(os.listdir(qd)) if os.path.isdir(os.path.join(qd, d, 'fr'))]
 if a.mode == 'tag':
     out = a.a2; shutil.rmtree(out, ignore_errors=True); shutil.copytree(a.layers, out)
-    t = im.copy(); t[ys, xs, 0] = 20 + 10 * ix; t[ys, xs, 1] = 20 + 7 * iy; t[ys, xs, 2] = 0
+    t = im.copy(); t[ys, xs, 0] = 20 + 10 * ix; t[ys, xs, 1] = 20 + a.gstep * iy; t[ys, xs, 2] = 0
     cv2.imwrite(os.path.join(out, P['file']), t); print('tagged', len(ys), 'px (island', int(isl.sum()), 'ring', int(ring.sum()), ')'); raise SystemExit
 if a.mode == 'eval':  # a2 = tag q dir(定位島螢幕像素), a3 = 待評 q dir(同 cfg 幾何)
     res = {}; allE = []
@@ -71,7 +80,7 @@ for A in anims(qd):
         _, FA = comp(os.path.join(qd, A, 'fr'), f, DO[i_ + 1:]); UC, UA = comp(os.path.join(qd, A, 'fr'), f, DO[:i_])
         m &= (FA < 0.5) & (UA >= 250 / 255.)
         if not m.any(): continue
-        Y, X = np.nonzero(m); jx = np.rint((s[Y, X, 0] - 20) / 10.).astype(int); jy = np.rint((s[Y, X, 1] - 20) / 7.).astype(int)
+        Y, X = np.nonzero(m); jx = np.rint((s[Y, X, 0] - 20) / 10.).astype(int); jy = np.rint((s[Y, X, 1] - 20) / float(a.gstep)).astype(int)
         lab = cv2.cvtColor(UC.astype(np.uint8)[None, Y, X], cv2.COLOR_BGR2Lab)[0].astype(np.float32)
         for u, v, c in zip(jx, jy, lab): S.setdefault((u, v), []).append(np.r_[c, len(rep['anims'])])
         ns += len(Y)

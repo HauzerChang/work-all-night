@@ -1,0 +1,38 @@
+{
+ "tails_mass": {
+  "foreign": 433,
+  "target": 234,
+  "fw_target": 4100,
+  "clean_nb": 234,
+  "baked_nb": 0,
+  "unchanged": 0,
+  "dE_change_mean": 4.0
+ },
+ "hand_left": {
+  "foreign": 15,
+  "target": 0,
+  "fw_target": 0,
+  "clean_nb": 0,
+  "baked_nb": 0,
+  "unchanged": 0,
+  "dE_change_mean": 0
+ },
+ "hair_main": {
+  "foreign": 19,
+  "target": 4,
+  "fw_target": 24,
+  "clean_nb": 4,
+  "baked_nb": 0,
+  "unchanged": 0,
+  "dE_change_mean": 5.9
+ },
+ "skirt": {
+  "foreign": 52,
+  "target": 0,
+  "fw_target": 0,
+  "clean_nb": 0,
+  "baked_nb": 0,
+  "unchanged": 0,
+  "dE_change_mean": 0
+ }
+}

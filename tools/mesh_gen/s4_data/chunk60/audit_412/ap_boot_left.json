@@ -1,0 +1,22 @@
+{
+ "part": "boot_left",
+ "bbox": "238,631,8,68",
+ "shade": 0.0,
+ "anims": {
+  "Arm_Sway": 76,
+  "Head_Tilt": 76,
+  "Idle": 38,
+  "Tail_Swish": 16
+ },
+ "pred_dE": {
+  "Arm_Sway": 8.6,
+  "Head_Tilt": 8.6,
+  "Idle": 9.2,
+  "Tail_Swish": 11.1
+ },
+ "skipped": false,
+ "px": 30,
+ "sampled": 22,
+ "telea": 8,
+ "dE_change_mean": 15.3
+}
