@@ -17,6 +17,15 @@ hair_main(α 二值)7 個 8 連通塊,其中 3 個小島 #4/#5/#6(6/17/2 px,canv
 | r6 | 同 r5 但 clampL(只降 L 保 ab) | 97/196 | ≈ r5 |
 | r7 | win7 inner-max3 dl15 | 78/209(dark ↑17) | ❌ |
 
+| 全閘(r5 = 舊 v68) | r2 + r5 vs v67 | **AC1b/AC1bo/AC1f 四動畫 ❌**:島 #5 與 hair_main 底緣暈邊 **在 setup 是最上層可見**(222/227 改動像素),改色 = setup 偏離原圖 | ❌ 不採(`audit_413/gate_table_v67_r5_rejected.json`) |
+| **r9** | `s4_island_reassign.py`:3 島 RGB 寫進 tails_mass 同位置(tails 該處 α 全 255)、hair_main 清 α | setup 合成 **逐位元同(0px)**;AC5t_r 不變;s4_hole_restore 報 35/49/72/263 px·幀,但 `s4_debris_hole_check.py` 足跡外 **0** = 全是「島原本懸浮在白色背景口袋上」被移除(`cmp_reassign_b67_r9.png`) | ✅ → rig_v68 |
+
+## 關鍵:改色 vs 改歸屬
+- 「碎屑」在 setup 其實可見且 = 原圖(粉毛上的暗斑),只是被切進 hair_main → 動畫時跟頭髮走、離開毛面懸浮。
+  正解不是改色(破 setup 保真)也不是清 α(破洞判定),而是**改歸屬到它視覺上屬於的件**(底下全墊的 tails_mass):setup 0px、動畫跟毛走。
+- `s4_hole_restore` 的「破洞」對碎屑移除會誤報:要以島渲染足跡(tag 渲染 slot 差)排除 → `s4_debris_hole_check.py`。
+- 外緣亮暈邊(r5)同樣 setup 可見 → 不能在 layer 上去污;若要處理需「setup 時不顯示、動畫時才顯示」的幀相依手段(A 類,未做)。
+
 ## 新評估器 AC5h(`tools/mesh_gen/s4_halo_gate.py`,報告)
 渲染幀上 slot α 邊帶(slot α∈[64,250)、合成 α≥250)沿 α 梯度法向取內 2px / 外 2px 合成 L;
 邊帶比兩側都亮(或都暗)> 12 → halo light/dark(px·幀)。內側點須 slot RGB ≈ 合成(未被前件蓋)。
