@@ -1,0 +1,246 @@
+{
+ "v71_aerode0": {
+  "boot_right": {
+   "null": 0.061,
+   "thr": 22.6,
+   "occ_recall": {
+    "boot_left": 0.49,
+    "leg_right": 0.724,
+    "sash_train": 0.404
+   },
+   "rot_recall": {
+    "15": 0.224,
+    "30": 0.776,
+    "45": 0.959,
+    "90": 1.0
+   },
+   "flag": 11,
+   "n_ok": 30
+  },
+  "tails_mass": {
+   "null": 0.051,
+   "thr": 39.6,
+   "occ_recall": {
+    "boot_left": 0.587,
+    "leg_left": 0.596,
+    "sleeve_left": 0.493,
+    "hair_main": 0.438,
+    "hand_left": 0.417,
+    "sash_train": 0.394,
+    "boot_right": 0.446,
+    "skirt": 0.479
+   },
+   "rot_recall": {
+    "15": 0.119,
+    "30": 0.294,
+    "45": 0.582,
+    "90": 0.98
+   },
+   "flag": 43,
+   "n_ok": 191
+  },
+  "boot_left": {
+   "null": 0.057,
+   "thr": 45.1,
+   "occ_recall": {
+    "leg_left": 0.25,
+    "leg_right": 0.2,
+    "sash_train": 0.218
+   },
+   "rot_recall": {
+    "15": 0.068,
+    "30": 0.136,
+    "45": 0.511,
+    "90": 0.943
+   },
+   "flag": 1,
+   "n_ok": 3
+  },
+  "skirt": {
+   "null": 0.059,
+   "thr": 60.1,
+   "occ_recall": {
+    "hair_main": 0.505,
+    "sleeve_left": 0.242
+   },
+   "rot_recall": {
+    "15": 0.071,
+    "30": 0.094,
+    "45": 0.212,
+    "90": 0.847
+   },
+   "flag": 0,
+   "n_ok": 4
+  },
+  "hair_main": {
+   "null": 0.055,
+   "thr": 71.5,
+   "occ_recall": {
+    "fox_ears": 0.273,
+    "hair_front_left": 0.111,
+    "head": 0.214
+   },
+   "rot_recall": {
+    "15": 0.012,
+    "30": 0.0,
+    "45": 0.037,
+    "90": 0.683
+   },
+   "flag": 0,
+   "n_ok": 0
+  },
+  "sleeve_left": {
+   "null": 0.058,
+   "thr": 77.8,
+   "occ_recall": {
+    "hair_main": 0.078,
+    "hair_front_left": 0.095,
+    "head": 0.043
+   },
+   "rot_recall": {
+    "15": 0.038,
+    "30": 0.01,
+    "45": 0.029,
+    "90": 0.404
+   },
+   "flag": 0,
+   "n_ok": 0
+  }
+ },
+ "v71_aerode3": {
+  "boot_right": {
+   "null": 0.065,
+   "thr": 47.8,
+   "occ_recall": {
+    "sash_train": 0.112,
+    "leg_right": 0.37,
+    "boot_left": 0.14
+   },
+   "rot_recall": {
+    "15": 0.065,
+    "30": 0.065,
+    "45": 0.355,
+    "90": 0.935
+   },
+   "flag": 3,
+   "n_ok": 15
+  },
+  "tails_mass": {
+   "null": 0.051,
+   "thr": 35.1,
+   "occ_recall": {
+    "skirt": 0.548,
+    "sash_train": 0.352,
+    "hair_main": 0.459,
+    "sleeve_left": 0.521,
+    "leg_left": 0.708,
+    "boot_right": 0.552,
+    "hand_left": 0.542,
+    "boot_left": 0.649
+   },
+   "rot_recall": {
+    "15": 0.148,
+    "30": 0.41,
+    "45": 0.717,
+    "90": 0.985
+   },
+   "flag": 44,
+   "n_ok": 169
+  },
+  "boot_left": {
+   "null": 0.053,
+   "thr": 41.6,
+   "occ_recall": {
+    "sash_train": 0.241,
+    "leg_right": 0.3,
+    "leg_left": 0.265
+   },
+   "rot_recall": {
+    "15": 0.066,
+    "30": 0.158,
+    "45": 0.645,
+    "90": 0.961
+   },
+   "flag": 0,
+   "n_ok": 0
+  },
+  "skirt": {
+   "null": 0.053,
+   "thr": 71.6,
+   "occ_recall": {
+    "hair_main": 0.343,
+    "sleeve_left": 0.121
+   },
+   "rot_recall": {
+    "15": 0.066,
+    "30": 0.039,
+    "45": 0.053,
+    "90": 0.632
+   },
+   "flag": 0,
+   "n_ok": 0
+  },
+  "hair_main": {
+   "null": 0.053,
+   "thr": 51.0,
+   "occ_recall": {
+    "hair_front_left": 0.458,
+    "fox_ears": 0.542,
+    "head": 0.484
+   },
+   "rot_recall": {
+    "15": 0.04,
+    "30": 0.067,
+    "45": 0.307,
+    "90": 0.913
+   },
+   "flag": 0,
+   "n_ok": 0
+  },
+  "sleeve_left": {
+   "null": 0.054,
+   "thr": 66.6,
+   "occ_recall": {
+    "hair_main": 0.116,
+    "hair_front_left": 0.048,
+    "head": 0.08
+   },
+   "rot_recall": {
+    "15": 0.043,
+    "30": 0.065,
+    "45": 0.118,
+    "90": 0.71
+   },
+   "flag": 0,
+   "n_ok": 0
+  }
+ },
+ "v72_aerode0": {
+  "boot_right": {
+   "flag": 9,
+   "n_ok": 27,
+   "rate": 0.333,
+   "group": 5
+  },
+  "tails_mass": {
+   "flag": 43,
+   "n_ok": 191,
+   "rate": 0.225,
+   "group": 10
+  }
+ },
+ "v72_aerode3": {
+  "boot_right": {
+   "flag": 1,
+   "n_ok": 13,
+   "rate": 0.077,
+   "group": 1
+  },
+  "tails_mass": {
+   "flag": 44,
+   "n_ok": 169,
+   "rate": 0.26,
+   "group": 10
+  }
+ }
+}

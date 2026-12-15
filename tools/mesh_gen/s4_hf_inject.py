@@ -24,6 +24,9 @@ def main():
     ap.add_argument('--grow', type=int, default=4); ap.add_argument('--feather', type=int, default=3); ap.add_argument('--gain', type=float, default=1.0); ap.add_argument("--ew", type=float, default=8.0, help="來源紋理不足懲罰權重")
     ap.add_argument('--ef-hi', type=float, default=0.0, help='chunk407 (h2):>0 時來源能量比 > ef_hi 也罰(ew×超出量);AC5t_r crack = 搬來的毛尖 HF 過強(預設 0 = 舊行為逐位元同)')
     ap.add_argument('--split', type=int, default=0, help='chunk392:>0 時把 > split² 像素的塊切成 split×split 格各自搜尋(大塊整體放不進 V → src null)')
+    ap.add_argument('--full', action='store_true', help='chunk421 (i2):整塊搬移(含低頻)+ 塊均色平移;同材質烤入的幽靈輪廓在低頻(σ2.5 LP 保留 → HF 注入無效)')
+    ap.add_argument('--ow', type=float, default=0.0, help='chunk421:>0 時代價加 ow×sin²(來源塊方向 − 目標周邊 V 期望方向)(結構張量,倍角)')
+    ap.add_argument('--max-dlab', type=float, default=0.0, help='chunk421:>0 時最佳來源 ΔLab > 此值的塊不動(無同色來源 → 搬了反而出 crack)')
     a = ap.parse_args()
     man = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = next(p for p in man['parts'] if p['id'] == a.slot)
     A = argparse.Namespace(layers=a.layers, work=a.work, anims=['Idle', 'Head_Tilt', 'Arm_Sway', 'Tail_Swish'], exp_cache=a.exp_cache)
@@ -42,10 +45,20 @@ def main():
             for gv in np.unique(g[m]): k += 1; lb2[m & (g == gv)] = k
         lb, n = lb2, k + 1
     out = bgr.copy(); Eref = float(np.median(E[V])); log = []
+    if a.ow > 0:  # 結構張量(倍角)— 期望方向取目標塊周邊 V(r=30)
+        Lg = cv2.GaussianBlur(L[..., 0].astype(np.float32), (0, 0), 1.0)
+        gx = cv2.Sobel(Lg, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(Lg, cv2.CV_32F, 0, 1, ksize=3)
+        J1, J2 = gx * gx - gy * gy, 2 * gx * gy
+        def odir(m):
+            v = np.array([J1[m].sum(), J2[m].sum()]); return v / (np.linalg.norm(v) + 1e-6)
     for c in range(1, n):
         ys, xs = np.nonzero(lb == c)
         if len(ys) < 20: continue
         mc = Llp[ys, xs].mean(0); best = None
+        if a.ow > 0:
+            blk = np.zeros((H, W), np.uint8); blk[ys, xs] = 1
+            ring = (cv2.dilate(blk, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))) > 0) & V
+            oexp = odir(ring)
         for dy in range(-a.radius, a.radius + 1, 3):
             for dx in range(-a.radius, a.radius + 1, 3):
                 sy, sx = ys + dy, xs + dx
@@ -53,11 +66,19 @@ def main():
                 if not Vok[sy, sx].all(): continue
                 dc = float(np.linalg.norm(Llp[sy, sx].mean(0) - mc)); ef = float(np.median(E[sy, sx])) / Eref
                 cost = dc + a.ew * max(0.0, 0.8 - ef) + (a.ew * max(0.0, ef - a.ef_hi) if a.ef_hi > 0 else 0.0)
+                if a.ow > 0:
+                    v = np.array([J1[sy, sx].sum(), J2[sy, sx].sum()]); v /= (np.linalg.norm(v) + 1e-6)
+                    cost += a.ow * 0.5 * (1 - float(v @ oexp))  # = sin²(Δθ)
                 if best is None or cost < best[0]: best = (cost, dy, dx, dc, ef)
         if best is None:
             log.append({'comp': c, 'px': len(ys), 'src': None}); continue
         _, dy, dx, dc, ef = best
-        out[ys, xs] = LP[ys, xs] + a.gain * HF[ys + dy, xs + dx]
+        if a.max_dlab > 0 and dc > a.max_dlab:
+            log.append({'comp': c, 'px': int(len(ys)), 'src': None, 'skip_dLab': round(dc, 1)}); tgt[ys, xs] = False; continue
+        if a.full:
+            out[ys, xs] = bgr[ys + dy, xs + dx] + (LP[ys, xs].mean(0) - LP[ys + dy, xs + dx].mean(0))
+        else:
+            out[ys, xs] = LP[ys, xs] + a.gain * HF[ys + dy, xs + dx]
         log.append({'comp': c, 'px': int(len(ys)), 'dy': dy, 'dx': dx, 'dLab': round(dc, 1), 'E_src': round(ef, 2), 'bbox': [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]})
     if a.feather > 0:
         w = cv2.GaussianBlur(tgt.astype(np.float32), (0, 0), a.feather) * tgt; w = np.where(tgt, np.maximum(w, 0.0), 0)

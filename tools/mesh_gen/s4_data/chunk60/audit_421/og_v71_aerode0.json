@@ -1,0 +1,1184 @@
+{
+ "AC5g": false,
+ "worst": "boot_right",
+ "worst_rate": 0.367,
+ "sum_flag": 55,
+ "sum_flag_olike": 24,
+ "parts": {
+  "fox_ears": {
+   "n_v": 23,
+   "n_null": 21,
+   "thr": 55.2,
+   "null_rate": 0.048,
+   "n_test": 0,
+   "n_ok": 0,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.1,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 55.2,
+    "30": 56.5,
+    "42": 87.1,
+    "60": 77.0
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "head": 0.344
+    },
+    "rot_recall": {
+     "15": 0.048,
+     "30": 0.19,
+     "45": 0.19,
+     "90": 0.905
+    }
+   }
+  },
+  "hair_front_left": {
+   "n_v": 18,
+   "n_null": 16,
+   "thr": 51.9,
+   "null_rate": 0.062,
+   "n_test": 0,
+   "n_ok": 0,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.125,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 51.9,
+    "30": 53.4,
+    "42": 48.8,
+    "60": 64.1
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "fox_ears": 0.217,
+     "head": 0.345
+    },
+    "rot_recall": {
+     "15": 0.125,
+     "30": 0.25,
+     "45": 0.438,
+     "90": 0.812
+    }
+   }
+  },
+  "hair_front_right": {
+   "n_v": 20,
+   "n_null": 17,
+   "thr": 59.2,
+   "null_rate": 0.059,
+   "n_test": 1,
+   "n_ok": 1,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.118,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 59.2,
+    "30": 60.3,
+    "42": 59.0,
+    "60": 54.2
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "fox_ears": 0.095,
+     "head": 0.333
+    },
+    "rot_recall": {
+     "15": 0.0,
+     "30": 0.176,
+     "45": 0.294,
+     "90": 0.706
+    }
+   }
+  },
+  "hair_main": {
+   "n_v": 192,
+   "n_null": 164,
+   "thr": 71.5,
+   "null_rate": 0.055,
+   "n_test": 0,
+   "n_ok": 0,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.11,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 71.5,
+    "30": 76.1,
+    "42": 77.5,
+    "60": 71.5
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "fox_ears": 0.273,
+     "hair_front_left": 0.111,
+     "head": 0.214
+    },
+    "rot_recall": {
+     "15": 0.012,
+     "30": 0.0,
+     "45": 0.037,
+     "90": 0.683
+    }
+   }
+  },
+  "sleeve_left": {
+   "n_v": 167,
+   "n_null": 104,
+   "thr": 77.8,
+   "null_rate": 0.058,
+   "n_test": 1,
+   "n_ok": 0,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.115,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 77.8,
+    "30": 83.3,
+    "42": 74.1,
+    "60": 78.0
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "hair_main": 0.078,
+     "hair_front_left": 0.095,
+     "head": 0.043
+    },
+    "rot_recall": {
+     "15": 0.038,
+     "30": 0.01,
+     "45": 0.029,
+     "90": 0.404
+    }
+   }
+  },
+  "hand_left": {
+   "n_v": 19,
+   "n_null": 16,
+   "thr": 74.8,
+   "null_rate": 0.062,
+   "n_test": 0,
+   "n_ok": 0,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.125,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 74.8,
+    "30": 73.4,
+    "42": 80.0,
+    "60": 86.9
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "sleeve_left": 0.121
+    },
+    "rot_recall": {
+     "15": 0.062,
+     "30": 0.0,
+     "45": 0.0,
+     "90": 0.5
+    }
+   }
+  },
+  "hand_right": {
+   "n_v": 20,
+   "n_null": 16,
+   "thr": 75.5,
+   "null_rate": 0.062,
+   "n_test": 0,
+   "n_ok": 0,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.125,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 75.5,
+    "30": 79.8,
+    "42": 83.6,
+    "60": 89.3
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {},
+    "rot_recall": {
+     "15": 0.062,
+     "30": 0.062,
+     "45": 0.125,
+     "90": 0.375
+    }
+   }
+  },
+  "skirt": {
+   "n_v": 104,
+   "n_null": 85,
+   "thr": 60.1,
+   "null_rate": 0.059,
+   "n_test": 7,
+   "n_ok": 4,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.118,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 60.1,
+    "30": 67.8,
+    "42": 64.9,
+    "60": 57.8
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "hair_main": 0.505,
+     "sleeve_left": 0.242
+    },
+    "rot_recall": {
+     "15": 0.071,
+     "30": 0.094,
+     "45": 0.212,
+     "90": 0.847
+    }
+   }
+  },
+  "tag_pendant": {
+   "n_v": 15,
+   "n_null": 12,
+   "thr": 20,
+   "null_rate": 0.0,
+   "n_test": 0,
+   "n_ok": 0,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.1,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 20,
+    "30": 20,
+    "42": 20,
+    "60": null
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {},
+    "rot_recall": {
+     "15": 0.083,
+     "30": 1.0,
+     "45": 1.0,
+     "90": 1.0
+    }
+   }
+  },
+  "sash_train": {
+   "n_v": 193,
+   "n_null": 165,
+   "thr": 42.7,
+   "null_rate": 0.055,
+   "n_test": 0,
+   "n_ok": 0,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.109,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 42.7,
+    "30": 52.2,
+    "42": 54.2,
+    "60": 54.9
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "hand_left": 0.375
+    },
+    "rot_recall": {
+     "15": 0.097,
+     "30": 0.236,
+     "45": 0.545,
+     "90": 0.964
+    }
+   }
+  },
+  "leg_left": {
+   "n_v": 32,
+   "n_null": 23,
+   "thr": 75.5,
+   "null_rate": 0.087,
+   "n_test": 1,
+   "n_ok": 1,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.174,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 75.5,
+    "30": 76.9,
+    "42": 88.3,
+    "60": 84.8
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "skirt": 0.057,
+     "sleeve_left": 0.101,
+     "sash_train": 0.099
+    },
+    "rot_recall": {
+     "15": 0.0,
+     "30": 0.0,
+     "45": 0.043,
+     "90": 0.348
+    }
+   }
+  },
+  "leg_right": {
+   "n_v": 15,
+   "n_null": 10,
+   "thr": 50.8,
+   "null_rate": 0.1,
+   "n_test": 1,
+   "n_ok": 1,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.2,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 50.8,
+    "30": 45.0,
+    "42": 62.5,
+    "60": null
+   },
+   "pass_": true,
+   "flag_tiles": [],
+   "calib": {
+    "occ_tiles_recall": {
+     "skirt": 0.115,
+     "leg_left": 0.119
+    },
+    "rot_recall": {
+     "15": 0.3,
+     "30": 0.3,
+     "45": 0.6,
+     "90": 0.6
+    }
+   }
+  },
+  "boot_left": {
+   "n_v": 119,
+   "n_null": 88,
+   "thr": 45.1,
+   "null_rate": 0.057,
+   "n_test": 3,
+   "n_ok": 3,
+   "flag": 1,
+   "rate": 0.333,
+   "group": 1,
+   "lim": 0.114,
+   "flag_olike": 0,
+   "flag_baked": 0,
+   "thr_bins": {
+    "18": 45.1,
+    "30": 45.8,
+    "42": 46.7,
+    "60": 47.6
+   },
+   "pass_": true,
+   "flag_tiles": [
+    [
+     276,
+     540,
+     54.8,
+     45.1,
+     24,
+     0.35,
+     0.9,
+     "leg_right",
+     false,
+     false
+    ]
+   ],
+   "calib": {
+    "occ_tiles_recall": {
+     "leg_left": 0.25,
+     "leg_right": 0.2,
+     "sash_train": 0.218
+    },
+    "rot_recall": {
+     "15": 0.068,
+     "30": 0.136,
+     "45": 0.511,
+     "90": 0.943
+    }
+   }
+  },
+  "boot_right": {
+   "n_v": 59,
+   "n_null": 49,
+   "thr": 22.6,
+   "null_rate": 0.061,
+   "n_test": 37,
+   "n_ok": 30,
+   "flag": 11,
+   "rate": 0.367,
+   "group": 6,
+   "lim": 0.122,
+   "flag_olike": 7,
+   "flag_baked": 11,
+   "thr_bins": {
+    "18": 22.6,
+    "30": 24.7,
+    "42": 25.4,
+    "60": 33.0
+   },
+   "pass_": false,
+   "flag_tiles": [
+    [
+     288,
+     588,
+     39.6,
+     22.6,
+     18,
+     0.75,
+     0.58,
+     "boot_left",
+     true,
+     true
+    ],
+    [
+     288,
+     600,
+     26.3,
+     22.6,
+     18,
+     0.75,
+     0.7,
+     "boot_left",
+     true,
+     true
+    ],
+    [
+     288,
+     612,
+     33.7,
+     22.6,
+     18,
+     0.95,
+     0.77,
+     "boot_left",
+     true,
+     true
+    ],
+    [
+     288,
+     624,
+     46.4,
+     22.6,
+     18,
+     0.88,
+     0.81,
+     "boot_left",
+     true,
+     true
+    ],
+    [
+     288,
+     636,
+     32.2,
+     22.6,
+     18,
+     0.86,
+     0.9,
+     "boot_left",
+     true,
+     true
+    ],
+    [
+     288,
+     648,
+     29.4,
+     22.6,
+     18,
+     0.38,
+     0.95,
+     "boot_left",
+     false,
+     true
+    ],
+    [
+     252,
+     672,
+     52.3,
+     22.6,
+     18,
+     0.71,
+     0.97,
+     "boot_left",
+     null,
+     true
+    ],
+    [
+     264,
+     732,
+     35.1,
+     22.6,
+     18,
+     0.41,
+     0.94,
+     "boot_left",
+     false,
+     true
+    ],
+    [
+     216,
+     744,
+     25.7,
+     22.6,
+     18,
+     0.57,
+     0.94,
+     "sash_train",
+     true,
+     true
+    ],
+    [
+     216,
+     768,
+     30.2,
+     22.6,
+     18,
+     0.66,
+     0.92,
+     "sash_train",
+     true,
+     true
+    ],
+    [
+     264,
+     768,
+     81.7,
+     22.6,
+     18,
+     0.59,
+     0.92,
+     "boot_left",
+     false,
+     true
+    ]
+   ],
+   "calib": {
+    "occ_tiles_recall": {
+     "boot_left": 0.49,
+     "leg_right": 0.724,
+     "sash_train": 0.404
+    },
+    "rot_recall": {
+     "15": 0.224,
+     "30": 0.776,
+     "45": 0.959,
+     "90": 1.0
+    }
+   }
+  },
+  "tails_mass": {
+   "n_v": 415,
+   "n_null": 354,
+   "thr": 39.6,
+   "null_rate": 0.051,
+   "n_test": 288,
+   "n_ok": 191,
+   "flag": 43,
+   "rate": 0.225,
+   "group": 10,
+   "lim": 0.102,
+   "flag_olike": 17,
+   "flag_baked": 14,
+   "thr_bins": {
+    "18": 39.6,
+    "30": 42.8,
+    "42": 48.3,
+    "60": 55.0
+   },
+   "pass_": false,
+   "flag_tiles": [
+    [
+     24,
+     276,
+     89.8,
+     39.6,
+     18,
+     0.78,
+     0.88,
+     "hair_main",
+     false,
+     false
+    ],
+    [
+     24,
+     288,
+     42.4,
+     39.6,
+     18,
+     0.62,
+     0.84,
+     "hair_main",
+     true,
+     false
+    ],
+    [
+     36,
+     288,
+     51.3,
+     39.6,
+     18,
+     0.75,
+     0.83,
+     "hair_main",
+     false,
+     true
+    ],
+    [
+     84,
+     312,
+     81.0,
+     39.6,
+     26,
+     0.59,
+     0.8,
+     "hair_main",
+     true,
+     false
+    ],
+    [
+     156,
+     312,
+     89.1,
+     55.0,
+     87,
+     0.64,
+     0.73,
+     "hair_main",
+     true,
+     false
+    ],
+    [
+     60,
+     324,
+     63.1,
+     39.6,
+     18,
+     0.87,
+     0.84,
+     "hair_main",
+     true,
+     false
+    ],
+    [
+     72,
+     324,
+     70.9,
+     39.6,
+     18,
+     0.69,
+     0.82,
+     "hair_main",
+     false,
+     false
+    ],
+    [
+     96,
+     324,
+     57.9,
+     39.6,
+     26,
+     0.75,
+     0.79,
+     "hair_main",
+     false,
+     false
+    ],
+    [
+     132,
+     324,
+     82.8,
+     55.0,
+     61,
+     0.36,
+     0.72,
+     "hair_main",
+     true,
+     true
+    ],
+    [
+     96,
+     336,
+     63.7,
+     39.6,
+     24,
+     0.44,
+     0.77,
+     "hair_main",
+     false,
+     false
+    ],
+    [
+     108,
+     336,
+     49.6,
+     42.8,
+     36,
+     0.71,
+     0.74,
+     "hair_main",
+     false,
+     false
+    ],
+    [
+     84,
+     348,
+     78.1,
+     39.6,
+     18,
+     0.46,
+     0.88,
+     "sleeve_left",
+     false,
+     false
+    ],
+    [
+     96,
+     348,
+     59.9,
+     39.6,
+     24,
+     0.59,
+     0.74,
+     "sleeve_left",
+     false,
+     false
+    ],
+    [
+     108,
+     348,
+     58.8,
+     42.8,
+     36,
+     0.67,
+     0.68,
+     "sleeve_left",
+     true,
+     true
+    ],
+    [
+     96,
+     360,
+     42.4,
+     39.6,
+     24,
+     0.84,
+     0.72,
+     "sleeve_left",
+     true,
+     true
+    ],
+    [
+     192,
+     360,
+     74.9,
+     55.0,
+     86,
+     0.5,
+     0.66,
+     "sleeve_left",
+     false,
+     false
+    ],
+    [
+     132,
+     396,
+     55.2,
+     39.6,
+     18,
+     0.51,
+     0.93,
+     "sleeve_left",
+     true,
+     true
+    ],
+    [
+     132,
+     408,
+     53.2,
+     39.6,
+     18,
+     0.78,
+     0.92,
+     "sleeve_left",
+     true,
+     false
+    ],
+    [
+     180,
+     432,
+     65.4,
+     48.3,
+     48,
+     0.6,
+     0.79,
+     "sleeve_left",
+     null,
+     false
+    ],
+    [
+     168,
+     444,
+     55.3,
+     42.8,
+     37,
+     0.69,
+     0.64,
+     "sleeve_left",
+     null,
+     false
+    ],
+    [
+     180,
+     444,
+     56.6,
+     42.8,
+     36,
+     0.75,
+     0.87,
+     "sleeve_left",
+     false,
+     false
+    ],
+    [
+     192,
+     444,
+     54.8,
+     42.8,
+     36,
+     0.87,
+     0.94,
+     "sleeve_left",
+     false,
+     true
+    ],
+    [
+     108,
+     456,
+     80.8,
+     39.6,
+     18,
+     0.53,
+     0.84,
+     "sleeve_left",
+     true,
+     false
+    ],
+    [
+     168,
+     456,
+     43.0,
+     39.6,
+     26,
+     0.68,
+     0.72,
+     "hand_left",
+     null,
+     false
+    ],
+    [
+     180,
+     456,
+     59.1,
+     39.6,
+     24,
+     0.48,
+     0.89,
+     "sleeve_left",
+     false,
+     true
+    ],
+    [
+     108,
+     468,
+     78.8,
+     39.6,
+     18,
+     0.7,
+     0.86,
+     "sleeve_left",
+     true,
+     false
+    ],
+    [
+     228,
+     468,
+     74.2,
+     42.8,
+     37,
+     0.41,
+     0.97,
+     "skirt",
+     null,
+     false
+    ],
+    [
+     144,
+     492,
+     54.3,
+     39.6,
+     18,
+     0.73,
+     0.7,
+     "sleeve_left",
+     false,
+     true
+    ],
+    [
+     168,
+     516,
+     44.0,
+     39.6,
+     18,
+     0.84,
+     0.63,
+     "hand_left",
+     true,
+     false
+    ],
+    [
+     156,
+     528,
+     47.9,
+     39.6,
+     24,
+     0.5,
+     0.71,
+     "hand_left",
+     true,
+     true
+    ],
+    [
+     180,
+     540,
+     47.6,
+     39.6,
+     18,
+     0.78,
+     0.87,
+     "sash_train",
+     false,
+     false
+    ],
+    [
+     228,
+     540,
+     59.3,
+     48.3,
+     49,
+     0.62,
+     0.94,
+     "leg_left",
+     true,
+     true
+    ],
+    [
+     240,
+     540,
+     60.0,
+     55.0,
+     61,
+     0.87,
+     0.95,
+     "boot_left",
+     null,
+     false
+    ],
+    [
+     252,
+     540,
+     78.5,
+     55.0,
+     72,
+     0.46,
+     0.96,
+     "boot_left",
+     null,
+     true
+    ],
+    [
+     180,
+     552,
+     53.5,
+     39.6,
+     18,
+     0.37,
+     0.91,
+     "sash_train",
+     false,
+     false
+    ],
+    [
+     192,
+     552,
+     45.9,
+     39.6,
+     24,
+     0.86,
+     0.87,
+     "sash_train",
+     false,
+     false
+    ],
+    [
+     240,
+     552,
+     63.9,
+     55.0,
+     64,
+     0.49,
+     0.94,
+     "boot_left",
+     null,
+     true
+    ],
+    [
+     120,
+     672,
+     42.4,
+     39.6,
+     18,
+     0.82,
+     0.76,
+     "sash_train",
+     true,
+     false
+    ],
+    [
+     132,
+     696,
+     50.0,
+     39.6,
+     18,
+     0.72,
+     0.79,
+     "sash_train",
+     false,
+     false
+    ],
+    [
+     168,
+     780,
+     75.7,
+     39.6,
+     18,
+     0.63,
+     0.78,
+     "sash_train",
+     false,
+     false
+    ],
+    [
+     168,
+     792,
+     55.8,
+     39.6,
+     18,
+     0.84,
+     0.63,
+     "sash_train",
+     true,
+     false
+    ],
+    [
+     192,
+     840,
+     57.5,
+     39.6,
+     18,
+     0.61,
+     0.8,
+     "sash_train",
+     true,
+     true
+    ],
+    [
+     192,
+     852,
+     50.7,
+     39.6,
+     18,
+     0.69,
+     0.84,
+     "sash_train",
+     false,
+     true
+    ]
+   ],
+   "calib": {
+    "occ_tiles_recall": {
+     "boot_left": 0.587,
+     "leg_left": 0.596,
+     "sleeve_left": 0.493,
+     "hair_main": 0.438,
+     "hand_left": 0.417,
+     "sash_train": 0.394,
+     "boot_right": 0.446,
+     "skirt": 0.479
+    },
+    "rot_recall": {
+     "15": 0.119,
+     "30": 0.294,
+     "45": 0.582,
+     "90": 0.98
+    }
+   }
+  }
+ }
+}
