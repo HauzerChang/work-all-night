@@ -32,3 +32,10 @@
 ## 教訓
 - 「底墊」件(z 最底)的島 flo 恆 = exp(底下沒東西);要用目視/口袋位置分「背景上的碎屑」vs「件內暗口袋的塞子」。
 - `s4_footprint_delta.py --src` 現在吃逗號多件(足跡聯集),多件同時移除時用。
+
+## chunk417 (i9b):v70 重掃 + 剩餘兩島
+- v70 census 76 島 / 27 件;dyn 只有 18 島曾曝光。**hair_under3d–n 共 ~55 島在 4 動畫 exp = 0**(全程被前件蓋)→ 不必處理(本來 STATE 列為待目視)。
+- **hair_under#1**(42px,bbox (50,301) 6×8,髮尾旁暗紫塊):4 動畫皆曝光 652 px·幀、flo = exp(浮在背景上)→ 清 α。dyn dE(Swish)9.7→1.7;`s4_speck_contrast --src hair_under` speck 8.9→6.6(Swish)、10.0→7.5(HT)。AC3p Swish 438→442(f01 新 4px 點 (42,311) 在足跡內)。
+- **hair_under3b#1**(82px,粉尾暗口袋塞子;chunk416 判定不能清):新 `shade` 模式 RGB ×0.4、α 不動 → dE 25.6→**4.8**。比例掃描 0.45→7.9、0.6→4.8、0.75→8.3(U 形:壓太暗變成比口袋邊更暗的洞)。
+- AC-fp(`--src hair_under,hair_under3b`)4 動畫 a_out 0、u_new_out 0。
+- 教訓:**塞子型島用「壓暗到外環亮度」而不是清 α**;最佳比例要掃,不是越暗越好。
