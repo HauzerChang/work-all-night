@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 421(2026-12-15)**:排程觸發,bridge 第三輪還沒到 → **(i2)** 同材質烤入結構偵測:新 `s4_orient_ghost.py`(AC5g,tile 結構張量方向 vs 本件 V 期望方向場;距離匹配 null、α 侵蝕 3px)。召回 tails←紗袖 **0.52**(色票 0.094)、hair_main←hfl/head ~0.5;boot←boot 只 **0.14**(aerode0 的 0.49 是件剪影污染 = 本輪 miscalibration)。boot_right 內 boot_left 右緣**雙邊亮線**目視確認 → HF-only 注入無效 → `s4_hf_inject --full`(含低頻)重紋理 → **rig_v72 final**(374 項 0 回歸、AC1m ✅、setup 不變)。tails 整塊搬移 → AC5t_r crack 升 / 方塊補丁 → 負結果不收。見 `log/s4-2026-12-15-421.md`、`knowledge/s4-orient-ghost.md`、`audit_421/`。
+> **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q72 bash rig_v72/quick_ac5t.sh rig_v72/layers_final v72` → .093/.077/.064/.045(runtime 先抓到 /tmp/rt)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 417 (1) 但基底改 **`rig_v72/cfg_final.json` + `rig_v72/*.sh`**(REF 需先跑 v72 all4;全閘 ~45 分:無 REF 8 分 + 有 REF 含 dense ~30 分 + ac1m 兩版 ~6 分)。
+> (2) 否則:**(i2b)** boot 類細線偵測:Γ(蓋件輪廓)平行脊線密度 vs V 內 Γ 平行脊線(aerode,AC5e ridge 只計平行方向)→ 抓 boot 殘端淡塊;**(i2c)** tails 補料毛流方向(AC5g tails 29/44 旗標在補料):LP 保留只換 HF 方向或沿期望方向 LIC 平滑,禁 tile 形整塊搬;**(i2d)** 形狀幽靈:H 內件 α 邊沿蓋件輪廓(RGB 改不到);**(i4)** 細條件版 bake fix;**(i5)** setup 可見 718px 烤入髮絲;**(a3)** HT f05。移除碎屑類修補仍 `FP_SRC=<件> bash rig_v72/all4.sh ...`。
+
 > **chunk 420(2026-12-15)**:排程觸發,bridge 第三輪還沒到 → **(f2c)**:AC9r(`s4_render_holes --ref --fp-src`)與 AC9c(`s4_carry_hole --ref --fp-src`)接 AC-fp(nm∖fp;close 對移除單調 → 純移除新孔 ⊆ fp);`rig_v71/run.sh` 兩行吃 `FP_SRC`。發現 419 孤島塞子移除對洞類閘 raw 本就不觸發(≤17<80)。校準:N9/N10 挖 12×12 raw ❌ → fp ✅;P12–P16 全失效保持 ❌(P15 只 b_out 抓到);實案 N2 不變;backcompat 逐位元同。**AC-fp 已覆蓋全部 α 幾何回歸閘,(f2) 系列收尾**。無新 rig;**rig_v71 仍 final**。見 `log/s4-2026-12-15-420.md`、`knowledge/s4-fp-zone-gates.md`、`audit_420/`。
 > **下一步(排程)**:(0) 環境健檢同 417(v71 quick → .093/.077/.064/.045)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 417 (1)(cfg 基底 `rig_v71/cfg_final.json`、腳本 `rig_v71/*.sh`;全閘 ~60 分,先 WIP commit)。

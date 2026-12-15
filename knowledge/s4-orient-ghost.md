@@ -37,7 +37,7 @@
 ## 結果
 - **rig_v72** = v71 + boot_right 11 旗標 tile(1020px 曝光 baked)`--full --ew 40` 重紋理;只 H(α≥250 前件下)→ setup 不變。
   f21 目視:雙邊亮線大致消失(底端殘一點淡塊)。AC5t_r 不動(只動 boot)、AC5p boot 仍 ✅;census boot_right ghost 1→2px(可忽略)。
-  全閘見 log s4-2026-12-15-421。
+  全閘(REF=v71 + dense + AC1m):374 共同項 **0 回歸**(唯一 improve Swish AC3g 是 REF 換版效果)。
 
 ## 下一步候選
 - (i2b) 細線偵測版:沿蓋件輪廓 Γ 的平行脊線(H 內 t∈[-4,-1])對 V 內「與 Γ 平行」脊線的密度(AC5e 的 ridge 但只計 Γ 平行方向 + aerode)→ 給 boot 類皮革。
