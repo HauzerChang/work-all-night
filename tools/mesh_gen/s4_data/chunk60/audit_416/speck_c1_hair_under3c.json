@@ -1,0 +1,30 @@
+{
+ "Idle": {
+  "fp": 0,
+  "floating": 0,
+  "holes": 0,
+  "speck_ref": null,
+  "speck_cand": null
+ },
+ "Head_Tilt": {
+  "fp": 0,
+  "floating": 0,
+  "holes": 0,
+  "speck_ref": null,
+  "speck_cand": null
+ },
+ "Arm_Sway": {
+  "fp": 0,
+  "floating": 0,
+  "holes": 0,
+  "speck_ref": null,
+  "speck_cand": null
+ },
+ "Tail_Swish": {
+  "fp": 507,
+  "floating": 310,
+  "holes": 310,
+  "speck_ref": 24.83,
+  "speck_cand": 0.24
+ }
+}

@@ -695,3 +695,4 @@
 - [S4 (i7b) 否定 + 足跡歸因閘 AC-fp(chunk 414,rig_v68 出版)](s4-hair-debris-fringe.md#chunk414--i7b-否定--足跡歸因閘-ac-fp--rig_v68-出版) — hair_under 複製塞不到口袋(剛體骨);`s4_footprint_delta.py` 證明 v68 的 α 變化 100% 在碎屑足跡內(正對照 2 例旗標)→ AC3p/AC3d/AC14u/AC14d 回歸裁決為移除本身,v68 出版
 - [S4 環境漂移:curve_tools 路徑搬家(chunk 415)](s4-env-curve-tools-drift.md) — skill 改同步到 plugins/synced 後建檔靜默 ct=None → AC5t_r Idle .093→.115;改多路徑 + fail-loud,v68 基線完全重現;每 session 先 quick 重現上一版 AC5t_r 當健檢
 - [S4 (i8) 剩餘小島改歸屬(chunk 415,rig_v69)](s4-hair-debris-fringe.md#chunk415--i8-剩餘小島先量懸浮可見度再決定改不改--rig_v69) — 新 `s4_speck_contrast.py`;#4→skirt speck 10.5→8.2、0 回歸;#2 中性不動
+- [S4 (i9) 全件異件小島掃描(chunk 416,rig_v70)](s4-island-scan.md) — 新 `s4_island_scan.py`(census/tag/dyn/clear,曝光加權 ΔE 排序,正對照 6.2→17.5)+ `s4_island_sheet.py`;hair_under3a/3b/3c 8 個浮在背景上的淺紫碎屑清 α(speck 24.8→0.2),AC14u 為 close15 重分類(AC-fp 多 src ✅)

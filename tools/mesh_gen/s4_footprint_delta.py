@@ -23,8 +23,10 @@ def vis(d, f):
 rep = {'frames': []}
 for i in range(n):
     f = format(i, fmt); ar = rd(f'{a.ref}/f{f}.png')[..., 3].astype(int); ac = rd(f'{a.cand}/f{f}.png')[..., 3].astype(int)
-    sr, sc = rd(f'{a.ref}/slots/f{f}_{a.src}.png'), rd(f'{a.cand}/slots/f{f}_{a.src}.png')
-    fp = np.zeros(ar.shape, bool) if sr is None else (sr[..., 3].astype(int) - (0 if sc is None else sc[..., 3].astype(int))) > 0
+    fp = np.zeros(ar.shape, bool)
+    for src in a.src.split(','):  # chunk416:--src 可逗號多件(足跡取聯集)
+        sr, sc = rd(f'{a.ref}/slots/f{f}_{src}.png'), rd(f'{a.cand}/slots/f{f}_{src}.png')
+        if sr is not None: fp |= (sr[..., 3].astype(int) - (0 if sc is None else sc[..., 3].astype(int))) > 0
     fp = cv2.dilate(fp.astype(np.uint8), np.ones((3, 3))) > 0; d = np.abs(ar - ac) >= a.th
     r = {'f': i, 'fp': int(fp.sum()), 'a_in': int((d & fp).sum()), 'a_out': int((d & ~fp).sum())}
     if a.under:
