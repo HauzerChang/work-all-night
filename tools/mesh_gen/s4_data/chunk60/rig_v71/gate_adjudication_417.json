@@ -1,0 +1,11 @@
+{
+ "chunk": 417, "ref": "rig_v70", "cand": "rig_v71", "common": 290, "regress_raw": 0,
+ "improve": ["Arm_Sway/Head_Tilt/Idle/Tail_Swish ac9c.AC9c", "Tail_Swish ac3d.AC14d", "Tail_Swish ac3d.underlay.hair_under.AC14d"],
+ "note_common": "REF(v70)以 /tmp/none 跑,REF 相對閘(AC14u/AC3g/AC9r/AC1m_r)只在 B → 共同項 290(416 是 374);B 新項 84 個中 83 ✅",
+ "items": {
+  "Tail_Swish/ac3g.AC3g": "新透明縫 131 px·幀(max 14 @f20 (50,299) = hair_under#1 位置)100% 在被移除島渲染足跡 +1px 內(足跡外 0;4× 密幀 529/0)= 碎屑本身被移除。seam_sum 24570→24778(+0.8%)"
+ },
+ "acfp": {"Idle/Head_Tilt/Arm_Sway/Tail_Swish": "a_out 0, u_new_out 0", "Tail_Swish_D96": "a_out 0, u_new_out 0", "Arm_Sway_D96": "a_out 0, u_new_out 0"},
+ "ac1m": "4 動畫 AC1m ✅ AC1m_r ✅",
+ "verdict": "0 真回歸 → rig_v71 final(依 chunk414 AC-fp 裁決規則)"
+}
