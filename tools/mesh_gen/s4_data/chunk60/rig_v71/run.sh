@@ -55,7 +55,8 @@ if [ -n "$REF" ] && [ -f $REF/census.json ]; then python tools/mesh_gen/s4_slip_
 ORD=$(python -c "import json;print(','.join(s['name'] for s in json.load(open('$W/spine/jiuwei.json'))['slots']))")
 python tools/mesh_gen/s4_foreign_island.py --layers $LY --out /dev/null --setup-slots $W/fr/slots --order $ORD --dry --gate-key AC12g --report $W/fr/ac12g.json | head -1 | python -c "import json,sys;r=json.load(sys.stdin);print(json.dumps({'AC12g':r['moved_px']<=4,**r}))"; cp $W/fr/ac12g.json $D/eval/$T/$A/
 # chunk372 AC3p:AC3s 扣「setup 背景口袋變寬」元件(s4_seam_pocket.py;合成正對照 128 例旗標 84%/像素 97.7%,盲區=開進既有口袋 ≤100px 的縫)
-python tools/mesh_gen/s4_seam_pocket.py $W/fr --json $W/fr/ac3p.json --png $W/fr/ac3p.png; cp $W/fr/ac3p.json $D/eval/$T/$A/
+# chunk419 (f2b):FP_SRC + REF → AC3p 也做足跡歸因(core ∖ fp ∩ core_REF;fp_zone 驗 a_out/b_out;raw 在 fp.raw_AC3p)
+python tools/mesh_gen/s4_seam_pocket.py $W/fr ${REF:+${FP_SRC:+--ref $REF --fp-src $FP_SRC}} --json $W/fr/ac3p.json --png $W/fr/ac3p.png; cp $W/fr/ac3p.json $D/eval/$T/$A/
 # chunk372 AC14u 全底墊(*_under*、*_back):底墊露在其他件 close15 外 = 外漏;REF 有則逐幀超量 ≤20
 for U in $(python -c "import json;print(' '.join(u['name'] for u in json.load(open('$D/cfg_$T.json')).get('underlay',[])))"); do
   python tools/mesh_gen/s4_underlay_leak.py $W/fr --part $U --order $ORD --interior-ok ${REF:+--ref $REF} ${REF:+${FP_SRC:+--fp-src $FP_SRC}} --json $W/fr/ac14u_$U.json | cut -c1-200; cp $W/fr/ac14u_$U.json $D/eval/$T/$A/; done

@@ -43,3 +43,9 @@ python tools/mesh_gen/s4_underlay_leak.py <fr> --part U --order ... --ref <ref_f
 ```
 json 新欄 `fp`:`valid / reason / a_out / fp_px_max / raw_AC3g|raw_AC14u / raw_new_max|raw_excess_max`。出版時仍把宣告與 island_scan 證據寫進 rig README。
 證據:`tools/mesh_gen/s4_data/chunk60/audit_418/`(calib.json、dense raw/fp、ring_opacity_probe.py)。
+
+## chunk 419 (f2b):AC3p / AC3d 接 fp + `b_out` 漏洞修補
+- `s4_seam_pocket.py --ref R --fp-src a,b`:valid 時 `core_fp = core ∖ fp ∩ core_REF`(足跡外 α 不變 → 足跡外新 core 只可能來自移除造成的元件合併/S 天然縫縮小)。raw 在 `fp.raw_AC3p`、每幀 `core_raw/core_max_raw`。`s4_dense_gate --fp-src` 同步傳給 cand 的 pocket → AC3d(`fp.raw_AC3d`)。`rig_v71/run.sh` AC3p 行吃 `FP_SRC`(需 REF)。
+- **盲區發現**:AC3p 對「單件內部洞」與「貼本體塞子」移除結構性盲(洞落在 S 自身 close9 天然縫 → 被扣),所以 416/417 沒見假回歸;只有**孤島塞子**(S 非最大連通塊卡在他件 close9 縫)移除會讓 AC3p raw 升(合成 N4 Idle fox_ears 37→646 ❌)。
+- **漏洞 + 修補(影響所有 fp 閘)**:舊 valid 只看 `a_out`(|Δα|≥64)。足跡外 α 小變化(Δ≤50)但跨 128 → 各閘 128 二值化看得到新縫,卻被歸因吞掉(P11c:1179 翻轉、raw core 652 → fp 37 = REF)。`s4_fp_zone` 新增 **`b_out` = 足跡外 α≥128 二值翻轉數,須 0**;416/417/418 實案 N1/N2/P1 皆 b_out 0(不回歸)。
+- 校準(`audit_419/calib.json`,合成器 `synth_island.py` / `synth_plug.py` / `synth_hole.py`):N2/N4–N8 fp 全 valid;P7 宣告錯件、P9n 足跡 638>600、P10 fp-max 300、P11/P11b/P11c 跨 128 小變化 → 全失效退回 ❌。

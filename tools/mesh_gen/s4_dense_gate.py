@@ -16,9 +16,10 @@ H = os.path.dirname(os.path.abspath(__file__)); td = tempfile.mkdtemp(prefix='de
 def run(args):
     r = subprocess.run([sys.executable] + args, capture_output=True, text=True)
     if r.returncode: sys.exit(f'FAIL {args[0]}: {r.stderr[-800:]}')
-def pocket(d, tag):
-    out = f'{td}/{tag}_ac3p.json'; run([f'{H}/s4_seam_pocket.py', d, '--json', out]); return json.load(open(out))
-C, R = pocket(a.cand, 'c'), pocket(a.ref, 'r')
+def pocket(d, tag, extra=()):
+    out = f'{td}/{tag}_ac3p.json'; run([f'{H}/s4_seam_pocket.py', d, '--json', out] + list(extra)); return json.load(open(out))
+# chunk419 (f2b):AC3d 也吃 --fp-src(cand 的 core 以 s4_seam_pocket --ref --fp-src 歸因;失效 = 原判)
+C, R = pocket(a.cand, 'c', ['--ref', a.ref, '--fp-src', a.fp_src] if a.fp_src else []), pocket(a.ref, 'r')
 if len(C['frames']) != len(R['frames']): sys.exit(f"幀數不符 cand {len(C['frames'])} ref {len(R['frames'])}")
 rows = []; bad = []
 for c, r in zip(C['frames'], R['frames']):
@@ -36,6 +37,9 @@ for c in C['frames']:
     nb = max(cm.get(f // a.step * a.step, 0), cm.get(f // a.step * a.step + a.step, 0))
     if c['core_max'] >= a.abs_ok and c['core_max'] > nb + a.tol_inc:
         top = next((x for x in c['comps'] if not x['pocket']), None); hid.append({'f': f, 'core_max': c['core_max'], 'nb_max': nb, 'at': [top['cx'], top['cy']] if top else None})
+if 'fp' in C:
+    rep['fp'] = {k: C['fp'][k] for k in ('valid', 'reason', 'a_out', 'b_out', 'fp_px_max', 'raw_core_sum')}
+    rep['fp']['raw_AC3d'] = all(c['core_max_raw'] <= r['core_max'] + a.tol_inc or c['core_max_raw'] < a.abs_ok for c, r in zip(C['frames'], R['frames']))
 rep['hidden_between'] = hid; rep['hidden_max'] = max((h['core_max'] for h in hid), default=0)
 if a.regular:
     g = json.load(open(a.regular)); reg = {x['f']: x['core'] for x in g['frames']}
@@ -47,7 +51,7 @@ for u in [x for x in a.underlay.split(',') if x]:
     run([f'{H}/s4_underlay_leak.py', a.cand, '--part', u, '--order', a.order, '--interior-ok', '--ref', a.ref, '--tol', str(a.tol_leak), '--json', out] + (['--fp-src', a.fp_src] if a.fp_src else []))
     j = json.load(open(out)); ex = j['excess']; mx = max(ex) if ex else 0
     leak[u] = {'AC14d': mx <= a.tol_leak, 'max_excess': mx, 'at': ex.index(mx) if ex else None, 'sum': j['sum'], 'ref_sum': j['ref_sum']}
-    if 'fp' in j: leak[u]['fp'] = {k: j['fp'][k] for k in ('valid', 'reason', 'a_out', 'u_new_out', 'fp_px_max', 'raw_excess_max', 'raw_AC14u')}
+    if 'fp' in j: leak[u]['fp'] = {k: j['fp'][k] for k in ('valid', 'reason', 'a_out', 'b_out', 'u_new_out', 'fp_px_max', 'raw_excess_max', 'raw_AC14u')}
 rep['underlay'] = leak; rep['AC14d'] = all(v['AC14d'] for v in leak.values())
 if a.json: json.dump(rep, open(a.json, 'w'), indent=1)
 print(json.dumps({k: v for k, v in rep.items() if k != 'per_frame'}))

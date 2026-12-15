@@ -1,0 +1,113 @@
+{
+ "chunk": 419,
+ "ref": "rig_v71 quick renders (PER_SLOT, 12/24 frames)",
+ "AC3p_baseline": {
+  "v69_v70_v71": "Idle 37/19 ✅、HT 148 ❌、Arm 62/17 ✅、Swish 438/438/442 ❌ —— 416/417 碎屑清除無 AC3p 布林變化"
+ },
+ "blind_spots": {
+  "synth_hole_single_slot_7x7": "raw core 不變(洞屬 S 自身 close9 天然縫被扣)",
+  "synth_plug_attached": "raw 0~+4(貼本體塞子同樣被 S 天然縫扣)",
+  "conclusion": "AC3p/AC3d 只會被『孤島塞子』移除影響"
+ },
+ "AC3p": {
+  "N2_v70_v71_Swish": {
+   "raw_core": 442,
+   "fp_core": 438,
+   "ref_core": 438,
+   "valid": true
+  },
+  "P1_v71_clear3b1_Swish": {
+   "raw_core": 439,
+   "fp_core": 380,
+   "valid": true,
+   "note": "塞子移除反而降 raw core(口袋重分類)"
+  },
+  "N4_Idle_fox_ears_islands": {
+   "raw_AC3p": false,
+   "raw_core": 646,
+   "fp_AC3p": true,
+   "fp_core": 37,
+   "valid": true,
+   "fp_px_max": 418
+  },
+  "N5_Idle_head_islands": {
+   "raw_core": 144,
+   "fp_core": 37,
+   "valid": true
+  },
+  "N6_Swish_3b_islands": {
+   "raw_core": 503,
+   "fp_core": 417,
+   "valid": true
+  },
+  "N7_Swish_hfl_islands": {
+   "raw_core": 483,
+   "fp_core": 442,
+   "valid": true
+  },
+  "N8_Swish_boot_right_islands": {
+   "raw_core": 451,
+   "fp_core": 442,
+   "valid": true
+  },
+  "P7_N4_wrong_decl_head": {
+   "valid": false,
+   "a_out": 843,
+   "AC3p": false
+  },
+  "P9n_Swish_hair_under_islands": {
+   "valid": false,
+   "reason": "fp_px_max 638>600"
+  },
+  "P10_N4_fpmax300": {
+   "valid": false
+  },
+  "P11_N4_plus_rest_torso_alpha_x0.72_in_129_177": {
+   "before_fix": "valid True(漏洞)",
+   "after_b_out": {
+    "valid": false,
+    "b_out": 195
+   }
+  },
+  "P11b_skirt": {
+   "before_fix": "valid True",
+   "after_b_out": {
+    "valid": false,
+    "b_out": 66
+   }
+  },
+  "P11c_hair_main": {
+   "before_fix": "valid True, raw core 652 → fp 37(吞掉新 core)",
+   "after_b_out": {
+    "valid": false,
+    "b_out": 1179
+   }
+  }
+ },
+ "AC3d_dense_gate": {
+  "N4": {
+   "raw_AC3d": false,
+   "AC3d": true
+  },
+  "P11c": {
+   "AC3d": false,
+   "valid": false
+  },
+  "N6_Swish_3b": {
+   "raw_AC3d": false,
+   "AC3d": true
+  },
+  "N1_v69_v70_Swish24_AC14d": {
+   "raw_excess": 77,
+   "fp": 0,
+   "valid": true,
+   "b_out": 0
+  }
+ },
+ "regression_418_calib_with_b_out": {
+  "N1": "AC3g 0 valid b_out 0",
+  "N2": "AC3g 0 valid b_out 0",
+  "P1": "AC3g 0 valid b_out 0"
+ },
+ "backcompat": "s4_seam_pocket 無 --fp-src:v70/v71 × 4 動畫 json 逐位元相同"
+}

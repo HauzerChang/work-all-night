@@ -7,7 +7,12 @@ pocket := conn 且 dbg ≤ --n(預設 14)且元件 ≤ --max-pocket px(預設 10
 python tools/mesh_gen/s4_seam_pocket.py <fr_dir> [--n 14] [--json out] [--png out] [--synth hand_left:3,0] [--frames 0,6]"""
 import argparse, glob, json, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('d'); ap.add_argument('--n', type=float, default=14.0); ap.add_argument('--max-pocket', type=int, default=100)
-ap.add_argument('--json'); ap.add_argument('--png'); ap.add_argument('--synth'); ap.add_argument('--frames'); a = ap.parse_args(); d = a.d.rstrip('/')
+ap.add_argument('--json'); ap.add_argument('--png'); ap.add_argument('--synth'); ap.add_argument('--frames')
+# chunk419 (f2b):--ref + --fp-src 宣告「移除碎屑」件 → s4_fp_zone 驗歸因(足跡外合成 α 不變);valid 時
+#   core_fp = core ∖ fp ∩ core_REF(足跡外 α 不變 → 足跡外新 core 只可能來自移除造成的元件合併/天然縫縮小 = 歸因於移除)
+#   失效(或未給)→ 原判。raw 判定留 raw_AC3p / 每幀 core_raw。
+ap.add_argument('--ref'); ap.add_argument('--fp-src', default=''); ap.add_argument('--fp-max', type=int, default=600)
+a = ap.parse_args(); d = a.d.rstrip('/')
 K9 = np.ones((9, 9), np.uint8); DEPTH = 5.0
 su = cv2.imread(d + '/setup.png', -1); sa = su[:, :, 3] >= 128
 inner = cv2.erode(sa.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0; inner[888:, :] = False
@@ -20,8 +25,7 @@ if a.synth:
         s, v = t.split(':'); syn[s] = tuple(int(x) for x in v.split(','))
 def shift(al, dx, dy):
     return cv2.warpAffine(al, np.float32([[1, 0, dx], [0, 1, dy]]), (al.shape[1], al.shape[0]), flags=cv2.INTER_NEAREST)
-rep = {'n': a.n, 'frames': []}; vis = None
-for fi in frames:
+def classify(d, fi, syn):
     sl = sorted(glob.glob(f'{d}/slots/f{fi:02d}_*.png')); f = cv2.imread(f'{d}/f{fi:02d}.png', -1)
     if syn:   # 重組合成 alpha(over:a = 1-Π(1-a_i))
         T = np.ones(f.shape[:2], np.float32); SA = []
@@ -51,17 +55,38 @@ for fi in frames:
         dbg = float(np.median(dbg_map[m])); pocket = conn and dbg <= a.n and int(st2[k, 4]) <= a.max_pocket
         comps.append({'px': int(st2[k, 4]), 'cx': int(cen2[k, 0]), 'cy': int(cen2[k, 1]), 'conn': conn, 'dbg': round(dbg, 1), 'pocket': pocket})
         if not pocket: core |= m
-    nc, _, stc, _ = cv2.connectedComponentsWithStats(core.astype(np.uint8))
-    rec = {'f': fi, 'seam': int(sm.sum()), 'core': int(core.sum()), 'core_max': int(stc[1:, 4].max()) if nc > 1 else 0, 'comps': sorted(comps, key=lambda c: -c['px'])}
+    return sm, core, comps, fa
+def cmax(m):
+    nc, _, stc, _ = cv2.connectedComponentsWithStats(m.astype(np.uint8)); return int(stc[1:, 4].max()) if nc > 1 else 0
+FPZ = None
+if a.ref and a.fp_src:
+    import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import s4_fp_zone
+    FPZ = s4_fp_zone.footprint(a.ref.rstrip('/'), d, a.fp_src, fp_max=a.fp_max)
+rep = {'n': a.n, 'frames': []}; vis = None
+for fi in frames:
+    sm, core, comps, fa = classify(d, fi, syn)
+    rec = {'f': fi, 'seam': int(sm.sum()), 'core': int(core.sum()), 'core_max': cmax(core), 'comps': sorted(comps, key=lambda c: -c['px'])}
+    if FPZ is not None:
+        rec['core_raw'], rec['core_max_raw'] = rec['core'], rec['core_max']
+        if FPZ['valid']:
+            _, rcore, _, _ = classify(a.ref.rstrip('/'), fi, {})
+            core = core & ~FPZ['masks'][f'f{fi:02d}'] & rcore
+            rec['core'], rec['core_max'] = int(core.sum()), cmax(core)
+            if rec['core_max'] < rec['core_max_raw']:   # comps 也標 fp(dense_gate 取第一個非 pocket 元件當位置)
+                for c in rec['comps']:
+                    if not c['pocket'] and not core[c['cy'], c['cx']]: c['fp'] = True
     rep['frames'].append(rec)
     if a.png and (vis is None or rec['seam'] > vis[0]): vis = (rec['seam'], fi, sm.copy(), core.copy(), fa)
 rep['seam_sum'] = sum(r['seam'] for r in rep['frames']); rep['core_sum'] = sum(r['core'] for r in rep['frames'])
 rep['AC3s'] = all(r['seam'] <= 60 and max([c['px'] for c in r['comps']] or [0]) < 25 for r in rep['frames'])
 rep['AC3p'] = all(r['core'] <= 60 and r['core_max'] < 25 for r in rep['frames'])
+if FPZ is not None:
+    rep['fp'] = dict(s4_fp_zone.public(FPZ), raw_AC3p=all(r['core_raw'] <= 60 and r['core_max_raw'] < 25 for r in rep['frames']),
+                     raw_core_sum=sum(r['core_raw'] for r in rep['frames']))
 if a.png and vis:
     _, fi, sm, core, fa = vis; img = cv2.imread(f'{d}/f{fi:02d}.png', -1); al = img[:, :, 3:] / 255.
     out = (img[:, :, :3] * al + np.array([60, 160, 60]) * (1 - al)).astype(np.uint8)
     out[sm & ~core] = (255, 200, 0); out[core] = (255, 0, 255); cv2.imwrite(a.png, out)
 if a.json: json.dump(rep, open(a.json, 'w'), indent=1)
 print(json.dumps({'AC3s': rep['AC3s'], 'AC3p': rep['AC3p'], 'seam_sum': rep['seam_sum'], 'core_sum': rep['core_sum'],
-                  'core_per_frame': [r['core'] for r in rep['frames']]}))
+                  'core_per_frame': [r['core'] for r in rep['frames']], **({'fp': rep['fp']} if 'fp' in rep else {})}))

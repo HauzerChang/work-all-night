@@ -7,6 +7,10 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 419(2026-12-15)**:排程觸發,bridge 第三輪還沒到 → **(f2b)**:AC3p(`s4_seam_pocket --ref --fp-src`,core∖fp∩core_REF)與 AC3d(`s4_dense_gate`)接 AC-fp;`rig_v71/run.sh` AC3p 行吃 `FP_SRC`。發現 AC3p 對「單件內洞 / 貼本體塞子」結構性盲(S 天然縫扣掉),只有**孤島塞子**移除會報回歸(合成 N4 Idle fox_ears ❌646 → fp ✅37)。**找到並修 fp_zone 漏洞**:舊 valid 只看 |Δα|≥64,足跡外 Δ<64 但跨 128 的真變化會被吞(P11c 1179 翻轉)→ 新增 `b_out`=0 條件(AC3g/AC14u/AC14d 同步變嚴);416–418 實案 b_out 0 不回歸。無新 rig;**rig_v71 仍 final**。見 `log/s4-2026-12-15-419.md`、`knowledge/s4-fp-zone-gates.md`、`audit_419/`。
+> **下一步(排程)**:(0) 環境健檢同 417(v71 quick → .093/.077/.064/.045)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 417 (1)(cfg 基底 `rig_v71/cfg_final.json`、腳本 `rig_v71/*.sh`;全閘 ~60 分,先 WIP commit)。
+> (2) 否則:移除碎屑類修補一律 `FP_SRC=<清的件> bash rig_vNN/all4.sh ...`(現在含 AC3p/AC3d);**(i2)** 同材質烤入結構偵測(boot_right←boot_left、tails←紗袖;輪廓法線剖面,先正對照);**(i4)** 細條件版 bake fix;**(i5)** A 類取捨:setup 可見 718px 烤入髮絲;**(a3)** HT f05。(f2c) 選做:AC9r/AC9c(洞類)是否也該接 fp(本輪未查)。
 > **chunk 418(2026-12-15)**:排程觸發,bridge 第三輪還沒到 → **(f2)**:新 `s4_fp_zone.py`,把 AC-fp 足跡排除做進 **AC3g / AC14u / AC14d**(`--fp-src` 或 env `FP_SRC`,`rig_v71/run.sh`/`dense.sh` 已接;空 = 舊行為逐字同)。閘自動驗歸因(合成 α 變化 0 在足跡外、足跡 ≤600px/幀、無新可見底墊在足跡外)才排除,否則退回原判(raw 留 `fp.raw_*`)。校準:416/417 手動裁決項 AC3g 19/14、AC14u 77、AC14d(D96) 77 → 全 0 ✅;正對照 P2 侵蝕 / P3 P4 宣告錯件 / P5 超上限 / P6 上層打洞 全 invalid ❌。負結果:「碎屑 vs 口袋塞子」幾何不可判(環帶不透明比例重疊)→ 仍是**宣告責任**(P1 宣告塞子會放行)。無新 rig;**rig_v71 仍 final**。見 `log/s4-2026-12-15-418.md`、`knowledge/s4-fp-zone-gates.md`、`audit_418/`。
 > **下一步(排程)**:(0) 環境健檢同 417(v71 quick → .093/.077/.064/.045)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 417 (1)(cfg 基底 `rig_v71/cfg_final.json`、腳本 `rig_v71/*.sh`;全閘 ~60 分,先 WIP commit)。
