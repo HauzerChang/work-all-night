@@ -8,6 +8,8 @@ ap.add_argument('--png'); ap.add_argument('--json'); ap.add_argument('--ref', he
                 'setup 孔被補(口袋/縫補實)會壓低 setup×1.5 門檻 → 絕對閘假性 fail。最終 AC9r_any = AC9r or AC9r_ref')
 ap.add_argument('--ref-tol', type=int, default=30)
 ap.add_argument('--ref-open-ok', action='store_true', help='chunk398:新孔像素若 REF 同幀合成 fNN.png 已透明(α<128)→ 不計(只是原本開放的透明區被延伸件圍成封閉孔 = 分類改變,非畫面回歸);new_raw 保留舊值')
+ap.add_argument('--fp-src', default='', help='chunk420 (f2c):宣告移除碎屑件(需 --ref)→ 足跡內新孔不計(s4_fp_zone 驗歸因;失效退回原判,raw 在 fp.raw_AC9r_ref)')
+ap.add_argument('--fp-max', type=int, default=600)
 a = ap.parse_args()
 if a.ref and not os.path.isdir(a.ref):  # chunk383 (i):REF 不存在 → 警告並略過(舊版崩)
     print(f'WARN --ref {a.ref} 不存在,略過 AC9r_ref', file=sys.stderr); a.ref = None
@@ -31,16 +33,25 @@ fs = sorted({os.path.basename(g)[:3] for g in glob.glob(os.path.join(a.fr, 'slot
 for f in fs:
     h = holes(f); per.append(int(h.sum())); acc = h.astype(np.int32) if acc is None else acc + h
 r = dict(slot=a.slot, setup=base, thr=thr, per_frame=per, max=max(per), mean=round(float(np.mean(per)), 1), AC9r=bool(max(per) <= thr))
+FPZ = None
+if a.ref and a.fp_src:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import s4_fp_zone
+    FPZ = s4_fp_zone.footprint(a.ref, a.fr, a.fp_src, fp_max=a.fp_max)
 if a.ref:
-    nw = []; raw = []
+    nw = []; raw = []; nfp0 = []
     for f in fs:
         R = cv2.dilate(holes(f, a.ref).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0; nm = holes(f) & ~R; raw.append(int(nm.sum()))
         if a.ref_open_ok:
             rc = os.path.join(a.ref, f + '.png')
             if os.path.exists(rc): nm &= cv2.imread(rc, -1)[:, :, 3] >= 128   # REF 該幀本來就透明 → 非新透底
+        nfp0.append(int(nm.sum()))
+        if FPZ is not None and FPZ['valid'] and f in FPZ['masks']: nm &= ~FPZ['masks'][f]   # 純移除:足跡外 slot 孔/cover 不變 → 新孔只可能在 fp
         nw.append(int(nm.sum()))
     r.update(ref_setup=int(holes('setup', a.ref).sum()), new_per_frame=nw, new_max=max(nw), AC9r_ref=bool(max(nw) <= a.ref_tol))
     if a.ref_open_ok: r.update(new_raw_per_frame=raw, new_max_raw=max(raw), ref_open_ok=True)
+    if FPZ is not None:
+        r['fp'] = dict(s4_fp_zone.public(FPZ), raw_new_max=max(nfp0), raw_AC9r_ref=bool(max(nfp0) <= a.ref_tol),
+                       raw_AC9r_any=bool(r['AC9r'] or max(nfp0) <= a.ref_tol))
     r['AC9r_any'] = bool(r['AC9r'] or r['AC9r_ref'])
 print(json.dumps(r))
 if a.json: open(a.json, 'w').write(json.dumps(r))

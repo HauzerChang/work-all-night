@@ -17,7 +17,7 @@ python tools/mesh_gen/s4_rig_mesh_distort.py $W/spine/jiuwei.json $W/verts_all.j
 python tools/mesh_gen/s4_rig_motion_metric.py $W/spine/jiuwei.json --anim $A 2>/dev/null | tail -1 || true
 mkdir -p $D/eval/$T/$A; cp $W/fr/sheet.png $W/fr/idle.gif $W/fr/report.json $W/fr/distort.json $W/fr/seam_carry.json $W/fr/ac6v2_*.json $D/eval/$T/$A/ 2>/dev/null || true
 # chunk344 追加:AC9r 渲染封閉孔 + AC5c 渲染裂線
-python tools/mesh_gen/s4_render_holes.py $W/fr ${REF:+--ref $REF --ref-tol 12 --ref-open-ok} --json $W/fr/holes.json  # chunk398 --ref-open-ok:REF 同幀已透明的不算新孔(延伸件圍成封閉 = 分類改變);chunk378 --ref:AC9r_any = 絕對 or 每幀新孔 ≤12(補 setup 孔壓低門檻的假 fail)
+python tools/mesh_gen/s4_render_holes.py $W/fr ${REF:+--ref $REF --ref-tol 12 --ref-open-ok} ${REF:+${FP_SRC:+--fp-src $FP_SRC}} --json $W/fr/holes.json  # chunk398 --ref-open-ok:REF 同幀已透明的不算新孔(延伸件圍成封閉 = 分類改變);chunk378 --ref:AC9r_any = 絕對 or 每幀新孔 ≤12(補 setup 孔壓低門檻的假 fail)
 python tools/mesh_gen/s4_render_crack.py $W/fr | tail -1
 cp $W/fr/holes.json $D/eval/$T/$A/ 2>/dev/null || true
 python tools/mesh_gen/s4_hcut_step.py $W/fr --json $W/fr/hcut.json | cut -c1-120; cp $W/fr/hcut.json $D/eval/$T/$A/ 2>/dev/null || true   # chunk347 AC11h
@@ -41,8 +41,9 @@ python tools/mesh_gen/s4_leftover_count.py $W/fr --front hand_right --mask tools
 # chunk356 AC13f:切邊暗線(非 PMA 渲染 vs PMA 真值;cfg alpha_bleed 擴色 atlas α=0 texel)
 PMA=1 node tools/mesh_gen/s4_rig_render.js $W/spine $W/pma $RT $N $A >/dev/null
 python tools/mesh_gen/s4_edge_fringe.py $W/fr $W/pma --json $W/fr/ac13f.json --mask-out $W/fr/ac13f.png | python -c "import json,sys;r=json.load(sys.stdin);print('AC13f',r['AC13f'],'max',r['max'],'mean',r['mean'],'setup',r['setup'])"; cp $W/fr/ac13f.json $W/fr/ac13f.png $D/eval/$T/$A/
+# chunk420 (f2c):AC9r(上方 s4_render_holes)/AC9c 也吃 FP_SRC(需 REF;足跡內新孔不計,raw 在 fp.raw_AC9r_any / fp.raw_AC9c)
 # chunk358 AC9c:攜帶缺口回歸閘(候選合成 close15 透底孔 − 參考 rig,且屬某件自身凹口;最大新塊 ≤80)。REF=<參考 fr_dir>(同動畫同幀數);未給則只出 per-slot 絕對報告
-if [ -n "$REF" ]; then python tools/mesh_gen/s4_carry_hole.py $W/fr --ref $REF --json $W/fr/ac9c.json --png $W/fr/ac9c.png; else python tools/mesh_gen/s4_carry_hole.py $W/fr --json $W/fr/ac9c.json; fi; cp $W/fr/ac9c.json $D/eval/$T/$A/
+if [ -n "$REF" ]; then python tools/mesh_gen/s4_carry_hole.py $W/fr --ref $REF ${FP_SRC:+--fp-src $FP_SRC} --json $W/fr/ac9c.json --png $W/fr/ac9c.png; else python tools/mesh_gen/s4_carry_hole.py $W/fr --json $W/fr/ac9c.json; fi; cp $W/fr/ac9c.json $D/eval/$T/$A/
 # chunk364:anchor2 錨鄰居稽核(stale 錨;正對照 v25 rest_torso→head + 合成 2 例皆 STALE、負對照 v27 0)
 python tools/mesh_gen/s4_anchor_audit.py $D/cfg_$T.json $W/spine $W/fr --json $W/fr/anchor_audit.json | tail -1; cp $W/fr/anchor_audit.json $D/eval/$T/$A/
 # chunk367 AC12n:頸肩被帶出的隱藏暗(s4_neck_dark.py;正對照 v29 HT f21 hfl 肩上暗楔 12、門檻 4)

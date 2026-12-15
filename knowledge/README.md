@@ -698,3 +698,4 @@
 - [S4 (i9) 全件異件小島掃描(chunk 416,rig_v70)](s4-island-scan.md) — 新 `s4_island_scan.py`(census/tag/dyn/clear,曝光加權 ΔE 排序,正對照 6.2→17.5)+ `s4_island_sheet.py`;hair_under3a/3b/3c 8 個浮在背景上的淺紫碎屑清 α(speck 24.8→0.2),AC14u 為 close15 重分類(AC-fp 多 src ✅)
 - [S4 (f2) AC-fp 足跡排除做進 AC3g/AC14u/AC14d(chunk 418)](s4-fp-zone-gates.md) — 新 `s4_fp_zone.py`;`--fp-src`/env `FP_SRC` 宣告移除碎屑件,閘自動驗歸因(a_out 0、fp≤600、u_new_out 0)才排除,否則退回原判;416/417 手動裁決項(AC3g 19/14、AC14u 77、AC14d 77)自動通過,5 個正對照全失效退回;「碎屑 vs 塞子」幾何不可判(環帶不透明比例重疊)→ 仍是宣告責任
 - [S4 (f2b) AC3p/AC3d 接 fp + b_out 漏洞修補(chunk 419)](s4-fp-zone-gates.md#chunk-419-f2bac3p--ac3d-接-fp--b_out-漏洞修補) — AC3p 只對「孤島塞子」移除敏感(單件洞/貼本體塞子被 S 天然縫扣);`core∖fp∩core_REF`;發現舊 valid 漏「足跡外 Δα<64 但跨 128」→ 新 `b_out`=0 條件(P11c 1179 翻轉原被吞掉),416–418 實案不回歸
+- [S4 (f2c) AC9r/AC9c 洞類接 fp(chunk 420)](s4-fp-zone-gates.md#chunk-420-f2cac9r--ac9c洞類接-fp) — close 對移除單調 → 純移除新孔 ⊆ fp;孤島塞子移除本就不觸發洞類閘(raw ≤17<80);N9/N10 挖 12×12 raw ❌→fp ✅,P12–P16 全失效保持 ❌(P15 只 b_out 抓到)

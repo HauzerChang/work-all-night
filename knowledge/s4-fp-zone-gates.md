@@ -49,3 +49,12 @@ json 新欄 `fp`:`valid / reason / a_out / fp_px_max / raw_AC3g|raw_AC14u / raw_
 - **盲區發現**:AC3p 對「單件內部洞」與「貼本體塞子」移除結構性盲(洞落在 S 自身 close9 天然縫 → 被扣),所以 416/417 沒見假回歸;只有**孤島塞子**(S 非最大連通塊卡在他件 close9 縫)移除會讓 AC3p raw 升(合成 N4 Idle fox_ears 37→646 ❌)。
 - **漏洞 + 修補(影響所有 fp 閘)**:舊 valid 只看 `a_out`(|Δα|≥64)。足跡外 α 小變化(Δ≤50)但跨 128 → 各閘 128 二值化看得到新縫,卻被歸因吞掉(P11c:1179 翻轉、raw core 652 → fp 37 = REF)。`s4_fp_zone` 新增 **`b_out` = 足跡外 α≥128 二值翻轉數,須 0**;416/417/418 實案 N1/N2/P1 皆 b_out 0(不回歸)。
 - 校準(`audit_419/calib.json`,合成器 `synth_island.py` / `synth_plug.py` / `synth_hole.py`):N2/N4–N8 fp 全 valid;P7 宣告錯件、P9n 足跡 638>600、P10 fp-max 300、P11/P11b/P11c 跨 128 小變化 → 全失效退回 ❌。
+
+## chunk 420 (f2c):AC9r / AC9c(洞類)接 fp
+- `s4_render_holes.py --ref R --fp-src a,b`:valid 時每幀新孔 `nm ∖ fp`(AC9r_ref / AC9r_any);raw 在 `fp.raw_new_max / raw_AC9r_ref / raw_AC9r_any`。
+- `s4_carry_hole.py --ref R --fp-src a,b`:valid 時 `N = Hc∖Hr∩SN ∖ fp`;raw 在 `fp.raw_big_max / raw_AC9c`。
+  理由:close 對移除單調(t 變小 → close(t) 不增),b_out=0 保證足跡外 t 不變 → 純移除的新 close 孔 ⊆ fp。AC9r 的 slot 孔 / cover 同理只在 fp 內變。
+- `rig_v71/run.sh` 兩行吃 `FP_SRC`(需 REF)。無 `--fp-src` 時與舊版逐位元相同。
+- **發現**:419 的孤島塞子移除(N4–N8)對 AC9r/AC9c raw **不構成假回歸**(raw 新孔 ≤2、最大新塊 ≤17 < 80)→ 洞類閘只在「移除件蓋住 tails 孔」或「挖 ≥~9×9 實心塊」時才會報;fp 是保險而非剛需。
+- 校準(`audit_420/calib.json`):N9 tails_mass 12×12、N10 skirt 12×12(Idle/Swish)raw ❌ → fp ✅;P12 未宣告額外洞、P13 宣告錯件、P14 fp-max、P15 足跡外 α×0.72 跨 128(a_out 0、只 b_out 13455 抓到)、P16 → 全失效保持 ❌。實案 N2(v70→v71)valid、b_out 0、布林不變。
+- 限制同 418:宣告是語意決策;「把真洞宣告成碎屑」閘會放行(N9 本身就是這種形狀),fp_px_max 600 是唯一量上限。

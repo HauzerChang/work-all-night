@@ -5,7 +5,9 @@ setup 幀 = 基準(天然凹口);pass:每 slot 每幀 H ≤ max(setup×1.5, setu
 與 AC9r 差異:AC9r 只看封閉孔(不連外部),改歸挖掉的是「開口凹槽」→ 只有 close 才看得到(chunk357 r3 教訓)。需 PER_SLOT=1 渲染。"""
 import glob, os, json, argparse, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('fr'); ap.add_argument('--k', type=int, default=15); ap.add_argument('--tol', type=int, default=60)
-ap.add_argument('--slots'); ap.add_argument('--ref', help='參考 rig 的 fr_dir(同動畫同幀數):回歸模式'); ap.add_argument('--amax', type=int, default=80); ap.add_argument('--no-self-notch', dest='self_notch', action='store_false'); ap.add_argument('--json'); ap.add_argument('--png'); a = ap.parse_args()
+ap.add_argument('--slots'); ap.add_argument('--ref', help='參考 rig 的 fr_dir(同動畫同幀數):回歸模式'); ap.add_argument('--amax', type=int, default=80); ap.add_argument('--no-self-notch', dest='self_notch', action='store_false'); ap.add_argument('--json'); ap.add_argument('--png')
+ap.add_argument('--fp-src', default='', help='chunk420 (f2c):宣告移除碎屑件(需 --ref)→ 足跡內新孔不計(close 對移除單調 → 純移除新孔 ⊆ fp;s4_fp_zone 驗歸因,失效退回原判)')
+ap.add_argument('--fp-max', type=int, default=600); a = ap.parse_args()
 
 def comp_holes(fr, f):
     t = cv2.imread(os.path.join(fr, f + '.png'), -1)[:, :, 3] >= 128
@@ -22,16 +24,25 @@ def self_notch(fr, f):   # 任一 slot 自身 close 凹口(洞屬於「某件被
 
 
 KER = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (a.k, a.k))
+FPZ = None
+if a.ref and a.fp_src:
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import s4_fp_zone
+    FPZ = s4_fp_zone.footprint(a.ref, a.fr, a.fp_src, fp_max=a.fp_max)
 if a.ref:   # 回歸模式:候選合成透底 close 孔 − 參考(膨脹 2px)→ 最大新孔連通塊
-    per = []; acc = None
+    per = []; acc = None; rawbig = []
     for g in sorted(glob.glob(os.path.join(a.fr, 'f[0-9][0-9].png'))):
         f = os.path.basename(g)[:-4]; Hc = comp_holes(a.fr, f); Hr = cv2.dilate(comp_holes(a.ref, f).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
         SN = self_notch(a.fr, f) if a.self_notch else True
-        N = (Hc & ~Hr & SN).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(N, connectivity=8)
+        N = (Hc & ~Hr & SN)
+        if FPZ is not None:
+            n0, _, st0, _ = cv2.connectedComponentsWithStats(N.astype(np.uint8), connectivity=8); rawbig.append(int(st0[1:, 4].max()) if n0 > 1 else 0)
+            if FPZ['valid'] and f in FPZ['masks']: N = N & ~FPZ['masks'][f]
+        N = N.astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(N, connectivity=8)
         big = int(st[1:, 4].max()) if n > 1 else 0; k = 1 + int(st[1:, 4].argmax()) if n > 1 else 0
         cx, cy = (np.argwhere(lab == k).mean(0)[::-1].round().astype(int).tolist() if k else [0, 0])
         per.append([f, big, int(N.sum()), cx, cy]); acc = N.astype(bool) if acc is None else acc | N.astype(bool)
     w = max(per, key=lambda r: r[1]); r = dict(AC9c=bool(w[1] <= a.amax), mode='ref', amax=a.amax, worst=w, per_frame=per)
+    if FPZ is not None: r['fp'] = dict(s4_fp_zone.public(FPZ), raw_big_max=max(rawbig), raw_AC9c=bool(max(rawbig) <= a.amax))
     print(json.dumps(dict(AC9c=r['AC9c'], worst=w)))
     if a.json: open(a.json, 'w').write(json.dumps(r))
     if a.png:

@@ -1,0 +1,19 @@
+{"chunk": 420, "ref": "rig_v71 quick renders (PER_SLOT; Idle 12 / Tail_Swish 24),REF v70 同法渲染",
+ "backcompat": "無 --fp-src:s4_render_holes / s4_carry_hole 對 v71 vs v70 Idle/Swish 輸出與 HEAD 版逐位元相同",
+ "island_plug_sensitivity": {"note": "419 synth_island N4–N8 對 AC9r/AC9c raw 都不 fail → 洞類閘對孤島塞子移除天然穩健",
+   "N4_Idle_fox_ears": {"raw_AC9r_new_max": 0, "raw_AC9c_big": 17}, "N5_Idle_head": {"raw_AC9r_new_max": 0, "raw_AC9c_big": 3},
+   "N6_Swish_hair_under3b": {"raw_AC9r_new_max": 2, "raw_AC9c_big": 2}, "N7_Swish_hfl": {"raw_AC9r_new_max": 0, "raw_AC9c_big": 10},
+   "N8_Swish_boot_right": {"raw_AC9r_new_max": 0, "raw_AC9c_big": 3}},
+ "negatives_raw_fail": {
+   "N9_Idle_tails_mass_hole12": {"raw_AC9r_any": false, "raw_new_max": 144, "fp_AC9r_any": true, "raw_AC9c": false, "raw_big": 144, "fp_AC9c": true, "valid": true, "fp_px_max": 144},
+   "N9_Swish_tails_mass_hole12": {"raw_AC9r_any": false, "fp_AC9r_any": true, "raw_AC9c": false, "fp_AC9c": true, "valid": true},
+   "N10_Idle_skirt_hole12": {"raw_AC9r_any": true, "raw_AC9c": false, "raw_big": 144, "fp_AC9c": true, "valid": true},
+   "N10_Swish_skirt_hole12": {"raw_AC9c": false, "fp_AC9c": true, "valid": true}},
+ "positives_must_stay_fail": {
+   "P12_N9_plus_undeclared_skirt_hole": {"valid": false, "a_out": 1872, "AC9r_any": false, "AC9c": false},
+   "P13_N9_wrong_decl_skirt": {"valid": false, "a_out": 1872, "AC9r_any": false, "AC9c": false},
+   "P14_N9_fpmax100": {"valid": false, "reason": "fp_px_max 144 > 100", "AC9r_any": false, "AC9c": false},
+   "P15_N9_plus_composite_alpha_x0.72_in_129_177": {"valid": false, "a_out": 0, "b_out": 13455, "AC9r_any": false, "AC9c": false, "note": "只有 b_out 抓得到(419 修補必要性再確認)"},
+   "P16_skirt_decl_plus_undeclared_tails_hole": {"valid": false, "a_out": 1872, "AC9r_any": false, "AC9c": false}},
+ "real_case_N2_v70_v71_decl_hair_under_hair_under3b": {"Idle": {"AC9r_any": true, "AC9c": true, "raw_big": 3, "valid": true, "b_out": 0}, "Tail_Swish": {"AC9r_any": true, "AC9c": true, "raw_big": 6, "valid": true, "b_out": 0}},
+ "synth_tools": "audit_419/synth_hole.py(--b 12 / --extra T:12)、synth_island.py;P15 為 inline α×0.72"}
