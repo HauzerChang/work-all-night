@@ -9,7 +9,9 @@ import argparse, json, os, subprocess, sys, tempfile
 ap = argparse.ArgumentParser(); ap.add_argument('cand'); ap.add_argument('ref'); ap.add_argument('--order', required=True)
 ap.add_argument('--underlay', default=''); ap.add_argument('--tol-inc', type=int, default=5); ap.add_argument('--abs-ok', type=int, default=25)
 ap.add_argument('--tol-leak', type=int, default=20); ap.add_argument('--regular'); ap.add_argument('--step', type=int, default=4)
-ap.add_argument('--json'); a = ap.parse_args()
+ap.add_argument('--json')
+# chunk418 (f2):--fp-src 傳給 s4_underlay_leak(AC14d 足跡排除,s4_fp_zone 驗歸因;失效退回原判)
+ap.add_argument('--fp-src', default=''); a = ap.parse_args()
 H = os.path.dirname(os.path.abspath(__file__)); td = tempfile.mkdtemp(prefix='dense_')
 def run(args):
     r = subprocess.run([sys.executable] + args, capture_output=True, text=True)
@@ -42,9 +44,10 @@ if a.regular:
 leak = {}
 for u in [x for x in a.underlay.split(',') if x]:
     out = f'{td}/leak_{u}.json'
-    run([f'{H}/s4_underlay_leak.py', a.cand, '--part', u, '--order', a.order, '--interior-ok', '--ref', a.ref, '--tol', str(a.tol_leak), '--json', out])
+    run([f'{H}/s4_underlay_leak.py', a.cand, '--part', u, '--order', a.order, '--interior-ok', '--ref', a.ref, '--tol', str(a.tol_leak), '--json', out] + (['--fp-src', a.fp_src] if a.fp_src else []))
     j = json.load(open(out)); ex = j['excess']; mx = max(ex) if ex else 0
     leak[u] = {'AC14d': mx <= a.tol_leak, 'max_excess': mx, 'at': ex.index(mx) if ex else None, 'sum': j['sum'], 'ref_sum': j['ref_sum']}
+    if 'fp' in j: leak[u]['fp'] = {k: j['fp'][k] for k in ('valid', 'reason', 'a_out', 'u_new_out', 'fp_px_max', 'raw_excess_max', 'raw_AC14u')}
 rep['underlay'] = leak; rep['AC14d'] = all(v['AC14d'] for v in leak.values())
 if a.json: json.dump(rep, open(a.json, 'w'), indent=1)
 print(json.dumps({k: v for k, v in rep.items() if k != 'per_frame'}))

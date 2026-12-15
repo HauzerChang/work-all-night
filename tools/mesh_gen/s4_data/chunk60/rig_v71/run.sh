@@ -58,7 +58,7 @@ python tools/mesh_gen/s4_foreign_island.py --layers $LY --out /dev/null --setup-
 python tools/mesh_gen/s4_seam_pocket.py $W/fr --json $W/fr/ac3p.json --png $W/fr/ac3p.png; cp $W/fr/ac3p.json $D/eval/$T/$A/
 # chunk372 AC14u 全底墊(*_under*、*_back):底墊露在其他件 close15 外 = 外漏;REF 有則逐幀超量 ≤20
 for U in $(python -c "import json;print(' '.join(u['name'] for u in json.load(open('$D/cfg_$T.json')).get('underlay',[])))"); do
-  python tools/mesh_gen/s4_underlay_leak.py $W/fr --part $U --order $ORD --interior-ok ${REF:+--ref $REF} --json $W/fr/ac14u_$U.json | cut -c1-200; cp $W/fr/ac14u_$U.json $D/eval/$T/$A/; done
+  python tools/mesh_gen/s4_underlay_leak.py $W/fr --part $U --order $ORD --interior-ok ${REF:+--ref $REF} ${REF:+${FP_SRC:+--fp-src $FP_SRC}} --json $W/fr/ac14u_$U.json | cut -c1-200; cp $W/fr/ac14u_$U.json $D/eval/$T/$A/; done
 # chunk373 AC12g_r:rest_* 下層碎塊也算(--rest-in = cfg rest_fg,--dry);門檻 ≤4px
 RFG=$(python -c "import json;print(json.load(open('$D/cfg_$T.json'))['rest_fg'])")
 python tools/mesh_gen/s4_foreign_island.py --layers $LY --out /dev/null --setup-slots $W/fr/slots --order $ORD --dry --rest-in $RFG --gate-key AC12g_r --report $W/fr/ac12g_r.json | head -1 | python -c "import json,sys;r=json.load(sys.stdin);print(json.dumps({'AC12g_r':r['moved_px']<=4,**r}))"; cp $W/fr/ac12g_r.json $D/eval/$T/$A/
@@ -73,8 +73,9 @@ python tools/mesh_gen/s4_texture_gate.py $LY $W/fr/exp.npz --calib --key legacy_
 #   校準:TELEA 0.536 / crack 0.937 > gate 0.118 > neg 0.013;chunk405 r3 遮擋暗線寫回(145px)正對照 Idle 0.162/HT 0.135 ❌ 抓到(Arm 0.110 漏,舊 AC5t 抓到 → 兩者並存)。
 python tools/mesh_gen/s4_texture_gate.py $LY $W/fr/exp.npz --ref-src assets/jiuwei_yanlian_char_crop.png --shift 4 --key AC5t_r --calib --json $W/fr/ac5t_r.json | python -c "import json,sys;r=json.load(sys.stdin);print('AC5t_r',r['AC5t_r'],'rate',r['rate'],'gate',r['gate'],'calib_ok',r['calib_ok'])"; cp $W/fr/ac5t_r.json $D/eval/$T/$A/
 python tools/mesh_gen/s4_render_foreign.py $W/fr --spine $W/spine --json $W/fr/ac5f.json | python -c "import json,sys;r=json.load(sys.stdin);print('AC5f excess_max',r['excess_max'],r['worst'],'AC5cv',r['crack_f00'],r['crack_excess_max'],r['crack_sum_excess'])"; cp $W/fr/ac5f.json $D/eval/$T/$A/
+# chunk418 (f2):FP_SRC=件1,件2(宣告移除碎屑件)→ AC3g/AC14u 足跡排除(s4_fp_zone 驗歸因,失效退回原判;raw 在 json fp.*);空 = 舊行為
 # chunk378 AC3g:每幀透明縫回歸(close9 縫 ∩ 不在 REF 同幀縫 1px 內;每幀 ≤12;校準:合成裂縫 ≥13px 抓到、v39 vs v38 改善版 8 不抓)+ AC1g setup close5 縫 ≤300
-python tools/mesh_gen/s4_seam_regress.py $W/fr ${REF:+--ref $REF} --json $W/fr/ac3g.json ${REF:+--png $W/fr/ac3g.png} | cut -c1-300; cp $W/fr/ac3g.json $D/eval/$T/$A/
+python tools/mesh_gen/s4_seam_regress.py $W/fr ${REF:+--ref $REF} ${REF:+${FP_SRC:+--fp-src $FP_SRC}} --json $W/fr/ac3g.json ${REF:+--png $W/fr/ac3g.png} | cut -c1-300; cp $W/fr/ac3g.json $D/eval/$T/$A/
 # chunk379 AC1b:setup 局部錯色塊(s4_setup_blob.py;wrong_top = 上層隱藏補料蓋住下層可見內容 ≤0;校準:v40 4 塊抓到(領結/手環×2/靴口)、合成貼塊 30/30、v41 0)
 python tools/mesh_gen/s4_setup_blob.py $W/fr --json $W/fr/ac1b.json --png $W/fr/ac1b.png | cut -c1-300; cp $W/fr/ac1b.json $D/eval/$T/$A/
 python tools/mesh_gen/s4_setup_blob.py $W/fr --thr 30 --min-area 20 --json $W/fr/ac1b30.json | cut -c1-200; cp $W/fr/ac1b30.json $D/eval/$T/$A/
