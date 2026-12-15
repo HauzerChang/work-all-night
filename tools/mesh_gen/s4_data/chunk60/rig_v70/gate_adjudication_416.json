@@ -1,0 +1,11 @@
+{
+ "chunk": 416, "ref": "rig_v69", "cand": "rig_v70", "common": 374, "regress_raw": 4,
+ "items": {
+  "Tail_Swish/ac14u_hair_under.AC14u": "close15 重分類:被清島屬於『其他件聯集』,清掉後閉運算輪廓縮,原本已可見的 hair_under 被改判外漏;AC-fp u_new_in=u_new_out=0(4 動畫 + 4× 密)",
+  "Tail_Swish/ac3d.AC14d": "同上(密取樣版),max_excess 77 @f20",
+  "Tail_Swish/ac3d.underlay.hair_under.AC14d": "同上",
+  "Tail_Swish/ac3g.AC3g": "新透明縫 58 px·幀(max 19 @f20 (67,343))100% 落在被清島渲染足跡 +1px 內(足跡外 0)= 碎屑本身被移除;seam_sum 24600→24570"
+ },
+ "acfp": {"Idle": "fp 0", "Head_Tilt": "fp 0", "Arm_Sway": "fp 0", "Tail_Swish": "a_out 0, u_new_out 0", "Tail_Swish_D96": "a_out 0, u_new_out 0", "positive_control_tails_erode": "a_out 37613 flagged"},
+ "verdict": "0 真回歸 → rig_v70 final(依 chunk414 AC-fp 裁決規則)"
+}
