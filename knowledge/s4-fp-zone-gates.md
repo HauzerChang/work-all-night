@@ -1,0 +1,45 @@
+# S4 (f2) AC-fp 足跡排除做進 AC3g / AC14u / AC14d(chunk 418)
+
+## 問題
+「移除懸浮碎屑」類修補(`s4_island_scan clear`)會讓 α 幾何閘報**假回歸**:
+- **AC3g**(`s4_seam_regress`):碎屑本身被移除 → 原本 α≥128 的像素變透明,落在 close9 內 → 記為「新縫」。
+- **AC14u / AC14d**(`s4_underlay_leak` / `s4_dense_gate`):碎屑屬於「其他件聯集 O」→ 移除後 close15 closure 縮小 → 原本就可見的底墊被**重分類**為外漏。
+chunk 414/416/417 連三輪都靠手動跑 `s4_footprint_delta` / `audit_417/ac3g_attr.py` 再寫 adjudication json 裁決。
+
+## 做法:`tools/mesh_gen/s4_fp_zone.py`
+- 足跡 fp = dilate₃ₓ₃(REF src slot α − 候選 src slot α > 0),src = build **宣告**的移除件(`--fp-src a,b` / env `FP_SRC`)。
+- **有效條件**(全動畫幀):`a_out == 0`(合成 |Δα|≥64 全在 fp 內)且 `fp_px_max ≤ 600`(每幀未膨脹足跡;416/417 最大 203);
+  AC14u/AC14d 再加 `u_new_out == 0`(fp 外無新可見底墊)。
+- 有效 → AC3g 新縫扣掉 fp;AC14u 超量 = |cur_leak \ dilate_k(fp)| − |ref_leak \ dilate_k(fp)|(k = closure 核 15,重分類只可能發生在 fp 的 k/2 鄰域)。
+- 失效 → 退回原判。原始判定永遠寫在 json `fp.raw_AC3g` / `fp.raw_AC14u` / `fp.raw_*`(gate_table 不收 `raw_` 前綴 → 不重複計)。
+- 不給 `--fp-src` → 與舊版逐位元相同(v70→v71 AC3g 原始輸出重現 14/131)。
+
+## 校準(Tail_Swish 24 幀;密幀見下)
+| 例 | 說明 | 原判 | fp 版 | fp valid / 理由 |
+|---|---|---|---|---|
+| N1 | v69→v70,宣告 3a/3b/3c(416 手動裁決) | AC3g ❌19、AC14u hair_under ❌77 | ✅0、✅0 | ✅ a_out 0、fpmax 203、u_new_out 0 |
+| N2 | v70→v71,宣告 hair_under,3b(417 手動裁決) | AC3g ❌14 | ✅0 | ✅ fpmax 60 |
+| P2 | N2 + tails_mass α 侵蝕 1px(414 型正對照) | ❌105 | ❌105 | ❌ a_out 37604 |
+| P3 | N2 但宣告錯件 hair_main | ❌14 | ❌14 | ❌ a_out 379 |
+| P4 | N2 但只宣告 3b(3b#1 在 v71 是壓暗不是清 α) | ❌14 | ❌14 | ❌ a_out 379(fpmax 0) |
+| P5 | N2,`--fp-max 30` | ❌14 | ❌14 | ❌ fp_px_max 60 > 30 |
+| P6 | N2 + hair_main 3×3 打洞(在 hair_under 上) | AC3g ❌17 | ❌17 | ❌ a_out 41、u_new_out 59 |
+| P1 | v71 + 清 3b#1 口袋塞子,**宣告** 3b | ❌21 | ✅0 | ✅ —— **設計上放行**(見限制) |
+
+## 限制(重要)
+- **「碎屑 vs 口袋塞子」幾何不可判**:r2 量「被釋放像素連通塊外環合成不透明比例」:碎屑 0.40–0.89、塞子 0.41/0.58,完全重疊 → 負結果。
+  所以「該不該清」仍是語意決策(island_scan dyn 的 flo/dE + 目視),閘只自動化**歸因**這一步。宣告錯(把塞子宣告成碎屑)閘會放行 —— 宣告必須寫進 rig README 並附 island_scan 證據。
+- 只對「純 layers 移除」有效:cfg/動畫/他件任一變更 → a_out>0 → 自動退回原判(保守)。
+
+## 密幀(AC14d)
+v69→v70 Swish D96(416 手動裁決項):原判 AC14d ❌(hair_under 超量 77)→ `--fp-src hair_under3a,3b,3c` ✅ 0(valid)。AC3d 兩版皆 ✅。
+效能:dense_gate 每底墊件呼叫一次 underlay_leak → 足跡快取到 `$TMPDIR/s4_fpz_<md5>.npz`(key 含 ref/cand 路徑、srcs、首末幀 mtime),fp_max 載入後重算。
+
+## 用法
+```
+FP_SRC=hair_under,hair_under3b bash rig_vNN/all4.sh <tag> <rt> <W> <RW>   # run.sh → AC3g/AC14u;dense.sh → AC14d
+python tools/mesh_gen/s4_seam_regress.py <fr> --ref <ref_fr> --fp-src a,b [--fp-max 600]
+python tools/mesh_gen/s4_underlay_leak.py <fr> --part U --order ... --ref <ref_fr> --fp-src a,b
+```
+json 新欄 `fp`:`valid / reason / a_out / fp_px_max / raw_AC3g|raw_AC14u / raw_new_max|raw_excess_max`。出版時仍把宣告與 island_scan 證據寫進 rig README。
+證據:`tools/mesh_gen/s4_data/chunk60/audit_418/`(calib.json、dense raw/fp、ring_opacity_probe.py)。

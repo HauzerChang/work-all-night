@@ -1,0 +1,22 @@
+{
+ "chunk": 418, "anim": "Tail_Swish", "frames": 24,
+ "AC3g": {
+  "N1_v69_v70_decl_3a3b3c": {"raw": 19, "fp": 0, "valid": true, "fp_px_max": 203},
+  "N2_v70_v71_decl_hu_3b": {"raw": 14, "fp": 0, "valid": true, "fp_px_max": 60},
+  "P1_v71_clear3b1_stopper_declared": {"raw": 21, "fp": 0, "valid": true, "note": "設計上放行:語意宣告責任"},
+  "P2_N2_plus_tails_mass_erode1": {"raw": 105, "fp": 105, "valid": false, "a_out": 37604},
+  "P3_N2_wrong_decl_hair_main": {"raw": 14, "fp": 14, "valid": false, "a_out": 379},
+  "P4_N2_decl_only_3b": {"raw": 14, "fp": 14, "valid": false, "a_out": 379},
+  "P5_N2_fpmax30": {"raw": 14, "fp": 14, "valid": false, "reason": "fp_px_max 60 > 30"},
+  "P6_N2_plus_hair_main_punch3x3": {"raw": 17, "fp": 17, "valid": false, "a_out": 41, "u_new_out": 59}
+ },
+ "AC14u_hair_under": {
+  "N1": {"raw_excess_max": 77, "fp": 0, "valid": true, "u_new_out": 0},
+  "N2": {"raw_excess_max": 0, "fp": 0, "valid": true},
+  "P2": {"raw_excess_max": 46, "fp": 46, "valid": false, "u_new_out": 179},
+  "P6": {"valid": false, "a_out": 41, "u_new_out": 59}
+ },
+ "AC14d_dense_D96_N1": {"raw": 77, "fp": 0, "valid": true},
+ "no_fp_src_backcompat": "v70→v71 AC3g 原始輸出 14/131 逐字重現",
+ "ring_opacity_discriminator": "負結果:debris 0.40–0.89 vs stopper 0.41/0.58 重疊"
+}

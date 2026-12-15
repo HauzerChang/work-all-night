@@ -7,6 +7,10 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 418(2026-12-15)**:排程觸發,bridge 第三輪還沒到 → **(f2)**:新 `s4_fp_zone.py`,把 AC-fp 足跡排除做進 **AC3g / AC14u / AC14d**(`--fp-src` 或 env `FP_SRC`,`rig_v71/run.sh`/`dense.sh` 已接;空 = 舊行為逐字同)。閘自動驗歸因(合成 α 變化 0 在足跡外、足跡 ≤600px/幀、無新可見底墊在足跡外)才排除,否則退回原判(raw 留 `fp.raw_*`)。校準:416/417 手動裁決項 AC3g 19/14、AC14u 77、AC14d(D96) 77 → 全 0 ✅;正對照 P2 侵蝕 / P3 P4 宣告錯件 / P5 超上限 / P6 上層打洞 全 invalid ❌。負結果:「碎屑 vs 口袋塞子」幾何不可判(環帶不透明比例重疊)→ 仍是**宣告責任**(P1 宣告塞子會放行)。無新 rig;**rig_v71 仍 final**。見 `log/s4-2026-12-15-418.md`、`knowledge/s4-fp-zone-gates.md`、`audit_418/`。
+> **下一步(排程)**:(0) 環境健檢同 417(v71 quick → .093/.077/.064/.045)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 417 (1)(cfg 基底 `rig_v71/cfg_final.json`、腳本 `rig_v71/*.sh`;全閘 ~60 分,先 WIP commit)。
+> (2) 否則:**移除碎屑類修補一律 `FP_SRC=<清的件> bash rig_vNN/all4.sh ...`**,不再手寫 adjudication(README 仍附 island_scan 證據);**(i2)** 同材質烤入結構偵測;**(i4)** 細條件版 bake fix;**(i5)** A 類取捨:setup 可見 718px 烤入髮絲;**(a3)** HT f05;(f2b) 選做:AC3p/AC3d 也接 fp(本輪未動,416/417 未見其假回歸)。
 > **chunk 417(2026-12-15)**:排程觸發,bridge 第三輪還沒到 → (i9b)。v70 重掃 76 島:只 18 島曾曝光,**hair_under3d–n 全程 exp=0 → 免處理**。修兩島:**hair_under#1**(42px 髮尾旁暗紫塊,浮在背景上)清 α → Swish dE 9.7→1.7;**hair_under3b#1**(口袋塞子)用新 `s4_island_scan.py shade` RGB×0.4 保 α → dE 25.6→4.8(0.45/0.75 掃描 7.9/8.3)。AC-fp 4 動畫 + Swish/Arm 4× 密幀 a_out 0;全閘 290 共同項 **0 回歸**、6 改善;Swish AC3g(131 px·幀)100% 在島足跡內 → 裁決 → **rig_v71 = final**。見 `log/s4-2026-12-15-417.md`、`rig_v71/README.md`。
 > **下一步(排程)**:(0) **環境健檢**:`Q=/tmp/q RIGD=tools/mesh_gen/s4_data/chunk60/rig_v71 bash tools/mesh_gen/s4_data/chunk60/rig_v71/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v71/layers_final hc` 應得 .093/.077/.064/.045(先 curl runtime 到 /tmp/rt/spine-webgl.js、`NODE_PATH=$(npm root -g)`)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 chunk 409 的 (1),**cfg 基底 `rig_v71/cfg_final.json`、腳本 `rig_v71/*.sh`**;全閘 `rig_v71/all4.sh final <rt> /tmp/w71 /tmp/none`(跑完 `git checkout -- rig_v71/eval`)→ 新候選 `rig_v72/all4.sh ... /tmp/w71` → ac1m 兩版 → `s4_gate_table.py`(~60 分;寫法 = log 417 r5,建議先 WIP commit,本輪曾遇容器重啟)。

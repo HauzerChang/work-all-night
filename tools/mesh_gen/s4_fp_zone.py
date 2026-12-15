@@ -8,14 +8,31 @@
   a_out == 0      候選 vs REF 合成 |Δα|≥th 全在 fp 內(任一動畫/幀 cfg 不同、他件被改 → 失效,退回原閘)
   fp_px_max ≤ cap 每幀未膨脹足跡 ≤ --fp-max(預設 600;416/417 碎屑最大 ~260;防宣告整件被侵蝕)
 失效時各閘退回原始判定(raw),並在 json 的 fp.reason 說明。"""
-import glob, os, cv2, numpy as np
+import glob, hashlib, json, os, tempfile, cv2, numpy as np
 
 def frames(d):
     fs = sorted(glob.glob(f'{d}/f[0-9][0-9].png') + glob.glob(f'{d}/f[0-9][0-9][0-9].png'))
     return [os.path.basename(p)[:-4] for p in fs]
 
 def footprint(ref, cand, srcs, th=64, fp_max=600):
+    # chunk418:dense_gate 對每個底墊件(~17)各呼叫一次 underlay_leak → 足跡以 (ref,cand,srcs,th,幀 mtime) 快取到 tmp
     srcs = [s for s in (srcs.split(',') if isinstance(srcs, str) else srcs) if s]
+    fs = frames(cand); key = json.dumps([os.path.abspath(ref), os.path.abspath(cand), srcs, th] +
+                                        [os.path.getmtime(f'{d}/{f}.png') for d in (ref, cand) for f in fs[:1] + fs[-1:] if os.path.exists(f'{d}/{f}.png')])
+    cp = os.path.join(tempfile.gettempdir(), 's4_fpz_' + hashlib.md5(key.encode()).hexdigest() + '.npz')
+    if os.path.exists(cp):
+        z = np.load(cp, allow_pickle=True); meta = json.loads(str(z['meta']))
+        meta['masks'] = {f: z['m'][i] for i, f in enumerate(meta['order'])}; meta.pop('order')
+        a_out, fpx = meta['a_out'], meta['fp_px_max']
+        reason = 'ok' if a_out == 0 and fpx <= fp_max else ('a_out>0(足跡外合成 α 有變 → 非純移除)' if a_out else f'fp_px_max {fpx} > {fp_max}')
+        meta.update(valid=reason == 'ok', reason=reason, fp_max=fp_max); return meta
+    r = _footprint(ref, cand, srcs, th, fp_max)
+    if r.get('masks'):
+        order = list(r['masks']); meta = {k: v for k, v in r.items() if k != 'masks'}; meta['order'] = order
+        np.savez_compressed(cp, m=np.array([r['masks'][f] for f in order]), meta=json.dumps(meta))
+    return r
+
+def _footprint(ref, cand, srcs, th, fp_max):
     masks, a_out, fpx, per = {}, 0, 0, []
     for f in frames(cand):
         ar = cv2.imread(f'{ref}/{f}.png', -1); ac = cv2.imread(f'{cand}/{f}.png', -1)

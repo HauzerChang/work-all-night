@@ -696,3 +696,4 @@
 - [S4 環境漂移:curve_tools 路徑搬家(chunk 415)](s4-env-curve-tools-drift.md) — skill 改同步到 plugins/synced 後建檔靜默 ct=None → AC5t_r Idle .093→.115;改多路徑 + fail-loud,v68 基線完全重現;每 session 先 quick 重現上一版 AC5t_r 當健檢
 - [S4 (i8) 剩餘小島改歸屬(chunk 415,rig_v69)](s4-hair-debris-fringe.md#chunk415--i8-剩餘小島先量懸浮可見度再決定改不改--rig_v69) — 新 `s4_speck_contrast.py`;#4→skirt speck 10.5→8.2、0 回歸;#2 中性不動
 - [S4 (i9) 全件異件小島掃描(chunk 416,rig_v70)](s4-island-scan.md) — 新 `s4_island_scan.py`(census/tag/dyn/clear,曝光加權 ΔE 排序,正對照 6.2→17.5)+ `s4_island_sheet.py`;hair_under3a/3b/3c 8 個浮在背景上的淺紫碎屑清 α(speck 24.8→0.2),AC14u 為 close15 重分類(AC-fp 多 src ✅)
+- [S4 (f2) AC-fp 足跡排除做進 AC3g/AC14u/AC14d(chunk 418)](s4-fp-zone-gates.md) — 新 `s4_fp_zone.py`;`--fp-src`/env `FP_SRC` 宣告移除碎屑件,閘自動驗歸因(a_out 0、fp≤600、u_new_out 0)才排除,否則退回原判;416/417 手動裁決項(AC3g 19/14、AC14u 77、AC14d 77)自動通過,5 個正對照全失效退回;「碎屑 vs 塞子」幾何不可判(環帶不透明比例重疊)→ 仍是宣告責任
