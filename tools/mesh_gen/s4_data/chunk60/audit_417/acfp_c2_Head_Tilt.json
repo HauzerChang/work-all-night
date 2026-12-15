@@ -1,0 +1,210 @@
+{
+ "frames": [
+  {
+   "f": 0,
+   "fp": 96,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 1,
+   "fp": 98,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 2,
+   "fp": 98,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 3,
+   "fp": 98,
+   "a_in": 13,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 4,
+   "fp": 100,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 5,
+   "fp": 99,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 6,
+   "fp": 96,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 7,
+   "fp": 97,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 8,
+   "fp": 100,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 9,
+   "fp": 98,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 10,
+   "fp": 99,
+   "a_in": 4,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 11,
+   "fp": 97,
+   "a_in": 28,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 12,
+   "fp": 98,
+   "a_in": 27,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 13,
+   "fp": 98,
+   "a_in": 18,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 14,
+   "fp": 98,
+   "a_in": 16,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 15,
+   "fp": 99,
+   "a_in": 18,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 16,
+   "fp": 98,
+   "a_in": 23,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 17,
+   "fp": 93,
+   "a_in": 31,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 18,
+   "fp": 97,
+   "a_in": 31,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 19,
+   "fp": 95,
+   "a_in": 30,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 20,
+   "fp": 96,
+   "a_in": 30,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 21,
+   "fp": 97,
+   "a_in": 27,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 22,
+   "fp": 96,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 23,
+   "fp": 98,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  },
+  {
+   "f": 24,
+   "fp": 96,
+   "a_in": 0,
+   "a_out": 0,
+   "u_new_in": 0,
+   "u_new_out": 0
+  }
+ ],
+ "fp": 2435,
+ "a_in": 296,
+ "a_out": 0,
+ "u_new_in": 0,
+ "u_new_out": 0,
+ "ACfp": true
+}

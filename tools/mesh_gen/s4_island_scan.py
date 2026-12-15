@@ -10,6 +10,9 @@
             exp   = 前件合成 α<0.5 的島像素(曝光)  · flo = 曝光且底下件合成 α<0.5(懸浮在背景上 → 413 型碎屑)
             dE    = 曝光島像素 vs 7×7 外環中位數 Lab ΔE(base 合成幀;同 s4_speck_contrast.speck)
           score = Σ_frames exp_px·dE(曝光加權可見度),依 score 排序。
+  clear : python s4_island_scan.py clear <layers> <out> --census C --keys part:k,...   清島 α(+同連通 AA 環)
+  shade : python s4_island_scan.py shade <layers> <out> --census C --keys part:k:0.6,...  島 RGB ×(1-shade),α 不動
+          (chunk417:底墊件「暗口袋塞子」不能清 α(口袋變大)→ 壓暗降對比;hair_under3b#1 dE 25.6→4.8,0.45/0.75 → 7.9/8.3 = U 形)
 """
 import argparse, glob, json, os, shutil, cv2, numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('mode'); ap.add_argument('a1'); ap.add_argument('a2', nargs='?')
@@ -73,6 +76,19 @@ if a.mode == 'clear':  # chunk416:清指定島 α(含相鄰 AA 環 α<128)→ <o
         ring = (cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & (im[..., 3] < 128) & (im[..., 3] > 0)
         lb2 = cv2.connectedComponents((im[..., 3] > 0).astype(np.uint8), connectivity=8)[1]  # 只清與島同 α>0 連通塊的 AA 環
         ring &= np.isin(lb2, np.unique(lb2[m])); im[m | ring] = 0; cv2.imwrite(f, im); print('cleared', e['part'], ks[e['part']], int(m.sum()), '+ring', int(ring.sum()))
+    raise SystemExit
+if a.mode == 'shade':  # chunk417 (i9b):指定島 RGB 乘 (1-shade)(α 不動;給「件內暗口袋塞子」降對比用)。--keys part:k:shade,...
+    shutil.rmtree(a.a2, ignore_errors=True); shutil.copytree(a.a1, a.a2); man = {p['id']: p for p in json.load(open(os.path.join(a.a2, 'manifest.json')))['parts']}
+    ks = {}; [ks.setdefault(k.split(':')[0], {}).__setitem__(int(k.split(':')[1]), float(k.split(':')[2])) for k in a.keys.split(',') if k]
+    for e in C:
+        if e['part'] not in ks: continue
+        p = man[e['part']]; f = os.path.join(a.a2, p['file']); im = cv2.imread(f, -1)
+        _, lb = cv2.connectedComponents((im[..., 3] >= 128).astype(np.uint8), connectivity=8)
+        for d in e['islands']:
+            if d['k'] in ks[e['part']]:
+                m = lb == d['lbl']; assert m.sum() == d['size']; im[m, :3] = np.clip(im[m, :3] * (1 - ks[e['part']][d['k']]), 0, 255).astype(np.uint8)
+                print('shaded', e['part'], d['k'], int(m.sum()), ks[e['part']][d['k']])
+        cv2.imwrite(f, im)
     raise SystemExit
 # dyn
 bq, tq = a.a1, a.a2; res = {(e['part'], d['k']): dict(part=e['part'], k=d['k'], size=d['size'], bbox=d['bbox'], dist=d['dist'], cov=d['cov'], exp=0, flo=0, fp=0, score=0., dE=[], per={})
