@@ -1,0 +1,12 @@
+b8f pre {"in": 17, "sel_tiles": 36, "out": 26, "flag": 43, "baked": 9} {"dth_med": 68.8, "dth_gt30": 0.85, "n": 34, "E_ratio": 1.09, "dLP_med": 5.39, "hf_corr": -0.04}
+b8f fix {"in": 2, "sel_tiles": 36, "out": 27, "flag": 29, "baked": 9} {"dth_med": 7.6, "dth_gt30": 0.06, "n": 34, "E_ratio": 0.76, "dLP_med": 4.47, "hf_corr": 0.1}
+b8f45 pre {"in": 17, "sel_tiles": 36, "out": 26, "flag": 43, "baked": 9} {"dth_med": 33.3, "dth_gt30": 0.59, "n": 34, "E_ratio": 0.97, "dLP_med": 4.12, "hf_corr": -0.07}
+b8f45 fix {"in": 0, "sel_tiles": 36, "out": 27, "flag": 27, "baked": 9} {"dth_med": 9.4, "dth_gt30": 0.06, "n": 34, "E_ratio": 0.77, "dLP_med": 3.61, "hf_corr": 0.08}
+b6f pre {"in": 20, "sel_tiles": 36, "out": 27, "flag": 47, "baked": 9} {"dth_med": 66.9, "dth_gt30": 0.76, "n": 34, "E_ratio": 1.05, "dLP_med": 4.24, "hf_corr": -0.02}
+b6f fix {"in": 1, "sel_tiles": 36, "out": 27, "flag": 28, "baked": 9} {"dth_med": 6.9, "dth_gt30": 0.09, "n": 34, "E_ratio": 0.72, "dLP_med": 3.61, "hf_corr": 0.13}
+h90f pre {"in": 14, "sel_tiles": 36, "out": 27, "flag": 41, "baked": 9} {"dth_med": 27.2, "dth_gt30": 0.47, "n": 34, "E_ratio": 0.91, "dLP_med": 2.0, "hf_corr": 0.15}
+h90f fix {"in": 0, "sel_tiles": 36, "out": 27, "flag": 27, "baked": 9} {"dth_med": 5.8, "dth_gt30": 0.03, "n": 34, "E_ratio": 0.69, "dLP_med": 2.0, "hf_corr": 0.41}
+nf pre {"in": 0, "sel_tiles": 36, "out": 27, "flag": 27, "baked": 9} {"dth_med": 0.0, "dth_gt30": 0.0, "n": 34, "E_ratio": 1.0, "dLP_med": 0.0, "hf_corr": 1.0}
+nf fix {"in": 0, "sel_tiles": 36, "out": 27, "flag": 27, "baked": 9} {"dth_med": 3.5, "dth_gt30": 0.0, "n": 34, "E_ratio": 0.9, "dLP_med": 2.0, "hf_corr": 0.78}
+nhf pre {"in": 0, "sel_tiles": 36, "out": 27, "flag": 27, "baked": 9} {"dth_med": 0.0, "dth_gt30": 0.0, "n": 34, "E_ratio": 1.0, "dLP_med": 0.0, "hf_corr": 1.0}
+nhf fix {"in": 0, "sel_tiles": 36, "out": 27, "flag": 27, "baked": 9} {"dth_med": 3.5, "dth_gt30": 0.0, "n": 34, "E_ratio": 0.9, "dLP_med": 2.0, "hf_corr": 0.78}
