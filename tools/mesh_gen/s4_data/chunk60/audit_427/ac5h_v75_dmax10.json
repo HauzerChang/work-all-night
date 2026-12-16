@@ -1,0 +1,917 @@
+{
+ "AC5h": false,
+ "AC5h_pool": true,
+ "worst": "hair_main",
+ "worst_margin": -0.202,
+ "n_judged": 12,
+ "n_flag": 6,
+ "pool": {
+  "n_parts": 12,
+  "E": 2483,
+  "test": 0.58,
+  "thr": 0.622,
+  "pass_": true
+ },
+ "parts": {
+  "fox_ears": {
+   "E": 29,
+   "par": 12,
+   "test": 0.457,
+   "judged": false,
+   "n_null": 5,
+   "pass_": true
+  },
+  "hair_front_left": {
+   "E": 135,
+   "par": 75,
+   "test": 0.581,
+   "judged": true,
+   "n_null": 16,
+   "null_p50": 0.233,
+   "thr": 0.454,
+   "pass_": false,
+   "margin": -0.127,
+   "calib": {
+    "trunc1": {
+     "E": 181,
+     "test": 0.824,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 181,
+     "test": 0.678,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 105,
+     "test": 0.757,
+     "flag": true
+    },
+    "trunc9": {
+     "E": 105,
+     "test": 0.757,
+     "flag": true
+    },
+    "perturb3_s0": {
+     "E": 84,
+     "test": 0.414,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 124,
+     "test": 0.377,
+     "flag": false
+    },
+    "perturb3_s2": {
+     "E": 117,
+     "test": 0.436,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 76,
+     "test": 0.412,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 101,
+     "test": 0.362,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 111,
+     "test": 0.431,
+     "flag": false
+    },
+    "ext4": {
+     "E": 105,
+     "test": 0.757,
+     "flag": true
+    },
+    "ext8": {
+     "E": 105,
+     "test": 0.757,
+     "flag": true
+    }
+   }
+  },
+  "hair_front_right": {
+   "E": 121,
+   "par": 80,
+   "test": 0.682,
+   "judged": true,
+   "n_null": 15,
+   "null_p50": 0.345,
+   "thr": 0.525,
+   "pass_": false,
+   "margin": -0.157,
+   "calib": {
+    "trunc1": {
+     "E": 215,
+     "test": 0.657,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 173,
+     "test": 0.894,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 100,
+     "test": 0.89,
+     "flag": true
+    },
+    "trunc9": {
+     "E": 100,
+     "test": 0.89,
+     "flag": true
+    },
+    "perturb3_s0": {
+     "E": 125,
+     "test": 0.477,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 104,
+     "test": 0.532,
+     "flag": true
+    },
+    "perturb3_s2": {
+     "E": 105,
+     "test": 0.61,
+     "flag": true
+    },
+    "perturb6_s0": {
+     "E": 110,
+     "test": 0.348,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 108,
+     "test": 0.484,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 102,
+     "test": 0.524,
+     "flag": false
+    },
+    "ext4": {
+     "E": 100,
+     "test": 0.89,
+     "flag": true
+    },
+    "ext8": {
+     "E": 100,
+     "test": 0.89,
+     "flag": true
+    }
+   }
+  },
+  "hair_main": {
+   "E": 92,
+   "par": 60,
+   "test": 0.563,
+   "judged": true,
+   "n_null": 11,
+   "null_p50": 0.203,
+   "thr": 0.361,
+   "pass_": false,
+   "margin": -0.202,
+   "calib": {
+    "trunc1": {
+     "E": 293,
+     "test": 0.753,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 98,
+     "test": 0.573,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 83,
+     "test": 0.651,
+     "flag": true
+    },
+    "trunc9": {
+     "E": 83,
+     "test": 0.651,
+     "flag": true
+    },
+    "perturb3_s0": {
+     "E": 69,
+     "test": 0.389,
+     "flag": true
+    },
+    "perturb3_s1": {
+     "E": 87,
+     "test": 0.391,
+     "flag": true
+    },
+    "perturb3_s2": {
+     "E": 93,
+     "test": 0.446,
+     "flag": true
+    },
+    "perturb6_s0": {
+     "E": 68,
+     "test": 0.273,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 84,
+     "test": 0.151,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 85,
+     "test": 0.366,
+     "flag": true
+    },
+    "ext4": {
+     "E": 83,
+     "test": 0.651,
+     "flag": true
+    },
+    "ext8": {
+     "E": 83,
+     "test": 0.651,
+     "flag": true
+    }
+   }
+  },
+  "earrings": {
+   "E": 50,
+   "par": 25,
+   "test": 0.523,
+   "judged": false,
+   "n_null": 0,
+   "pass_": true
+  },
+  "choker": {
+   "E": 69,
+   "par": 32,
+   "test": 0.452,
+   "judged": false,
+   "n_null": 3,
+   "pass_": true
+  },
+  "sleeve_left": {
+   "E": 241,
+   "par": 128,
+   "test": 0.526,
+   "judged": true,
+   "n_null": 42,
+   "null_p50": 0.38,
+   "thr": 0.589,
+   "pass_": true,
+   "margin": 0.063,
+   "calib": {
+    "trunc1": {
+     "E": 202,
+     "test": 0.888,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 182,
+     "test": 0.683,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 94,
+     "test": 0.817,
+     "flag": true
+    },
+    "trunc9": {
+     "E": 84,
+     "test": 0.827,
+     "flag": true
+    },
+    "perturb3_s0": {
+     "E": 204,
+     "test": 0.427,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 183,
+     "test": 0.547,
+     "flag": false
+    },
+    "perturb3_s2": {
+     "E": 150,
+     "test": 0.283,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 187,
+     "test": 0.408,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 132,
+     "test": 0.341,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 114,
+     "test": 0.34,
+     "flag": false
+    },
+    "ext4": {
+     "E": 84,
+     "test": 0.813,
+     "flag": true
+    },
+    "ext8": {
+     "E": 84,
+     "test": 0.827,
+     "flag": true
+    }
+   }
+  },
+  "hand_left": {
+   "E": 87,
+   "par": 38,
+   "test": 0.384,
+   "judged": true,
+   "n_null": 10,
+   "null_p50": 0.309,
+   "thr": 0.516,
+   "pass_": true,
+   "margin": 0.132,
+   "calib": {
+    "trunc1": {
+     "E": 204,
+     "test": 0.857,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 134,
+     "test": 0.455,
+     "flag": false
+    },
+    "trunc6": {
+     "E": 87,
+     "test": 0.469,
+     "flag": false
+    },
+    "trunc9": {
+     "E": 87,
+     "test": 0.469,
+     "flag": false
+    },
+    "perturb3_s0": {
+     "E": 91,
+     "test": 0.379,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 60,
+     "test": 0.35,
+     "flag": false
+    },
+    "perturb3_s2": {
+     "E": 95,
+     "test": 0.444,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 99,
+     "test": 0.398,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 71,
+     "test": 0.242,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 93,
+     "test": 0.494,
+     "flag": false
+    },
+    "ext4": {
+     "E": 87,
+     "test": 0.464,
+     "flag": false
+    },
+    "ext8": {
+     "E": 87,
+     "test": 0.469,
+     "flag": false
+    }
+   }
+  },
+  "skirt": {
+   "E": 255,
+   "par": 205,
+   "test": 0.699,
+   "judged": true,
+   "n_null": 27,
+   "null_p50": 0.413,
+   "thr": 0.566,
+   "pass_": false,
+   "margin": -0.133,
+   "calib": {
+    "trunc1": {
+     "E": 223,
+     "test": 0.852,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 240,
+     "test": 0.76,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 237,
+     "test": 0.761,
+     "flag": true
+    },
+    "trunc9": {
+     "E": 166,
+     "test": 0.736,
+     "flag": true
+    },
+    "perturb3_s0": {
+     "E": 260,
+     "test": 0.528,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 234,
+     "test": 0.503,
+     "flag": false
+    },
+    "perturb3_s2": {
+     "E": 223,
+     "test": 0.283,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 190,
+     "test": 0.473,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 189,
+     "test": 0.416,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 184,
+     "test": 0.244,
+     "flag": false
+    },
+    "ext4": {
+     "E": 126,
+     "test": 0.726,
+     "flag": true
+    },
+    "ext8": {
+     "E": 126,
+     "test": 0.726,
+     "flag": true
+    }
+   }
+  },
+  "sash_train": {
+   "E": 56,
+   "par": 32,
+   "test": 0.575,
+   "judged": true,
+   "n_null": 12,
+   "null_p50": 0.334,
+   "thr": 0.515,
+   "pass_": false,
+   "margin": -0.06,
+   "calib": {
+    "trunc1": {
+     "E": 35,
+     "test": 0.687,
+     "flag": false
+    },
+    "trunc3": {
+     "E": 56,
+     "test": 0.962,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 36,
+     "test": 1.0,
+     "flag": false
+    },
+    "trunc9": {
+     "E": 34,
+     "test": 1.0,
+     "flag": false
+    },
+    "perturb3_s0": {
+     "E": 11,
+     "test": 0.202,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 49,
+     "test": 0.733,
+     "flag": true
+    },
+    "perturb3_s2": {
+     "E": 41,
+     "test": 0.417,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 0,
+     "test": 0.0,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 41,
+     "test": 0.878,
+     "flag": true
+    },
+    "perturb6_s2": {
+     "E": 34,
+     "test": 0.407,
+     "flag": false
+    },
+    "ext4": {
+     "E": 34,
+     "test": 1.0,
+     "flag": false
+    },
+    "ext8": {
+     "E": 34,
+     "test": 1.0,
+     "flag": false
+    }
+   }
+  },
+  "leg_left": {
+   "E": 117,
+   "par": 99,
+   "test": 0.838,
+   "judged": true,
+   "n_null": 43,
+   "null_p50": 0.354,
+   "thr": 0.639,
+   "pass_": false,
+   "margin": -0.199,
+   "calib": {
+    "trunc1": {
+     "E": 102,
+     "test": 0.842,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 120,
+     "test": 0.78,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 59,
+     "test": 0.811,
+     "flag": true
+    },
+    "trunc9": {
+     "E": 59,
+     "test": 0.811,
+     "flag": true
+    },
+    "perturb3_s0": {
+     "E": 83,
+     "test": 0.618,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 64,
+     "test": 0.706,
+     "flag": true
+    },
+    "perturb3_s2": {
+     "E": 73,
+     "test": 0.554,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 74,
+     "test": 0.533,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 37,
+     "test": 0.656,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 55,
+     "test": 0.492,
+     "flag": false
+    },
+    "ext4": {
+     "E": 59,
+     "test": 0.811,
+     "flag": true
+    },
+    "ext8": {
+     "E": 59,
+     "test": 0.811,
+     "flag": true
+    }
+   }
+  },
+  "leg_right": {
+   "E": 106,
+   "par": 65,
+   "test": 0.569,
+   "judged": true,
+   "n_null": 26,
+   "null_p50": 0.603,
+   "thr": 0.846,
+   "pass_": true,
+   "margin": 0.277,
+   "calib": {
+    "trunc1": {
+     "E": 159,
+     "test": 0.913,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 136,
+     "test": 0.846,
+     "flag": false
+    },
+    "trunc6": {
+     "E": 27,
+     "test": 0.944,
+     "flag": false
+    },
+    "trunc9": {
+     "E": 26,
+     "test": 0.943,
+     "flag": false
+    },
+    "perturb3_s0": {
+     "E": 68,
+     "test": 0.516,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 78,
+     "test": 0.491,
+     "flag": false
+    },
+    "perturb3_s2": {
+     "E": 75,
+     "test": 0.274,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 49,
+     "test": 0.387,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 84,
+     "test": 0.397,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 79,
+     "test": 0.383,
+     "flag": false
+    },
+    "ext4": {
+     "E": 22,
+     "test": 0.941,
+     "flag": false
+    },
+    "ext8": {
+     "E": 22,
+     "test": 0.941,
+     "flag": false
+    }
+   }
+  },
+  "boot_left": {
+   "E": 260,
+   "par": 192,
+   "test": 0.785,
+   "judged": true,
+   "n_null": 36,
+   "null_p50": 0.387,
+   "thr": 0.826,
+   "pass_": true,
+   "margin": 0.041,
+   "calib": {
+    "trunc1": {
+     "E": 183,
+     "test": 0.929,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 249,
+     "test": 0.925,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 94,
+     "test": 0.821,
+     "flag": false
+    },
+    "trunc9": {
+     "E": 36,
+     "test": 0.696,
+     "flag": false
+    },
+    "perturb3_s0": {
+     "E": 177,
+     "test": 0.564,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 197,
+     "test": 0.313,
+     "flag": false
+    },
+    "perturb3_s2": {
+     "E": 198,
+     "test": 0.333,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 161,
+     "test": 0.425,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 159,
+     "test": 0.287,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 185,
+     "test": 0.334,
+     "flag": false
+    },
+    "ext4": {
+     "E": 29,
+     "test": 0.688,
+     "flag": false
+    },
+    "ext8": {
+     "E": 29,
+     "test": 0.688,
+     "flag": false
+    }
+   }
+  },
+  "boot_right": {
+   "E": 415,
+   "par": 237,
+   "test": 0.636,
+   "judged": true,
+   "n_null": 40,
+   "null_p50": 0.308,
+   "thr": 0.796,
+   "pass_": true,
+   "margin": 0.16,
+   "calib": {
+    "trunc1": {
+     "E": 400,
+     "test": 0.915,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 612,
+     "test": 0.927,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 544,
+     "test": 0.901,
+     "flag": true
+    },
+    "trunc9": {
+     "E": 462,
+     "test": 0.858,
+     "flag": true
+    },
+    "perturb3_s0": {
+     "E": 387,
+     "test": 0.429,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 360,
+     "test": 0.398,
+     "flag": false
+    },
+    "perturb3_s2": {
+     "E": 350,
+     "test": 0.328,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 336,
+     "test": 0.327,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 403,
+     "test": 0.268,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 357,
+     "test": 0.315,
+     "flag": false
+    },
+    "ext4": {
+     "E": 111,
+     "test": 0.711,
+     "flag": false
+    },
+    "ext8": {
+     "E": 111,
+     "test": 0.711,
+     "flag": false
+    }
+   }
+  },
+  "tails_mass": {
+   "E": 598,
+   "par": 199,
+   "test": 0.386,
+   "judged": true,
+   "n_null": 48,
+   "null_p50": 0.338,
+   "thr": 0.529,
+   "pass_": true,
+   "margin": 0.143,
+   "calib": {
+    "trunc1": {
+     "E": 2466,
+     "test": 0.929,
+     "flag": true
+    },
+    "trunc3": {
+     "E": 2510,
+     "test": 0.972,
+     "flag": true
+    },
+    "trunc6": {
+     "E": 2124,
+     "test": 0.881,
+     "flag": true
+    },
+    "trunc9": {
+     "E": 1381,
+     "test": 0.738,
+     "flag": true
+    },
+    "perturb3_s0": {
+     "E": 549,
+     "test": 0.363,
+     "flag": false
+    },
+    "perturb3_s1": {
+     "E": 653,
+     "test": 0.288,
+     "flag": false
+    },
+    "perturb3_s2": {
+     "E": 568,
+     "test": 0.426,
+     "flag": false
+    },
+    "perturb6_s0": {
+     "E": 609,
+     "test": 0.291,
+     "flag": false
+    },
+    "perturb6_s1": {
+     "E": 681,
+     "test": 0.267,
+     "flag": false
+    },
+    "perturb6_s2": {
+     "E": 615,
+     "test": 0.318,
+     "flag": false
+    },
+    "ext4": {
+     "E": 134,
+     "test": 0.805,
+     "flag": true
+    },
+    "ext8": {
+     "E": 134,
+     "test": 0.805,
+     "flag": true
+    }
+   }
+  }
+ }
+}

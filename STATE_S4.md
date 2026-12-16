@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 427(2026-12-16)**:排程觸發,bridge 第三輪還沒到 → **(i2d)** 形狀幽靈:新 `tools/mesh_gen/s4_shape_ghost.py`(**AC5h**:曝光 H 剪影貼「內部 Γ」(Γ 外鄰本件 V;外輪廓共用不算)≤6px 且 |cos|>.95 的比例 vs front 平移 48 向 null p97)+ `s4_ac5h_gate.sh`(已進 `rig_v76/all4.sh`,判 **AC5h_pool**,逐件只報告)。校準合池 trunc k1–9 4/4 ❌、perturb σ4 0/6;**σ8 擾動負對照本身設錯**(斜率太小仍平行)。修:`s4_shape_ghost_fix.py`(E∩par 旁 front 內膨脹 k、TELEA 本件色)—— 平行邊膨脹仍平行(hair/skirt 反升),只 leg_left 有效 → **rig_v76 final**(192px、setup 0px、1px 透底亮縫消失、376 項 0 回歸、Swish AC9r 改善)。見 `log/s4-2026-12-16-427.md`、`knowledge/s4-ac5h-shape-ghost.md`、`rig_v76/README.md`。
+> **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q76 RIGD=tools/mesh_gen/s4_data/chunk60/rig_v76 bash tools/mesh_gen/s4_data/chunk60/rig_v76/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v76/layers_final v76` → .098/.080/.065/.046;AC5g/AC5r/AC5h:`s4_ac5g_gate.sh` → `s4_ac5r_gate.sh` → `s4_ac5h_gate.sh <layers> /tmp/q76/v76 /tmp/q76/ac5h.json`(AC5h_pool ✅ .568/.628,逐件 hfl/hfr/skirt 報告)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 425 (1),基底改 **`rig_v76/cfg_final.json` + `rig_v76/*.sh`**;全閘照 `audit_427/fullgate.sh`(~60 分;AC1m json 手動複製進 eval;重啟前 `ps` 確認舊 all4/dense 已結束)。
+> (2) 否則:**(i2d2)** 剪影補全:hair_front_l/r、skirt 的 AC5h 旗標邊在細條前件下,膨脹無效 → 用本件 V 剪影曲率外插/凸包重畫 H 剪影(限 front、驗 AC5h 逐件降 + setup 0px);**(i2g)** AC5g 塊召回上限 → 非 V 方向參照;**(i4)** 細條件版 bake fix;**(i5)** setup 可見 718px 烤入髮絲;**(a3)** HT f05。
+
 > **chunk 426(2026-12-16)**:排程觸發,bridge 第三輪還沒到 → **(i2h)** AC5r 擴到小件:縮 tile(T 24/16/12)單獨無效(小件 Γ 只 59–172px 且 H 帶幾乎不曝光);先量 Γ 旁曝光覆蓋 = tails 75% + boot 9%、其餘 10 小件 16%。新 `s4_ridge_ghost --pool-small`(T12、曝光窗 t<3 ≥.67、各件自 V 平移 null **p97**、合池 rate ≤ max(.1,3null,1/n) ∧ 單件 ≤1 tile)→ json 頂層 **`AC5r_small`**;`s4_ac5r_gate.sh` 已預設(all4 自動帶)。校準:on−4 / ±8 / **edge(原圖蓋件輪廓烤入 Γ)** ❌抓,off4 / noise×9 / vcopy×4 / orig 0 誤報;p95 vcopy 誤報、p99 ±4 全漏。真渲染 v71–v75 小件 0/22、大件結果逐位元不變。髮件/skirt 門檻高(.28–.49)= 紋理遮蔽,不硬拉。無新 rig;**rig_v75 仍 final**。見 `log/s4-2026-12-16-426.md`、`knowledge/s4-ac5r-small-pool.md`、`audit_426/`。
 > **下一步(排程)**:(0) 環境健檢同 425(v75 quick → .095/.077/.064/.045;AC5g/AC5r gate,AC5r 行現在多印 `AC5r_small True 7 件 22 tile 0 flag`)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 425 (1)(全閘新增項 `All/ac5r.AC5r_small` 會列在 new_in_B,屬正常)。

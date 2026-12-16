@@ -705,3 +705,4 @@
 - [S4 (i2f) AC5g 方向場異常閘進 all4(chunk 424)](s4-ac5g-gate.md) — chunk424:AC5g 方向場異常閘進 all4(`s4_ac5g_gate.sh`);v71/v73 ❌、v74 ✅;真渲染注入塊召回 ~0.6(90°)、0/18 誤報;寬 σ 深處 ref 負結果。
 - [S4 (i2b) AC5r 貼蓋件輪廓 Γ 細線閘 + rig_v75(chunk 425)](s4-ac5r-seam-line.md) — 對稱細線響應 + 位置自基線(on Γ − off 3–6px)+ V 平移 null;v71 boot ❌(3 連 tile)、v72–v75 ✅;合成貼 Γ 線 boot 召回 .78–1.0、移到 t=4 為 0、雜訊 18/18 ✅;絕對 ΔL / Hessian / near−deep 三版負結果;`s4_seam_line_fix` 修 boot_right 殘線 99px → rig_v75
 - [S4 (i2h) AC5r 小件合池 AC5r_small(chunk 426)](s4-ac5r-small-pool.md) — chunk426:曝光覆蓋 84/16、T12 曝光窗 t<3、null p97 膝點、edge 正對照、v71–v75 0 誤報
+- [S4 (i2d) AC5h 形狀幽靈閘 + rig_v76(chunk 427)](s4-ac5h-shape-ghost.md) — 曝光 H 剪影貼「內部 Γ」且平行比例 vs front 平移 null p97;合池 trunc k1–9 4/4 ❌、perturb 0/6;σ8 擾動負對照本身設錯(教訓);膨脹修不了細條遮擋物下的平行邊,只 leg_left 有效 → rig_v76(376 項 0 回歸、AC9r 改善、setup 0px)
