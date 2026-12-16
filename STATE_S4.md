@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 422(2026-12-16)**:排程觸發,bridge 第三輪還沒到 → **(i2c)** 補料毛流方向:新 `s4_hf_reorient.py`(LP σ2.5 保留,HF 沿本件 V 期望毛流 LIC + `--erefine` 能量修正 + `--aclip/--aneg` 振幅上限 + `--lp-guard` LP 方向衝突處不動)。合成 HF 旋轉 90° 校準:AC5g 合成區 14→3、θ 誤差(對真值)27→6.5°、負對照 0 旗標。實案:全旗標改 → AC5g 44→15 ✅ 但目視黑斑 + **AC5o ❌**(真實補料 LP 自帶方向,HF 改向與 LP 交叉 → 相干崩)→ LP 守門版 AC5g 44→27、AC5o 17 ✅ → **rig_v73 final**(374 項 0 回歸、dense/AC1m ✅、AC5t_r .093/.077/.063/.044、setup 0px)。見 `log/s4-2026-12-16-422.md`、`knowledge/s4-hf-reorient.md`、`rig_v73/README.md`。
+> **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q73 RIGD=tools/mesh_gen/s4_data/chunk60/rig_v73 bash tools/mesh_gen/s4_data/chunk60/rig_v73/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v73/layers_final v73` → .093/.077/.063/.044(runtime 先抓到 /tmp/rt、`NODE_PATH=$(npm root -g)`)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 417 (1) 但基底改 **`rig_v73/cfg_final.json` + `rig_v73/*.sh`**(REF 先跑 v73 all4 無 REF 版;全閘 ~50 分;**重啟全閘前先 `ps` 確認舊 all4/dense 已結束**,否則 REF 密渲染快取 `frD*` 會被污染)。
+> (2) 否則:**(i2e)** tails 剩 27 AC5g 旗標在 LP 尺度:LP 沿期望方向各向異性平滑(只平滑不搬,亮帶拉成順向)+ AC5o/AC5t_r 守門,先合成校準(LP 也旋轉的合成案);**(i2b)** boot 類細線偵測(Γ 平行脊線);**(i2d)** 形狀幽靈;**(i4)** 細條件版 bake fix;**(i5)** setup 可見 718px 烤入髮絲;**(a3)** HT f05。移除碎屑類修補仍 `FP_SRC=<件> bash rig_v73/all4.sh ...`。
+
 > **chunk 421(2026-12-15)**:排程觸發,bridge 第三輪還沒到 → **(i2)** 同材質烤入結構偵測:新 `s4_orient_ghost.py`(AC5g,tile 結構張量方向 vs 本件 V 期望方向場;距離匹配 null、α 侵蝕 3px)。召回 tails←紗袖 **0.52**(色票 0.094)、hair_main←hfl/head ~0.5;boot←boot 只 **0.14**(aerode0 的 0.49 是件剪影污染 = 本輪 miscalibration)。boot_right 內 boot_left 右緣**雙邊亮線**目視確認 → HF-only 注入無效 → `s4_hf_inject --full`(含低頻)重紋理 → **rig_v72 final**(374 項 0 回歸、AC1m ✅、setup 不變)。tails 整塊搬移 → AC5t_r crack 升 / 方塊補丁 → 負結果不收。見 `log/s4-2026-12-15-421.md`、`knowledge/s4-orient-ghost.md`、`audit_421/`。
 > **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q72 bash rig_v72/quick_ac5t.sh rig_v72/layers_final v72` → .093/.077/.064/.045(runtime 先抓到 /tmp/rt)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 417 (1) 但基底改 **`rig_v72/cfg_final.json` + `rig_v72/*.sh`**(REF 需先跑 v72 all4;全閘 ~45 分:無 REF 8 分 + 有 REF 含 dense ~30 分 + ac1m 兩版 ~6 分)。

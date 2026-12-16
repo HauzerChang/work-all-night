@@ -1,0 +1,3 @@
+p90 fin {"in": 3, "sel_tiles": 3 {"dth_med": 6.5, "dth_gt30": 0.15, "n": 34, "E_ratio": 0.74, "dLP_med": 2.24, "hf_corr": 0.41}
+p45 fin {"in": 2, "sel_tiles": 3 {"dth_med": 6.0, "dth_gt30": 0.03, "n": 34, "E_ratio": 0.69, "dLP_med": 2.24, "hf_corr": 0.37}
+n0 fin {"in": 0, "sel_tiles": 3 {"dth_med": 2.3, "dth_gt30": 0.0, "n": 34, "E_ratio": 0.93, "dLP_med": 1.0, "hf_corr": 0.82}

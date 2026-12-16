@@ -9,7 +9,7 @@ tile 形整塊搬移(s4_hf_inject --full)會出方塊補丁 / AC5t_r crack 升 �
 LIC:HF_s(p) = Σ_k w_k·HF(p + k·step·t̂(p)) / Σ w_k·α(…),k∈[−L,L],w 高斯(σ=L/2),只取件內(α≥128)樣本。
 能量:g = clip( sqrt(G*(HF²)/G*(HF_s²)), 1, --gmax )(G = 高斯 σ4),out = LP + --gain·g·HF_s;羽化與原圖混合。
 python tools/mesh_gen/s4_hf_reorient.py <layers> <slot> <mask.png 全畫布 >0=目標> <out_full_canvas.png> --mask-dir <bake_census dir>
-      [--L 6] [--step 1] [--sigma 2.5] [--osigma 24] [--gmax 2.5] [--feather 2] [--iters 1] [--mix 1.0] [--erefine 0] [--aclip 0] [--aneg 0]
+      [--L 6] [--step 1] [--sigma 2.5] [--osigma 24] [--gmax 2.5] [--feather 2] [--iters 1] [--mix 1.0] [--erefine 0] [--aclip 0] [--aneg 0] [--lp-guard 0 --lp-coh 0.5]
 """
 import argparse, json, os, sys
 import cv2, numpy as np
@@ -54,6 +54,8 @@ def main():
     ap.add_argument('--feather', type=float, default=2.0); ap.add_argument('--iters', type=int, default=1); ap.add_argument('--mix', type=float, default=1.0)
     ap.add_argument('--aclip', type=float, default=0.0, help='>0:|out−LP| ≤ aclip × 原 |HF| 局部最大(chunk422 r5)')
     ap.add_argument('--aneg', type=float, default=0.0, help='>0:變暗方向另用此倍率(暗紋被 LIC 抹成黑斑;chunk422 r7)')
+    ap.add_argument('--lp-guard', type=float, default=0.0, help='>0:LP 方向與期望場差 > 此角度(且 LP 相干 ≥ --lp-coh)的像素不動(chunk422 r9)')
+    ap.add_argument('--lp-coh', type=float, default=0.5)
     ap.add_argument('--erefine', type=int, default=0, help='輸出頻帶能量迭代修正次數(chunk422 r3)')
     ap.add_argument('--aerode', type=int, default=3); ap.add_argument('--rmin', type=float, default=0.3, help='期望場 R < rmin 的像素不動')
     a = ap.parse_args()
@@ -64,6 +66,15 @@ def main():
     tx, ty, Rp = field(C, V, a.T, a.osigma, a.cmin)
     tgt = (cv2.imread(a.mask, 0) > 0) & al & (Rp >= a.rmin)
     bgr = C[..., :3].astype(np.float32); LP = cv2.GaussianBlur(bgr, (0, 0), a.sigma); HF = bgr - LP
+    if a.lp_guard > 0:  # chunk422 r9:LP 自身方向強(相干 ≥ lp_coh)且與期望場差 > lp_guard° → 不動(HF 改向會與保留的 LP 交叉 → AC5o 相干崩)
+        Lq = cv2.cvtColor(np.clip(LP, 0, 255).astype(np.uint8), cv2.COLOR_BGR2Lab)[..., 0].astype(np.float32)
+        gx = cv2.Sobel(Lq, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(Lq, cv2.CV_32F, 0, 1, ksize=3)
+        j1, j2, je = [cv2.GaussianBlur(q, (0, 0), 4) for q in (gx * gx - gy * gy, 2 * gx * gy, gx * gx + gy * gy)]
+        lcoh = np.hypot(j1, j2) / np.maximum(je, 1e-6); lth = 0.5 * np.arctan2(j2, j1)
+        rth = np.arctan2(ty, tx) - np.pi / 2  # 期望梯度方向
+        dd = np.degrees(np.abs((lth - rth + np.pi / 2) % np.pi - np.pi / 2))
+        guard = (lcoh >= a.lp_coh) & (dd > a.lp_guard)
+        tgt = tgt & ~guard
     HFs = HF.copy()
     for _ in range(a.iters): HFs = lic(HFs, al, tx, ty, a.L, a.step)
     e0 = cv2.GaussianBlur((HF ** 2).sum(2), (0, 0), 4); e1 = cv2.GaussianBlur((HFs ** 2).sum(2), (0, 0), 4)
