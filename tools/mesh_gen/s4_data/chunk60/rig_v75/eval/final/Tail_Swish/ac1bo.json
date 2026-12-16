@@ -1,0 +1,56 @@
+{
+ "blobs": [
+  {
+   "bbox": [
+    271,
+    173,
+    9,
+    8
+   ],
+   "area": 22,
+   "mean_d": 37.4,
+   "top_slot": "head",
+   "kind": "wrong_top",
+   "counts": {
+    "self_edit": 7,
+    "edge_mix": 13,
+    "edge_under_edit": 0,
+    "resample": 2,
+    "no_layer": 0
+   },
+   "slots": {
+    "head": 20,
+    "hair_front_left": 1,
+    "choker": 1
+   },
+   "verdict": "natural"
+  },
+  {
+   "bbox": [
+    259,
+    104,
+    5,
+    3
+   ],
+   "area": 14,
+   "mean_d": 28.9,
+   "top_slot": "head",
+   "kind": "wrong_top",
+   "counts": {
+    "self_edit": 1,
+    "edge_mix": 11,
+    "edge_under_edit": 2,
+    "resample": 0,
+    "no_layer": 0
+   },
+   "slots": {
+    "head": 13,
+    "fox_ears": 1
+   },
+   "verdict": "natural"
+  }
+ ],
+ "n_fill": 0,
+ "n_natural": 2,
+ "AC1bo": true
+}

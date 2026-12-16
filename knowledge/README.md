@@ -703,3 +703,4 @@
 - [S4 (i2c) 補料毛流方向原地修正 s4_hf_reorient + rig_v73(chunk 422)](s4-hf-reorient.md)
 - [S4 (i2e) LP 尺度毛流方向 --lp-L + 相干守門 --coh-guard + rig_v74(chunk 423)](s4-lp-reorient.md) — LP 也沿期望毛流 LIC(只平滑不搬);tile 級 AC5o 相干回退取代像素級 lp-guard;band8 合成(旋轉 bgr−G_σ8)校準 17→2、θ 68.8→7.6°、負對照 0;tails AC5g 27→15 首次 ✅、AC5o 18 ✅
 - [S4 (i2f) AC5g 方向場異常閘進 all4(chunk 424)](s4-ac5g-gate.md) — chunk424:AC5g 方向場異常閘進 all4(`s4_ac5g_gate.sh`);v71/v73 ❌、v74 ✅;真渲染注入塊召回 ~0.6(90°)、0/18 誤報;寬 σ 深處 ref 負結果。
+- [S4 (i2b) AC5r 貼蓋件輪廓 Γ 細線閘 + rig_v75(chunk 425)](s4-ac5r-seam-line.md) — 對稱細線響應 + 位置自基線(on Γ − off 3–6px)+ V 平移 null;v71 boot ❌(3 連 tile)、v72–v75 ✅;合成貼 Γ 線 boot 召回 .78–1.0、移到 t=4 為 0、雜訊 18/18 ✅;絕對 ΔL / Hessian / near−deep 三版負結果;`s4_seam_line_fix` 修 boot_right 殘線 99px → rig_v75

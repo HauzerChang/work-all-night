@@ -1,0 +1,1 @@
+{"slot": "tails_mass", "d98": 16.98, "f00": 951, "per_frame": [951, 911, 956, 1012, 1071, 1127, 1090, 1100, 1125, 1104, 1077, 1048, 951], "excess_max": 176, "worst": "f05", "gate": 40, "AC5f": false, "crack_f00": 34, "crack_per_frame": [34, 33, 25, 40, 35, 31, 38, 33, 32, 37, 38, 26, 34], "crack_excess_max": 6, "crack_sum_excess": 18}

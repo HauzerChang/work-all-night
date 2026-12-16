@@ -1,0 +1,1351 @@
+{
+ "AC5r": true,
+ "worst": "boot_right",
+ "worst_rate": 0.0,
+ "worst_group": 0,
+ "n_judged": 2,
+ "sum_flag": 0,
+ "parts": {
+  "hair_front_left": {
+   "n_gamma": 85,
+   "n_test": 0,
+   "n_null": 57,
+   "thr": 0.089,
+   "null_p50": -0.015,
+   "null_rate": 0.0175,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 1.01,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [],
+   "calib": {
+    "on+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_157": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_180": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_202": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy24_135": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "hair_front_right": {
+   "n_gamma": 79,
+   "n_test": 1,
+   "n_null": 72,
+   "thr": 0.158,
+   "null_p50": -0.009,
+   "null_rate": 0.0139,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 1.01,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [
+    [
+     0.036,
+     336,
+     96
+    ]
+   ],
+   "calib": {
+    "on+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_90": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_112": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_135": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_157": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "hair_main": {
+   "n_gamma": 172,
+   "n_test": 0,
+   "n_null": 68,
+   "thr": 0.05,
+   "null_p50": 0.0,
+   "null_rate": 0.0147,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 1.01,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [],
+   "calib": {
+    "on+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_315": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy64_112": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "choker": {
+   "n_gamma": 148,
+   "n_test": 3,
+   "n_null": 71,
+   "thr": 0.214,
+   "null_p50": -0.015,
+   "null_rate": 0.0141,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.337,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [
+    [
+     0.105,
+     312,
+     192
+    ],
+    [
+     -0.099,
+     240,
+     168
+    ],
+    [
+     -0.109,
+     312,
+     168
+    ]
+   ],
+   "calib": {
+    "on+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.333,
+     "new": 1,
+     "pass_": true
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 0.333,
+     "new": 1,
+     "pass_": true
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_112": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_135": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy24_135": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy24_157": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "sleeve_left": {
+   "n_gamma": 59,
+   "n_test": 0,
+   "n_null": 226,
+   "thr": 0.108,
+   "null_p50": -0.003,
+   "null_rate": 0.0133,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 1.01,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [],
+   "calib": {
+    "on+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_45": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_67": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_90": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "hand_left": {
+   "n_gamma": 134,
+   "n_test": 0,
+   "n_null": 82,
+   "thr": 0.05,
+   "null_p50": 0.0,
+   "null_rate": 0.0122,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 1.01,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [],
+   "calib": {
+    "on+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_22": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_45": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_315": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "skirt": {
+   "n_gamma": 67,
+   "n_test": 1,
+   "n_null": 187,
+   "thr": 0.159,
+   "null_p50": -0.021,
+   "null_rate": 0.0107,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 1.01,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [
+    [
+     0.0,
+     216,
+     384
+    ]
+   ],
+   "calib": {
+    "on+4": {
+     "rate": 1.0,
+     "new": 1,
+     "pass_": true
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 1.0,
+     "new": 1,
+     "pass_": true
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 1.0,
+     "new": 1,
+     "pass_": true
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 1.0,
+     "new": 1,
+     "pass_": true
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_22": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_45": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_67": {
+     "rate": 1.0,
+     "new": 1,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "leg_right": {
+   "n_gamma": 78,
+   "n_test": 2,
+   "n_null": 38,
+   "thr": 0.189,
+   "null_p50": 0.0,
+   "null_rate": 0.0263,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.505,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [
+    [
+     0.022,
+     264,
+     528
+    ],
+    [
+     0.008,
+     264,
+     504
+    ]
+   ],
+   "calib": {
+    "on+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.5,
+     "new": 1,
+     "pass_": true
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 1.0,
+     "new": 2,
+     "pass_": true
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_22": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy16_45": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy24_22": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "boot_right": {
+   "n_gamma": 241,
+   "n_test": 9,
+   "n_null": 142,
+   "thr": 0.215,
+   "null_p50": -0.005,
+   "null_rate": 0.0141,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.112,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [
+    [
+     0.129,
+     288,
+     576
+    ],
+    [
+     0.068,
+     264,
+     768
+    ],
+    [
+     0.064,
+     288,
+     624
+    ],
+    [
+     0.034,
+     288,
+     600
+    ],
+    [
+     0.0,
+     240,
+     672
+    ],
+    [
+     -0.005,
+     288,
+     648
+    ]
+   ],
+   "calib": {
+    "on+4": {
+     "rate": 0.778,
+     "new": 7,
+     "pass_": false
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.889,
+     "new": 8,
+     "pass_": false
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.889,
+     "new": 8,
+     "pass_": false
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 1.0,
+     "new": 9,
+     "pass_": false
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.111,
+     "new": 1,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.111,
+     "new": 1,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    }
+   }
+  },
+  "tails_mass": {
+   "n_gamma": 2217,
+   "n_test": 60,
+   "n_null": 2795,
+   "thr": 0.05,
+   "null_p50": 0.0,
+   "null_rate": 0.0086,
+   "flag": 0,
+   "rate": 0.0,
+   "group": 0,
+   "lim": 0.1,
+   "pass_": true,
+   "flag_tiles": [],
+   "top": [
+    [
+     0.044,
+     96,
+     384
+    ],
+    [
+     0.037,
+     144,
+     768
+    ],
+    [
+     0.029,
+     144,
+     624
+    ],
+    [
+     0.022,
+     144,
+     432
+    ],
+    [
+     0.008,
+     168,
+     504
+    ],
+    [
+     0.007,
+     168,
+     768
+    ]
+   ],
+   "calib": {
+    "on+4": {
+     "rate": 0.167,
+     "new": 10,
+     "pass_": false
+    },
+    "off4+4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-4": {
+     "rate": 0.4,
+     "new": 24,
+     "pass_": false
+    },
+    "off4-4": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on+8": {
+     "rate": 0.6,
+     "new": 36,
+     "pass_": false
+    },
+    "off4+8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "on-8": {
+     "rate": 0.8,
+     "new": 48,
+     "pass_": false
+    },
+    "off4-8": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "vcopy24_157": {
+     "rate": 0.1,
+     "new": 6,
+     "pass_": true
+    },
+    "vcopy32_135": {
+     "rate": 0.083,
+     "new": 5,
+     "pass_": true
+    },
+    "vcopy32_157": {
+     "rate": 0.083,
+     "new": 5,
+     "pass_": false
+    },
+    "vcopy32_180": {
+     "rate": 0.1,
+     "new": 6,
+     "pass_": true
+    },
+    "noise0.75_s0": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s0": {
+     "rate": 0.017,
+     "new": 1,
+     "pass_": true
+    },
+    "noise3_s0": {
+     "rate": 0.017,
+     "new": 1,
+     "pass_": true
+    },
+    "noise0.75_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s1": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise3_s1": {
+     "rate": 0.017,
+     "new": 1,
+     "pass_": true
+    },
+    "noise0.75_s2": {
+     "rate": 0.0,
+     "new": 0,
+     "pass_": true
+    },
+    "noise1.5_s2": {
+     "rate": 0.017,
+     "new": 1,
+     "pass_": true
+    },
+    "noise3_s2": {
+     "rate": 0.017,
+     "new": 1,
+     "pass_": true
+    },
+    "orig": {
+     "rate": 0.083,
+     "new": 5,
+     "pass_": true
+    }
+   }
+  }
+ }
+}
