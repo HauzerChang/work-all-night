@@ -701,3 +701,4 @@
 - [S4 (f2c) AC9r/AC9c 洞類接 fp(chunk 420)](s4-fp-zone-gates.md#chunk-420-f2cac9r--ac9c洞類接-fp) — close 對移除單調 → 純移除新孔 ⊆ fp;孤島塞子移除本就不觸發洞類閘(raw ≤17<80);N9/N10 挖 12×12 raw ❌→fp ✅,P12–P16 全失效保持 ❌(P15 只 b_out 抓到)
 - [S4 (i2) 同材質烤入結構偵測 AC5g + rig_v72(chunk 421)](s4-orient-ghost.md) — 新 `s4_orient_ghost.py`(結構張量方向場異常,距離匹配 null、α 侵蝕);tails←紗袖召回 0.52(色票 0.094)、boot←boot 僅 0.14(aerode0 的 0.49 是剪影污染);hf_inject `--full/--ow/--max-dlab`;boot_right 雙邊亮線重紋理 → rig_v72(0 回歸);tails 整塊搬移 AC5t_r crack 升 → 負結果
 - [S4 (i2c) 補料毛流方向原地修正 s4_hf_reorient + rig_v73(chunk 422)](s4-hf-reorient.md)
+- [S4 (i2e) LP 尺度毛流方向 --lp-L + 相干守門 --coh-guard + rig_v74(chunk 423)](s4-lp-reorient.md) — LP 也沿期望毛流 LIC(只平滑不搬);tile 級 AC5o 相干回退取代像素級 lp-guard;band8 合成(旋轉 bgr−G_σ8)校準 17→2、θ 68.8→7.6°、負對照 0;tails AC5g 27→15 首次 ✅、AC5o 18 ✅
