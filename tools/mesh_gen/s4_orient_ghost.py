@@ -118,15 +118,33 @@ def analyse(pid, C, mk, occ_tile, occJ, a, rng):
         if not len(ref.P): return 1e9
         return float(np.sqrt(((ref.P[:, 0] - y) ** 2 + (ref.P[:, 1] - x) ** 2).min()))
     tt = tile_feats(exposed & ale & front, J, a.T, a.minpx)
+    # chunk424 (i2f) --far-sigma:主 ref 無權重(離 V > ~90px,'noref')的深 H tile 改用寬 σ ref2;
+    # null2 = V tile 在 ref2 下排除 d < --far-dex 的鄰域(模擬「遠離 V」外插)→ thr2 = max(floor, p95)
+    ref2 = thr2 = None
+    if a.far_sigma > 0:
+        ref2 = Ref(vt, a.T, a.far_sigma, a.far_dex, a.cmin); nd2 = []
+        for k, v in vt.items():
+            if np.hypot(*v) < a.cmin: continue
+            m2, R2 = ref2.at(k[0] * a.T + a.T / 2, k[1] * a.T + a.T / 2)
+            if m2 is None or R2 < a.rmin: continue
+            nd2.append(dang(ang(v), ang(m2)))
+        if len(nd2) >= 10: thr2 = max(a.floor, float(np.percentile(nd2, 95)))
     bt = tile_feats(baked, J, a.T, a.minpx // 2)
-    rows = []; flag = []; n_ok = 0
+    rows = []; flag = []; n_ok = 0; dump = []; n_far = 0; f_far = 0
     for k, v in tt.items():
         coh = float(np.hypot(*v)); y, x = k[0] * a.T + a.T / 2, k[1] * a.T + a.T / 2
         dn = max(a.dex, dnear(y, x)); bi = bin_of(dn); th_k = thrs.get(bi)
         m, R = ref.at(y, x, dex=BINS[bi] if a.match else None)
         if not a.match: th_k = thr
+        tier = 1
+        if m is None and thr2 is not None:
+            m, R = ref2.at(y, x, dex=0); th_k = thr2; tier = 2
+        if a.dump:  # chunk424 診斷:每個曝光 H tile 的判定狀態
+            why = 'lowcoh' if coh < a.cmin else 'noref' if m is None else 'lowR' if R < a.rmin else 'nothr' if th_k is None else 'ok'
+            dump.append([int(k[1] * a.T), int(k[0] * a.T), why, round(coh, 2), None if m is None else round(R, 2),
+                         None if (m is None or why != 'ok') else round(dang(ang(v), ang(m)), 1), None if th_k is None else round(th_k, 1)])
         if coh < a.cmin or m is None or R < a.rmin or th_k is None: continue
-        n_ok += 1; d = dang(ang(v), ang(m))
+        n_ok += 1; d = dang(ang(v), ang(m)); n_far += tier == 2; f_far += (tier == 2 and d > th_k)
         o = occ_tile.get(k); olike = None
         if o is not None and o in occJ:
             ov = occJ[o].get(k)
@@ -139,6 +157,8 @@ def analyse(pid, C, mk, occ_tile, occJ, a, rng):
              flag_olike=int(sum(1 for q in rows if q[8])), flag_baked=int(sum(1 for q in rows if q[9])),
              thr_bins={str(int(BINS[i])): (None if t is None else round(t, 1)) for i, t in thrs.items()},
              pass_=bool(n_ok < 5 or (rate <= lim and grp <= 3)), flag_tiles=rows)
+    if a.far_sigma > 0: r.update(n_far=int(n_far), flag_far=int(f_far), thr_far=None if thr2 is None else round(thr2, 1))
+    if a.dump: r['all_tiles'] = dump
     if a.calib:
         # p1:蓋件可見 tile 方向 vs P 期望場(隨機配到 P 的 V tile 位置)
         vk = [k for k in vt if np.hypot(*vt[k]) >= a.cmin]
@@ -174,7 +194,7 @@ def main():
     ap.add_argument('--floor', type=float, default=20)
     ap.add_argument('--aerode', type=int, default=3, help='量測區 α 侵蝕 px(0 = chunk421 r1/r2 版)')
     ap.add_argument('--no-match', dest='match', action='store_false', help='關閉距離匹配 null(chunk421 r1 版)')
-    ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png')
+    ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_argument('--far-sigma', type=float, default=0, help='chunk424:noref 深 H tile 的寬 σ 第二層 ref(0 = 關,舊行為)'); ap.add_argument('--far-dex', type=float, default=60); ap.add_argument('--dump', action='store_true', help='chunk424:輸出每個曝光 H tile 判定狀態(all_tiles)')
     a = ap.parse_args(); rng = np.random.default_rng(0)
     man = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = {p['id']: p for p in man['parts']}
     DO = [s['name'] for s in json.load(open(os.path.join(a.animdir, 'spine', 'jiuwei.json')))['slots']]
@@ -207,8 +227,13 @@ def main():
         if vis is not None:
             for x, y, *_ in r['flag_tiles']:
                 cv2.rectangle(vis, (x, y), (x + a.T - 1, y + a.T - 1), (0, 0, 255), 1)
-    worst = max(res, key=lambda k: (not res[k]['pass_'], res[k]['rate'])) if res else None
+    # chunk424:worst 只在「可判」件(n_ok ≥5)中挑(舊版會挑到 n_ok=1 的 leg_right rate 1.0 → 誤導);margin = 最緊件 lim−rate(tile 數)
+    for r in res.values(): r['judged'] = bool(r['n_ok'] >= 5); r['margin_tiles'] = int(np.floor(r['lim'] * r['n_ok'] + 1e-9) - r['flag']) if r['judged'] else None
+    J = {k: r for k, r in res.items() if r['judged']}
+    worst = max(J, key=lambda k: (not J[k]['pass_'], J[k]['rate'] / max(J[k]['lim'], 1e-6))) if J else None
     out = {'AC5g': all(r['pass_'] for r in res.values()), 'worst': worst, 'worst_rate': res[worst]['rate'] if worst else 0,
+           'worst_lim': res[worst]['lim'] if worst else None, 'worst_group': res[worst]['group'] if worst else 0,
+           'min_margin_tiles': min((r['margin_tiles'] for r in J.values()), default=None), 'n_judged': len(J),
            'sum_flag': sum(r['flag'] for r in res.values()), 'sum_flag_olike': sum(r['flag_olike'] for r in res.values()), 'parts': res}
     if a.json: json.dump(out, open(a.json, 'w'), indent=1, ensure_ascii=False)
     if vis is not None: cv2.imwrite(a.png, vis)

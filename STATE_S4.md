@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 424(2026-12-16)**:排程觸發,bridge 第三輪還沒到 → **(i2f)** AC5g 正式進 all4:新 `tools/mesh_gen/s4_ac5g_gate.sh`(bake_census --opaque 250 四動畫 → s4_orient_ghost),`rig_v74/all4.sh` dense 前加一行 → `eval/<tag>/All/ac5g.json`。`s4_orient_ghost` worst 只挑可判件(舊版挑到 leg_right n_ok 1)+ margin 欄位 + `--dump`。校準:真渲染 v71 ❌(44 + boot 3/15)、v73 ❌(27)、v74 ✅(tails 15/159 grp2,**餘裕 tails 1 / boot 0 tile**);真曝光注入 band 旋轉 tails 9/9 ❌(塊召回 90° ~0.6)、boot 90° 3/3 ❌(45/30° 漏,thr 47.7°)、雜訊/原樣 **0/18 誤報**。`--far-sigma` 寬 σ 深處 ref = 負結果(0 召回增益、v74 多未知旗標)。all4 整合實跑 ✅。無新 rig;**rig_v74 仍 final**。見 `log/s4-2026-12-16-424.md`、`knowledge/s4-ac5g-gate.md`、`audit_424/`。
+> **下一步(排程)**:(0) 環境健檢同 423(v74 quick → .095/.077/.064/.045)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 423 (1)(基底 `rig_v74/cfg_final.json` + `rig_v74/*.sh`;**all4 現在含 AC5g**,約 +80 秒;tails/boot_right 餘裕 1/0 tile,新補料若碰 tails/boot 方向會紅燈 → 用 `s4_hf_reorient --lp-L 16 --coh-guard` 修)。
+> (2) 否則:**(i2b)** boot 類細線偵測(Γ 平行脊線;AC5g 對 boot ≤45° 錯向與皮革內部盲,本輪注入確認);**(i2g)** AC5g 塊召回上限在 lowcoh/noref → 需非 V 方向參照(同件毛束方向模板 / 骨架方向先驗);**(i2d)** 形狀幽靈;**(i4)** 細條件版 bake fix;**(i5)** setup 可見 718px 烤入髮絲;**(a3)** HT f05。
+
 > **chunk 423(2026-12-16)**:排程觸發,bridge 第三輪還沒到 → **(i2e)** LP 尺度毛流方向:`s4_hf_reorient.py` 新 `--lp-L`(LP 也沿期望毛流 LIC,只平滑不搬)+ `--coh-guard`(修後 12px tile 相干掉到 AC5o 門檻下 → 撤回,取代像素級 lp-guard)。新合成 `synth.py --band 8`(旋轉 bgr−G_σ8)校準 17→2、θ 68.8→7.6°、負對照 0。實案 tails **AC5g 27→15(rate .094 grp 2)首次 ✅**、AC5o 18 ✅、AC5t_r .095/.077/.064/.045 → **rig_v74 final**(366 項 0 回歸、dense/AC1m ✅、setup 0px)。見 `log/s4-2026-12-16-423.md`、`knowledge/s4-lp-reorient.md`、`rig_v74/README.md`。
 > **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q74 RIGD=tools/mesh_gen/s4_data/chunk60/rig_v74 bash tools/mesh_gen/s4_data/chunk60/rig_v74/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v74/layers_final v74` → .095/.077/.064/.045(runtime 先抓到 /tmp/rt、`NODE_PATH=$(npm root -g)`)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 417 (1),基底改 **`rig_v74/cfg_final.json` + `rig_v74/*.sh`**;全閘寫法照 `audit_423/fullgate.sh`(~50 分;AC1m json 要手動複製進 eval;**重啟前先 `ps` 確認舊 all4/dense 已結束**)。

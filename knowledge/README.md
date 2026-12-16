@@ -702,3 +702,4 @@
 - [S4 (i2) 同材質烤入結構偵測 AC5g + rig_v72(chunk 421)](s4-orient-ghost.md) — 新 `s4_orient_ghost.py`(結構張量方向場異常,距離匹配 null、α 侵蝕);tails←紗袖召回 0.52(色票 0.094)、boot←boot 僅 0.14(aerode0 的 0.49 是剪影污染);hf_inject `--full/--ow/--max-dlab`;boot_right 雙邊亮線重紋理 → rig_v72(0 回歸);tails 整塊搬移 AC5t_r crack 升 → 負結果
 - [S4 (i2c) 補料毛流方向原地修正 s4_hf_reorient + rig_v73(chunk 422)](s4-hf-reorient.md)
 - [S4 (i2e) LP 尺度毛流方向 --lp-L + 相干守門 --coh-guard + rig_v74(chunk 423)](s4-lp-reorient.md) — LP 也沿期望毛流 LIC(只平滑不搬);tile 級 AC5o 相干回退取代像素級 lp-guard;band8 合成(旋轉 bgr−G_σ8)校準 17→2、θ 68.8→7.6°、負對照 0;tails AC5g 27→15 首次 ✅、AC5o 18 ✅
+- [S4 (i2f) AC5g 方向場異常閘進 all4(chunk 424)](s4-ac5g-gate.md) — chunk424:AC5g 方向場異常閘進 all4(`s4_ac5g_gate.sh`);v71/v73 ❌、v74 ✅;真渲染注入塊召回 ~0.6(90°)、0/18 誤報;寬 σ 深處 ref 負結果。

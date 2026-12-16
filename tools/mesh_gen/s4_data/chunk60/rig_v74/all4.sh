@@ -42,6 +42,9 @@ python tools/mesh_gen/s4_gap_band.py $LY $W/$T/Arm_Sway/spine/jiuwei.json --fall
 #   s4_strip_gate:每個 untiled 連通塊 vs 單側鄰 V 帶的 dL/dab/hf,形狀匹配 null 標準化成 z;絕對判 null 失準(偽塊 FP 2–4%、真塊 ~40% 旗標且目視多天然)→ 只報告;
 #   判閘 = 相對 v53 基線(audit_x/ac5s_baseline_v53.json)的回歸:z 增 ≥0.5 且新 z ≥0.75,或 hf 降 ≥0.5。校準 away20 0.94、chroma 0.84、rim±20 0.64–0.71、blur 0.68、flat 0.13(細條紋理無定義);合法 rim±3 ≤0.06、noise 0。
 python tools/mesh_gen/s4_strip_gate.py $LY $W/$T --exp-cache $W/$T/expc_ac5w --baseline tools/mesh_gen/s4_data/chunk60/rig_v53/audit_x/ac5s_baseline_v53.json --json $E/ac5s.json > $W.$T.ac5s.log 2>&1; python -c "import json;r=json.load(open('$E/ac5s.json'));print('AC5s',r['AC5s'],r['worst'],r['worst_blob'],r['n_judged'],r['n_flag_abs'],r['sum_noref_px'])"
+# chunk424 (i2f):AC5g 同材質烤入結構閘(s4_ac5g_gate.sh = bake_census --opaque 250 四動畫 → s4_orient_ghost;每件 n_ok≥5:rate ≤ max(.10,2×null) ∧ 最大群 ≤3;~80 秒)。
+#   校準:v71 ❌(tails 44 + boot_right 3/15)、v73 ❌(tails 27)、v74 ✅(tails 15/159 grp2,boot_right 1/13 margin 0);真渲染注入 band 旋轉 90° 8 塊 3/3 seed ❌、雜訊/原樣 ✅。
+bash tools/mesh_gen/s4_ac5g_gate.sh $LY $W/$T $E/ac5g.json > $W.$T.ac5g.log 2>&1; cat $W.$T.ac5g.log | tail -1
 # chunk401 (e):AC3d/AC14d 密取樣回歸閘(dense.sh:候選 + REF 各 4× 幀 PER_SLOT 渲染,~10 分;REF 密渲染快取在 $RW/final/<anim>/frD*)。無 REF($RW/final 不存在)→ 略過。
 #   校準:pc a 關 key 0.48/0.49/0.50 → f23 174px 抓到(between=True,24 幀全過);0.52 → 再加取樣幀 f24;b/c 時窗放寬 → 過(c 1.36 密 Σ 2125→2075)。
 #   ac3d.json 另有 hidden_between(只報告):REF 也有的取樣間舊孔(v57:Swish f41 239px (54,337)、HT f53 78、Idle/Arm 43 —— 皆 cluster B 楔 (36–54,325–338) 或 f16–17 天然縫 (113,407))
