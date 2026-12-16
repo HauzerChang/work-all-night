@@ -1,0 +1,242 @@
+{
+ "v71": {
+  "AC5r": false,
+  "worst": "boot_right",
+  "worst_rate": 0.333,
+  "AC5r_small": true,
+  "small": {
+   "n_test": 22,
+   "flag": 0,
+   "max_part": 0,
+   "per_part": {
+    "hair_front_left": [
+     2,
+     0,
+     0.158
+    ],
+    "hair_front_right": [
+     3,
+     0,
+     0.229
+    ],
+    "choker": [
+     7,
+     0,
+     0.191
+    ],
+    "sleeve_left": [
+     1,
+     0,
+     0.097
+    ],
+    "hand_left": [
+     4,
+     0,
+     0.084
+    ],
+    "skirt": [
+     2,
+     0,
+     0.226
+    ],
+    "leg_right": [
+     3,
+     0,
+     0.139
+    ]
+   }
+  }
+ },
+ "v72": {
+  "AC5r": true,
+  "worst": "boot_right",
+  "worst_rate": 0.0,
+  "AC5r_small": true,
+  "small": {
+   "n_test": 22,
+   "flag": 0,
+   "max_part": 0,
+   "per_part": {
+    "hair_front_left": [
+     2,
+     0,
+     0.158
+    ],
+    "hair_front_right": [
+     3,
+     0,
+     0.229
+    ],
+    "choker": [
+     7,
+     0,
+     0.191
+    ],
+    "sleeve_left": [
+     1,
+     0,
+     0.097
+    ],
+    "hand_left": [
+     4,
+     0,
+     0.084
+    ],
+    "skirt": [
+     2,
+     0,
+     0.226
+    ],
+    "leg_right": [
+     3,
+     0,
+     0.139
+    ]
+   }
+  }
+ },
+ "v73": {
+  "AC5r": true,
+  "worst": "boot_right",
+  "worst_rate": 0.0,
+  "AC5r_small": true,
+  "small": {
+   "n_test": 22,
+   "flag": 0,
+   "max_part": 0,
+   "per_part": {
+    "hair_front_left": [
+     2,
+     0,
+     0.158
+    ],
+    "hair_front_right": [
+     3,
+     0,
+     0.229
+    ],
+    "choker": [
+     7,
+     0,
+     0.191
+    ],
+    "sleeve_left": [
+     1,
+     0,
+     0.097
+    ],
+    "hand_left": [
+     4,
+     0,
+     0.084
+    ],
+    "skirt": [
+     2,
+     0,
+     0.226
+    ],
+    "leg_right": [
+     3,
+     0,
+     0.139
+    ]
+   }
+  }
+ },
+ "v74": {
+  "AC5r": true,
+  "worst": "boot_right",
+  "worst_rate": 0.0,
+  "AC5r_small": true,
+  "small": {
+   "n_test": 22,
+   "flag": 0,
+   "max_part": 0,
+   "per_part": {
+    "hair_front_left": [
+     2,
+     0,
+     0.158
+    ],
+    "hair_front_right": [
+     3,
+     0,
+     0.229
+    ],
+    "choker": [
+     7,
+     0,
+     0.191
+    ],
+    "sleeve_left": [
+     1,
+     0,
+     0.097
+    ],
+    "hand_left": [
+     4,
+     0,
+     0.084
+    ],
+    "skirt": [
+     2,
+     0,
+     0.226
+    ],
+    "leg_right": [
+     3,
+     0,
+     0.139
+    ]
+   }
+  }
+ },
+ "v75": {
+  "AC5r": true,
+  "worst": "boot_right",
+  "worst_rate": 0.0,
+  "AC5r_small": true,
+  "small": {
+   "n_test": 22,
+   "flag": 0,
+   "max_part": 0,
+   "per_part": {
+    "hair_front_left": [
+     2,
+     0,
+     0.158
+    ],
+    "hair_front_right": [
+     3,
+     0,
+     0.229
+    ],
+    "choker": [
+     7,
+     0,
+     0.191
+    ],
+    "sleeve_left": [
+     1,
+     0,
+     0.097
+    ],
+    "hand_left": [
+     4,
+     0,
+     0.084
+    ],
+    "skirt": [
+     2,
+     0,
+     0.226
+    ],
+    "leg_right": [
+     3,
+     0,
+     0.139
+    ]
+   }
+  }
+ }
+}

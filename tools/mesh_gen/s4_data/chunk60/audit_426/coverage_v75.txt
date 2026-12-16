@@ -1,0 +1,13 @@
+('tails_mass', 2217, 5499, 5442, 2088, 2134, 38380) share 0.751
+('boot_right', 241, 669, 623, 217, 217, 5046) share 0.086
+('choker', 148, 347, 230, 20, 49, 371) share 0.032
+('hand_left', 134, 320, 177, 6, 39, 274) share 0.024
+('leg_right', 78, 192, 163, 29, 61, 358) share 0.022
+('hair_front_right', 79, 171, 148, 15, 39, 412) share 0.020
+('hair_main', 172, 463, 131, 1, 0, 423) share 0.018
+('skirt', 67, 175, 95, 23, 24, 984) share 0.013
+('hair_front_left', 85, 200, 79, 1, 11, 287) share 0.011
+('sleeve_left', 59, 100, 78, 1, 12, 442) share 0.011
+('earrings', 84, 243, 70, 0, 0, 173) share 0.010
+('fox_ears', 20, 52, 15, 0, 0, 48) share 0.002
+keys ['baked', 'ghost', 'fringe', 'front', 'foreign', 'exposed', 'count']

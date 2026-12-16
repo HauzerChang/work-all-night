@@ -1,0 +1,732 @@
+{
+ "p99": {
+  "small_real": {
+   "pass_": true,
+   "n_test": 22,
+   "flag": 0,
+   "null_rate": 0.014,
+   "lim": 0.1,
+   "per_part": {
+    "hair_front_left": [
+     2,
+     0,
+     0.345
+    ],
+    "hair_front_right": [
+     3,
+     0,
+     0.277
+    ],
+    "choker": [
+     7,
+     0,
+     0.237
+    ],
+    "sleeve_left": [
+     1,
+     0,
+     0.188
+    ],
+    "hand_left": [
+     4,
+     0,
+     0.141
+    ],
+    "skirt": [
+     2,
+     0,
+     0.49
+    ],
+    "leg_right": [
+     3,
+     0,
+     0.154
+    ]
+   }
+  },
+  "small_calib": {
+   "on+4": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "off4+4": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on-4": {
+    "rate": 0.045,
+    "nfl": 1,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "off4-4": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on+8": {
+    "rate": 0.182,
+    "nfl": 4,
+    "nt": 22,
+    "max_part": 3,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4+8": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on-8": {
+    "rate": 0.364,
+    "nfl": 8,
+    "nt": 22,
+    "max_part": 3,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4-8": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on+16": {
+    "rate": 0.591,
+    "nfl": 13,
+    "nt": 22,
+    "max_part": 5,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4+16": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on-16": {
+    "rate": 0.682,
+    "nfl": 15,
+    "nt": 22,
+    "max_part": 5,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4-16": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#2": {
+    "rate": 0.045,
+    "nfl": 1,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#3": {
+    "rate": 0.045,
+    "nfl": 1,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise0.75_s0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise0.75_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise0.75_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "orig": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   }
+  }
+ },
+ "p97": {
+  "small_real": {
+   "pass_": true,
+   "n_test": 22,
+   "flag": 0,
+   "null_rate": 0.0329,
+   "lim": 0.1,
+   "per_part": {
+    "hair_front_left": [
+     2,
+     0,
+     0.158
+    ],
+    "hair_front_right": [
+     3,
+     0,
+     0.229
+    ],
+    "choker": [
+     7,
+     0,
+     0.191
+    ],
+    "sleeve_left": [
+     1,
+     0,
+     0.097
+    ],
+    "hand_left": [
+     4,
+     0,
+     0.084
+    ],
+    "skirt": [
+     2,
+     0,
+     0.226
+    ],
+    "leg_right": [
+     3,
+     0,
+     0.139
+    ]
+   }
+  },
+  "small_calib": {
+   "on+4": {
+    "rate": 0.045,
+    "nfl": 1,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "off4+4": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on-4": {
+    "rate": 0.182,
+    "nfl": 4,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4-4": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on+8": {
+    "rate": 0.273,
+    "nfl": 6,
+    "nt": 22,
+    "max_part": 3,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4+8": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on-8": {
+    "rate": 0.409,
+    "nfl": 9,
+    "nt": 22,
+    "max_part": 3,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4-8": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#0": {
+    "rate": 0.091,
+    "nfl": 2,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#1": {
+    "rate": 0.045,
+    "nfl": 1,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#2": {
+    "rate": 0.091,
+    "nfl": 2,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#3": {
+    "rate": 0.091,
+    "nfl": 2,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise0.75_s0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise0.75_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise0.75_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "orig": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "edge": {
+    "rate": 0.318,
+    "nfl": 7,
+    "nt": 22,
+    "max_part": 2,
+    "parts": 7,
+    "pass_": false
+   }
+  },
+  "big_edge": {
+   "boot_right": {
+    "rate": 0.0,
+    "new": 0,
+    "nfl": 0,
+    "nt": 9,
+    "grp": 0,
+    "pass_": true
+   },
+   "tails_mass": {
+    "rate": 0.433,
+    "new": 26,
+    "nfl": 26,
+    "nt": 60,
+    "grp": 11,
+    "pass_": false
+   }
+  }
+ },
+ "p95": {
+  "small_real": {
+   "pass_": true,
+   "n_test": 22,
+   "flag": 0,
+   "null_rate": 0.0538,
+   "lim": 0.161,
+   "per_part": {
+    "hair_front_left": [
+     2,
+     0,
+     0.116
+    ],
+    "hair_front_right": [
+     3,
+     0,
+     0.098
+    ],
+    "choker": [
+     7,
+     0,
+     0.158
+    ],
+    "sleeve_left": [
+     1,
+     0,
+     0.082
+    ],
+    "hand_left": [
+     4,
+     0,
+     0.069
+    ],
+    "skirt": [
+     2,
+     0,
+     0.136
+    ],
+    "leg_right": [
+     3,
+     0,
+     0.12
+    ]
+   }
+  },
+  "small_calib": {
+   "on+4": {
+    "rate": 0.045,
+    "nfl": 1,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "off4+4": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on-4": {
+    "rate": 0.273,
+    "nfl": 6,
+    "nt": 22,
+    "max_part": 2,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4-4": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on+8": {
+    "rate": 0.5,
+    "nfl": 11,
+    "nt": 22,
+    "max_part": 3,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4+8": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "on-8": {
+    "rate": 0.455,
+    "nfl": 10,
+    "nt": 22,
+    "max_part": 3,
+    "parts": 7,
+    "pass_": false
+   },
+   "off4-8": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#0": {
+    "rate": 0.182,
+    "nfl": 4,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": false
+   },
+   "vcopy#1": {
+    "rate": 0.136,
+    "nfl": 3,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#2": {
+    "rate": 0.136,
+    "nfl": 3,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "vcopy#3": {
+    "rate": 0.227,
+    "nfl": 5,
+    "nt": 22,
+    "max_part": 2,
+    "parts": 7,
+    "pass_": false
+   },
+   "noise0.75_s0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s0": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s0": {
+    "rate": 0.045,
+    "nfl": 1,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise0.75_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s1": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise0.75_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise1.5_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "noise3_s2": {
+    "rate": 0.0,
+    "nfl": 0,
+    "nt": 22,
+    "max_part": 0,
+    "parts": 7,
+    "pass_": true
+   },
+   "orig": {
+    "rate": 0.045,
+    "nfl": 1,
+    "nt": 22,
+    "max_part": 1,
+    "parts": 7,
+    "pass_": true
+   }
+  }
+ }
+}

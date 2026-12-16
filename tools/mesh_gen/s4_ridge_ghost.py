@@ -130,8 +130,8 @@ def analyse(pid, C, mk, a, src=None, rng=None):
     V = ale & ~mk['front']
     if V.sum() < 400 or len(ys) < 40: return None
     L = Lfill(C[..., :3], al)
-    tt = np.arange(0, 7.0)
-    okH = samp((ale & mk['front'] & mk['exposed']).astype(np.float32), xs[:, None] - nx[:, None] * tt, ys[:, None] - ny[:, None] * tt, cv2.INTER_NEAREST).mean(1) >= 0.7
+    tt = np.arange(0, float(a.okh_t))
+    okH = samp((ale & mk['front'] & mk['exposed']).astype(np.float32), xs[:, None] - nx[:, None] * tt, ys[:, None] - ny[:, None] * tt, cv2.INTER_NEAREST).mean(1) >= a.okh_frac
     tiles = seam_tiles(seam_resp(L, ys, xs, nx, ny, a.K), ys, xs, okH, a.T, a.minpx)
     # null:Γ 平移進本件 V(整條 ±10px 剖面在 V)
     nulls = []; Vf = V.astype(np.float32); tn = np.arange(-10, 11.0)
@@ -185,13 +185,42 @@ def analyse(pid, C, mk, a, src=None, rng=None):
                 cases[f'noise{sg_:g}_s{sd}'] = withL(Hm, noise=np.random.default_rng(sd).normal(0, sg_ * 2.55, Hm.shape).astype(np.float32))
         if src is not None:
             C2 = C.copy(); b = band(np.arange(0, 8.01, 0.5)); C2[..., :3][b] = src[b]; cases['orig'] = C2
+            # chunk426:真實機制正對照 —— 只把原圖在 Γ 上(t∈{0,.5})的蓋件輪廓像素烤進 H(= v71 boot 雙邊亮線成因)
+            C2 = C.copy(); b = band([0, 0.5]); C2[..., :3][b] = src[b]; cases['edge'] = C2
         for k, C2 in cases.items():
             t2 = seam_tiles(seam_resp(Lfill(C2[..., :3], al), ys, xs, nx, ny, a.K), ys, xs, okH, a.T, a.minpx)
             fl = [q for q, v in t2.items() if v[0] > thr]
-            rec[k] = dict(rate=round(len(fl) / max(1, len(t2)), 3), new=len(set(fl) - set(flag)),
+            rec[k] = dict(rate=round(len(fl) / max(1, len(t2)), 3), new=len(set(fl) - set(flag)), nfl=len(fl), nt=len(t2), grp=groups(fl),
                           pass_=bool(len(t2) < a.min_tiles or (len(fl) / max(1, len(t2)) <= max(a.lim_floor, 3 * nrate, 1.01 / max(1, len(t2))) and groups(fl) <= a.max_group)))
         r['calib'] = rec
     return r
+
+
+def pool_judge(sm, a):
+    """chunk426 (i2h):小件合池。各件用自己的 V 平移 null thr 判 tile;合池 rate = Σflag/Σtile,
+    null 率 = tile 數加權的各件 null_rate;判 rate ≤ max(lim_floor, 3×null, 1.01/n) ∧ 單件旗標 ≤ pool_max_part ∧ 單件群 ≤ max_group。
+    n 合池 < min_tiles → 不判(pass)。calib 依案型(on±/off4±/noise*/vcopy 依序號)合池。"""
+    def judge(nfl, nt, nr, grp, mx):
+        lim = max(a.lim_floor, 3 * nr, 1.01 / max(1, nt))
+        return bool(nt < a.min_tiles or (nfl / max(1, nt) <= lim and mx <= a.pool_max_part and grp <= a.max_group)), round(lim, 3)
+    n = sum(r['n_test'] for r in sm.values()); nf = sum(r['flag'] for r in sm.values())
+    nr = sum(r['null_rate'] * r['n_test'] for r in sm.values()) / max(1, n)
+    mx = max([r['flag'] for r in sm.values()] or [0]); grp = max([r['group'] for r in sm.values()] or [0])
+    ok, lim = judge(nf, n, nr, grp, mx)
+    out = dict(pass_=ok, n_parts=len(sm), n_test=n, flag=nf, rate=round(nf / max(1, n), 3), null_rate=round(nr, 4), lim=lim, max_part=mx, group=grp,
+               per_part={k: [r['n_test'], r['flag'], r['thr']] for k, r in sm.items()})
+    if any('calib' in r for r in sm.values()):
+        keyf = lambda k: k.split('_')[0] if k.startswith('noise') is False and not k.startswith('vcopy') else k
+        agg = {}
+        for pid, r in sm.items():
+            vi = 0
+            for k, c in r.get('calib', {}).items():
+                kk = f'vcopy#{vi}' if k.startswith('vcopy') else k
+                if k.startswith('vcopy'): vi += 1
+                g = agg.setdefault(kk, [0, 0, 0, 0, 0])
+                g[0] += c['nfl']; g[1] += c['nt']; g[2] = max(g[2], c['nfl']); g[3] = max(g[3], c['grp']); g[4] += 1
+        out['calib'] = {k: dict(rate=round(g[0] / max(1, g[1]), 3), nfl=g[0], nt=g[1], max_part=g[2], parts=g[4], pass_=judge(g[0], g[1], nr, g[3], g[2])[0]) for k, g in agg.items()}
+    return out
 
 
 def main():
@@ -204,6 +233,12 @@ def main():
     ap.add_argument('--dls', type=float, nargs='+', default=[4, -4, 8, -8], help='calib 合成細線 ΔL(--rel 時為倍率)')
     ap.add_argument('--rel', action='store_true')
     ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png')
+    ap.add_argument('--okh-t', type=int, default=7, help='測試 tile 曝光窗:H 側 t∈[0,okh_t) 取樣')
+    ap.add_argument('--okh-frac', type=float, default=0.7)
+    ap.add_argument('--pool-small', action='store_true', help='chunk426 (i2h):n_test<min_tiles 的小件改用 --pool-T/--pool-okh-* 重算後合池判定(AC5r_small)')
+    ap.add_argument('--pool-T', type=int, default=12); ap.add_argument('--pool-minpx', type=int, default=3)
+    ap.add_argument('--pool-okh-t', type=int, default=3); ap.add_argument('--pool-okh-frac', type=float, default=0.67)
+    ap.add_argument('--pool-pct', type=float, default=99); ap.add_argument('--pool-max-part', type=int, default=1, help='合池:單件旗標 tile 上限(>此值即 ❌)')
     a = ap.parse_args()
     man = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = {p['id']: p for p in man['parts']}
     parts = a.parts.split(',') if a.parts else [p['id'] for p in man['parts'] if p['z'] > 0]
@@ -218,9 +253,22 @@ def main():
         if vis is not None:
             for x, y, *_ in r.get('flag_tiles', []): cv2.rectangle(vis, (x, y), (x + a.T - 1, y + a.T - 1), (0, 0, 255), 1)
     J = {k: r for k, r in res.items() if 'pass_' in r and r['n_test'] >= 5}
+    pool = None
+    if a.pool_small:
+        import copy
+        b = copy.copy(a); b.T, b.minpx, b.okh_t, b.okh_frac, b.pct = a.pool_T, a.pool_minpx, a.pool_okh_t, a.pool_okh_frac, a.pool_pct
+        sm = {}
+        for pid in [k for k in res if k not in J]:
+            r = analyse(pid, canvas(a.layers, P[pid]), dict(np.load(os.path.join(a.mask_dir, f'{pid}.npz'))), b, src)
+            if r is not None and 'pass_' in r and r['n_test'] > 0: sm[pid] = r
+        pool = pool_judge(sm, a)
+        if vis is not None:
+            for r in sm.values():
+                for x, y, *_ in r.get('flag_tiles', []): cv2.rectangle(vis, (x, y), (x + a.pool_T - 1, y + a.pool_T - 1), (0, 255, 255), 1)
     worst = max(J, key=lambda k: (not J[k]['pass_'], J[k]['rate'] / J[k]['lim'])) if J else None
     out = {'AC5r': all(r['pass_'] for r in J.values()), 'worst': worst, 'worst_rate': J[worst]['rate'] if worst else 0,
            'worst_group': J[worst]['group'] if worst else 0, 'n_judged': len(J), 'sum_flag': sum(r['flag'] for r in J.values()), 'parts': res}
+    if pool is not None: out['AC5r_small'] = pool['pass_']; out['small'] = pool
     if a.json: json.dump(out, open(a.json, 'w'), indent=1, ensure_ascii=False)
     if vis is not None: cv2.imwrite(a.png, vis)
     print(json.dumps({k: v for k, v in out.items() if k != 'parts'}))
