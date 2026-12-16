@@ -1,0 +1,15 @@
+{
+ "AC12n": true,
+ "max": 4,
+ "worst_frame": 9,
+ "mean": 0.16,
+ "thr": 4,
+ "roi": "225,170,365,245",
+ "per_slot": {
+  "earrings": {
+   "max": 4,
+   "mean": 0.2,
+   "worst_frame": "09"
+  }
+ }
+}

@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 423(2026-12-16)**:排程觸發,bridge 第三輪還沒到 → **(i2e)** LP 尺度毛流方向:`s4_hf_reorient.py` 新 `--lp-L`(LP 也沿期望毛流 LIC,只平滑不搬)+ `--coh-guard`(修後 12px tile 相干掉到 AC5o 門檻下 → 撤回,取代像素級 lp-guard)。新合成 `synth.py --band 8`(旋轉 bgr−G_σ8)校準 17→2、θ 68.8→7.6°、負對照 0。實案 tails **AC5g 27→15(rate .094 grp 2)首次 ✅**、AC5o 18 ✅、AC5t_r .095/.077/.064/.045 → **rig_v74 final**(366 項 0 回歸、dense/AC1m ✅、setup 0px)。見 `log/s4-2026-12-16-423.md`、`knowledge/s4-lp-reorient.md`、`rig_v74/README.md`。
+> **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q74 RIGD=tools/mesh_gen/s4_data/chunk60/rig_v74 bash tools/mesh_gen/s4_data/chunk60/rig_v74/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v74/layers_final v74` → .095/.077/.064/.045(runtime 先抓到 /tmp/rt、`NODE_PATH=$(npm root -g)`)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 417 (1),基底改 **`rig_v74/cfg_final.json` + `rig_v74/*.sh`**;全閘寫法照 `audit_423/fullgate.sh`(~50 分;AC1m json 要手動複製進 eval;**重啟前先 `ps` 確認舊 all4/dense 已結束**)。
+> (2) 否則:AC5g 已全件通過 → 可把 AC5g 收進 all4 正式閘(先確認其他件 rate/grp);**(i2b)** boot 類細線偵測(Γ 平行脊線);**(i2d)** 形狀幽靈;**(i4)** 細條件版 bake fix;**(i5)** setup 可見 718px 烤入髮絲;**(a3)** HT f05。`--coh-guard` 可回頭套到其他件的方向/紋理修補當通用守門。
+
 > **chunk 422(2026-12-16)**:排程觸發,bridge 第三輪還沒到 → **(i2c)** 補料毛流方向:新 `s4_hf_reorient.py`(LP σ2.5 保留,HF 沿本件 V 期望毛流 LIC + `--erefine` 能量修正 + `--aclip/--aneg` 振幅上限 + `--lp-guard` LP 方向衝突處不動)。合成 HF 旋轉 90° 校準:AC5g 合成區 14→3、θ 誤差(對真值)27→6.5°、負對照 0 旗標。實案:全旗標改 → AC5g 44→15 ✅ 但目視黑斑 + **AC5o ❌**(真實補料 LP 自帶方向,HF 改向與 LP 交叉 → 相干崩)→ LP 守門版 AC5g 44→27、AC5o 17 ✅ → **rig_v73 final**(374 項 0 回歸、dense/AC1m ✅、AC5t_r .093/.077/.063/.044、setup 0px)。見 `log/s4-2026-12-16-422.md`、`knowledge/s4-hf-reorient.md`、`rig_v73/README.md`。
 > **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q73 RIGD=tools/mesh_gen/s4_data/chunk60/rig_v73 bash tools/mesh_gen/s4_data/chunk60/rig_v73/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v73/layers_final v73` → .093/.077/.063/.044(runtime 先抓到 /tmp/rt、`NODE_PATH=$(npm root -g)`)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 417 (1) 但基底改 **`rig_v73/cfg_final.json` + `rig_v73/*.sh`**(REF 先跑 v73 all4 無 REF 版;全閘 ~50 分;**重啟全閘前先 `ps` 確認舊 all4/dense 已結束**,否則 REF 密渲染快取 `frD*` 會被污染)。
