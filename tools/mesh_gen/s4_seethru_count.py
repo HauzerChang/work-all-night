@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """chunk428:渲染幀「內部透底」像素數 —— α<thr 且被 α≥thr 包圍(填洞後在內)的像素;兩組 fr 比較。
+# ⚠️ chunk430:非 PMA 渲染的 canvas α = a_s²+a_d(1−a_s),AA 邊疊在不透明件上也會 <200 → 絕對透底量請用 PMA=1 渲染(見 knowledge/s4-seethru-alpha-artifact.md)
 python tools/mesh_gen/s4_seethru_count.py <frA_dir> <frB_dir> [--thr 200] [--minarea 0]"""
 import argparse, glob, json, os
 import cv2, numpy as np
