@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 431(2026-12-17)**:排程觸發,bridge 第三輪還沒到 → **(i7)** AC5t_r 餘裕回收。拆解:v78 的 HT/Arm/Swish 增量全來自 tails 平塊 HF 注入 gain 1.6(來源塊單點暗白高反差筆觸 → crack @[y288–304,x160–180];**flag_tiles 座標是 [y,x]**);Idle .104 vs v76 .098 是 v77 曝光分母變化(flag 只多 1 tile),非 crack。`--ef-hi`(區塊中位)無效;`s4_hf_inject` 新 **`--e-cap`**(注入後逐像素能量限幅)+ **`--hf-clip`**(gain×HF 限幅到本件 V |HF| 百分位)→ `--e-cap 1.3 --hf-clip 95`:AC5t_r **.104/.085/.067/.048**(= 注入前),AC5p_knn 439 =,AC5w weird_exp 189→182,目視暗白條消失。**全閘 379 項 0 回歸、AC1m 4/4、setup 0 → rig_v79 final**。見 `log/s4-2026-12-17-431.md`、`knowledge/s4-hf-inject-clip.md`、`rig_v79/README.md`。
+> **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q79 RIGD=tools/mesh_gen/s4_data/chunk60/rig_v79 bash tools/mesh_gen/s4_data/chunk60/rig_v79/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v79/layers_final v79` → .104/.085/.067/.048(runtime 抓到 /tmp/rt、`NODE_PATH=$(npm root -g)`)。紋理閘快查 `audit_431/texgates.sh <layers>`(需先 `bash rig_v79/build.sh /tmp/x /tmp/b431` 產 /tmp/b431/q 曝光快取)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 429 (1),基底改 **`rig_v79/cfg_final.json` + `rig_v79/*.sh`**;全閘照 `audit_431/fullgate.sh`(REF 換 v79)。
+> (2) 否則:**(i2g)** AC5g 塊召回;hfl 1px 針孔 (256,149)(`s4_pinhole_reown` 驗);skirt HF 注入是否也該加 `--hf-clip`(查 skirt AC5t 類指標);(i6b) 選做(AC5h 排除條款 + 正/負對照後再試 `s4_aa_underlap --r 2`);**(i4)**/**(i5)**/**(a3)** 同前。
+
 > **chunk 430(2026-12-17)**:排程觸發,bridge 第三輪還沒到 → **(i6)** 渲染透底細縫。**診斷:chunk428 的「~3.3k px/幀」約 85% 是量測假象** —— spine-webgl 3.8 非 PMA `blendFunc(SRC_ALPHA,1−SA)` 不分離 α,canvas α = a_s²+a_d(1−a_s),前件 AA 邊疊在**不透明**後件上 α 也 <200(首位 tails/sash 縫:後件 α 255、前件 65)。`PMA=1` 渲染真值 **450/495/458/526**(setup 327),動作真增量僅 ~120–200 px/幀。幅度掃描 ×0.1 即飽和 70% = AA 指紋。修補 `tools/mesh_gen/s4_aa_underlap.py`(後件往被上層全蓋處長 r px,setup ≤1/255):r=2 只前件增量 −60% 但 **AC5g boot_right / AC5h_pool ❌**(墊出的 H 剪影 = Γ 平移 r = 形狀幽靈定義);r=1 AC5h 仍 ❌;tails 後方底墊件會打爆 AC5t_r。5 輪預算用完 → 負結果,**(i6) 降級,rig_v78 仍 final**。見 `log/s4-2026-12-17-430.md`、`knowledge/s4-seethru-alpha-artifact.md`、`audit_430/`。
 > **下一步(排程)**:(0) 環境健檢同 429(v78 quick → .104/.096/.079/.056)。**量絕對透底一律 `PMA=1` 渲染**(`audit_430/pmacount.py`)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 429 (1)(基底 `rig_v78/cfg_final.json` + `rig_v78/*.sh`,全閘照 `audit_429/fullgate.sh`)。
