@@ -36,3 +36,11 @@ G = close(α, r) \ α ∩ dilate(E∩par, 6) ∩ setup 合成 α≥250(只填內
 其餘 **~3,300 px 是沿件邊界的細縫**(`audit_428/render_seams_v76_idle_f00.png`)。
 同一份 layers 的 python setup 合成(`s4_setup_composite_diff` 的 α-over)內部 α<200 只有那 2 塊合法背景、**細縫 0** →
 細縫不在 setup 靜態合成,而是動起來才出現:候選原因 (a) 後件 α 恰止於前件 Γ、底墊(underlap)不足,件相對移動 ≥1px 就開縫;(b) atlas 雙線性取樣 / 半透明邊互疊。(mesh 是 α>0 膨脹 1px 的格網,`s4_rig_build_v2.py:71`,**不是** hull 裁切。)未驗證哪個為主 —— 下一步先用 setup pose 真渲染(無動畫)量細縫,區分 (a)/(b)。本 chunk 的重歸屬只修到其中 ~1%(後件 V/H 間 α=0、setup 由更後件墊住的那種)。
+
+## 全閘結果與未決(chunk428 收尾)
+- v77a(3 件 r2 + hfr r4)全閘:AC1m ✅,但 **All/AC5w 12→41、AC5w_p40 34→438、AC5p_knn 439→615**(tails_mass @241,337,19×38)。
+  tails H 在該處本就有暗紫塗抹(v76 起);skirt 縫上的 tails 暗色 V 像素原本當 AC5w ring 參照 → 重歸屬後參照消失,既有缺陷被看見。
+- `--clean-behind`(後件縫上線稿色改 TELEA)不改善 AC5w,且 earrings/choker 被改色 → AC12g 碎塊 5px ❌ → 棄用。
+- hfr close r4 棄用:那是髮束間露耳環的合法空隙(owner=head 會吃 114px 耳環色)。
+- **教訓 5**:修縫會移除其他閘的「局部參照」—— 改歸屬前先查哪些件的 V 會因此變 H,並對那些件跑 AC5w/AC5p。
+- **教訓 6**:repo 已有 `s4_setup_gap_fill.py`(setup 件間縫 close k5、--geo 避免 AC12g 孤島)—— (i6) 先讀它。

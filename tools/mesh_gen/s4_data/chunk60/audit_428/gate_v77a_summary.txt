@@ -1,0 +1,4 @@
+# chunk428 第一次全閘(fullgate.sh,REF=v76)— v77a = 3 件 r2 + hfr r4,無 --clean-behind(json 被 r5 覆寫,以下自 /tmp/g428_table.log 抄錄)
+{"n_A": 379, "n_B": 371, "regress": ["All/ac5p_knn.AC5p", "All/ac5w.AC5w", "All/ac5w_p40.AC5w"], "improve": ["All/ac5h.AC5h"], "new_in_B": [], "missing_in_B": [AC1m×8(未手動複製,值皆 true)]}
+AC1m 4/4 ✅(motion_max 77/78/78/120,setup_max 0)
+AC5w tails_mass worst_blob 12→41(gate 40);AC5w_p40 34→438 @bbox[241,337,19,38];AC5p_knn 439→615

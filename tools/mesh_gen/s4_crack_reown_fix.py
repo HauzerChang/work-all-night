@@ -12,6 +12,7 @@ setup 下細縫由更後面的件(tails_mass / hair_main…)透出 = 原圖前�
   本件 : α=255、RGB = TELEA 本件色(setup 被 q 全蓋)→ 動畫曝光時是本件連續色,不再有縫
 python tools/mesh_gen/s4_crack_reown_fix.py <layers_in> <layers_out> --mask-dir <bc> --parts a,b [--r 2] [--near 6] [--own-d 3] [--no-owner]
   --seed-front:種子改 dilate(front, near)= 全件 V/H 細縫(chunk428 r3)。
+  --clean-behind:更後件在 G 上的線稿色改 TELEA 自身色(chunk428 r5;否則 AC5w/AC5p 把它當曝光怪補料)。
   --no-owner:只填本件(線稿留給後件;setup 會變,僅供對照)。
 """
 import argparse, json, os, shutil, sys
@@ -43,6 +44,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('lin'); ap.add_argument('lout'); ap.add_argument('--mask-dir', required=True)
     ap.add_argument('--parts', required=True); ap.add_argument('--r', type=int, default=2); ap.add_argument('--near', type=int, default=6)
     ap.add_argument('--own-d', type=float, default=3); ap.add_argument('--no-owner', action='store_true')
+    ap.add_argument('--clean-behind', action='store_true', help='r5:畫在本件之前(更後)的件在 G 上 RGB 改 TELEA 自身色(線稿不留在後件;setup 被本件蓋 → 不變)')
     ap.add_argument('--seed-front', action='store_true', help='seed = dilate(front, near)(全件細縫,不限 AC5h 旗標邊;r3)')
     ap.add_argument('--dmax', type=float, default=6); ap.add_argument('--cos', type=float, default=0.95)
     ap.add_argument('--edil', type=int, default=1); ap.add_argument('--gi', type=int, default=2)
@@ -77,9 +79,17 @@ def main():
         rgb = np.ascontiguousarray(C[..., :3]); fill = cv2.inpaint(rgb, (~al).astype(np.uint8), 5, cv2.INPAINT_TELEA)
         C2 = C.copy(); C2[G, :3] = fill[G]; C2[G, 3] = 255
         cv2.imwrite(os.path.join(L, p['file']), C2[y:y + h, x:x + w])
+        beh = {}
+        if a.clean_behind and G.any():
+            for q in ORD[:pos[pid]]:
+                Cq = canvas(L, q); m = G & (Cq[..., 3] > 0)
+                if not m.any(): continue
+                bq, (qx, qy, qw, qh) = bounds(L, q)
+                fq = cv2.inpaint(np.ascontiguousarray(Cq[..., :3]), (G | (Cq[..., 3] < 128)).astype(np.uint8), 5, cv2.INPAINT_TELEA)
+                Cq[m, :3] = fq[m]; cv2.imwrite(os.path.join(L, q['file']), Cq[qy:qy + qh, qx:qx + qw]); beh[q['id']] = int(m.sum())
         r2 = measure(C2[..., 3] >= 128, mk, a)[0]
-        log[pid] = dict(gap=int(G.sum()), owners=own, before=r, after=r2)
-        print(pid, 'gap', int(G.sum()), 'owners', own, 'E', r['E'], '->', r2['E'], 'test', r['test'], '->', r2['test'])
+        log[pid] = dict(gap=int(G.sum()), owners=own, behind=beh, before=r, after=r2)
+        print(pid, 'gap', int(G.sum()), 'owners', own, 'behind', beh, 'E', r['E'], '->', r2['E'], 'test', r['test'], '->', r2['test'])
     json.dump(log, open(os.path.join(L, 'crack_reown_fix.json'), 'w'), indent=1)
 
 

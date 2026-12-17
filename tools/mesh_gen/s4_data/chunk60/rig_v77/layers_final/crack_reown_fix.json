@@ -5,6 +5,7 @@
    "fox_ears": 31,
    "head": 13
   },
+  "behind": {},
   "before": {
    "E": 104,
    "par": 56,
@@ -22,6 +23,7 @@
    "fox_ears": 12,
    "head": 17
   },
+  "behind": {},
   "before": {
    "E": 97,
    "par": 62,
@@ -42,6 +44,7 @@
    "hair_under2": 13,
    "pocket_under": 15
   },
+  "behind": {},
   "before": {
    "E": 122,
    "par": 82,
