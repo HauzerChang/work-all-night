@@ -30,3 +30,5 @@ python tools/mesh_gen/s4_hidden_merge.py $L1 $T/hid_tails_mass.npz $T/tails.png 
 python tools/mesh_gen/s4_flat_patch.py $T/L2 $Wq --exp-cache $C --slots skirt --fallback knn --mask-dir $T/ms >/dev/null
 python tools/mesh_gen/s4_hf_inject.py $T/L2 skirt $T/ms/skirt.png $T/skirt.png --exp-cache $C --split 12 >/dev/null
 python tools/mesh_gen/s4_hidden_merge.py $T/L2 $T/hid_skirt.npz $T/skirt.png $O --slot skirt $MG
+#   (5) chunk429 r8:全閘 AC12g 5px>4(hfr crack_reown 留 head/hfr 碎塊 @(322–324,183–184))→ 該 4 位置 head/hfr 還原 v76 值(setup 不變)
+python $D/rig_v78/revert_px.py $O
