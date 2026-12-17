@@ -1,0 +1,13 @@
+{
+ "scan": true,
+ "thr": 30,
+ "min_area": 4,
+ "self_edit_px": 51,
+ "occl_px": 2,
+ "occl_edit_px": 186,
+ "n_blobs": 0,
+ "max_area": 0,
+ "blobs": [],
+ "AC1f": true,
+ "gate_px": 3
+}

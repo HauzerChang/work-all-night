@@ -707,3 +707,4 @@
 - [S4 (i2h) AC5r 小件合池 AC5r_small(chunk 426)](s4-ac5r-small-pool.md) — chunk426:曝光覆蓋 84/16、T12 曝光窗 t<3、null p97 膝點、edge 正對照、v71–v75 0 誤報
 - [S4 (i2d) AC5h 形狀幽靈閘 + rig_v76(chunk 427)](s4-ac5h-shape-ghost.md) — 曝光 H 剪影貼「內部 Γ」且平行比例 vs front 平移 null p97;合池 trunc k1–9 4/4 ❌、perturb 0/6;σ8 擾動負對照本身設錯(教訓);膨脹修不了細條遮擋物下的平行邊,只 leg_left 有效 → rig_v76(376 項 0 回歸、AC9r 改善、setup 0px)
 - [S4 (i2d2) V/H 細縫線稿重歸屬 + rig_v77 候選(chunk 428)](s4-crack-reown.md) — AC5h 旗標其實是後件 V/H 間 α=0 細縫(setup 由更後件透出線稿色);縫歸最近前件(畫到該件為止合成色)+ 本件 TELEA → setup 0px、par px 200→126、透底 −1%;全閘 AC5w/AC5p_knn tails 回歸(拿掉既有暗塊的參照掩護)→ 非 final;渲染透底細縫 ~3.3k px/幀為動起來才出現 → (i6)
+- [S4 (i2d3) 閘參照飢餓:skirt 針孔歸屬 + 平塊 HF 注入 → rig_v78 final(chunk 429)](s4-pinhole-ref-starve.md) — 改歸屬改別件 V 集合 → ring/knn 參照閘回歸可全來自參照;3px 針孔歸 skirt AC5w_p40 438→25;色域投影過閘但目視變暗 = 否決;深 H hf_inject gain 1.6;AC12g 碎塊還原

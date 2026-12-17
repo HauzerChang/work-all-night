@@ -31,3 +31,8 @@ quick(v76 遮罩):AC5t_r .104/.096/.079/.056(v76 .098/.080/.065/.046;gate .118 �
 2. **色域投影對參照飢餓區是作弊工具**:只要參照被少數錯誤像素主導,投影就把整塊拉向錯色。r4 過閘但目視否決 —— 必須目視。
 3. `s4_hf_inject` 對深 H(距 V ~100px)要 gain >1:knn 參照取的是 ring 內近色最紋理化的 V,全域 Eref 選來源偏平。
 4. 閘的 tile 數門檻(`tiles≥10` 才判 rate)會因歸屬改變而翻轉 —— 小件回歸先看 tiles 數有沒有跨門檻。
+
+## 全閘結果
+- r7(針孔 + 兩處 HF 注入):AC5w/AC5p_knn 回歸消失,但 **AC12g/AC12g_r 四動畫 5px>4** = chunk428 hfr crack_reown 在 (322–324,183–184) 留的 head/hfr 碎塊(chunk428 r6 把它誤歸因給 `--clean-behind`)。
+- r8:那 4 位置 head/hfr 還原 v76(`rig_v78/revert_px.py`)→ **379 項 0 回歸、AC1m 4/4 → rig_v78 final**。
+- 教訓 5:全閘回歸要逐項追到「哪一步造成」,別沿用上一輪歸因 —— 用 `s4_foreign_island --dry` 單動畫 ~5 秒即可驗。

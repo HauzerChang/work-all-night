@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 429(2026-12-17)**:排程觸發,bridge 第三輪還沒到 → **(i2d3)** 把 rig_v77 推到 final。根因:v77 的 AC5w/AC5w_p40/AC5p_knn 回歸**全來自參照**(tails RGB 未變)—— skirt 縫原本透出 104 個 tails 暗線稿 V,重歸屬後只剩 skirt **3px 封閉針孔**,dring 半徑縮成只含這 3 個暗像素(參照飢餓);knn 參照換批讓深 H(距 V 90–128px)平 tile 跨 k;skirt tiles 9→10 觸發 rate 規則。修:新 `tools/mesh_gen/s4_pinhole_reown.py`(針孔歸 skirt,AC5w_p40 438→25 不改色)+ `s4_hf_inject --split 16 --ow 20 --gain 1.6`(tails 塊區)+ skirt `--split 12` + `rig_v78/revert_px.py`(chunk428 hfr crack_reown 留下 head/hfr 碎塊 4px → AC12g 5→1)。新 `s4_weird_recolor.py` 色域投影 = 負結果(過閘但目視拉暗,否決)。**全閘 379 項 0 回歸、AC1m 4/4、setup 0px → rig_v78 final**(AC5w 10/p40 25 優於 v76;代價 AC5t_r .104/.096/.079/.056)。見 `log/s4-2026-12-17-429.md`、`knowledge/s4-pinhole-ref-starve.md`、`rig_v78/README.md`。
+> **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q78 RIGD=tools/mesh_gen/s4_data/chunk60/rig_v78 bash tools/mesh_gen/s4_data/chunk60/rig_v78/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v78/layers_final v78` → .104/.096/.079/.056(runtime 先抓到 /tmp/rt、`NODE_PATH=$(npm root -g)`);AC5g/AC5r/AC5h gate 同 427。
+> (1) 若出現 `chunk60/filled_round3/` → 同 427 (1),基底改 **`rig_v78/cfg_final.json` + `rig_v78/*.sh`**;全閘照 `audit_429/fullgate.sh`(~60 分 + dense;**改歸屬類修補先查別件 V 集合是否變 → 參照閘**)。
+> (2) 否則:**(i6)** 渲染透底細縫 ~3.3k px/幀(`s4_setup_gap_fill.py` 只管 setup 靜態縫;先 setup pose 真渲染量細縫區分「底墊不足 vs 取樣」);**(i2g)** AC5g 塊召回;**(i7)** AC5t_r 餘裕回收(v78 HF 注入 +.010–.016 → `--ef-hi` 壓過強 HF);**(i4)**/**(i5)**/**(a3)** 同前。hfl 1px 針孔 (256,149) 未處理(可用 pinhole_reown 驗)。
+
 > **chunk 428(2026-12-17)**:排程觸發,bridge 第三輪還沒到 → **(i2d2)**:hfl/hfr/skirt 的 AC5h 旗標**不是剪影,是後件 V/H 間 α=0 細縫**(front 外 1–4px,setup 由更後件透出前件線稿色;膨脹修不到)。新 `tools/mesh_gen/s4_crack_reown_fix.py`(縫 → 最近前件 α=255、RGB=畫到該件為止合成色;本件 TELEA → setup 0px)+ `s4_seethru_count.py`(渲染內部透底 px)。quick:旗標只剩 hfr、par px 200→126、透底 −1%、目視 magenta 透底線消失。**全閘 v77a:AC1m ✅ 但 All/AC5w(12→41)、AC5w_p40(34→438)、AC5p_knn(439→615) 回歸**(tails_mass @241,337:v76 就有的 H 暗塊,原本被 skirt 縫上的暗色 V 像素當 ring 參照掩護);`--clean-behind` 不改善且增 AC12g 5px → 棄;hfr r4 棄(露耳環合法空隙)。**rig_v76 仍 final**;`rig_v77/` = 候選 c1(README 列擋 final 項)。副產:渲染細縫 ~3.3k px/幀、setup 靜態 0 → 動起來才有。見 `log/s4-2026-12-17-428.md`、`knowledge/s4-crack-reown.md`。
 > **下一步(排程)**:(0) 環境健檢同 427(v76 quick → .098/.080/.065/.046;AC5g/AC5r/AC5h gate)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 427 (1)(基底仍 **rig_v76**)。
