@@ -1,0 +1,12 @@
+c2 Idle {"n": 13, "A_sum": 67433, "B_sum": 66534, "A_max": 5504, "B_max": 5462, "B_worse_frames": 0}
+c2 Head_Tilt {"n": 25, "A_sum": 127729, "B_sum": 126077, "A_max": 5896, "B_max": 5820, "B_worse_frames": 0}
+c2 Arm_Sway {"n": 25, "A_sum": 129842, "B_sum": 128282, "A_max": 5513, "B_max": 5448, "B_worse_frames": 0}
+c2 Tail_Swish {"n": 25, "A_sum": 263593, "B_sum": 261634, "A_max": 25426, "B_max": 25302, "B_worse_frames": 0}
+c3 Idle {"n": 13, "A_sum": 67433, "B_sum": 60297, "A_max": 5504, "B_max": 5121, "B_worse_frames": 0}
+c3 Head_Tilt {"n": 25, "A_sum": 127729, "B_sum": 114590, "A_max": 5896, "B_max": 5444, "B_worse_frames": 0}
+c3 Arm_Sway {"n": 25, "A_sum": 129842, "B_sum": 116628, "A_max": 5513, "B_max": 5178, "B_worse_frames": 0}
+c3 Tail_Swish {"n": 25, "A_sum": 263593, "B_sum": 249549, "A_max": 25426, "B_max": 24942, "B_worse_frames": 0}
+c4 Idle {"n": 13, "A_sum": 67433, "B_sum": 65186, "A_max": 5504, "B_max": 5387, "B_worse_frames": 0}
+c4 Head_Tilt {"n": 25, "A_sum": 127729, "B_sum": 123326, "A_max": 5896, "B_max": 5741, "B_worse_frames": 0}
+c4 Arm_Sway {"n": 25, "A_sum": 129842, "B_sum": 125537, "A_max": 5513, "B_max": 5359, "B_worse_frames": 0}
+c4 Tail_Swish {"n": 25, "A_sum": 263593, "B_sum": 258767, "A_max": 25426, "B_max": 25117, "B_worse_frames": 0}

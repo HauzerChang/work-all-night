@@ -1,0 +1,169 @@
+{
+ "AC5h": false,
+ "AC5h_pool": true,
+ "worst": "hair_front_right",
+ "worst_margin": -0.046,
+ "n_judged": 8,
+ "n_flag": 1,
+ "pool": {
+  "n_parts": 8,
+  "E": 1436,
+  "test": 0.58,
+  "thr": 0.66,
+  "pass_": true
+ },
+ "parts": {
+  "fox_ears": {
+   "E": 18,
+   "par": 11,
+   "test": 0.563,
+   "judged": false,
+   "n_null": 3,
+   "pass_": true
+  },
+  "hair_front_left": {
+   "E": 58,
+   "par": 37,
+   "test": 0.628,
+   "judged": false,
+   "n_null": 3,
+   "pass_": true
+  },
+  "hair_front_right": {
+   "E": 84,
+   "par": 56,
+   "test": 0.606,
+   "judged": true,
+   "n_null": 9,
+   "null_p50": 0.471,
+   "thr": 0.56,
+   "pass_": false,
+   "margin": -0.046
+  },
+  "hair_main": {
+   "E": 66,
+   "par": 39,
+   "test": 0.484,
+   "judged": false,
+   "n_null": 3,
+   "pass_": true
+  },
+  "earrings": {
+   "E": 22,
+   "par": 17,
+   "test": 0.671,
+   "judged": false,
+   "n_null": 0,
+   "pass_": true
+  },
+  "choker": {
+   "E": 48,
+   "par": 28,
+   "test": 0.484,
+   "judged": false,
+   "n_null": 1,
+   "pass_": true
+  },
+  "sleeve_left": {
+   "E": 241,
+   "par": 128,
+   "test": 0.526,
+   "judged": true,
+   "n_null": 42,
+   "null_p50": 0.381,
+   "thr": 0.541,
+   "pass_": true,
+   "margin": 0.015
+  },
+  "hand_left": {
+   "E": 84,
+   "par": 37,
+   "test": 0.385,
+   "judged": false,
+   "n_null": 7,
+   "pass_": true
+  },
+  "belt": {
+   "E": 13,
+   "par": 7,
+   "test": 0.315,
+   "judged": false,
+   "n_null": 0,
+   "pass_": true
+  },
+  "skirt": {
+   "E": 65,
+   "par": 35,
+   "test": 0.404,
+   "judged": false,
+   "n_null": 3,
+   "pass_": true
+  },
+  "sash_train": {
+   "E": 43,
+   "par": 19,
+   "test": 0.452,
+   "judged": true,
+   "n_null": 9,
+   "null_p50": 0.283,
+   "thr": 0.526,
+   "pass_": true,
+   "margin": 0.074
+  },
+  "leg_left": {
+   "E": 65,
+   "par": 34,
+   "test": 0.435,
+   "judged": true,
+   "n_null": 27,
+   "null_p50": 0.262,
+   "thr": 0.55,
+   "pass_": true,
+   "margin": 0.115
+  },
+  "leg_right": {
+   "E": 90,
+   "par": 61,
+   "test": 0.607,
+   "judged": true,
+   "n_null": 19,
+   "null_p50": 0.65,
+   "thr": 0.857,
+   "pass_": true,
+   "margin": 0.25
+  },
+  "boot_left": {
+   "E": 234,
+   "par": 183,
+   "test": 0.815,
+   "judged": true,
+   "n_null": 22,
+   "null_p50": 0.65,
+   "thr": 0.846,
+   "pass_": true,
+   "margin": 0.031
+  },
+  "boot_right": {
+   "E": 305,
+   "par": 193,
+   "test": 0.681,
+   "judged": true,
+   "n_null": 29,
+   "null_p50": 0.317,
+   "thr": 0.805,
+   "pass_": true,
+   "margin": 0.124
+  },
+  "tails_mass": {
+   "E": 374,
+   "par": 129,
+   "test": 0.412,
+   "judged": true,
+   "n_null": 41,
+   "null_p50": 0.265,
+   "thr": 0.51,
+   "pass_": true,
+   "margin": 0.098
+  }
+ }
+}
