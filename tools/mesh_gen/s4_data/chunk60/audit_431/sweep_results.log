@@ -1,0 +1,69 @@
+e15 Idle AC5t_r True rate 0.104 gate 0.118 flag 107 dead 0 crack 107 streak 0
+e15 Head_Tilt AC5t_r True rate 0.093 gate 0.118 flag 132 dead 0 crack 132 streak 0
+e15 Arm_Sway AC5t_r True rate 0.077 gate 0.118 flag 134 dead 0 crack 134 streak 0
+e15 Tail_Swish AC5t_r True rate 0.055 gate 0.118 flag 125 dead 0 crack 125 streak 1
+e15 AC5p_knn True {'max_blob': 439, 'flat_tiles': 10, 'weird_max_blob': None, 'weird_exp': None, 'low': None, 'max_group': None, 'line_H': None} skirt 0
+e15 AC5w True {'max_blob': None, 'flat_tiles': None, 'weird_max_blob': 9, 'weird_exp': 189, 'low': None, 'max_group': None, 'line_H': None} skirt 
+e15 AC5o True {'max_blob': None, 'flat_tiles': None, 'weird_max_blob': None, 'weird_exp': None, 'low': 17, 'max_group': 4, 'line_H': None} skirt 
+e15 AC5L True {'max_blob': None, 'flat_tiles': None, 'weird_max_blob': None, 'weird_exp': None, 'low': None, 'max_group': None, 'line_H': 0} skirt 
+e12 Idle AC5t_r True rate 0.104 gate 0.118 flag 107 dead 0 crack 107 streak 0
+e12 Head_Tilt AC5t_r True rate 0.093 gate 0.118 flag 132 dead 0 crack 132 streak 0
+e12 Arm_Sway AC5t_r True rate 0.077 gate 0.118 flag 134 dead 0 crack 134 streak 0
+e12 Tail_Swish AC5t_r True rate 0.055 gate 0.118 flag 125 dead 0 crack 125 streak 1
+e12 AC5p_knn True {'max_blob': 439, 'flat_tiles': 10, 'weird_max_blob': None, 'weird_exp': None, 'low': None, 'max_group': None, 'line_H': None} skirt 0
+e12 AC5w True {'max_blob': None, 'flat_tiles': None, 'weird_max_blob': 9, 'weird_exp': 189, 'low': None, 'max_group': None, 'line_H': None} skirt 
+e12 AC5o True {'max_blob': None, 'flat_tiles': None, 'weird_max_blob': None, 'weird_exp': None, 'low': 17, 'max_group': 4, 'line_H': None} skirt 
+e12 AC5L True {'max_blob': None, 'flat_tiles': None, 'weird_max_blob': None, 'weird_exp': None, 'low': None, 'max_group': None, 'line_H': 0} skirt 
+c16 Idle AC5t_r True rate 0.104 gate 0.118 flag 107 dead 0 crack 107 streak 0
+c16 Head_Tilt AC5t_r True rate 0.089 gate 0.118 flag 126 dead 0 crack 126 streak 0
+c16 Arm_Sway AC5t_r True rate 0.073 gate 0.118 flag 127 dead 0 crack 127 streak 0
+c16 Tail_Swish AC5t_r True rate 0.054 gate 0.118 flag 123 dead 0 crack 123 streak 1
+c16 AC5p_knn True {'max_blob': 439, 'flat_tiles': 11} skirt_ok True
+c16 AC5w True {'weird_max_blob': 9, 'weird_exp': 187} skirt_ok 
+c16 AC5o True {'low': 17, 'max_group': 4} skirt_ok True
+c16 AC5L True {'line_H': 0} skirt_ok True
+{"e_cap": 1.6, "Eref": 5.51, "capped_px": 391}
+c13 Idle AC5t_r True rate 0.104 gate 0.118 flag 107 dead 0 crack 107 streak 0
+c13 Head_Tilt AC5t_r True rate 0.086 gate 0.118 flag 122 dead 0 crack 122 streak 0
+c13 Arm_Sway AC5t_r True rate 0.069 gate 0.118 flag 121 dead 0 crack 121 streak 0
+c13 Tail_Swish AC5t_r True rate 0.053 gate 0.118 flag 121 dead 0 crack 121 streak 1
+c13 AC5p_knn True {'max_blob': 439, 'flat_tiles': 11} skirt_ok True
+c13 AC5w True {'weird_max_blob': 9, 'weird_exp': 186} skirt_ok 
+c13 AC5o True {'low': 17, 'max_group': 4} skirt_ok True
+c13 AC5L True {'line_H': 0} skirt_ok True
+{"e_cap": 1.3, "Eref": 5.51, "capped_px": 564}
+c11 Idle AC5t_r True rate 0.104 gate 0.118 flag 107 dead 0 crack 107 streak 0
+c11 Head_Tilt AC5t_r True rate 0.086 gate 0.118 flag 122 dead 0 crack 122 streak 0
+c11 Arm_Sway AC5t_r True rate 0.069 gate 0.118 flag 120 dead 0 crack 120 streak 0
+c11 Tail_Swish AC5t_r True rate 0.053 gate 0.118 flag 120 dead 0 crack 120 streak 1
+c11 AC5p_knn True {'max_blob': 560, 'flat_tiles': 12} skirt_ok True
+c11 AC5w True {'weird_max_blob': 9, 'weird_exp': 184} skirt_ok 
+c11 AC5o True {'low': 17, 'max_group': 4} skirt_ok True
+c11 AC5L True {'line_H': 0} skirt_ok True
+{"e_cap": 1.1, "Eref": 5.51, "capped_px": 711}
+k95 Idle AC5t_r True rate 0.104 gate 0.118 flag 107 dead 0 crack 107 streak 0
+k95 Head_Tilt AC5t_r True rate 0.085 gate 0.118 flag 120 dead 0 crack 120 streak 0
+k95 Arm_Sway AC5t_r True rate 0.067 gate 0.118 flag 117 dead 0 crack 117 streak 0
+k95 Tail_Swish AC5t_r True rate 0.048 gate 0.118 flag 110 dead 0 crack 110 streak 1
+k95 AC5p_knn True {'max_blob': 439, 'flat_tiles': 11} skirt_ok True
+k95 AC5w True {'weird_max_blob': 9, 'weird_exp': 182} skirt_ok 
+k95 AC5o True {'low': 17, 'max_group': 4} skirt_ok True
+k95 AC5L True {'line_H': 0} skirt_ok True
+{"e_cap": 1.3, "Eref": 5.51, "capped_px": 454}
+k90 Idle AC5t_r True rate 0.104 gate 0.118 flag 107 dead 0 crack 107 streak 0
+k90 Head_Tilt AC5t_r True rate 0.085 gate 0.118 flag 120 dead 0 crack 120 streak 0
+k90 Arm_Sway AC5t_r True rate 0.067 gate 0.118 flag 117 dead 0 crack 117 streak 0
+k90 Tail_Swish AC5t_r True rate 0.048 gate 0.118 flag 110 dead 0 crack 110 streak 1
+k90 AC5p_knn True {'max_blob': 439, 'flat_tiles': 12} skirt_ok True
+k90 AC5w True {'weird_max_blob': 9, 'weird_exp': 181} skirt_ok 
+k90 AC5o True {'low': 17, 'max_group': 4} skirt_ok True
+k90 AC5L True {'line_H': 0} skirt_ok True
+{"e_cap": 1.3, "Eref": 5.51, "capped_px": 353}
+h95 Idle AC5t_r True rate 0.104 gate 0.118 flag 107 dead 0 crack 107 streak 0
+h95 Head_Tilt AC5t_r True rate 0.085 gate 0.118 flag 120 dead 0 crack 120 streak 0
+h95 Arm_Sway AC5t_r True rate 0.067 gate 0.118 flag 117 dead 0 crack 117 streak 0
+h95 Tail_Swish AC5t_r True rate 0.051 gate 0.118 flag 115 dead 0 crack 115 streak 1
+h95 AC5p_knn True {'max_blob': 439, 'flat_tiles': 11} skirt_ok True
+h95 AC5w True {'weird_max_blob': 9, 'weird_exp': 185} skirt_ok 
+h95 AC5o True {'low': 17, 'max_group': 4} skirt_ok True
+h95 AC5L True {'line_H': 0} skirt_ok True

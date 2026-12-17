@@ -27,6 +27,8 @@ def main():
     ap.add_argument('--full', action='store_true', help='chunk421 (i2):整塊搬移(含低頻)+ 塊均色平移;同材質烤入的幽靈輪廓在低頻(σ2.5 LP 保留 → HF 注入無效)')
     ap.add_argument('--ow', type=float, default=0.0, help='chunk421:>0 時代價加 ow×sin²(來源塊方向 − 目標周邊 V 期望方向)(結構張量,倍角)')
     ap.add_argument('--max-dlab', type=float, default=0.0, help='chunk421:>0 時最佳來源 ΔLab > 此值的塊不動(無同色來源 → 搬了反而出 crack)')
+    ap.add_argument('--e-cap', type=float, default=0.0, help='chunk431 (i7):>0 時注入後逐像素能量限幅 —— 目標像素 E_out > e_cap×Eref 處把 HF 縮成 e_cap×Eref/E_out(縮放圖 σ2 平滑);gain 撐 AC5p_knn、cap 壓 AC5t_r crack(預設 0 = 舊行為逐位元同)')
+    ap.add_argument('--hf-clip', type=float, default=0.0, help='chunk431 (i7):>0 時注入的 gain×HF 逐像素逐通道限幅到 ±(本件 V 的 |HF| 第 hf_clip 百分位);砍來源塊內單點高反差筆觸(暗白條 = crack),保留一般毛紋(預設 0 = 關)')
     a = ap.parse_args()
     man = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = next(p for p in man['parts'] if p['id'] == a.slot)
     A = argparse.Namespace(layers=a.layers, work=a.work, anims=['Idle', 'Head_Tilt', 'Arm_Sway', 'Tail_Swish'], exp_cache=a.exp_cache)
@@ -45,6 +47,7 @@ def main():
             for gv in np.unique(g[m]): k += 1; lb2[m & (g == gv)] = k
         lb, n = lb2, k + 1
     out = bgr.copy(); Eref = float(np.median(E[V])); log = []
+    hcl = float(np.percentile(np.abs(HF[V]), a.hf_clip)) if a.hf_clip > 0 else 0.0
     if a.ow > 0:  # 結構張量(倍角)— 期望方向取目標塊周邊 V(r=30)
         Lg = cv2.GaussianBlur(L[..., 0].astype(np.float32), (0, 0), 1.0)
         gx = cv2.Sobel(Lg, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(Lg, cv2.CV_32F, 0, 1, ksize=3)
@@ -78,8 +81,16 @@ def main():
         if a.full:
             out[ys, xs] = bgr[ys + dy, xs + dx] + (LP[ys, xs].mean(0) - LP[ys + dy, xs + dx].mean(0))
         else:
-            out[ys, xs] = LP[ys, xs] + a.gain * HF[ys + dy, xs + dx]
+            hf = a.gain * HF[ys + dy, xs + dx]
+            out[ys, xs] = LP[ys, xs] + (np.clip(hf, -hcl, hcl) if hcl > 0 else hf)
         log.append({'comp': c, 'px': int(len(ys)), 'dy': dy, 'dx': dx, 'dLab': round(dc, 1), 'E_src': round(ef, 2), 'bbox': [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]})
+    if a.e_cap > 0:
+        Eo = energy(np.clip(out, 0, 255).astype(np.uint8)); lim = a.e_cap * Eref
+        sc = np.where(tgt & (Eo > lim), lim / np.maximum(Eo, 1e-6), 1.0).astype(np.float32)
+        sc = np.minimum(cv2.GaussianBlur(sc, (0, 0), 2.0), np.where(tgt, 1.0, 1.0)).astype(np.float32)
+        sc = np.where(tgt, sc, 1.0)[..., None]; LPo = cv2.GaussianBlur(out, (0, 0), a.sigma)
+        out = LPo + sc * (out - LPo)
+        print(json.dumps({'e_cap': a.e_cap, 'Eref': round(Eref, 2), 'capped_px': int((tgt & (Eo > lim)).sum())}), file=sys.stderr)
     if a.feather > 0:
         w = cv2.GaussianBlur(tgt.astype(np.float32), (0, 0), a.feather) * tgt; w = np.where(tgt, np.maximum(w, 0.0), 0)
         w = np.clip(w / max(w.max(), 1e-6) * 2, 0, 1)[..., None]
