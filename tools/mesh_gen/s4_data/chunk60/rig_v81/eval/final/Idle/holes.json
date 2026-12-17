@@ -1,0 +1,1 @@
+{"slot": "tails_mass", "setup": 68, "thr": 102.0, "per_frame": [28, 46, 94, 78, 88, 78, 75, 96, 97, 84, 41, 19, 28], "max": 97, "mean": 65.5, "AC9r": true, "ref_setup": 68, "new_per_frame": [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], "new_max": 2, "AC9r_ref": true, "new_raw_per_frame": [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0], "new_max_raw": 2, "ref_open_ok": true, "AC9r_any": true}

@@ -1,0 +1,178 @@
+[
+ {
+  "part": "sash_train",
+  "xy": [
+   217,
+   697
+  ],
+  "px": 5,
+  "shows": "tails_mass",
+  "nB": 0,
+  "dF": 4.8,
+  "dB": 99.0,
+  "dCO": 0.0,
+  "line": 1.0,
+  "elong": 2.9,
+  "verdict": "ambiguous"
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   225,
+   783
+  ],
+  "px": 7,
+  "shows": "tails_mass",
+  "nB": 0,
+  "dF": 2.6,
+  "dB": 99.0,
+  "dCO": 0.0,
+  "line": 0.56,
+  "elong": 1.4,
+  "verdict": "ambiguous"
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   204,
+   810
+  ],
+  "px": 6,
+  "shows": "tails_mass",
+  "nB": 178,
+  "dF": 1.9,
+  "dB": 5.7,
+  "dCO": 0.0,
+  "line": 1.0,
+  "elong": 2.0,
+  "verdict": "ambiguous"
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   217,
+   813
+  ],
+  "px": 21,
+  "shows": "tails_mass",
+  "nB": 12,
+  "dF": 0.7,
+  "dB": 1.4,
+  "dCO": 0.0,
+  "line": 1.0,
+  "elong": 1.8,
+  "verdict": "ambiguous"
+ },
+ {
+  "part": "hand_left",
+  "xy": [
+   178,
+   457
+  ],
+  "px": 7,
+  "shows": "tails_mass",
+  "nB": 106,
+  "dF": 5.3,
+  "dB": 2.6,
+  "dCO": 27.5,
+  "line": 1.0,
+  "elong": 5.9,
+  "verdict": "ambiguous"
+ },
+ {
+  "part": "hand_left",
+  "xy": [
+   179,
+   459
+  ],
+  "px": 9,
+  "shows": "tails_mass",
+  "nB": 178,
+  "dF": 4.7,
+  "dB": 5.3,
+  "dCO": 31.2,
+  "line": 1.0,
+  "elong": 2.6,
+  "verdict": "ambiguous"
+ },
+ {
+  "part": "sleeve_left",
+  "xy": [
+   140,
+   359
+  ],
+  "px": 5,
+  "shows": "tails_mass",
+  "nB": 26,
+  "dF": 11.8,
+  "dB": 22.7,
+  "dCO": 10.9,
+  "line": 0.14,
+  "elong": 50.0,
+  "verdict": "leftover"
+ },
+ {
+  "part": "sleeve_left",
+  "xy": [
+   140,
+   393
+  ],
+  "px": 10,
+  "shows": "tails_mass",
+  "nB": 238,
+  "dF": 4.0,
+  "dB": 21.5,
+  "dCO": 0.0,
+  "line": 0.0,
+  "elong": 1.3,
+  "verdict": "leftover"
+ },
+ {
+  "part": "sleeve_left",
+  "xy": [
+   184,
+   452
+  ],
+  "px": 6,
+  "shows": "tails_mass",
+  "nB": 81,
+  "dF": 6.3,
+  "dB": 9.2,
+  "dCO": 24.3,
+  "line": 0.88,
+  "elong": 3.8,
+  "verdict": "ambiguous"
+ },
+ {
+  "part": "hair_under2",
+  "xy": [
+   186,
+   364
+  ],
+  "px": 6,
+  "shows": "sleeve_left",
+  "nB": 687,
+  "dF": 0.8,
+  "dB": 16.3,
+  "dCO": 0.0,
+  "line": 0.0,
+  "elong": 1.6,
+  "verdict": "leftover"
+ },
+ {
+  "part": "hair_under2",
+  "xy": [
+   184,
+   452
+  ],
+  "px": 6,
+  "shows": "tails_mass",
+  "nB": 81,
+  "dF": 7.4,
+  "dB": 9.2,
+  "dCO": 24.3,
+  "line": 0.88,
+  "elong": 3.8,
+  "verdict": "ambiguous"
+ }
+]

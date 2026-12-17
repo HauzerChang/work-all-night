@@ -1,0 +1,1 @@
+{"n_A": 379, "n_B": 379, "per_anim_B": {"All": 19, "Arm_Sway": 90, "Head_Tilt": 90, "Idle": 90, "Tail_Swish": 90}, "regress": ["Arm_Sway/ac1f.AC1f", "Head_Tilt/ac1f.AC1f", "Idle/ac1f.AC1f", "Tail_Swish/ac1f.AC1f"], "improve": ["Idle/holes.AC9r"], "new_in_B": [], "missing_in_B": []}
