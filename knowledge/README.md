@@ -710,3 +710,4 @@
 - [S4 (i2d3) 閘參照飢餓:skirt 針孔歸屬 + 平塊 HF 注入 → rig_v78 final(chunk 429)](s4-pinhole-ref-starve.md) — 改歸屬改別件 V 集合 → ring/knn 參照閘回歸可全來自參照;3px 針孔歸 skirt AC5w_p40 438→25;色域投影過閘但目視變暗 = 否決;深 H hf_inject gain 1.6;AC12g 碎塊還原
 - [S4 (i6) 透底細縫 = 非 PMA α² 量測假象 + AA 疊邊底墊負結果(chunk 430)](s4-seethru-alpha-artifact.md) — 3.3k px/幀 ~85% 是 blendFunc 不分離 α 的假象,PMA 量真值 450–526(setup 327、動作真增量 ~120–200);s4_aa_underlap r2 只前件減 ~60% 增量但 AC5g/AC5h 紅(墊邊 = 形狀幽靈定義);rig_v78 仍 final
 - [S4 (i7) HF 注入限幅 --e-cap/--hf-clip + rig_v79(chunk 431)](s4-hf-inject-clip.md) — gain 1.6 搬來單點暗白筆觸 → AC5t_r crack;區塊中位 ef-hi 無效,逐像素 |HF| 限幅到本件 V p95 + 能量 cap 1.3 → AC5t_r 回到注入前(.104/.085/.067/.048)、AC5p_knn 439 不變;Idle .098→.104 是曝光分母變化非新 crack
+- [S4 全件封閉針孔普查 + setup 可見 ≤3px 歸屬 + rig_v80(chunk 432)](s4-pinhole-visible-census.md) — 132 孔/可見 46;`s4_pinhole_reown --visible-only/--exclude`;sleeve 針孔是 AC12v 帶 P 參照 → 改歸屬餓參照(第 3 次),整件排除;379 項 0 回歸;眼周亮描邊 = 原圖高光(ΔL 0)

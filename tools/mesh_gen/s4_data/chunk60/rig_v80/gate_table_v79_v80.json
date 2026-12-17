@@ -8,16 +8,11 @@
   "Idle": 90,
   "Tail_Swish": 90
  },
- "regress": [
-  "All/ac12v.AC12v",
-  "All/ac12v_wide.AC12v"
- ],
+ "regress": [],
  "improve": [],
  "new_in_B": [],
  "missing_in_B": [],
  "fail_B": [
-  "All/ac12v.AC12v",
-  "All/ac12v_wide.AC12v",
   "All/ac5h.AC5h",
   "Arm_Sway/ac3p.AC3s",
   "Arm_Sway/ac5f.AC5f",
