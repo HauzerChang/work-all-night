@@ -7838,5 +7838,5 @@
  "_note427": "chunk427 (i2d):layers = rig_v75 + leg_left AC5h 形狀幽靈(H 剪影貼內部 Γ 平行)往 front 內外擴 k8(s4_shape_ghost_fix,TELEA 本件色;192px、front 內、setup 0px);綁定/曲線同 v75",
  "_note429": "chunk429 (i2d3):layers = rig_v77(chunk428 V/H 細縫重歸屬)+ skirt 3px 封閉針孔歸 skirt(s4_pinhole_reown)+ tails_mass AC5p_knn 平塊 (170–240,250–306) HF 注入 gain1.6、skirt 平塊 HF 注入(s4_hf_inject --split;只 H,setup 0px);綁定/曲線同 v76",
  "_note431": "chunk431 (i7):layers = rig_v78 流程 + tails_mass HF 注入限幅 --e-cap 1.3 --hf-clip 95(rig_v79/build.sh);綁定/曲線同 v78",
- "_note432": "chunk432:layers = rig_v79 + 全件 setup 可見封閉針孔 ≤3px 歸前件(s4_pinhole_reown --visible-only --max 3,53px;rig_v80/build.sh);綁定/曲線同 v79"
+ "_note432": "chunk432:layers = rig_v79 + setup 可見封閉針孔 ≤3px 歸前件(s4_pinhole_reown --visible-only --max 3,39px,sleeve_left 除外 = AC12v 參照;rig_v80/build.sh);綁定/曲線同 v79"
 }
