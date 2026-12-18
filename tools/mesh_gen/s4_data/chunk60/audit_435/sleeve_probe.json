@@ -1,0 +1,167 @@
+{
+ "base": [
+  true,
+  0.611,
+  {
+   "tails_mass@100,344": 0.611,
+   "tails_mass@120,399": 0.551,
+   "tails_mass@181,467": 0.448,
+   "hand_left@157,445": 0.49
+  }
+ ],
+ "holes": [
+  {
+   "hole": [
+    104,
+    347
+   ],
+   "px": 2,
+   "AC12v": true,
+   "maxvote": 0.551,
+   "dvote": {}
+  },
+  {
+   "hole": [
+    106,
+    348
+   ],
+   "px": 5,
+   "AC12v": false,
+   "maxvote": 0.694,
+   "dvote": {}
+  },
+  {
+   "hole": [
+    92,
+    349
+   ],
+   "px": 8,
+   "AC12v": true,
+   "maxvote": 0.615,
+   "dvote": {
+    "tails_mass@100,344": 0.004
+   }
+  },
+  {
+   "hole": [
+    118,
+    349
+   ],
+   "px": 7,
+   "AC12v": true,
+   "maxvote": 0.551,
+   "dvote": {}
+  },
+  {
+   "hole": [
+    131,
+    354
+   ],
+   "px": 1,
+   "AC12v": true,
+   "maxvote": 0.551,
+   "dvote": {
+    "tails_mass@100,344": -0.215
+   }
+  },
+  {
+   "hole": [
+    132,
+    355
+   ],
+   "px": 1,
+   "AC12v": true,
+   "maxvote": 0.551,
+   "dvote": {
+    "tails_mass@100,344": -0.147
+   }
+  },
+  {
+   "hole": [
+    133,
+    356
+   ],
+   "px": 1,
+   "AC12v": true,
+   "maxvote": 0.551,
+   "dvote": {
+    "tails_mass@100,344": -0.13
+   }
+  },
+  {
+   "hole": [
+    134,
+    357
+   ],
+   "px": 2,
+   "AC12v": true,
+   "maxvote": 0.551,
+   "dvote": {
+    "tails_mass@100,344": -0.087
+   }
+  },
+  {
+   "hole": [
+    136,
+    358
+   ],
+   "px": 4,
+   "AC12v": true,
+   "maxvote": 0.551,
+   "dvote": {
+    "tails_mass@100,344": -0.072
+   }
+  },
+  {
+   "hole": [
+    140,
+    359
+   ],
+   "px": 5,
+   "AC12v": true,
+   "maxvote": 0.61,
+   "dvote": {
+    "tails_mass@100,344": -0.001
+   }
+  },
+  {
+   "hole": [
+    84,
+    366
+   ],
+   "px": 3,
+   "AC12v": false,
+   "maxvote": 0.688,
+   "dvote": {
+    "tails_mass@100,344": 0.077
+   }
+  },
+  {
+   "hole": [
+    157,
+    436
+   ],
+   "px": 2,
+   "AC12v": true,
+   "maxvote": 0.611,
+   "dvote": {}
+  },
+  {
+   "hole": [
+    150,
+    495
+   ],
+   "px": 2,
+   "AC12v": true,
+   "maxvote": 0.611,
+   "dvote": {}
+  },
+  {
+   "hole": "ALL",
+   "px": 43,
+   "AC12v": true,
+   "maxvote": 0.551,
+   "dvote": {}
+  }
+ ]
+}

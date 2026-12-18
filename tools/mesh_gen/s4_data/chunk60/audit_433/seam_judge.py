@@ -15,6 +15,9 @@ ap = argparse.ArgumentParser(); ap.add_argument('L'); ap.add_argument('--min', t
 ap.add_argument('--min-cover', type=float, default=0.75); ap.add_argument('--crops', default=''); ap.add_argument('--json', default=''); ap.add_argument('--orig', default='assets/jiuwei_yanlian_char_crop.png')
 ap.add_argument('--spine', default='', help='chunk434 p3:rig json → 真 slot 序(修 433 head 被放到最後的錯);配 --setup-dir 含 rest_*')
 ap.add_argument('--setup-dir', default='')
+ap.add_argument('--line-px', type=int, default=0, help='chunk435 p4:≤N px 且 line≥.5 的孔(線稿內孔)改用 dF+line-margin<dB → leftover;0 = 433 規則(bit-exact)')
+ap.add_argument('--line-margin', type=float, default=12.0)
+ap.add_argument('--line-nb', type=int, default=20, help='chunk435:線稿內孔規則要求 B 參照樣本 ≥N(dB=99 無參照時 calib NEG 9/9 假 leftover)')
 a = ap.parse_args()
 orig = cv2.imread(a.orig)
 LAB = cv2.cvtColor(orig, cv2.COLOR_BGR2Lab).astype(float) * [100 / 255, 1, 1] - [0, 128, 128]
@@ -64,6 +67,7 @@ for i, p in enumerate(parts):
         yx = np.argwhere(m).astype(float); ev = np.linalg.eigvalsh(np.cov(yx.T) + 1e-3 * np.eye(2)) if len(yx) > 2 else [1, 1]
         el = float(np.sqrt(ev[-1] / max(ev[0], 1e-3)))
         v = 'leftover' if (dF + 4 < dB and line < .5) else ('seam' if dB + 4 < dF else 'ambiguous')
+        if a.line_px and st[k, 4] <= a.line_px and line >= .5 and v == 'ambiguous' and bs.sum() >= a.line_nb and dF + a.line_margin < dB: v = 'leftover'  # chunk435 線稿內孔
         r = dict(part=p['id'], xy=[int(xx), int(yy)], px=int(st[k, 4]), shows=B, nB=int(bs.sum()), dF=round(dF, 1), dB=round(dB, 1), dCO=round(dCO, 1), line=round(line, 2), elong=round(el, 1), verdict=v)
         out.append(r); print(r)
         if a.crops:

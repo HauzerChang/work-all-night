@@ -1,0 +1,470 @@
+[
+ {
+  "part": "boot_right",
+  "xy": [
+   222,
+   867
+  ],
+  "B": "tails_mass",
+  "bL": 27.1
+ },
+ {
+  "part": "boot_right",
+  "xy": [
+   310,
+   618
+  ],
+  "B": "rest_tails_r",
+  "bL": 14.1
+ },
+ {
+  "part": "boot_right",
+  "xy": [
+   243,
+   833
+  ],
+  "B": "tails_mass",
+  "bL": 27.1
+ },
+ {
+  "part": "boot_right",
+  "xy": [
+   256,
+   799
+  ],
+  "B": "rest_tails_r",
+  "bL": 24.7
+ },
+ {
+  "part": "boot_right",
+  "xy": [
+   325,
+   586
+  ],
+  "B": "rest_tails_r",
+  "bL": 12.2
+ },
+ {
+  "part": "boot_left",
+  "xy": [
+   256,
+   676
+  ],
+  "B": "boot_right",
+  "bL": 3.9
+ },
+ {
+  "part": "boot_left",
+  "xy": [
+   266,
+   751
+  ],
+  "B": "boot_right",
+  "bL": 3.9
+ },
+ {
+  "part": "boot_left",
+  "xy": [
+   264,
+   585
+  ],
+  "B": "boot_right",
+  "bL": 4.7
+ },
+ {
+  "part": "boot_left",
+  "xy": [
+   283,
+   714
+  ],
+  "B": "boot_right",
+  "bL": 4.3
+ },
+ {
+  "part": "boot_left",
+  "xy": [
+   273,
+   629
+  ],
+  "B": "boot_right",
+  "bL": 3.1
+ },
+ {
+  "part": "boot_left",
+  "xy": [
+   311,
+   850
+  ],
+  "B": "rest_tails_r",
+  "bL": 12.5
+ },
+ {
+  "part": "leg_right",
+  "xy": [
+   294,
+   550
+  ],
+  "B": "boot_left",
+  "bL": 10.6
+ },
+ {
+  "part": "leg_left",
+  "xy": [
+   220,
+   536
+  ],
+  "B": "tails_mass",
+  "bL": 22.4
+ },
+ {
+  "part": "leg_left",
+  "xy": [
+   210,
+   501
+  ],
+  "B": "tails_mass",
+  "bL": 23.5
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   204,
+   780
+  ],
+  "B": "tails_mass",
+  "bL": 14.1
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   136,
+   665
+  ],
+  "B": "tails_mass",
+  "bL": 30.2
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   164,
+   771
+  ],
+  "B": "tails_mass",
+  "bL": 23.9
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   203,
+   584
+  ],
+  "B": "tails_mass",
+  "bL": 15.3
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   122,
+   740
+  ],
+  "B": "tails_mass",
+  "bL": 34.5
+ },
+ {
+  "part": "sash_train",
+  "xy": [
+   150,
+   708
+  ],
+  "B": "tails_mass",
+  "bL": 35.3
+ },
+ {
+  "part": "tag_pendant",
+  "xy": [
+   354,
+   483
+  ],
+  "B": "rest_sleeve_r",
+  "bL": 22.7
+ },
+ {
+  "part": "tag_pendant",
+  "xy": [
+   347,
+   444
+  ],
+  "B": "rest_sleeve_r",
+  "bL": 17.6
+ },
+ {
+  "part": "skirt",
+  "xy": [
+   238,
+   447
+  ],
+  "B": "leg_left",
+  "bL": 50.6
+ },
+ {
+  "part": "skirt",
+  "xy": [
+   261,
+   483
+  ],
+  "B": "leg_left",
+  "bL": 57.3
+ },
+ {
+  "part": "skirt",
+  "xy": [
+   264,
+   370
+  ],
+  "B": "rest_torso",
+  "bL": 18.4
+ },
+ {
+  "part": "skirt",
+  "xy": [
+   301,
+   519
+  ],
+  "B": "leg_right",
+  "bL": 26.7
+ },
+ {
+  "part": "skirt",
+  "xy": [
+   321,
+   378
+  ],
+  "B": "rest_torso",
+  "bL": 9.8
+ },
+ {
+  "part": "skirt",
+  "xy": [
+   230,
+   413
+  ],
+  "B": "tails_mass",
+  "bL": 18.8
+ },
+ {
+  "part": "belt",
+  "xy": [
+   300,
+   341
+  ],
+  "B": "skirt",
+  "bL": 18.0
+ },
+ {
+  "part": "hand_right",
+  "xy": [
+   418,
+   543
+  ],
+  "B": "rest_tails_r",
+  "bL": 31.0
+ },
+ {
+  "part": "hand_right",
+  "xy": [
+   405,
+   484
+  ],
+  "B": "rest_sleeve_r",
+  "bL": 36.1
+ },
+ {
+  "part": "hand_left",
+  "xy": [
+   167,
+   540
+  ],
+  "B": "tails_mass",
+  "bL": 27.5
+ },
+ {
+  "part": "hand_left",
+  "xy": [
+   165,
+   457
+  ],
+  "B": "tails_mass",
+  "bL": 26.7
+ },
+ {
+  "part": "hand_left",
+  "xy": [
+   165,
+   509
+  ],
+  "B": "tails_mass",
+  "bL": 27.8
+ },
+ {
+  "part": "sleeve_left",
+  "xy": [
+   254,
+   260
+  ],
+  "B": "rest_torso",
+  "bL": 33.7
+ },
+ {
+  "part": "sleeve_left",
+  "xy": [
+   197,
+   469
+  ],
+  "B": "leg_left",
+  "bL": 43.5
+ },
+ {
+  "part": "sleeve_left",
+  "xy": [
+   119,
+   472
+  ],
+  "B": "tails_mass",
+  "bL": 49.8
+ },
+ {
+  "part": "sleeve_left",
+  "xy": [
+   199,
+   426
+  ],
+  "B": "tails_mass",
+  "bL": 32.5
+ },
+ {
+  "part": "sleeve_left",
+  "xy": [
+   224,
+   382
+  ],
+  "B": "skirt",
+  "bL": 22.0
+ },
+ {
+  "part": "choker",
+  "xy": [
+   295,
+   199
+  ],
+  "B": "rest_torso",
+  "bL": 57.6
+ },
+ {
+  "part": "hair_main",
+  "xy": [
+   157,
+   356
+  ],
+  "B": "tails_mass",
+  "bL": 48.2
+ },
+ {
+  "part": "hair_main",
+  "xy": [
+   255,
+   331
+  ],
+  "B": "rest_torso",
+  "bL": 11.4
+ },
+ {
+  "part": "hair_main",
+  "xy": [
+   39,
+   287
+  ],
+  "B": "tails_mass",
+  "bL": 35.7
+ },
+ {
+  "part": "hair_main",
+  "xy": [
+   100,
+   336
+  ],
+  "B": "tails_mass",
+  "bL": 57.3
+ },
+ {
+  "part": "hair_main",
+  "xy": [
+   162,
+   323
+  ],
+  "B": "tails_mass",
+  "bL": 38.8
+ },
+ {
+  "part": "hair_main",
+  "xy": [
+   131,
+   322
+  ],
+  "B": "tails_mass",
+  "bL": 51.0
+ },
+ {
+  "part": "hair_front_right",
+  "xy": [
+   340,
+   147
+  ],
+  "B": "earrings",
+  "bL": 25.5
+ },
+ {
+  "part": "hair_front_right",
+  "xy": [
+   334,
+   186
+  ],
+  "B": "earrings",
+  "bL": 25.1
+ },
+ {
+  "part": "hair_front_right",
+  "xy": [
+   330,
+   110
+  ],
+  "B": "rest_head",
+  "bL": 52.5
+ },
+ {
+  "part": "hair_front_left",
+  "xy": [
+   254,
+   162
+  ],
+  "B": "hair_main",
+  "bL": 33.3
+ },
+ {
+  "part": "hair_front_left",
+  "xy": [
+   244,
+   110
+  ],
+  "B": "hair_main",
+  "bL": 42.4
+ },
+ {
+  "part": "fox_ears",
+  "xy": [
+   236,
+   69
+  ],
+  "B": "hair_main",
+  "bL": 54.1
+ }
+]

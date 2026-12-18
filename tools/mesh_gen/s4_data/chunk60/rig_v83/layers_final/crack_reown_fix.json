@@ -1,0 +1,59 @@
+{
+ "hair_front_left": {
+  "gap": 44,
+  "owners": {
+   "fox_ears": 31,
+   "head": 13
+  },
+  "behind": {},
+  "before": {
+   "E": 104,
+   "par": 56,
+   "test": 0.527
+  },
+  "after": {
+   "E": 57,
+   "par": 36,
+   "test": 0.666
+  }
+ },
+ "hair_front_right": {
+  "gap": 29,
+  "owners": {
+   "fox_ears": 12,
+   "head": 17
+  },
+  "behind": {},
+  "before": {
+   "E": 97,
+   "par": 62,
+   "test": 0.647
+  },
+  "after": {
+   "E": 77,
+   "par": 54,
+   "test": 0.684
+  }
+ },
+ "skirt": {
+  "gap": 152,
+  "owners": {
+   "belt": 21,
+   "sleeve_left": 34,
+   "hair_main": 69,
+   "hair_under2": 13,
+   "pocket_under": 15
+  },
+  "behind": {},
+  "before": {
+   "E": 122,
+   "par": 82,
+   "test": 0.59
+  },
+  "after": {
+   "E": 71,
+   "par": 53,
+   "test": 0.712
+  }
+ }
+}

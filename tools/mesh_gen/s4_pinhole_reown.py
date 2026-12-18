@@ -20,6 +20,7 @@ ap.add_argument('--visible-only', action='store_true', help='chunk432:只收 set
 ap.add_argument('--exclude', default='', help='chunk432:略過針孔 x,y[;x,y..](外接框左上,同報告格式)')
 ap.add_argument('--spine', default='', help='chunk434 p3:rig json → 真 slot 序(z=0 底墊件在最後、head 在最前、setup 無 attachment 的件略過);'
                 '不給 = 舊 −z 序(僅為重現 chunk429–433 build.sh;新工作一律給 --spine + --setup-dir)')
+ap.add_argument('--judge', default='', help='chunk435:只收 seam_judge json 中 verdict==leftover 的孔(part+外接框左上 xy 比對);新工作建議一律給')
 ap.add_argument('--setup-dir', default='', help='chunk434:真渲染 setup_<slot>.png 目錄 → rest_* 等 manifest 外 slot 進合成/頂層判定')
 a = ap.parse_args()
 if os.path.abspath(a.lin) != os.path.abspath(a.lout):
@@ -43,6 +44,7 @@ else:
     for i, p in enumerate(parts): top[canvas(a.lout, p)[..., 3] >= 128] = i
 full = comp(None)[..., 3] >= 250
 EXC = {tuple(int(v) for v in t.split(',')) for t in a.exclude.split(';') if t}
+JL = {(r['part'], tuple(r['xy'])) for r in json.load(open(a.judge)) if r['verdict'] == 'leftover'} if a.judge else None
 rep = {}
 for sid in a.parts.split(','):
     p = pid[sid]; c = canvas(a.lout, p); op = c[..., 3] >= 128
@@ -58,6 +60,7 @@ for sid in a.parts.split(','):
         if op[ring].mean() < a.min_cover or not full[m].all(): continue
         if a.visible_only and (top[m] > zi[sid]).any(): continue
         if (int(xx), int(yy)) in EXC: continue
+        if JL is not None and (sid, (int(xx), int(yy))) not in JL: continue
         G |= m; got.append([int(xx), int(yy), int(st[i, 4])])
     if G.any():
         cu = comp(sid); cu_a = np.maximum(cu[..., 3:], 1e-3)

@@ -1,0 +1,3 @@
+holes 52 darkB 43
+POS {'light': {'leftover': 8, 'ambiguous': 1}, 'darkB': {'leftover': 16, 'ambiguous': 25, 'seam': 2}}
+NEG {'light': {'seam': 8, 'ambiguous': 1}, 'darkB': {'seam': 30, 'ambiguous': 13}}
