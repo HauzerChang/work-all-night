@@ -13,20 +13,35 @@ from s4_ridge_ghost import canvas, W0, H0
 from s4_crack_reown_fix import order, comp_upto
 ap = argparse.ArgumentParser(); ap.add_argument('L'); ap.add_argument('--min', type=int, default=4); ap.add_argument('--max', type=int, default=40)
 ap.add_argument('--min-cover', type=float, default=0.75); ap.add_argument('--crops', default=''); ap.add_argument('--json', default=''); ap.add_argument('--orig', default='assets/jiuwei_yanlian_char_crop.png')
+ap.add_argument('--spine', default='', help='chunk434 p3:rig json → 真 slot 序(修 433 head 被放到最後的錯);配 --setup-dir 含 rest_*')
+ap.add_argument('--setup-dir', default='')
 a = ap.parse_args()
 orig = cv2.imread(a.orig)
 LAB = cv2.cvtColor(orig, cv2.COLOR_BGR2Lab).astype(float) * [100 / 255, 1, 1] - [0, 128, 128]
 man = json.load(open(os.path.join(a.L, 'manifest.json')))
 # 真實 Spine 畫序:z=0 底墊件(hair_under*/pocket_under)在最後面(slot 0–3);order() 依 −z 會把它們畫在最前(chunk433 發現)
-parts = [p for p in order(man) if p['z'] == 0] + [p for p in order(man) if p['z'] != 0]; ids = [p['id'] for p in parts]
-C = {p['id']: canvas(a.L, p) for p in parts}
+if a.spine:  # chunk434:真序 + rest_*(setup 真渲染)當作非 manifest 的「件」;setup 無 attachment 的件略過
+    from s4_draw_order import spine_slots, comp_stack
+    _sj = json.load(open(a.spine)); _pid = {p['id']: p for p in man['parts']}; parts = []; C = {}
+    for _n, _att in spine_slots(_sj):
+        if not _att: continue
+        if _n in _pid: parts.append(_pid[_n]); C[_n] = canvas(a.L, _pid[_n])
+        elif a.setup_dir and os.path.exists(os.path.join(a.setup_dir, f'setup_{_n}.png')):
+            parts.append({'id': _n, 'rest': True}); C[_n] = cv2.imread(os.path.join(a.setup_dir, f'setup_{_n}.png'), -1)
+    full = comp_stack(a.L, [p for p in parts if not p.get('rest')], spine_json=_sj, setup_dir=a.setup_dir or None)
+else:  # chunk433 舊版(z=0 全放最後 —— 連 head 也被放到最後,chunk434 發現)
+    parts = [p for p in order(man) if p['z'] == 0] + [p for p in order(man) if p['z'] != 0]
+    C = {p['id']: canvas(a.L, p) for p in parts}; full = None
+ids = [p['id'] for p in parts]
 top = np.full((H0, W0), -1, int)
 for i, p in enumerate(parts): top[C[p['id']][..., 3] >= 128] = i
-full = comp_upto(a.L, parts, None); fa = full[..., 3] >= 250  # 注意:不含 rest_* 殘餘層(manifest 外),只是近似; fa = full[..., 3] >= 250
+if full is None: full = comp_upto(a.L, parts, None)
+fa = full[..., 3] >= 250  # 注意:不含 rest_* 殘餘層(manifest 外),只是近似; fa = full[..., 3] >= 250
 FL = cv2.cvtColor(np.ascontiguousarray(np.clip(full[..., :3],0,255).astype(np.uint8)), cv2.COLOR_BGR2Lab).astype(float) * [100 / 255, 1, 1] - [0, 128, 128]
 de = lambda u, v: float(np.linalg.norm(u - v))
 out = []
 for i, p in enumerate(parts):
+    if p.get('rest'): continue
     c = C[p['id']]; op = c[..., 3] >= 128; x0, y0 = p['offset']; h, w = cv2.imread(os.path.join(a.L, p['file']), -1).shape[:2]
     inb = np.zeros((H0, W0), bool); inb[y0:y0 + h, x0:x0 + w] = True
     n, lb, st, _ = cv2.connectedComponentsWithStats(((~op) & inb).astype(np.uint8), connectivity=4)

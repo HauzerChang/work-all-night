@@ -23,6 +23,9 @@ from s4_shape_ghost import measure
 
 
 def order(man):
+    # ⚠️ chunk434:此為舊 −z 序,**不是** Spine 真畫序 —— manifest z=0 同時含最前的 head 與最後面的底墊件
+    #   (hair_under*/hair_under2/pocket_under),且不含 rest_*。實測 v81:此序近似合成 vs 真渲染 setup 100,875px 不符,
+    #   真 slot 序 + rest_* = 0px。新工作改用 s4_draw_order.spine_order / comp_stack(本函式保留以重現歷史 build)。
     return sorted(man['parts'], key=lambda p: -p['z'])  # 同 s4_setup_composite_diff:先畫(後)→ 後畫(前)
 
 

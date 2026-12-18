@@ -18,14 +18,30 @@ ap = argparse.ArgumentParser(); ap.add_argument('lin'); ap.add_argument('lout');
 ap.add_argument('--max', type=int, default=12); ap.add_argument('--min-cover', type=float, default=0.75)
 ap.add_argument('--visible-only', action='store_true', help='chunk432:只收 setup 時沒被更前件蓋住的針孔(被蓋的不影響畫面,動 V/H 反而可能擾參照)')
 ap.add_argument('--exclude', default='', help='chunk432:略過針孔 x,y[;x,y..](外接框左上,同報告格式)')
+ap.add_argument('--spine', default='', help='chunk434 p3:rig json → 真 slot 序(z=0 底墊件在最後、head 在最前、setup 無 attachment 的件略過);'
+                '不給 = 舊 −z 序(僅為重現 chunk429–433 build.sh;新工作一律給 --spine + --setup-dir)')
+ap.add_argument('--setup-dir', default='', help='chunk434:真渲染 setup_<slot>.png 目錄 → rest_* 等 manifest 外 slot 進合成/頂層判定')
 a = ap.parse_args()
 if os.path.abspath(a.lin) != os.path.abspath(a.lout):
     if os.path.exists(a.lout): shutil.rmtree(a.lout)
     shutil.copytree(a.lin, a.lout)
-man = json.load(open(os.path.join(a.lout, 'manifest.json'))); parts = order(man); pid = {p['id']: p for p in parts}
-full = comp_upto(a.lout, parts, None)[..., 3] >= 250
-zi = {p['id']: i for i, p in enumerate(parts)}; top = np.full((H0, W0), -1, int)
-for i, p in enumerate(parts): top[canvas(a.lout, p)[..., 3] >= 128] = i
+man = json.load(open(os.path.join(a.lout, 'manifest.json')))
+if a.spine:
+    from s4_draw_order import spine_order, spine_slots, comp_stack
+    _sj = json.load(open(a.spine)); parts = spine_order(man, _sj); pid = {p['id']: p for p in parts}
+    _stack = [n for n, att in spine_slots(_sj) if att]  # 真序、setup 可見的 slot(含 rest_*)
+    comp = lambda upto: comp_stack(a.lout, parts, upto=upto, spine_json=_sj, setup_dir=a.setup_dir or None)
+    zi = {n: i for i, n in enumerate(_stack)}; top = np.full((H0, W0), -1, int)
+    for i, n in enumerate(_stack):
+        if n in pid: top[canvas(a.lout, pid[n])[..., 3] >= 128] = i
+        elif a.setup_dir and os.path.exists(os.path.join(a.setup_dir, f'setup_{n}.png')):
+            top[cv2.imread(os.path.join(a.setup_dir, f'setup_{n}.png'), -1)[..., 3] >= 128] = i
+else:
+    parts = order(man); pid = {p['id']: p for p in parts}
+    comp = lambda upto: comp_upto(a.lout, parts, upto)
+    zi = {p['id']: i for i, p in enumerate(parts)}; top = np.full((H0, W0), -1, int)
+    for i, p in enumerate(parts): top[canvas(a.lout, p)[..., 3] >= 128] = i
+full = comp(None)[..., 3] >= 250
 EXC = {tuple(int(v) for v in t.split(',')) for t in a.exclude.split(';') if t}
 rep = {}
 for sid in a.parts.split(','):
@@ -44,7 +60,7 @@ for sid in a.parts.split(','):
         if (int(xx), int(yy)) in EXC: continue
         G |= m; got.append([int(xx), int(yy), int(st[i, 4])])
     if G.any():
-        cu = comp_upto(a.lout, parts, sid); cu_a = np.maximum(cu[..., 3:], 1e-3)
+        cu = comp(sid); cu_a = np.maximum(cu[..., 3:], 1e-3)
         rgb = np.clip(cu[..., :3] / (cu_a / 255), 0, 255)  # 未預乘合成色
         im = cv2.imread(os.path.join(a.lout, p['file']), -1); ys, xs = np.nonzero(G)
         im[ys - y0, xs - x0, :3] = rgb[ys, xs].astype(np.uint8); im[ys - y0, xs - x0, 3] = 255
