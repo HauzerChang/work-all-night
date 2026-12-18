@@ -21,7 +21,10 @@ def main():
     ap.add_argument('--exp-cache', required=True); ap.add_argument('--pads', default='32,48,64,96')
     ap.add_argument('--slots', default='tails_mass,boot_right,hair_main,leg_left,leg_right,boot_left,skirt,sleeve_left')
     ap.add_argument('--n', type=int, default=40); ap.add_argument('--near', type=int, default=60); ap.add_argument('--far', type=int, default=120); ap.add_argument('--json')
-    a = ap.parse_args()
+    ap.add_argument('--ref-pin', type=int, default=0, help='chunk437:同 s4_weird_fill --ref-pin')
+    ap.add_argument('--near-island', type=int, default=0, help='chunk437:>0 = 正對照只放在距 V 針孔小島 ≤N px 處(ring 半徑變化區)')
+    ap.add_argument('--hl', type=float, default=0, help='chunk437:同 s4_weird_fill --hl')
+    a = ap.parse_args(); wf.RING['pin'] = a.ref_pin; wf.RING['hl'] = a.hl
     man = json.load(open(os.path.join(a.layers, 'manifest.json'))); src = lab(cv2.imread(a.src))
     A = argparse.Namespace(layers=a.layers, work=a.work, anims=['Idle', 'Head_Tilt', 'Arm_Sway', 'Tail_Swish'], exp_cache=a.exp_cache)
     out = {}
@@ -29,7 +32,11 @@ def main():
         sid = p['id']
         if sid not in a.slots.split(','): continue
         C, L, hid, V, cnt = wf.slot_data(A, p, src, '/tmp')
-        ex = cnt > 0
+        ex = cnt > 0; al = C[:, :, 3] >= 128
+        if a.near_island:
+            isl = wf.pin_islands(V, al, a.near_island and 64)
+            if not isl.any(): print(sid, 'no islands'); continue
+            ex = ex & (cv2.distanceTransform((~isl).astype(np.uint8), cv2.DIST_L2, 5) <= a.near_island)
         if V.sum() < 200: continue
         vy, vx = np.nonzero(V)
         # 正對照位置與色(與 pad 無關,先固定)
@@ -59,13 +66,13 @@ def main():
                 for i in rng2.choice(len(vy), min(a.n, len(vy)), replace=False):
                     disc = np.zeros(V.shape, np.uint8); cv2.circle(disc, (int(vx[i]), int(vy[i])), lr, 1, -1); disc = disc.astype(bool) & V
                     if (V & ~disc).sum() < 50: continue
-                    dd = wf.dloc(L, V & ~disc, disc, 0.15); vals.extend(dd[disc].tolist())
+                    dd = wf.dloc(L, V & ~disc, disc, 0.15, al=al); vals.extend(dd[disc].tolist())
                 nat[lr] = np.array(vals)
             thr = max(12, 1.5 * float(np.percentile(nat[15], 99.5)))
             hit = 0
             for y0, x0, col in pos:
                 L2 = L.copy(); L2[y0 - 3:y0 + 4, x0 - 3:x0 + 4] = col; sq = np.zeros_like(V); sq[y0 - 3:y0 + 4, x0 - 3:x0 + 4] = True
-                d2 = wf.dloc(L2, V, sq, 0.15); hit += int(((d2 > thr) & sq).sum() >= 25)
+                d2 = wf.dloc(L2, V, sq, 0.15, al=al); hit += int(((d2 > thr) & sq).sum() >= 25)
             r[pad] = {'thr': round(thr, 1), **{f'neg_r{k}': round(float(np.mean(v > thr)), 4) for k, v in nat.items()}, 'pos_hit': hit, 'pos_n': len(pos)}
             print(sid, pad, r[pad], flush=True)
         out[sid] = r

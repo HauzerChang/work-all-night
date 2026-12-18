@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 437(2026-12-18)**:排程觸發,bridge 第三輪還沒到 → **(p6)** AC5w ring 參照穩定化,**三案負結果、閘不改,rig_v85 仍 final**。機制精化:`dring` ring 半徑被 tails 的 **V 針孔小島**(被本件 H 包住的 ≤64px V,17 comps)錨小 → v84 怪塊 d 中位 23.4,移島後 1.0。`--ref-pin 64` 穩定(v83/84/85 都 4)但島區深 20–70px 錯位移植召回 →0;`--hl 0.3` 穩定但 boot_right 召回 13→2;`--hl 0.5` 不穩(v84 45);回歸語義(V∪REF V)REF 鏈失效。**採用只報告 `s4_weird_fill --pin-diag 64`**(不過的件加 `blob_pin/anchor_sensitive`;過閘 JSON bit-exact):v84 66→4 True;注入紫 11/11 False、島區深移植 2/2 True(= 要目視,不是豁免)。見 `log/s4-2026-12-18-437.md`、`knowledge/s4-ac5w-anchor-diag.md`、`audit_437/`。
+> **下一步(排程)**:(0) 環境健檢同 436(v85 quick → .103/.085/.070/.049)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 429 (1),基底 **`rig_v85/cfg_final.json` + `rig_v85/*.sh`**;新 rig 的 all4 在 AC5w/AC5w_p40 兩行加 `--pin-diag 64`(AC5w ❌ 且 anchor_sensitive=True → 目視裁定,先別歸因)。
+> (2) 否則:**(i2g)** AC5g 塊召回(lowcoh/noref → 非 V 方向參照);**(p7)** 選做:AC5w 島區召回本來就低(pin0 島區 20–40px 3/12 vs 非島區 11/12)—— 查原因(紗袖下色域寬?)再決定要不要島區專用參照;hand_right 33px(ambiguous,目視判);(i6b) 選做;**(i4)**/**(i5)**/**(a3)** 同前。
+
 > **chunk 436(2026-12-18)**:排程觸發,bridge 第三輪還沒到 → **(p5)**。v84 AC5w 回歸機制查清:**435「曝光側」是誤歸因**(曝光快取 npz 含 `front`,換 layers 不換快取 V 仍是 v84)。真機制 = tails_mass 袖下深 H 亮毛高光在 ring 內唯一 <12 Lab 參照是 sleeve 針孔下的 43 個 tails V 像素(d_loc 10.5→19.3),逐孔定位**只靠 (92,349) 8px**。**rig_v85 = v84 扣該孔(12 孔 35px)final**:全閘 REF=v83 **379 項 0 回歸**、AC1m 4/4、setup 0px、AC5w ✅ blob 10;AC5t_r .103/.085/.070/.049。已知脆弱:tails 343px 曝光 H 只差 <2 Lab(thr 10 → blob 65)。見 `log/s4-2026-12-18-436.md`、`knowledge/s4-ac5w-ref-fragility.md`、`rig_v85/README.md`。
 > **下一步(排程)**:(0) 環境健檢:`Q=/tmp/q85 RIGD=tools/mesh_gen/s4_data/chunk60/rig_v85 bash tools/mesh_gen/s4_data/chunk60/rig_v85/quick_ac5t.sh tools/mesh_gen/s4_data/chunk60/rig_v85/layers_final v85` → .103/.085/.070/.049(runtime 抓到 /tmp/rt、`NODE_PATH=$(npm root -g)`)。全閘 REF 需先跑 `audit_435/fullgate.sh`(~60 分,產 /tmp/w83)再 `audit_436/fullgate_v85.sh` 模式(REF 換 v85)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 429 (1),基底改 **`rig_v85/cfg_final.json` + `rig_v85/*.sh`**。

@@ -27,15 +27,30 @@ def load_part(layers, p):
     return C
 
 
-RING = {'on': True, 'tile': 24, 'pad': 48}
+RING = {'on': True, 'tile': 24, 'pad': 48, 'pin': 0, 'pin_mode': 'both', 'pin_enc': 0.8, 'hl': 0.0, 'hl_cap': 0.0}
 
 
-def dloc(L, V, Q, lam, k=1):
+def pin_islands(V, al, P, enc=0.8):
+    """chunk437 (p6):V 中「被本件 H 包住的小島」(8 連通 ≤P px,外圍 1px 中落在本件 α 內者 ≥enc 比例)。
+    典型 = 前件針孔透出的後件像素;它是否可見只取決於前件有沒有收孔,不該決定後件深 H 的 ring 半徑/參照(chunk436 機制)。"""
+    out = np.zeros_like(V)
+    if P <= 0: return out
+    n, lb, st, _ = cv2.connectedComponentsWithStats(V.astype(np.uint8), connectivity=8)
+    k = np.ones((3, 3), np.uint8)
+    for i in np.nonzero(st[1:, 4] <= P)[0] + 1:
+        x, y, w, h = st[i, :4]; y0, x0 = max(y - 1, 0), max(x - 1, 0); y1, x1 = y + h + 1, x + w + 1
+        c = (lb[y0:y1, x0:x1] == i).astype(np.uint8); ring = (cv2.dilate(c, k) > 0) & (c == 0)
+        if ring.any() and al[y0:y1, x0:x1][ring].mean() >= enc:
+            out[y0:y1, x0:x1] |= c.astype(bool)
+    return out
+
+
+def dloc(L, V, Q, lam, k=1, al=None):
     """Q: bool mask of query pixels;回傳 Q 處 d_loc(全畫布 float,非 Q = 0)。
     ring 模式(預設,chunk383 r2):每 tile 只看「距 V 最近距離 + pad」半徑內的 V 像素,純色距 —— 大隱藏區內部不因離 V 遠而被判怪
     (λ 模式在 tails_mass 袖下 60–100px 深的 H 光距離就貢獻 9–15)。"""
     if RING['on']:
-        return dring(L, V, Q)
+        return dring(L, V, Q, al)
     vy, vx = np.nonzero(V); qy, qx = np.nonzero(Q)
     out = np.zeros(V.shape, np.float32)
     if len(vy) == 0 or len(qy) == 0:
@@ -46,12 +61,19 @@ def dloc(L, V, Q, lam, k=1):
     return out
 
 
-def dring(L, V, Q):
+def dring(L, V, Q, al=None):
     out = np.zeros(V.shape, np.float32); qy, qx = np.nonzero(Q)
     if len(qy) == 0: return out
+    Vr = V  # 半徑錨
+    if RING['pin'] > 0 and al is not None:
+        isl = pin_islands(V, al, RING['pin'], RING['pin_enc'])
+        if isl.any() and (V & ~isl).any():
+            Vr = V & ~isl
+            if RING['pin_mode'] == 'both': V = Vr
     vy, vx = np.nonzero(V)
     if len(vy) == 0: out[Q] = 999; return out
-    dist = cv2.distanceTransform((~V).astype(np.uint8), cv2.DIST_L2, 5)
+    RING['_lmax'] = float(L[vy, vx, 0].max())
+    dist = cv2.distanceTransform((~Vr).astype(np.uint8), cv2.DIST_L2, 5)
     T = RING['tile']; tid = (qy // T) * 10000 + (qx // T)
     tv = cKDTree(np.column_stack([vx, vy]))
     for t in np.unique(tid):
@@ -60,6 +82,14 @@ def dring(L, V, Q):
         idx = tv.query_ball_point([cx, cy], r)
         cols = L[vy[idx], vx[idx]]
         d, _ = cKDTree(cols).query(L[ys, xs], k=1)
+        if RING['hl'] > 0:  # chunk437 (p6b):只「比參照亮」方向的 L 打折(高光容忍);上限 = 本件 V 全域 L 最大 + hl_cap
+            q = L[ys, xs].astype(np.float32); cf = cols.astype(np.float32)
+            dk, ik = cKDTree(np.column_stack([cf[:, 0] * RING['hl'], cf[:, 1:]])).query(np.column_stack([q[:, 0] * RING['hl'], q[:, 1:]]), k=min(32, len(cf)))
+            ik = np.atleast_2d(ik.T).T if ik.ndim == 1 else ik
+            c = cf[ik]; dl = q[:, None, 0] - c[:, :, 0]; dl = np.where(dl > 0, dl * RING['hl'], -dl)
+            da = np.sqrt(dl ** 2 + ((q[:, None, 1:] - c[:, :, 1:]) ** 2).sum(-1)).min(1)
+            capok = q[:, 0] <= RING['_lmax'] + RING['hl_cap']
+            d = np.where(capok, np.minimum(d, da), d)
         out[ys, xs] = d
     return out
 
@@ -92,10 +122,10 @@ def analyse(a):
             vy, vx = np.nonzero(V); nat = []
             for i in rng.choice(len(vy), min(40, len(vy)), replace=False):
                 disc = np.zeros_like(V); cv2.circle(disc.view(np.uint8), (int(vx[i]), int(vy[i])), a.leave_r, 1, -1); disc = disc.astype(bool) & V
-                dd = dloc(L, V & ~disc, disc, a.lam); nat.extend(dd[disc].tolist())
+                dd = dloc(L, V & ~disc, disc, a.lam, al=C[:, :, 3] >= 128); nat.extend(dd[disc].tolist())
         # 門檻:固定(--thr>0)或 auto = max(floor, k·天然 p99.5)(--thr 0)
         thr = a.thr if a.thr > 0 else max(a.thr_floor, a.thr_k * float(np.percentile(nat, 99.5))) if nat else a.thr_floor
-        d = dloc(L, V, hid, a.lam); dc = np.linalg.norm(L - src, axis=2)
+        d = dloc(L, V, hid, a.lam, al=C[:, :, 3] >= 128); dc = np.linalg.norm(L - src, axis=2)
         weird = hid & (d > thr) & (dc >= a.cov); we = weird & ex
         we_c = cv2.morphologyEx(we.astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
         n, lb, st, _ = cv2.connectedComponentsWithStats(we_c, connectivity=8)
@@ -105,6 +135,16 @@ def analyse(a):
                     'blob_bbox': [int(v) for v in st[bi, :4]] if bi else None,
                     'dloc_exp_med': round(float(np.median(d[ex])), 1) if ex.any() else None,
                     'dloc_exp_p95': round(float(np.percentile(d[ex], 95)), 1) if ex.any() else None}
+        if a.pin_diag > 0 and res[sid]['weird_max_blob'] > a.gate:
+            # chunk437 (p6):只在不過時加報 —— 把 V 針孔小島移出半徑錨/參照重算;翻成過 = 判讀取決於小島錨(前件收孔即翻),
+            # 須目視裁定(不是豁免:島區深 20–70px 的錯位移植召回在 pin 下 0–3/12,見 knowledge/s4-ac5w-anchor-diag.md)
+            sv = dict(RING); RING['pin'] = a.pin_diag
+            d2 = dloc(L, V, hid, a.lam, al=C[:, :, 3] >= 128); RING.clear(); RING.update(sv)
+            we2 = cv2.morphologyEx((hid & (d2 > thr) & (dc >= a.cov) & ex).astype(np.uint8), cv2.MORPH_OPEN, np.ones((2, 2), np.uint8))
+            n2, _, st2, _ = cv2.connectedComponentsWithStats(we2, connectivity=8)
+            bp = int(st2[1:, 4].max()) if n2 > 1 else 0
+            isl = pin_islands(V, C[:, :, 3] >= 128, a.pin_diag)
+            res[sid].update({'blob_pin': bp, 'anchor_sensitive': bp <= a.gate, 'islands_px': int(isl.sum())})
         if a.mask_dir:
             os.makedirs(a.mask_dir, exist_ok=True)
             cv2.imwrite(os.path.join(a.mask_dir, f'{sid}.png'), (lb > 0).astype(np.uint8) * 255)
@@ -125,7 +165,7 @@ def analyse(a):
                 L2[y0 - 3:y0 + 4, x0 - 3:x0 + 4] = col; sq = np.zeros_like(V); sq[y0 - 3:y0 + 4, x0 - 3:x0 + 4] = True
                 if (np.linalg.norm(src[sq] - col, axis=1) < a.cov).mean() > 0.5:
                     continue
-                d2 = dloc(L2, V, sq, a.lam); tot += 1; hit += int(((d2 > thr) & sq).sum() >= 25)
+                d2 = dloc(L2, V, sq, a.lam, al=C[:, :, 3] >= 128); tot += 1; hit += int(((d2 > thr) & sq).sum() >= 25)
             cal[sid] = {'nat_p99': round(float(np.percentile(nat, 99)), 1), 'nat_p995': round(float(np.percentile(nat, 99.5)), 1),
                         'nat_flag_frac': round(float(np.mean(np.array(nat) > thr)), 4), 'pos_hit': hit, 'pos_n': tot}
     worst = max(res, key=lambda k: res[k]['weird_max_blob'])
@@ -143,7 +183,8 @@ def analyse(a):
     for k, r in sorted(res.items(), key=lambda kv: -kv[1]['weird_exp_w']):
         print(f"  {k:16s} hid {r['hidden']:6d} exp {r['exposed']:6d} weird {r['weird']:5d} weird_exp {r['weird_exp']:5d} "
               f"w {r['weird_exp_w']:6d} blob {r['weird_max_blob']:4d} {r['blob_bbox']} dloc med/p95 {r['dloc_exp_med']}/{r['dloc_exp_p95']}"
-              + (f"  calib {cal[k]}" if k in cal else ''))
+              + (f"  calib {cal[k]}" if k in cal else '')
+              + (f"  ANCHOR blob_pin {r['blob_pin']} sensitive {r['anchor_sensitive']} islands {r['islands_px']}px" if 'blob_pin' in r else ''))
 
 
 def main():
@@ -153,11 +194,18 @@ def main():
     ap.add_argument('--slots'); ap.add_argument('--json'); ap.add_argument('--png'); ap.add_argument('--mask-dir'); ap.add_argument('--exp-cache')
     ap.add_argument('--lam', type=float, default=0.15); ap.add_argument('--no-ring', action='store_true', help='用舊 λ 時空距離(r1)')
     ap.add_argument('--ring-pad', type=int, default=48)
+    ap.add_argument('--ref-pin', type=int, default=0, help='chunk437 (p6):>0 = 被本件 H 包住的 V 小島(≤N px,前件針孔透出)不當 ring 半徑錨/參照;0 = 舊行為(bit-exact)')
+    ap.add_argument('--pin-mode', default='both', choices=['both', 'radius'], help='both = 小島同時不當參照;radius = 只不當半徑錨')
+    ap.add_argument('--pin-enc', type=float, default=0.8)
+    ap.add_argument('--pin-diag', type=int, default=0, help='chunk437:>0 = 不過的件另報 blob_pin/anchor_sensitive(V 針孔小島 ≤N px 移出錨後重算;只報告不改判)')
+    ap.add_argument('--hl', type=float, default=0, help='chunk437 (p6b):>0 = 比 ring 參照亮的 ΔL 乘此權重(高光容忍);0 = 舊行為')
+    ap.add_argument('--hl-cap', type=float, default=0, help='高光容忍只在 L ≤ 本件 V 全域最大 L + cap 時生效')
     ap.add_argument('--thr', type=float, default=0, help='>0 固定;0 = auto:每件 max(--thr-floor, --thr-k × 天然 p99.5)')
     ap.add_argument('--thr-floor', type=float, default=12); ap.add_argument('--thr-k', type=float, default=1.5)
     ap.add_argument('--cov', type=float, default=12); ap.add_argument('--gate', type=int, default=40)
     ap.add_argument('--calib', action='store_true'); ap.add_argument('--leave-r', type=int, default=15, help='負對照留一圓盤半徑(r=6 低估大隱藏區的天然距離)'); ap.add_argument('--pos-gap', type=float, default=30, help='正對照色與本件 V 色域最近距離下限')
     a = ap.parse_args(); RING['on'] = not a.no_ring; RING['pad'] = a.ring_pad
+    RING['pin'] = a.ref_pin; RING['pin_mode'] = a.pin_mode; RING['pin_enc'] = a.pin_enc; RING['hl'] = a.hl; RING['hl_cap'] = a.hl_cap
     analyse(a)
 
 

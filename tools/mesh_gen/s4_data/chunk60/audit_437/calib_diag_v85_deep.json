@@ -1,0 +1,132 @@
+[
+ {
+  "zone": "island",
+  "kind": "purple",
+  "xy": [
+   158,
+   340
+  ],
+  "depth": 56.2,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "island",
+  "kind": "transplant",
+  "xy": [
+   127,
+   338
+  ],
+  "depth": 25.6,
+  "blob": 84,
+  "fail": true,
+  "blob_pin": 4,
+  "anchor_sensitive": true
+ },
+ {
+  "zone": "island",
+  "kind": "purple",
+  "xy": [
+   155,
+   344
+  ],
+  "depth": 52.4,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "island",
+  "kind": "transplant",
+  "xy": [
+   170,
+   406
+  ],
+  "depth": 35.0,
+  "blob": 6,
+  "fail": false,
+  "blob_pin": null,
+  "anchor_sensitive": null
+ },
+ {
+  "zone": "island",
+  "kind": "purple",
+  "xy": [
+   146,
+   337
+  ],
+  "depth": 44.8,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "island",
+  "kind": "transplant",
+  "xy": [
+   171,
+   351
+  ],
+  "depth": 60.0,
+  "blob": 36,
+  "fail": false,
+  "blob_pin": null,
+  "anchor_sensitive": null
+ },
+ {
+  "zone": "island",
+  "kind": "purple",
+  "xy": [
+   156,
+   345
+  ],
+  "depth": 53.2,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "island",
+  "kind": "transplant",
+  "xy": [
+   176,
+   351
+  ],
+  "depth": 63.0,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 4,
+  "anchor_sensitive": true
+ },
+ {
+  "zone": "island",
+  "kind": "purple",
+  "xy": [
+   173,
+   356
+  ],
+  "depth": 57.2,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "island",
+  "kind": "transplant",
+  "xy": [
+   136,
+   451
+  ],
+  "depth": 29.4,
+  "blob": 6,
+  "fail": false,
+  "blob_pin": null,
+  "anchor_sensitive": null
+ }
+]

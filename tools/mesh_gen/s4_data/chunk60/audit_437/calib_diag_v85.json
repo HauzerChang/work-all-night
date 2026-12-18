@@ -1,0 +1,158 @@
+[
+ {
+  "zone": "island",
+  "kind": "purple",
+  "xy": [
+   116,
+   383
+  ],
+  "depth": 21.6,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "island",
+  "kind": "transplant",
+  "xy": [
+   145,
+   389
+  ],
+  "depth": 14.0,
+  "blob": 6,
+  "fail": false,
+  "blob_pin": null,
+  "anchor_sensitive": null
+ },
+ {
+  "zone": "island",
+  "kind": "purple",
+  "xy": [
+   104,
+   381
+  ],
+  "depth": 23.2,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "island",
+  "kind": "transplant",
+  "xy": [
+   94,
+   326
+  ],
+  "depth": 15.2,
+  "blob": 6,
+  "fail": false,
+  "blob_pin": null,
+  "anchor_sensitive": null
+ },
+ {
+  "zone": "island",
+  "kind": "purple",
+  "xy": [
+   139,
+   481
+  ],
+  "depth": 17.6,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "island",
+  "kind": "transplant",
+  "xy": [
+   84,
+   327
+  ],
+  "depth": 13.0,
+  "blob": 6,
+  "fail": false,
+  "blob_pin": null,
+  "anchor_sensitive": null
+ },
+ {
+  "zone": "other",
+  "kind": "purple",
+  "xy": [
+   184,
+   579
+  ],
+  "depth": 10.2,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "other",
+  "kind": "transplant",
+  "xy": [
+   190,
+   563
+  ],
+  "depth": 11.6,
+  "blob": 6,
+  "fail": false,
+  "blob_pin": null,
+  "anchor_sensitive": null
+ },
+ {
+  "zone": "other",
+  "kind": "purple",
+  "xy": [
+   193,
+   561
+  ],
+  "depth": 13.2,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "other",
+  "kind": "transplant",
+  "xy": [
+   191,
+   565
+  ],
+  "depth": 13.0,
+  "blob": 84,
+  "fail": true,
+  "blob_pin": 84,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "other",
+  "kind": "purple",
+  "xy": [
+   189,
+   566
+  ],
+  "depth": 11.2,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ },
+ {
+  "zone": "other",
+  "kind": "transplant",
+  "xy": [
+   188,
+   565
+  ],
+  "depth": 10.0,
+  "blob": 144,
+  "fail": true,
+  "blob_pin": 144,
+  "anchor_sensitive": false
+ }
+]
