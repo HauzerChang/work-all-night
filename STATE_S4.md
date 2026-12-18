@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 438(2026-12-18)**:排程觸發,bridge 第三輪還沒到 → **(i2g)** AC5g 塊召回,**非 V 方向參照 self-ref(只報告)**,rig_v85 仍 final。`s4_orient_ghost --self-ref 18` = tier-1 盲(noref/lowR)的 coh tile 改用本件 V∪H 環帶 tile 場(排除 d<18):V null p95 33°(≈ tier-1),tails 盲 65 → 可判 51;注入塊召回(聯集)90° .68→.88、45° .60→.72、30° .52→.60,原樣 0、雜訊 .04→.11;歷史版 self 旗標 v71 9 / v73 7 / v74 5 / v85 5 同向。**不進 all4**:v85 子閘 0 餘裕(5/51),雜訊 4/6 翻紅。負結果:shape prior(α 距離場,p95 86.6°)、`--self-robust` 重加權(v85 旗標 11–12)。預設 bit-exact;top-level 用 `self_pass`(非 AC 前綴)。見 `log/s4-2026-12-18-438.md`、`knowledge/s4-ac5g-selfref.md`、`audit_438/`。
+> **下一步(排程)**:(0) 環境健檢同 436(v85 quick → .103/.085/.070/.049;`/tmp/rt/spine-webgl.js` 要先 curl)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 429 (1),基底 **`rig_v85/cfg_final.json` + `rig_v85/*.sh`**;all4 的 AC5w 兩行加 `--pin-diag 64`;另跑 `s4_orient_ghost --self-ref 18` 比 v85 self 旗標(5;增 ≥2 → 目視)。
+> (2) 否則:**(p7)** 選做:AC5w 島區召回低(島區 20–40px 3/12 vs 非島區 11/12)查原因;**(i2i)** AC5g lowcoh 盲 + 30–45° 漏 → 試 HF 能量方向譜(多峰)而非單主方向,或寫 delta 型 self 檢查(比 REF 新旗標數);hand_right 33px(ambiguous,目視判);(i6b) 選做;**(i4)**/**(i5)**/**(a3)** 同前。
+
 > **chunk 437(2026-12-18)**:排程觸發,bridge 第三輪還沒到 → **(p6)** AC5w ring 參照穩定化,**三案負結果、閘不改,rig_v85 仍 final**。機制精化:`dring` ring 半徑被 tails 的 **V 針孔小島**(被本件 H 包住的 ≤64px V,17 comps)錨小 → v84 怪塊 d 中位 23.4,移島後 1.0。`--ref-pin 64` 穩定(v83/84/85 都 4)但島區深 20–70px 錯位移植召回 →0;`--hl 0.3` 穩定但 boot_right 召回 13→2;`--hl 0.5` 不穩(v84 45);回歸語義(V∪REF V)REF 鏈失效。**採用只報告 `s4_weird_fill --pin-diag 64`**(不過的件加 `blob_pin/anchor_sensitive`;過閘 JSON bit-exact):v84 66→4 True;注入紫 11/11 False、島區深移植 2/2 True(= 要目視,不是豁免)。見 `log/s4-2026-12-18-437.md`、`knowledge/s4-ac5w-anchor-diag.md`、`audit_437/`。
 > **下一步(排程)**:(0) 環境健檢同 436(v85 quick → .103/.085/.070/.049)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 429 (1),基底 **`rig_v85/cfg_final.json` + `rig_v85/*.sh`**;新 rig 的 all4 在 AC5w/AC5w_p40 兩行加 `--pin-diag 64`(AC5w ❌ 且 anchor_sensitive=True → 目視裁定,先別歸因)。

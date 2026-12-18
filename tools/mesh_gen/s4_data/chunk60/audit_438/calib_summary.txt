@@ -1,0 +1,14 @@
+calib_tails
+  bandrot90 {'t1': 0.68, 'self': 0.32, 'union': 0.88, 'out': 1.67}
+  bandrot45 {'t1': 0.6, 'self': 0.23, 'union': 0.72, 'out': 1.67}
+  bandrot30 {'t1': 0.52, 'self': 0.2, 'union': 0.6, 'out': 2.0}
+  noisesigma3 {'t1': 0.04, 'self': 0.08, 'union': 0.11, 'out': 0.0}
+  noisesigma6 {'t1': 0.04, 'self': 0.08, 'union': 0.11, 'out': 0.0}
+  none {'t1': 0.0, 'self': 0.0, 'union': 0.0, 'out': 0.0}
+calib_boot
+  bandrot90 {'t1': 0.0, 'self': 0.0, 'union': 0.0, 'out': 0.0}
+  bandrot45 {'t1': 0.0, 'self': 0.0, 'union': 0.0, 'out': 0.0}
+  bandrot30 {'t1': 0.0, 'self': 0.0, 'union': 0.0, 'out': 0.0}
+  noisesigma3 {'t1': 0.0, 'self': 0.0, 'union': 0.0, 'out': 0.0}
+  noisesigma6 {'t1': 0.0, 'self': 0.0, 'union': 0.0, 'out': 0.0}
+  none {'t1': 0.0, 'self': 0.0, 'union': 0.0, 'out': 0.0}

@@ -63,11 +63,17 @@ class Ref:
         self.V = np.array([vt[k] for k in ks], np.float32).reshape(-1, 2)
         self.s2 = 2 * sigma * sigma; self.dex = dex
 
-    def at(self, y, x, dex=None):
+    def at(self, y, x, dex=None, robust=0.0):
         if not len(self.P): return None, 0.0
         d2 = (self.P[:, 0] - y) ** 2 + (self.P[:, 1] - x) ** 2
         w = np.exp(-d2 / self.s2) * (d2 >= (self.dex if dex is None else dex) ** 2)
         if w.sum() < 1e-3: return None, 0.0
+        if robust > 0:  # chunk438:一次重加權 —— 與初估方向差 > robust° 的參照 tile 權重歸零(抑制鄰近異常塊污染)
+            m0, _ = self.at(y, x, dex)
+            if m0 is not None:
+                th = np.degrees(0.5 * np.arctan2(self.V[:, 1], self.V[:, 0])) % 180; t0 = ang(m0)
+                dd = np.abs(th - t0) % 180; dd = np.minimum(dd, 180 - dd); w = w * (dd <= robust)
+                if w.sum() < 1e-3: return None, 0.0
         u = (self.V / np.maximum(np.linalg.norm(self.V, axis=1, keepdims=True), 1e-6))  # 方向單位(倍角)
         m = (w[:, None] * u * np.linalg.norm(self.V, axis=1, keepdims=True)).sum(0) / (w[:, None] * np.linalg.norm(self.V, axis=1, keepdims=True)).sum()
         return m, float(np.hypot(*m))
@@ -130,6 +136,18 @@ def analyse(pid, C, mk, occ_tile, occJ, a, rng):
             nd2.append(dang(ang(v), ang(m2)))
         if len(nd2) >= 10: thr2 = max(a.floor, float(np.percentile(nd2, 95)))
     bt = tile_feats(baked, J, a.T, a.minpx // 2)
+    # chunk438 (i2g) --self-ref DEX:tier-1 不可判(noref/lowR)的 coh 曝光 H tile 改用「本件全 α(V∪H)tile 場」σ 同 tier-1、
+    # 排除 d < DEX 的環帶參照(非 V 參照);null_s = V tile 在同一 self ref 下的 Δθ → thr_s = max(floor, p95)。只報告(r['self'])。
+    sref = thr_s = None; srow = []; s_ok = 0; s_null = 0.0
+    if a.self_ref > 0:
+        at = tile_feats(ale, J, a.T, a.minpx); sref = Ref(at, a.T, a.sigma, a.self_ref, a.cmin); nds = []
+        for k, v in vt.items():
+            if np.hypot(*v) < a.cmin: continue
+            ms, Rs = sref.at(k[0] * a.T + a.T / 2, k[1] * a.T + a.T / 2, robust=a.self_robust)
+            if ms is None or Rs < a.rmin: continue
+            nds.append(dang(ang(v), ang(ms)))
+        if len(nds) >= 10:
+            nds = np.array(nds); thr_s = max(a.floor, float(np.percentile(nds, 95))); s_null = float((nds > thr_s).mean())
     rows = []; flag = []; n_ok = 0; dump = []; n_far = 0; f_far = 0
     for k, v in tt.items():
         coh = float(np.hypot(*v)); y, x = k[0] * a.T + a.T / 2, k[1] * a.T + a.T / 2
@@ -143,6 +161,11 @@ def analyse(pid, C, mk, occ_tile, occJ, a, rng):
             why = 'lowcoh' if coh < a.cmin else 'noref' if m is None else 'lowR' if R < a.rmin else 'nothr' if th_k is None else 'ok'
             dump.append([int(k[1] * a.T), int(k[0] * a.T), why, round(coh, 2), None if m is None else round(R, 2),
                          None if (m is None or why != 'ok') else round(dang(ang(v), ang(m)), 1), None if th_k is None else round(th_k, 1)])
+        if thr_s is not None and coh >= a.cmin and (m is None or R < a.rmin):
+            ms, Rs = sref.at(y, x, robust=a.self_robust)
+            if ms is not None and Rs >= a.rmin:
+                s_ok += 1; ds = dang(ang(v), ang(ms))
+                if ds > thr_s: srow.append([int(k[1] * a.T), int(k[0] * a.T), round(ds, 1), round(thr_s, 1), int(dn), round(coh, 2), round(Rs, 2), occ_tile.get(k), None, k in bt])
         if coh < a.cmin or m is None or R < a.rmin or th_k is None: continue
         n_ok += 1; d = dang(ang(v), ang(m)); n_far += tier == 2; f_far += (tier == 2 and d > th_k)
         o = occ_tile.get(k); olike = None
@@ -157,6 +180,10 @@ def analyse(pid, C, mk, occ_tile, occJ, a, rng):
              flag_olike=int(sum(1 for q in rows if q[8])), flag_baked=int(sum(1 for q in rows if q[9])),
              thr_bins={str(int(BINS[i])): (None if t is None else round(t, 1)) for i, t in thrs.items()},
              pass_=bool(n_ok < 5 or (rate <= lim and grp <= 3)), flag_tiles=rows)
+    if thr_s is not None:
+        sk = [(q[1] // a.T, q[0] // a.T) for q in srow]; srate = len(srow) / max(1, s_ok); slim = max(0.10, 2 * s_null)
+        r['self'] = dict(dex=a.self_ref, robust=a.self_robust, thr=round(thr_s, 1), null_rate=round(s_null, 3), n_ok=s_ok, flag=len(srow), rate=round(srate, 3), lim=round(slim, 3),
+                         group=groups(sk), group_union=groups(sk + flag), pass_=bool(s_ok < 5 or (srate <= slim and groups(sk) <= 3)), flag_tiles=srow)
     if a.far_sigma > 0: r.update(n_far=int(n_far), flag_far=int(f_far), thr_far=None if thr2 is None else round(thr2, 1))
     if a.dump: r['all_tiles'] = dump
     if a.calib:
@@ -194,7 +221,7 @@ def main():
     ap.add_argument('--floor', type=float, default=20)
     ap.add_argument('--aerode', type=int, default=3, help='量測區 α 侵蝕 px(0 = chunk421 r1/r2 版)')
     ap.add_argument('--no-match', dest='match', action='store_false', help='關閉距離匹配 null(chunk421 r1 版)')
-    ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_argument('--far-sigma', type=float, default=0, help='chunk424:noref 深 H tile 的寬 σ 第二層 ref(0 = 關,舊行為)'); ap.add_argument('--far-dex', type=float, default=60); ap.add_argument('--dump', action='store_true', help='chunk424:輸出每個曝光 H tile 判定狀態(all_tiles)')
+    ap.add_argument('--src', default='assets/jiuwei_yanlian_char_crop.png'); ap.add_argument('--far-sigma', type=float, default=0, help='chunk424:noref 深 H tile 的寬 σ 第二層 ref(0 = 關,舊行為)'); ap.add_argument('--far-dex', type=float, default=60); ap.add_argument('--self-ref', type=float, default=0, help='chunk438 (i2g):tier-1 不可判 tile 的本件 V∪H 環帶參照排除半徑(0 = 關;只報告 parts.*.self / AC5g_self)'); ap.add_argument('--self-robust', type=float, default=0, help='chunk438:self ref 一次重加權截斷角(0 = 關)'); ap.add_argument('--dump', action='store_true', help='chunk424:輸出每個曝光 H tile 判定狀態(all_tiles)')
     a = ap.parse_args(); rng = np.random.default_rng(0)
     man = json.load(open(os.path.join(a.layers, 'manifest.json'))); P = {p['id']: p for p in man['parts']}
     DO = [s['name'] for s in json.load(open(os.path.join(a.animdir, 'spine', 'jiuwei.json')))['slots']]
@@ -235,6 +262,10 @@ def main():
            'worst_lim': res[worst]['lim'] if worst else None, 'worst_group': res[worst]['group'] if worst else 0,
            'min_margin_tiles': min((r['margin_tiles'] for r in J.values()), default=None), 'n_judged': len(J),
            'sum_flag': sum(r['flag'] for r in res.values()), 'sum_flag_olike': sum(r['flag_olike'] for r in res.values()), 'parts': res}
+    if a.self_ref > 0:
+        S = {k: r['self'] for k, r in res.items() if 'self' in r}
+        out['self_pass'] = all(v['pass_'] for v in S.values()); out['self_sum_flag'] = sum(v['flag'] for v in S.values())
+        out['self_judged'] = {k: [v['n_ok'], v['flag'], v['lim']] for k, v in S.items() if v['n_ok'] >= 5}
     if a.json: json.dump(out, open(a.json, 'w'), indent=1, ensure_ascii=False)
     if vis is not None: cv2.imwrite(a.png, vis)
     print(json.dumps({k: v for k, v in out.items() if k != 'parts'}))

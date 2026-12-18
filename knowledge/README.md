@@ -716,3 +716,4 @@
 - [S4 (p4) 線稿內 1px 孔裁定 + 真序 sleeve 針孔歸屬 → rig_v83(chunk 435)](s4-line-pinhole-judge.md) — `seam_judge --line-px 2`(nB≥20 + dF+12<dB;無參照 dB=99 曾造成 NEG 9/9 假 leftover)校準 52 假孔 NEG 0;`pinhole_reown --judge` 白名單;hair_main 3px → v83 379/0 回歸;sleeve 13 孔 v84 AC12v ✅ 但 AC5w ❌(曝光側 cnt 變化,非 ring 飢餓)→ 負結果
 - [S4 (p5) AC5w ring 參照脆弱性 → rig_v85(chunk 436)](s4-ac5w-ref-fragility.md) — (chunk436) AC5w ring 參照被前件針孔撐住:435 v84「曝光側」為誤歸因(快取含 front);逐孔定位 (92,349) → rig_v85。
 - [S4 (p6) AC5w 小島錨:穩定化三案負結果 + `--pin-diag`(chunk 437)](s4-ac5w-anchor-diag.md) — ring 半徑被 V 針孔小島錨小才是 v84 翻轉機制(移島 d 23.4→1.0);`--ref-pin` 島區深 20–70px 召回 →0、`--hl 0.3` boot 召回 13→2、hl .5 不穩、回歸語義鏈式失效 → 閘不改;新只報告欄位 `anchor_sensitive`(紫 11/11 False、島區深移植 True = 要目視)。
+- [S4 (i2g) AC5g 非 V 方向參照 self-ref(chunk 438)](s4-ac5g-selfref.md) — `s4_orient_ghost --self-ref 18`(本件 V∪H 環帶參照)只報告:tails 盲 tile 65→可判 51;塊召回聯集 90° .68→.88、45° .60→.72、30° .52→.60,負對照 0;v85 0 餘裕不進閘;shape prior / 重加權負結果
