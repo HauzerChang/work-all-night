@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 439(2026-12-18)**:排程觸發,bridge 第三輪還沒到 → **(i2i)** AC5g 相對 REF delta + HF 方向直方圖距離(**只報告**),rig_v85 仍 final。新 `tools/mesh_gen/s4_self_delta.py`(新 self 旗標 = 離 REF 旗標 >12px;`--oh` 另比直方圖旗標 → `AC5g_sd`)+ `tools/mesh_gen/s4_orient_hist.py`(|∇L| 加權倍角 12 桶直方圖交集距離,參照 = 本件全 α tile σ24 排除 d<30,null V p95 .551;233 曝光 H tile 全可判)。塊召回聯集(n=8)90° .80→.88、45° .63→.71、30° .51→.63,負對照不增;rig 級小注入(n=1–3)負 **0/45** 紅(tier-1 自己 2/45 被雜訊翻紅)、tier-1 綠正對照救回 **2/17** → 不進 all4。漏判機制:旋轉塊 lowcoh 化、部分覆蓋稀釋、落在 REF 已旗標處。oh 歷史 v71 26 → v85 21 同向。見 `log/s4-2026-12-18-439.md`、`knowledge/s4-ac5g-delta-ohist.md`、`audit_439/`。
+> **下一步(排程)**:(0) 環境健檢同 436(v85 quick → .103/.085/.070/.049;`/tmp/rt/spine-webgl.js` 要先 curl;bc 遮罩 `bash tools/mesh_gen/s4_ac5g_gate.sh <layers> /tmp/q85/v85 /tmp/q85/ac5g.json` ~80 秒)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 429 (1),基底 **`rig_v85/cfg_final.json` + `rig_v85/*.sh`**;all4 的 AC5w 兩行加 `--pin-diag 64`;另跑新版 `s4_orient_ghost --self-ref 18` + `s4_orient_hist`(新 bc 遮罩),REF 也用同一遮罩重跑(`audit_439/og_v85_self18.json`/`oh_v85.json` 只對 v85 遮罩有效)→ `s4_self_delta REF NEW --oh REF_OH NEW_OH`;紅 → 目視座標。
+> (2) 否則:**(p7)** 選做:AC5w 島區召回低(島區 20–40px 3/12 vs 非島區 11/12)查原因;**(i2j)** AC5g 塊對齊:第二格網(偏移 6px)tile 判據,補部分覆蓋稀釋(先注入校準);hand_right 33px(ambiguous,目視判);(i6b) 選做;**(i4)**/**(i5)**/**(a3)** 同前。
+
 > **chunk 438(2026-12-18)**:排程觸發,bridge 第三輪還沒到 → **(i2g)** AC5g 塊召回,**非 V 方向參照 self-ref(只報告)**,rig_v85 仍 final。`s4_orient_ghost --self-ref 18` = tier-1 盲(noref/lowR)的 coh tile 改用本件 V∪H 環帶 tile 場(排除 d<18):V null p95 33°(≈ tier-1),tails 盲 65 → 可判 51;注入塊召回(聯集)90° .68→.88、45° .60→.72、30° .52→.60,原樣 0、雜訊 .04→.11;歷史版 self 旗標 v71 9 / v73 7 / v74 5 / v85 5 同向。**不進 all4**:v85 子閘 0 餘裕(5/51),雜訊 4/6 翻紅。負結果:shape prior(α 距離場,p95 86.6°)、`--self-robust` 重加權(v85 旗標 11–12)。預設 bit-exact;top-level 用 `self_pass`(非 AC 前綴)。見 `log/s4-2026-12-18-438.md`、`knowledge/s4-ac5g-selfref.md`、`audit_438/`。
 > **下一步(排程)**:(0) 環境健檢同 436(v85 quick → .103/.085/.070/.049;`/tmp/rt/spine-webgl.js` 要先 curl)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 429 (1),基底 **`rig_v85/cfg_final.json` + `rig_v85/*.sh`**;all4 的 AC5w 兩行加 `--pin-diag 64`;另跑 `s4_orient_ghost --self-ref 18` 比 v85 self 旗標(5;增 ≥2 → 目視)。

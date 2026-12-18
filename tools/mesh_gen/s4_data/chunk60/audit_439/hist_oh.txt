@@ -1,0 +1,6 @@
+v71 {"part": "tails_mass", "ref": "all", "dex": 30.0, "nb": 12, "n_null": 392, "thr": 0.557, "n_test": 233, "n_ok": 233, "flag": 26, "rate": 0.112}
+v73 {"part": "tails_mass", "ref": "all", "dex": 30.0, "nb": 12, "n_null": 392, "thr": 0.551, "n_test": 233, "n_ok": 233, "flag": 23, "rate": 0.099}
+v74 {"part": "tails_mass", "ref": "all", "dex": 30.0, "nb": 12, "n_null": 392, "thr": 0.551, "n_test": 233, "n_ok": 233, "flag": 22, "rate": 0.094}
+v78 {"part": "tails_mass", "ref": "all", "dex": 30.0, "nb": 12, "n_null": 392, "thr": 0.551, "n_test": 233, "n_ok": 233, "flag": 20, "rate": 0.086}
+v83 {"part": "tails_mass", "ref": "all", "dex": 30.0, "nb": 12, "n_null": 392, "thr": 0.551, "n_test": 233, "n_ok": 233, "flag": 21, "rate": 0.09}
+v85 {"part": "tails_mass", "ref": "all", "dex": 30.0, "nb": 12, "n_null": 392, "thr": 0.551, "n_test": 233, "n_ok": 233, "flag": 21, "rate": 0.09}
