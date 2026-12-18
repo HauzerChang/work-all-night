@@ -1,0 +1,22 @@
+{
+ "Idle": {
+  "sum_px": 125,
+  "max_px": 12,
+  "frame": "f00.png"
+ },
+ "Head_Tilt": {
+  "sum_px": 244,
+  "max_px": 12,
+  "frame": "f13.png"
+ },
+ "Arm_Sway": {
+  "sum_px": 237,
+  "max_px": 11,
+  "frame": "f09.png"
+ },
+ "Tail_Swish": {
+  "sum_px": 234,
+  "max_px": 11,
+  "frame": "f03.png"
+ }
+}
