@@ -1,0 +1,10 @@
+{
+ "boot_right": {
+  "near_px": 29,
+  "blob_if_thr10": 10
+ },
+ "tails_mass": {
+  "near_px": 343,
+  "blob_if_thr10": 65
+ }
+}
