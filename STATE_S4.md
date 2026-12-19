@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 443(2026-12-19)**:排程觸發,bridge 第三輪還沒到 → **(a3)** HT f05 (194–213,492–530) 小透明塊**結案(原圖背景縫,不是缺陷)**,rig_v85 仍 final。setup 同窗已有 67px 孔,四動畫逐幀 0–87px 擺動;孔像素原圖色 ≈ 背景(距背景中位 29 vs 周邊不透明 68);`s4_tail_extend` 反推缺口 85% 回 setup 可見透明,合法延伸 E 只 9px → quick 只改 12px/84 幀、setup 0、AC5t_r 不變 → 不收。注意 f00 ≠ setup(f00 孔 17)。見 `log/s4-2026-12-19-443.md`、`knowledge/s4-a3-apex-gap-is-background.md`、`audit_443/`。
+> **下一步(排程)**:(0) 環境健檢同 442(v85 quick → .103/.085/.070/.049)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 442 (1)。
+> (2) 否則:**(i4)** 細條件版 bake fix(保 LP + 同件髮絲 HF)/ **(i5)** A 類取捨(setup 可見 718px 烤入髮絲:量曝光幀數、寫選項、L3 自決)—— 剩下兩項 rig 待辦;hand_right 33px(ambiguous,目視判);(i6b) 選做。(a3) 已結案,勿再列。
+
 > **chunk 442(2026-12-19)**:排程觸發,bridge 第三輪還沒到 → **(p7)** AC5w 島區召回低**結案(不是閘缺陷)**,rig_v85 仍 final。`audit_442/miss_anatomy.py`:437 控制組的「近」只看 60px,閘 ring ≈87–135px;島區漏判 29 例中 24 例移植色就在 ring 內**主 V**,只靠島 V 洗白 2 例 → 島錨不是主因。ring 一致控制組四格全 24/24;差異來自地理:島區位在多色尾束(粉/白/暗影)之間,候選通過率 0.02% vs 非島 9–12%。`gamut_map.py`:tails cov≥.95 的 tile 占曝光 40%。新 **`s4_weird_fill --gamut-diag 0.95`**(只報告;不給 = bit-exact 已驗):每件報 `gamut_blind_frac` = AC5w 對自身色錯位結構盲的曝光比例(tails .389;小件恆 1.0 無資訊);預測力部分(盲 tile 召回 .29 vs 其餘 .52)。見 `log/s4-2026-12-19-442.md`、`knowledge/s4-ac5w-gamut-blind.md`、`audit_442/`。
 > **下一步(排程)**:(0) 環境健檢同 441(v85 quick → .103/.085/.070/.049;`/tmp/rt/spine-webgl.js` 要先 curl;`NODE_PATH=$(npm root -g)`;AC5w 快取 `--exp-cache /tmp/q85/expc` 首跑 ~80 秒)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 441 (1)(基底 `rig_v85/cfg_final.json` + `rig_v85/*.sh`;AC5w 加 `--pin-diag 64`;AC5g gate.sh 帶第 4 參數);另手動跑一次 `s4_weird_fill --gamut-diag 0.95`,新補料落在 `gamut_blind_yx` tile 的 → AC5w 綠不代表沒錯位,必目視。
