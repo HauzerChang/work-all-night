@@ -719,3 +719,4 @@
 - [S4 (i2g) AC5g 非 V 方向參照 self-ref(chunk 438)](s4-ac5g-selfref.md) — `s4_orient_ghost --self-ref 18`(本件 V∪H 環帶參照)只報告:tails 盲 tile 65→可判 51;塊召回聯集 90° .68→.88、45° .60→.72、30° .52→.60,負對照 0;v85 0 餘裕不進閘;shape prior / 重加權負結果
 - [S4 (i2i) AC5g 相對 REF delta + 方向直方圖距離(chunk 439)](s4-ac5g-delta-ohist.md) — `s4_self_delta`(比 REF 新 self 旗標)+ `s4_orient_hist`(12 桶倍角直方圖交集距離,全 233 曝光 H tile 可判);塊召回聯集 .80/.63/.51 → .88/.71/.63(90/45/30°),負對照不增;rig 級小注入 0/45 誤紅但救回 2/17 → 只報告;小注入漏 = lowcoh 化 + 部分覆蓋稀釋 + 落在 REF 已旗標處
 - [S4 (i2j) AC5g oh 偏移格網負結果 → tile 級 delta `--oh-dd 0.08`(chunk 440)](s4-ac5g-tile-delta.md) — 偏移格網召回略升但雜訊負對照誤紅;真限制是 delta tol12(吞掉 REF 旗標鄰近塊);tile 級 d≥.08:rig 負 0/45、救回 5/17(439 2/17)、全件無害擾動誤紅 1/16(439 6/16);旁證 tier-1 AC5g 對全件雜訊/blur 7/16 假紅(0 餘裕)
+- [S4 (i2k) tier-1 AC5g 相對 REF `s4_ac5g_rel.py`(chunk 441)](s4-ac5g-rel.md) — Δθ 比 REF 升 ≥12° 的 tile ≥3 才紅:全件無害擾動假紅 21/35→0/35、rig 雜訊 2/95→0、v71/v73 仍 ❌、n8 26/30;boot_right 小件不可分;只報告(`s4_ac5g_gate.sh` 第 4 參數)。
