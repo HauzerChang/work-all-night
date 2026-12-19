@@ -720,3 +720,4 @@
 - [S4 (i2i) AC5g 相對 REF delta + 方向直方圖距離(chunk 439)](s4-ac5g-delta-ohist.md) — `s4_self_delta`(比 REF 新 self 旗標)+ `s4_orient_hist`(12 桶倍角直方圖交集距離,全 233 曝光 H tile 可判);塊召回聯集 .80/.63/.51 → .88/.71/.63(90/45/30°),負對照不增;rig 級小注入 0/45 誤紅但救回 2/17 → 只報告;小注入漏 = lowcoh 化 + 部分覆蓋稀釋 + 落在 REF 已旗標處
 - [S4 (i2j) AC5g oh 偏移格網負結果 → tile 級 delta `--oh-dd 0.08`(chunk 440)](s4-ac5g-tile-delta.md) — 偏移格網召回略升但雜訊負對照誤紅;真限制是 delta tol12(吞掉 REF 旗標鄰近塊);tile 級 d≥.08:rig 負 0/45、救回 5/17(439 2/17)、全件無害擾動誤紅 1/16(439 6/16);旁證 tier-1 AC5g 對全件雜訊/blur 7/16 假紅(0 餘裕)
 - [S4 (i2k) tier-1 AC5g 相對 REF `s4_ac5g_rel.py`(chunk 441)](s4-ac5g-rel.md) — Δθ 比 REF 升 ≥12° 的 tile ≥3 才紅:全件無害擾動假紅 21/35→0/35、rig 雜訊 2/95→0、v71/v73 仍 ❌、n8 26/30;boot_right 小件不可分;只報告(`s4_ac5g_gate.sh` 第 4 參數)。
+- [S4 (p7) AC5w 島區召回低的原因 + `--gamut-diag`(chunk 442)](s4-ac5w-gamut-blind.md) — AC5w 島區召回低 = 控制組 60px vs ring ~90–135px 錯配 + 多色尾束地理(漏判 24/29 落在 ring 內主 V 色,只靠島 V 2 例);ring 控制組兩區 24/24;新 `s4_weird_fill --gamut-diag`(只報告,tails 盲 .389)。

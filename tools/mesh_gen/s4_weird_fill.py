@@ -94,6 +94,25 @@ def dring(L, V, Q, al=None):
     return out
 
 
+def ring_gamut(L, V, Q, ex, thr, cmin, nsamp=2000):
+    """chunk442 (p7):AC5w 結構盲區診斷(只報告)。每個含曝光的 H tile,用與 dring 相同的 ring(半徑錨 = 全 V)
+    算「本件 V 全域色(抽樣)中,離 ring 內 V 色 < thr 的比例」= 覆蓋率 cov。cov ≥ cmin = 本件任何自身色搬到這裡都「局部合理」,
+    AC5w 對錯位移植(自身遠處色)結構性盲 —— 只剩離色域色(紫/灰)抓得到,要目視。回傳 (盲 tile 數, 盲曝光 px, cov 中位, tile 清單)。"""
+    qy, qx = np.nonzero(Q); vy, vx = np.nonzero(V)
+    if len(qy) == 0 or len(vy) == 0: return 0, 0, None, []
+    pal = L[vy, vx][np.random.default_rng(1).choice(len(vy), min(nsamp, len(vy)), replace=False)]
+    dist = cv2.distanceTransform((~V).astype(np.uint8), cv2.DIST_L2, 5); T = RING['tile']
+    tid = (qy // T) * 10000 + (qx // T); tv = cKDTree(np.column_stack([vx, vy])); covs = []; bt = 0; bp = 0; lst = []
+    for t in np.unique(tid):
+        sel = tid == t; ys, xs = qy[sel], qx[sel]; ne = int(ex[ys, xs].sum())
+        if ne == 0: continue
+        r = float(dist[ys, xs].max()) + T * 0.75 + RING['pad']; idx = tv.query_ball_point([xs.mean(), ys.mean()], r)
+        cov = float((cKDTree(L[vy[idx], vx[idx]]).query(pal)[0] < thr).mean()); covs.append(cov)
+        if cov >= cmin:
+            bt += 1; bp += ne; lst.append([int(t // 10000) * T, int(t % 10000) * T, round(cov, 3), ne])
+    return bt, bp, (round(float(np.median(covs)), 3) if covs else None), lst
+
+
 def slot_data(a, p, src, tmp):
     sid = p['id']; C = load_part(a.layers, p); al = C[:, :, 3] >= 128
     cache = os.path.join(a.exp_cache, f'{sid}.npz') if a.exp_cache else None
@@ -145,6 +164,10 @@ def analyse(a):
             bp = int(st2[1:, 4].max()) if n2 > 1 else 0
             isl = pin_islands(V, C[:, :, 3] >= 128, a.pin_diag)
             res[sid].update({'blob_pin': bp, 'anchor_sensitive': bp <= a.gate, 'islands_px': int(isl.sum())})
+        if a.gamut_diag > 0:
+            gb, gp, gm, gl = ring_gamut(L, V, hid, ex, thr, a.gamut_diag)
+            res[sid].update({'gamut_blind_tiles': gb, 'gamut_blind_exp': gp, 'gamut_blind_frac': round(gp / max(int(ex.sum()), 1), 3),
+                             'gamut_cov_med': gm, 'gamut_blind_yx': gl})
         if a.mask_dir:
             os.makedirs(a.mask_dir, exist_ok=True)
             cv2.imwrite(os.path.join(a.mask_dir, f'{sid}.png'), (lb > 0).astype(np.uint8) * 255)
@@ -184,6 +207,7 @@ def analyse(a):
         print(f"  {k:16s} hid {r['hidden']:6d} exp {r['exposed']:6d} weird {r['weird']:5d} weird_exp {r['weird_exp']:5d} "
               f"w {r['weird_exp_w']:6d} blob {r['weird_max_blob']:4d} {r['blob_bbox']} dloc med/p95 {r['dloc_exp_med']}/{r['dloc_exp_p95']}"
               + (f"  calib {cal[k]}" if k in cal else '')
+              + (f"  GAMUT blind {r['gamut_blind_tiles']}t/{r['gamut_blind_exp']}px ({r['gamut_blind_frac']}) cov_med {r['gamut_cov_med']}" if 'gamut_blind_exp' in r else '')
               + (f"  ANCHOR blob_pin {r['blob_pin']} sensitive {r['anchor_sensitive']} islands {r['islands_px']}px" if 'blob_pin' in r else ''))
 
 
@@ -198,6 +222,7 @@ def main():
     ap.add_argument('--pin-mode', default='both', choices=['both', 'radius'], help='both = 小島同時不當參照;radius = 只不當半徑錨')
     ap.add_argument('--pin-enc', type=float, default=0.8)
     ap.add_argument('--pin-diag', type=int, default=0, help='chunk437:>0 = 不過的件另報 blob_pin/anchor_sensitive(V 針孔小島 ≤N px 移出錨後重算;只報告不改判)')
+    ap.add_argument('--gamut-diag', type=float, default=0, help='chunk442 (p7):>0 = 每件另報 ring 色域覆蓋率 ≥ 此值的曝光 tile(錯位移植結構盲區;只報告不改判);0 = 舊行為(bit-exact)')
     ap.add_argument('--hl', type=float, default=0, help='chunk437 (p6b):>0 = 比 ring 參照亮的 ΔL 乘此權重(高光容忍);0 = 舊行為')
     ap.add_argument('--hl-cap', type=float, default=0, help='高光容忍只在 L ≤ 本件 V 全域最大 L + cap 時生效')
     ap.add_argument('--thr', type=float, default=0, help='>0 固定;0 = auto:每件 max(--thr-floor, --thr-k × 天然 p99.5)')
