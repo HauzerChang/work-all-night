@@ -1,0 +1,9 @@
+{"t": "noise1.0", "AC5g": false, "self12": 0, "self0": 0, "oh_n": 19, "oh12": 0, "oh0": []}
+{"t": "noise1.1", "AC5g": true, "self12": 0, "self0": 0, "oh_n": 19, "oh12": 0, "oh0": []}
+{"t": "noise2.0", "AC5g": false, "self12": 0, "self0": 0, "oh_n": 24, "oh12": 1, "oh0": [[228, 264, 0.548], [36, 288, 0.542], [168, 324, 0.548], [168, 336, 0.536]]}
+{"t": "noise2.1", "AC5g": false, "self12": 0, "self0": 0, "oh_n": 19, "oh12": 0, "oh0": []}
+{"t": "bright4.0", "AC5g": true, "self12": 0, "self0": 0, "oh_n": 20, "oh12": 0, "oh0": []}
+{"t": "gamma95.0", "AC5g": true, "self12": 1, "self0": 1, "oh_n": 20, "oh12": 0, "oh0": []}
+{"t": "blur05.0", "AC5g": false, "self12": 1, "self0": 1, "oh_n": 19, "oh12": 0, "oh0": [[168, 336, 0.582]]}
+{"t": "jpeg90.0", "AC5g": true, "self12": 0, "self0": 0, "oh_n": 18, "oh12": 0, "oh0": []}
+{"t": "sat5.0", "AC5g": true, "self12": 0, "self0": 0, "oh_n": 21, "oh12": 0, "oh0": [[168, 324, 0.548]]}

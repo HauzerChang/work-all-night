@@ -7,6 +7,7 @@ self-ref(s4_orient_ghost --self-ref 18)在 v85 子閘 0 餘裕,絕對 pass 不�
 
 --oh:另比 s4_orient_hist(方向直方圖距離)的新旗標(同 tol;tails_mass 單件)→ `oh_new`;`AC5g_sd` = self 與 oh 皆 < k。
 chunk439 校準(v85,n=1–3 塊注入 × 5 seeds):k=1 負對照(雜訊 σ3/σ6、原樣)45/45 綠;tier-1 綠的正對照救回 2/17。
+chunk440:`--oh-dd 0.08`(tile 級 delta,REF/NEW oh 都要 --all-tiles)→ 負 0/45、救回 5/17、全件無害擾動(雜訊 σ1–3/blur/jpeg/亮度/飽和)oh 誤紅 1/16(439 tol12 為 6/16)。
 → 只報告(不進 all4);紅 = 去目視,不是擋版。
 
 兩份 json 都要用同一組 --self-ref 參數、同一組 bc 遮罩產生(遮罩不同 → tile 集合不同,delta 無意義)。
@@ -37,7 +38,13 @@ def groups(ts, T=12):
     return best
 
 
-def oh_new(ref, new, tol=12):
+def oh_new(ref, new, tol=12, dd=None):
+    """dd=None:439 規則(離 REF 任何旗標 > tol px)。dd=D(chunk440):tile 級 —— 新旗標且同 tile d_new − d_REF ≥ D
+    (REF 無此 tile 也算);兩份 json 都要 s4_orient_hist --all-tiles。"""
+    if dd is not None:
+        if 'tiles' not in ref: sys.exit('--oh-dd 需要 REF oh json 用 s4_orient_hist --all-tiles 產生')
+        BD = {(q[0], q[1]): q[2] for q in ref['tiles']}
+        return [[q[0], q[1]] for q in new['flag_tiles'] if q[2] - BD.get((q[0], q[1]), -1) >= dd]
     B = [(q[0], q[1]) for q in ref['flag_tiles']]; N = [(q[0], q[1]) for q in new['flag_tiles']]
     return [list(n) for n in N if not any(max(abs(n[0] - b[0]), abs(n[1] - b[1])) <= tol for b in B)]
 
@@ -67,11 +74,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('ref'); ap.add_argument('new')
     ap.add_argument('--tol', type=float, default=12); ap.add_argument('--k', type=int, default=1)
     ap.add_argument('--dmargin', type=float, default=0); ap.add_argument('--json'); ap.add_argument('--oh', nargs=2)
+    ap.add_argument('--oh-dd', type=float, default=None, help='chunk440 建議 0.08:oh 改 tile 級 delta(見 oh_new)')
     a = ap.parse_args()
     o = delta(json.load(open(a.ref)), json.load(open(a.new)), a.tol, a.k, a.dmargin)
     if a.oh:
-        t = oh_new(json.load(open(a.oh[0])), json.load(open(a.oh[1])), a.tol)
-        o['oh_new'] = len(t); o['oh_tiles'] = t; o['AC5g_sd'] = bool(o['AC5g_sd'] and len(t) < a.k)
+        t = oh_new(json.load(open(a.oh[0])), json.load(open(a.oh[1])), a.tol, a.oh_dd)
+        o['oh_dd'] = a.oh_dd; o['oh_new'] = len(t); o['oh_tiles'] = t; o['AC5g_sd'] = bool(o['AC5g_sd'] and len(t) < a.k)
     s = json.dumps(o, indent=1, ensure_ascii=False)
     if a.json:
         open(a.json, 'w').write(s)
