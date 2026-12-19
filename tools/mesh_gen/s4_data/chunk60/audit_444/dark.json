@@ -1,0 +1,14 @@
+{
+ "dark": 71,
+ "dist_to_alpha_edge_pct": [
+  1.0,
+  2.3,
+  7.1
+ ],
+ "dark_within_3px": 0.634,
+ "fur_dist_pct": [
+  2.9,
+  7.6,
+  12.5
+ ]
+}

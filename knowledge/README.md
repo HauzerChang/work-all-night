@@ -722,3 +722,4 @@
 - [S4 (i2k) tier-1 AC5g 相對 REF `s4_ac5g_rel.py`(chunk 441)](s4-ac5g-rel.md) — Δθ 比 REF 升 ≥12° 的 tile ≥3 才紅:全件無害擾動假紅 21/35→0/35、rig 雜訊 2/95→0、v71/v73 仍 ❌、n8 26/30;boot_right 小件不可分;只報告(`s4_ac5g_gate.sh` 第 4 參數)。
 - [S4 (p7) AC5w 島區召回低的原因 + `--gamut-diag`(chunk 442)](s4-ac5w-gamut-blind.md) — AC5w 島區召回低 = 控制組 60px vs ring ~90–135px 錯配 + 多色尾束地理(漏判 24/29 落在 ring 內主 V 色,只靠島 V 2 例);ring 控制組兩區 24/24;新 `s4_weird_fill --gamut-diag`(只報告,tails 盲 .389)。
 - [S4 (a3) HT f05 腿|尾頂點透明塊 = 原圖背景縫(chunk 443)](s4-a3-apex-gap-is-background.md) — setup 同窗已有 67px 孔、動畫 0–87px 擺動;孔色 ≈ 背景;tail_extend 反推 85% 回 setup 可見透明;9px 延伸只改 12px/84 幀 → 結案不補;注意 f00 ≠ setup
+- [S4 (i5) setup 可見「烤入髮絲」= 尾巴自身毛緣(chunk 444)](s4-i5-baked-hair-is-fur-edge.md) — v85 重算 752px setup 可見;kNN(hold-out hair .987 / fur 誤 .018)分類 fur 675 / dark 71 / hair 6(噪聲底下);暗 63% 在 α 邊 3px 內 → 結案不改;教訓:bake 遮罩只是 AC5t_r 位置線索,「烤入 X」要逐像素分類才列待辦

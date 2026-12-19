@@ -1,0 +1,48 @@
+{
+ "mask_px": 777,
+ "setup_visible_px": 752,
+ "cov_hist": [
+  752,
+  0,
+  0,
+  0,
+  0
+ ],
+ "top_cover": {
+  "rest_torso": 752
+ },
+ "top_cover_amax_gt0": 0,
+ "components": 2,
+ "comp_sizes_top": [
+  751,
+  1
+ ],
+ "bbox": [
+  284,
+  22,
+  341,
+  71
+ ],
+ "expo": {
+  "Idle": {
+   "exposed_px": 752,
+   "count_mean": 10.196808510638299,
+   "count_max": 13
+  },
+  "Head_Tilt": {
+   "exposed_px": 752,
+   "count_mean": 19.372340425531913,
+   "count_max": 24
+  },
+  "Arm_Sway": {
+   "exposed_px": 752,
+   "count_mean": 19.779255319148938,
+   "count_max": 25
+  },
+  "Tail_Swish": {
+   "exposed_px": 752,
+   "count_mean": 6.179521276595745,
+   "count_max": 9
+  }
+ }
+}

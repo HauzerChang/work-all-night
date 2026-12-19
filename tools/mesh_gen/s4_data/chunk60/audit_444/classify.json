@@ -1,0 +1,20 @@
+{
+ "n": 752,
+ "hair": 6,
+ "fur": 675,
+ "dark": 71,
+ "calib": {
+  "hair_holdout_as_hair": 0.987,
+  "fur_holdout_as_hair": 0.018,
+  "n_hair_ref": 3611,
+  "n_fur_ref": 3098
+ },
+ "hair_components": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ]
+}

@@ -7,6 +7,11 @@
 
 `ACTIVE`  <!-- SETUP / ACTIVE / BLOCKED / DONE -->
 
+> **chunk 444(2026-12-19)**:排程觸發,bridge 第三輪還沒到 → **(i5)** 「setup 可見 718px 烤入髮絲」**結案(是尾巴自身毛緣,不是髮絲)**,rig_v85 仍 final。v85 重算 bake 遮罩 777 → setup 可見 752(覆蓋 0、單塊、尾尖上緣 y284–341×x22–71);kNN 分類(hold-out hair .987 / fur 誤 .018)**fur 675 / dark 71 / hair 6**(單點,低於噪聲底 ~12);暗像素 63% 在 α 邊 3px 內(輪廓)→ 沒有可搬的髮絲,reassign 到 hair_main 反會讓粉毛跟頭走。718 標籤來自 bake 遮罩(AC5t_r 位置線索),setup 可見半邊從未分類過。見 `log/s4-2026-12-19-444.md`、`knowledge/s4-i5-baked-hair-is-fur-edge.md`、`audit_444/`。
+> **下一步(排程)**:(0) 環境健檢同 442(v85 quick → .103/.085/.070/.049;`/tmp/rt/spine-webgl.js` 要先 curl;`NODE_PATH=$(npm root -g)`)。
+> (1) 若出現 `chunk60/filled_round3/` → 同 442 (1)。
+> (2) 否則:**(i4)** 細條件版 bake fix(保 LP + 同件髮絲 HF)—— 先用 `audit_444/i5_classify.py` 的 kNN 法對 v85 **hidden** 側 bake 遮罩逐像素分類,確認還有真髮絲(hair 類成塊、> 噪聲底)才做;若也 ≈ fur → (i4) 一併結案。hand_right 33px(ambiguous,目視判);(i6b) 選做。(a3)、(i5) 已結案,勿再列。rig 待辦若全清 → 考慮 STATE 標里程碑(C 類)回報,降排程頻率。
+
 > **chunk 443(2026-12-19)**:排程觸發,bridge 第三輪還沒到 → **(a3)** HT f05 (194–213,492–530) 小透明塊**結案(原圖背景縫,不是缺陷)**,rig_v85 仍 final。setup 同窗已有 67px 孔,四動畫逐幀 0–87px 擺動;孔像素原圖色 ≈ 背景(距背景中位 29 vs 周邊不透明 68);`s4_tail_extend` 反推缺口 85% 回 setup 可見透明,合法延伸 E 只 9px → quick 只改 12px/84 幀、setup 0、AC5t_r 不變 → 不收。注意 f00 ≠ setup(f00 孔 17)。見 `log/s4-2026-12-19-443.md`、`knowledge/s4-a3-apex-gap-is-background.md`、`audit_443/`。
 > **下一步(排程)**:(0) 環境健檢同 442(v85 quick → .103/.085/.070/.049)。
 > (1) 若出現 `chunk60/filled_round3/` → 同 442 (1)。
